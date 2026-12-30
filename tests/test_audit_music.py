@@ -485,3 +485,20 @@ def test_accents_follow_the_pas_sheet():
                        'PATAFLAFLA': {0, 3, 4, 7}, 'SWISS ARMY TRIPLET': {0, 3}}.items():
         notes = notes_of(rudiment(name))
         assert {i for i, n in enumerate(notes) if n[1] in ACCENTS} == hits, name
+
+
+def test_drum_patterns_follow_their_printed_sources():
+    from visuals import drummachine as dm, latingrooves as lg
+    on = lambda row: [i for i, x in enumerate(row) if x]
+    P = dm.PATTERNS
+    assert on(P['Punk'][0]) == [0, 4, 5, 8, 12, 13] and on(P['Punk'][1]) == [2, 6, 10, 14]
+    assert on(P['Funk'][0]) == [0, 2, 10] and on(P['Boom Bap'][0]) == [0, 6, 10]
+    # Llamador on every offbeat; low drum on 1 and 9
+    assert on(lg.PATTERNS['Cumbia'][2]) == [2, 6, 10, 14] and on(lg.PATTERNS['Cumbia'][6]) == [0, 8]
+    # Havana style: middle drum answers the clave, low drum opens on beat 4
+    assert on(lg.PATTERNS['Guaguanco'][2]) == [8, 11] and on(lg.PATTERNS['Guaguanco'][3]) == [6, 14]
+
+
+def test_scale_subtitles_fit_the_screen():
+    from visuals import scales
+    assert all(len(s.get('subtitle', '')) <= 15 for s in scales.SCALES)

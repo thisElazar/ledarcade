@@ -1499,16 +1499,42 @@
     },
     {
      "kind": "data",
-     "claim": "CHASSEUR, GREEN CHUTNEY and serving suggestions",
-     "source": "",
+     "claim": "CHASSEUR and the roux in each mother sauce",
+     "source": "LibreTexts, Flavors of the Saucier",
      "evidence": "visuals/sauces.py",
-     "checked": null,
-     "verdict": null,
+     "checked": "2026-12-30",
+     "verdict": "correct",
+     "url": "https://workforce.libretexts.org/Bookshelves/Food_Production_Service_and_Culinary_Arts/Flavors_of_the_Saucier%3A_Stocks_Sauces_and_Soups_(Zeringue_and_Thibodeaux)/01%3A_Chapters",
+     "proposed_claim": "",
+     "code_matches": "yes",
+     "code_note": "",
+     "ruling": "White, blond and brown roux match; chasseur has mushrooms, shallots, white wine and tomato."
+    },
+    {
+     "kind": "data",
+     "claim": "GREEN CHUTNEY",
+     "source": "Wikipedia, Chutney",
+     "evidence": "visuals/sauces.py",
+     "checked": "2026-12-30",
+     "verdict": "correct",
+     "url": "https://en.wikipedia.org/wiki/Chutney",
+     "proposed_claim": "",
+     "code_matches": "yes",
+     "code_note": "",
+     "ruling": "Coriander, chili, lemon juice and cumin; mint is named among the fresh chutney herbs."
+    },
+    {
+     "kind": "data",
+     "claim": "Serving suggestions",
+     "source": "Our own",
+     "evidence": "visuals/sauces.py",
+     "checked": "2026-12-30",
+     "verdict": "not_an_attribution",
      "url": "",
      "proposed_claim": "",
      "code_matches": "yes",
      "code_note": "",
-     "ruling": "No source opened."
+     "ruling": "Our own ideas, and the guide says so."
     }
    ]
   },
@@ -1528,19 +1554,6 @@
      "code_matches": "yes",
      "code_note": "visuals/baking.py:23-130 RECIPES list, 14 entries in 4 families (bread, pizza, pastry, quick). Hydration percentages match standard ranges confirmed via Wikipedia's baker's percentage article. No credit field exists; data is standard culinary knowledge expressed in baker's percentage notation.",
      "ruling": "Not an attribution. No credit field exists. Baker's percentages are an industry-standard notation with no single originator. The specific hydration values (62% standard bread, 55% bagel, 78% ciabatta) are within the ranges taught in standard baking education and confirmed via Wikipedia."
-    },
-    {
-     "kind": "data",
-     "claim": "Crepes 1 flour : 2 egg : 2 milk by weight",
-     "source": "Ruhlman (search excerpt)",
-     "evidence": "visuals/baking.py",
-     "checked": null,
-     "verdict": null,
-     "url": "https://ruhlman.com/crepes-and-the-power-of-ratios",
-     "proposed_claim": "",
-     "code_matches": "yes",
-     "code_note": "",
-     "ruling": "Matched to a search excerpt only; the page itself was not opened."
     },
     {
      "kind": "data",
@@ -1570,29 +1583,94 @@
     },
     {
      "kind": "data",
-     "claim": "Bread 5:3, pie 3:2:1, cookie 3:2:1, biscuit 3:1:2",
-     "source": "Michael Ruhlman, Ratio (search excerpts)",
+     "claim": "Bread 5:3 and pie dough 3:2:1",
+     "source": "Michael Ruhlman, Ruhlman's books",
      "evidence": "visuals/baking.py",
-     "checked": null,
-     "verdict": null,
-     "url": "https://ruhlman.com/crepes-and-the-power-of-ratios",
+     "checked": "2026-12-30",
+     "verdict": "correct",
+     "url": "https://ruhlman.com/ruhlmans-books/",
      "proposed_claim": "",
      "code_matches": "yes",
      "code_note": "",
-     "ruling": "Matched to search excerpts only."
+     "ruling": "Both ratios match."
     },
     {
      "kind": "data",
-     "claim": "Salt, yeast and oil amounts; MUFFINS and PANCAKES",
-     "source": "",
+     "claim": "BISCUITS 3:1:2",
+     "source": "Michael Ruhlman, Biscuit recipe and ratio",
      "evidence": "visuals/baking.py",
-     "checked": null,
-     "verdict": null,
+     "checked": "2026-12-30",
+     "verdict": "correct",
+     "url": "https://ruhlman.com/biscuit-recipe-and-ratio/",
+     "proposed_claim": "",
+     "code_matches": "yes",
+     "code_note": "",
+     "ruling": "Matches."
+    },
+    {
+     "kind": "data",
+     "claim": "PANCAKES 2:2:1:0.5",
+     "source": "Michael Ruhlman, Pancake ratio",
+     "evidence": "visuals/baking.py",
+     "checked": "2026-12-30",
+     "verdict": "correct",
+     "url": "https://ruhlman.com/pancake-ratio/",
+     "proposed_claim": "",
+     "code_matches": "yes",
+     "code_note": "",
+     "ruling": "Matches."
+    },
+    {
+     "kind": "data",
+     "claim": "CREPES 1:2:2 by weight",
+     "source": "Michael Ruhlman, Crepes and the power of ratios",
+     "evidence": "visuals/baking.py",
+     "checked": "2026-12-30",
+     "verdict": "correct",
+     "url": "https://ruhlman.com/crepes-and-the-power-of-ratios/",
+     "proposed_claim": "",
+     "code_matches": "yes",
+     "code_note": "",
+     "ruling": "4 ounces flour to 8 of egg and 8 of milk."
+    },
+    {
+     "kind": "data",
+     "claim": "COOKIE DOUGH 3:2:1",
+     "source": "Michael Ruhlman, comment on Holiday cookies",
+     "evidence": "visuals/baking.py",
+     "checked": "2026-12-30",
+     "verdict": "correct",
+     "url": "https://ruhlman.com/newsletter-holiday-cookies/",
+     "proposed_claim": "",
+     "code_matches": "yes",
+     "code_note": "",
+     "ruling": "Given there for a shortbread-style cookie, so the note now says so."
+    },
+    {
+     "kind": "data",
+     "claim": "Typical bread salt and yeast",
+     "source": "Wikipedia, Baker percentage",
+     "evidence": "visuals/baking.py",
+     "checked": "2026-12-30",
+     "verdict": "correct",
+     "url": "https://en.wikipedia.org/wiki/Baker_percentage",
+     "proposed_claim": "",
+     "code_matches": "yes",
+     "code_note": "",
+     "ruling": "2 salt and 1 yeast, as in the common formulation."
+    },
+    {
+     "kind": "data",
+     "claim": "CIABATTA and FOCACCIA water, malt, pizza oil and sugar, MUFFINS",
+     "source": "Our own",
+     "evidence": "visuals/baking.py",
+     "checked": "2026-12-30",
+     "verdict": "not_an_attribution",
      "url": "",
      "proposed_claim": "",
      "code_matches": "yes",
      "code_note": "",
-     "ruling": "Typical amounts. Recipes vary and no source was opened."
+     "ruling": "Typical amounts chosen by us. The guide calls the ratios starting points, not fixed recipes."
     }
    ]
   },
@@ -1816,16 +1894,42 @@
     },
     {
      "kind": "data",
-     "claim": "CUMBIA and GUAGUANCO drum parts",
-     "source": "",
+     "claim": "CUMBIA parts",
+     "source": "Jorge Nasser, Cumbia (16-step grid)",
      "evidence": "visuals/latingrooves.py",
-     "checked": null,
-     "verdict": null,
-     "url": "",
+     "checked": "2026-12-30",
+     "verdict": "correct",
+     "url": "https://jorgenasser.com/ritmos/cumbia/",
      "proposed_claim": "",
      "code_matches": "yes",
      "code_note": "",
-     "ruling": "Simplified parts without an opened source."
+     "ruling": "Low drum, llamador, low conga and maracas now follow the grid, which is one teacher's drum-machine version."
+    },
+    {
+     "kind": "data",
+     "claim": "GUAGUANCO parts",
+     "source": "Alex Pertout, thesis, Australian National University, 2008 (printed notation)",
+     "evidence": "visuals/latingrooves.py",
+     "checked": "2026-12-30",
+     "verdict": "correct",
+     "url": "https://openresearch-repository.anu.edu.au/bitstream/1885/116903/2/Pertout%20Thesis%202008.pdf",
+     "proposed_claim": "",
+     "code_matches": "yes",
+     "code_note": "",
+     "ruling": "Clave, cata and the open tones of the middle and low drums follow Example 3.20, Havana style. The quinto improvises and is left out."
+    },
+    {
+     "kind": "data",
+     "claim": "CHA-CHA-CHA tempo",
+     "source": "Wikipedia, Cha-cha-cha (dance)",
+     "evidence": "visuals/latingrooves.py",
+     "checked": "2026-12-30",
+     "verdict": "correct",
+     "url": "https://en.wikipedia.org/wiki/Cha-cha-cha_(dance)",
+     "proposed_claim": "",
+     "code_matches": "yes",
+     "code_note": "",
+     "ruling": "30 bars per minute, which is 120 beats."
     }
    ]
   },
@@ -2647,19 +2751,6 @@
    "claims": [
     {
      "kind": "data",
-     "claim": "Stock 8:12:1 by weight",
-     "source": "Austin Community College (search excerpt)",
-     "evidence": "visuals/pantry.py",
-     "checked": null,
-     "verdict": null,
-     "url": "https://accmedia.austincc.edu/cooks/recipe-7b.php",
-     "proposed_claim": "",
-     "code_matches": "yes",
-     "code_note": "",
-     "ruling": "Matched to a search excerpt only; the page itself was not opened."
-    },
-    {
-     "kind": "data",
      "claim": "MIREPOIX 2:1:1 and parsnip in WHITE MIREPOIX",
      "source": "Wikipedia, Mirepoix",
      "evidence": "visuals/pantry.py",
@@ -2712,16 +2803,42 @@
     },
     {
      "kind": "data",
-     "claim": "FISH FUMET amounts; stock and roux cooking times",
-     "source": "",
+     "claim": "Chicken and beef stock 8:12:1 by weight; stock times",
+     "source": "LibreTexts, Flavors of the Saucier",
      "evidence": "visuals/pantry.py",
-     "checked": null,
-     "verdict": null,
-     "url": "",
+     "checked": "2026-12-30",
+     "verdict": "correct",
+     "url": "https://workforce.libretexts.org/Bookshelves/Food_Production_Service_and_Culinary_Arts/Flavors_of_the_Saucier%3A_Stocks_Sauces_and_Soups_(Zeringue_and_Thibodeaux)/01%3A_Chapters/1.01%3A_Light_Stocks",
      "proposed_claim": "",
      "code_matches": "yes",
      "code_note": "",
-     "ruling": "No source opened. Recipes disagree on the bones and water."
+     "ruling": "Both ratios match. BROWN BEEF now roasts at 375F and simmers 6-8 hours, as the book has it."
+    },
+    {
+     "kind": "data",
+     "claim": "FISH FUMET and VEGETABLE amounts",
+     "source": "LibreTexts, Flavors of the Saucier",
+     "evidence": "visuals/pantry.py",
+     "checked": "2026-12-30",
+     "verdict": "correct",
+     "url": "https://workforce.libretexts.org/Bookshelves/Food_Production_Service_and_Culinary_Arts/Flavors_of_the_Saucier%3A_Stocks_Sauces_and_Soups_(Zeringue_and_Thibodeaux)/01%3A_Chapters/1.01%3A_Light_Stocks",
+     "proposed_claim": "",
+     "code_matches": "yes",
+     "code_note": "",
+     "ruling": "Both were changed to the amounts in the book."
+    },
+    {
+     "kind": "data",
+     "claim": "Roux stages",
+     "source": "LibreTexts, Flavors of the Saucier",
+     "evidence": "visuals/pantry.py",
+     "checked": "2026-12-30",
+     "verdict": "correct",
+     "url": "https://workforce.libretexts.org/Bookshelves/Food_Production_Service_and_Culinary_Arts/Flavors_of_the_Saucier%3A_Stocks_Sauces_and_Soups_(Zeringue_and_Thibodeaux)/01%3A_Chapters",
+     "proposed_claim": "",
+     "code_matches": "yes",
+     "code_note": "",
+     "ruling": "The book gives no minutes, so ours were removed."
     }
    ]
   },
@@ -3280,28 +3397,54 @@
     {
      "kind": "data",
      "claim": "BOOM BAP",
-     "source": "Search excerpt only: kick on steps 1, 8 and 11, snare on 5 and 13",
+     "source": "Native Instruments, What is boom bap",
      "evidence": "visuals/drummachine.py",
-     "checked": null,
-     "verdict": null,
-     "url": "",
+     "checked": "2026-12-30",
+     "verdict": "correct",
+     "url": "https://www.native-instruments.com/blogs/blog/what-is-boom-bap",
      "proposed_claim": "",
-     "code_matches": "",
+     "code_matches": "yes",
      "code_note": "",
-     "ruling": "Matches ours exactly, but the page was not opened."
+     "ruling": "Kick, snare and hats now follow the printed pattern."
     },
     {
      "kind": "data",
-     "claim": "SURF, FUNK and PUNK",
-     "source": "",
+     "claim": "FUNK",
+     "source": "Native Instruments, Drum patterns",
      "evidence": "visuals/drummachine.py",
-     "checked": null,
-     "verdict": null,
-     "url": "",
+     "checked": "2026-12-30",
+     "verdict": "correct",
+     "url": "https://www.native-instruments.com/blogs/blog/drum-patterns",
      "proposed_claim": "",
-     "code_matches": "",
+     "code_matches": "yes",
      "code_note": "",
-     "ruling": "No source found for these exact bars. The SURF snare figure is printed in Wikipedia, Beat (music), as a backbeat pattern, but not under that name."
+     "ruling": "Kick, snare, hats, open hat and tempo now follow the printed pattern. Two quiet snare notes are left out."
+    },
+    {
+     "kind": "data",
+     "claim": "PUNK",
+     "source": "Drumeo, A drummer's guide to punk (printed notation)",
+     "evidence": "visuals/drummachine.py",
+     "checked": "2026-12-30",
+     "verdict": "correct",
+     "url": "https://www.drumeo.com/beat/a-drummers-guide-to-punk/",
+     "proposed_claim": "",
+     "code_matches": "yes",
+     "code_note": "",
+     "ruling": "Kick, snare, hats and tempo now follow the bar transcribed from Side Kick by Rancid."
+    },
+    {
+     "kind": "data",
+     "claim": "SURF snare",
+     "source": "Modern Drummer, The Lindy Beat",
+     "evidence": "visuals/drummachine.py",
+     "checked": "2026-12-30",
+     "verdict": "correct",
+     "url": "https://www.moderndrummer.com/2015/01/video-lindy-beat-grooviest-early-rock-grooves-february-2015-issue/",
+     "proposed_claim": "",
+     "code_matches": "yes",
+     "code_note": "",
+     "ruling": "Accents on 2, the and of 2, and 4, which the article hears in surf rock. The kick and cymbal are our own."
     }
    ]
   },
@@ -3446,16 +3589,29 @@
     },
     {
      "kind": "data",
-     "claim": "HANGER, NOISETTE, DENVER RIBS, RIB TIPS and OYSTER",
-     "source": "",
+     "claim": "HANGER, RIB TIPS and OYSTER",
+     "source": "Wikipedia, Hanger steak, Spare ribs and Oyster (fowl)",
      "evidence": "visuals/butcher.py",
-     "checked": null,
-     "verdict": null,
-     "url": "",
+     "checked": "2026-12-30",
+     "verdict": "correct",
+     "url": "https://en.wikipedia.org/wiki/Hanger_steak",
      "proposed_claim": "",
      "code_matches": "yes",
      "code_note": "",
-     "ruling": "No source opened."
+     "ruling": "All three match."
+    },
+    {
+     "kind": "data",
+     "claim": "Lamb RIBLETS and NOISETTE",
+     "source": "Wikipedia, Lamb and mutton and Noisette",
+     "evidence": "visuals/butcher.py",
+     "checked": "2026-12-30",
+     "verdict": "correct",
+     "url": "https://en.wikipedia.org/wiki/Lamb_and_mutton",
+     "proposed_claim": "",
+     "code_matches": "yes",
+     "code_note": "",
+     "ruling": "Riblets moved from the breast to the rack. Denver ribs were removed: no source found."
     }
    ]
   },
@@ -3491,16 +3647,16 @@
     },
     {
      "kind": "data",
-     "claim": "Mood words such as DREAMY and JAZZY",
-     "source": "",
+     "claim": "FLAMENCO, DOMINANT and DIM TONIC subtitles",
+     "source": "Wikipedia, Phrygian, Mixolydian and Locrian mode",
      "evidence": "visuals/scales.py",
-     "checked": null,
-     "verdict": null,
-     "url": "",
+     "checked": "2026-12-30",
+     "verdict": "correct",
+     "url": "https://en.wikipedia.org/wiki/Phrygian_mode",
      "proposed_claim": "",
      "code_matches": "yes",
      "code_note": "",
-     "ruling": "Common descriptions, not measured facts. No source opened."
+     "ruling": "Each article uses the description. The other mood words were replaced with facts about the notes."
     }
    ]
   },

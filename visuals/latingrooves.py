@@ -83,12 +83,12 @@ PATTERNS = {
     "Cumbia": {
         0: [0,0,0,0,0,0,0,0, 0,0,0,0,0,0,0,0],  # no clave
         1: [0,0,0,0,0,0,0,0, 0,0,0,0,0,0,0,0],  # no bell
-        2: [0,0,0,0,0,0,0,0, 0,0,0,0,0,0,0,0],  # no hi conga
-        3: [0,0,0,0,0,0,0,0, 0,0,0,0,0,0,0,0],  # no lo conga
-        4: [0,0,0,0,1,0,0,0, 0,0,0,0,1,0,0,0],  # snare on 2 and 4
-        5: [1,0,1,1,1,0,1,1, 1,0,1,1,1,0,1,1],  # guacharaca: long, short-short
-        6: [1,0,0,0,0,0,0,0, 1,0,0,0,0,0,0,0],  # kick on 1 and 3
-        7: [1,0,0,0,1,0,0,0, 1,0,0,0,1,0,0,0],  # accordion/keys
+        2: [0,0,1,0,0,0,1,0, 0,0,1,0,0,0,1,0],  # llamador on every offbeat
+        3: [0,0,0,0,0,0,0,1, 0,0,0,0,0,0,0,1],  # low conga pickup
+        4: [0,0,0,0,0,0,0,0, 0,0,0,0,0,0,0,0],  # no timbale
+        5: [1,0,1,1,1,0,1,1, 1,0,1,1,1,0,1,1],  # maracas and scraper: long, short-short
+        6: [1,0,0,0,0,0,0,0, 1,0,0,0,0,0,0,0],  # tambora low accents
+        7: [0,0,0,0,0,0,0,0, 0,0,0,0,0,0,0,0],  # no keys
     },
     "Merengue": {
         0: [0,0,0,0,0,0,0,0, 0,0,0,0,0,0,0,0],  # no clave
@@ -113,9 +113,9 @@ PATTERNS = {
     "Guaguanco": {
         0: [1,0,0,1,0,0,0,1, 0,0,1,0,1,0,0,0],  # rumba clave 3-2
         1: [0,0,0,0,0,0,0,0, 0,0,0,0,0,0,0,0],  # no bell
-        2: [0,0,1,0,1,0,0,1, 0,0,1,0,1,0,0,1],  # quinto improvise
-        3: [1,0,0,1,0,0,1,0, 1,0,0,1,0,0,1,0],  # tumbadora ostinato
-        4: [1,0,1,1,0,1,0,1, 1,0,1,0,1,1,0,1],  # palitos/cascara
+        2: [0,0,0,0,0,0,0,0, 1,0,0,1,0,0,0,0],  # middle drum open tones, Havana style
+        3: [0,0,0,0,0,0,1,0, 0,0,0,0,0,0,1,0],  # low drum open tone on 4 of each bar
+        4: [1,0,1,1,0,1,0,1, 1,0,1,0,1,1,0,1],  # palitos (cata)
         5: [0,0,0,0,0,0,0,0, 0,0,0,0,0,0,0,0],  # no guiro
         6: [0,0,0,0,0,0,0,0, 0,0,0,0,0,0,0,0],  # no bass
         7: [0,0,0,0,0,0,0,0, 0,0,0,0,0,0,0,0],  # no keys
@@ -181,7 +181,7 @@ class LatinGrooves(Visual):
     description = "Latin percussion sequencer"
     category = "music"
     GUIDE = {
-        'desc': 'Latin dance rhythms animated as layered percussion parts. Salsa, samba, bossa nova, cumbia, and more — each groove as a simplified grid of its main instruments.',
+        'desc': 'Latin dance rhythms animated as layered percussion parts. Salsa, samba, bossa nova, cumbia, and more — each groove as a simplified grid of its main instruments. The timelines and main drum parts follow published notation; some supporting parts are our own.',
         'legend': {
             'BPM': 'Tempo of the current groove in beats per minute.',
         },

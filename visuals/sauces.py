@@ -28,15 +28,15 @@ SAUCES = [
     # ── MOTHERS (family 0) ─────────────────────────────────
     {'name': 'BECHAMEL', 'family': 0, 'num': 1,
      'parent': 'MOTHER SAUCE',
-     'add': 'BUTTER + FLOUR (2 MIN) + MILK + NUTMEG',
+     'add': 'WHITE ROUX + MILK + NUTMEG',
      'serve': 'CREAM SAUCES  GRATINS  LASAGNA'},
     {'name': 'VELOUTE', 'family': 0, 'num': 2,
      'parent': 'MOTHER SAUCE',
-     'add': 'BUTTER + FLOUR (5 MIN) + CHICKEN OR FISH STOCK',
+     'add': 'BLOND ROUX + CHICKEN OR FISH STOCK',
      'serve': 'SUPREME  ALLEMANDE  BERCY'},
     {'name': 'ESPAGNOLE', 'family': 0, 'num': 3,
      'parent': 'MOTHER SAUCE',
-     'add': 'BUTTER + FLOUR (8 MIN) + BROWN STOCK + TOMATO + ONION CARROT CELERY',
+     'add': 'BROWN ROUX + BROWN STOCK + TOMATO + ONION CARROT CELERY',
      'serve': 'DEMI-GLACE  BORDELAISE  CHASSEUR'},
     {'name': 'HOLLANDAISE', 'family': 0, 'num': 4,
      'parent': 'MOTHER SAUCE',
@@ -94,7 +94,7 @@ SAUCES = [
      'serve': 'STEAK  BEEF TENDERLOIN  LAMB'},
     {'name': 'CHASSEUR', 'family': 3, 'num': 16,
      'parent': 'DEMI-GLACE',
-     'add': '+ MUSHROOMS + WHITE WINE + TOMATO',
+     'add': '+ MUSHROOMS + SHALLOTS + WHITE WINE + TOMATO',
      'serve': 'CHICKEN  VEAL  RABBIT'},
     {'name': 'ROBERT', 'family': 3, 'num': 17,
      'parent': 'DEMI-GLACE',
@@ -208,7 +208,7 @@ class Sauces(Visual):
     description = "Culinary sauce reference"
     category = "cooking"
     GUIDE = {
-        'desc': 'Mother sauce reference guide. 38 sauces organized into 7 families, from béchamel to hollandaise and beyond. A daughter sauce shows its parent and what you add to it; the five mothers and the world sauces show what goes into them, the world sauces with the place they come from.',
+        'desc': 'Mother sauce reference guide. 38 sauces organized into 7 families, from béchamel to hollandaise and beyond. A daughter sauce shows its parent and what you add to it; the five mothers and the world sauces show what goes into them, the world sauces with the place they come from. The serving ideas are our own suggestions.',
         'controls': {
             'Left/Right': 'Cycle through entries',
             'Up/Down': 'Jump between families',

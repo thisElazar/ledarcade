@@ -3161,7 +3161,7 @@
      "name": "BAKING",
      "cls": "Baking",
      "module": "visuals/baking.py",
-     "desc": "Baking ratios and formulas with proportional ingredient bars: baker\u2019s percentages for bread and pizza, parts by weight for pastry and quick breads. 14 recipes across 4 families: bread, pizza, pastry, and quick breads.",
+     "desc": "Baking ratios and formulas with proportional ingredient bars: baker\u2019s percentages for bread and pizza, parts by weight for pastry and quick breads. 14 recipes across 4 families: bread, pizza, pastry, and quick breads. Ratios are typical starting points, not fixed recipes.",
      "legend": {
       "top-left number": "Current recipe number in the master list of 14.",
       "bottom-left #/#": "Current recipe position out of 14 recipes.",
@@ -3254,7 +3254,7 @@
      "name": "SAUCES",
      "cls": "Sauces",
      "module": "visuals/sauces.py",
-     "desc": "Mother sauce reference guide. 38 sauces organized into 7 families, from b\u00e9chamel to hollandaise and beyond. A daughter sauce shows its parent and what you add to it; the five mothers and the world sauces show what goes into them, the world sauces with the place they come from.",
+     "desc": "Mother sauce reference guide. 38 sauces organized into 7 families, from b\u00e9chamel to hollandaise and beyond. A daughter sauce shows its parent and what you add to it; the five mothers and the world sauces show what goes into them, the world sauces with the place they come from. The serving ideas are our own suggestions.",
      "legend": {
       "header number": "Sauce catalogue number (1\u201338), displayed in the header's dimmed color.",
       "bottom-right #/#": "Sauce position within its family \u2014 each family has its own count."
@@ -4748,7 +4748,7 @@
      "name": "LATIN GROOVES",
      "cls": "LatinGrooves",
      "module": "visuals/latingrooves.py",
-     "desc": "Latin dance rhythms animated as layered percussion parts. Salsa, samba, bossa nova, cumbia, and more \u2014 each groove as a simplified grid of its main instruments.",
+     "desc": "Latin dance rhythms animated as layered percussion parts. Salsa, samba, bossa nova, cumbia, and more \u2014 each groove as a simplified grid of its main instruments. The timelines and main drum parts follow published notation; some supporting parts are our own.",
      "legend": {
       "BPM": "Tempo of the current groove in beats per minute."
      },

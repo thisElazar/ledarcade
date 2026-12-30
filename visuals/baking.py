@@ -98,7 +98,7 @@ RECIPES = [
      'bars': [('FLOUR', 100, (220, 180, 120)),
               ('FAT', 67, (240, 220, 100)),
               ('SUGAR', 33, (240, 200, 200))],
-     'note': 'CREAM FAT + SUGAR  ADD EGGS  FOLD IN FLOUR'},
+     'note': 'SHORTBREAD STYLE  CREAM FAT + SUGAR  MIX IN FLOUR'},
 
     # QUICK (family 3)
     {'name': 'MUFFINS', 'family': 3, 'num': 11,
@@ -144,7 +144,7 @@ class Baking(Visual):
     description = "Baking ratios and formulas"
     category = "cooking"
     GUIDE = {
-        'desc': 'Baking ratios and formulas with proportional ingredient bars: baker’s percentages for bread and pizza, parts by weight for pastry and quick breads. 14 recipes across 4 families: bread, pizza, pastry, and quick breads.',
+        'desc': 'Baking ratios and formulas with proportional ingredient bars: baker’s percentages for bread and pizza, parts by weight for pastry and quick breads. 14 recipes across 4 families: bread, pizza, pastry, and quick breads. Ratios are typical starting points, not fixed recipes.',
         'controls': {
             'Left/Right': 'Cycle through entries',
             'Up/Down': 'Jump between families',

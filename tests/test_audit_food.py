@@ -436,3 +436,10 @@ def test_knitting_charts_are_all_different():
     for i, a in enumerate(tiled):
         for b in tiled[:i]:
             assert sum(x != y for ra, rb in zip(a, b) for x, y in zip(ra, rb)) > 8
+
+
+def test_stock_ratios_match_the_saucier_textbook():
+    from visuals.pantry import ITEMS
+    parts = {i['name']: [p[1] for p in i['parts']] for i in ITEMS}
+    assert parts['CHICKEN STOCK'] == parts['BROWN BEEF'] == [8, 12, 1]
+    assert parts['FISH FUMET'] == [10, 14, 1.5, 1]
