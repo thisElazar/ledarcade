@@ -4765,7 +4765,7 @@
      "legend": {
       "bottom-left number": "Which beat of the measure is sounding now.",
       "#:4": "Time signature: beats per measure over 4 (4:4 is 4/4 time).",
-      "# BPM": "Beats per minute \u2014 the tempo (adjustable 20\u2013240)."
+      "# BPM": "Beats per minute \u2014 the tempo (adjustable 40\u2013208)."
      },
      "controls": {
       "Left/Right": "Adjust BPM by 1",

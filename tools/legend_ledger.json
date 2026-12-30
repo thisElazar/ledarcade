@@ -6597,7 +6597,7 @@
   {
    "key": "visuals/metronome.py::Metronome",
    "label": "BPM",
-   "meaning": "beats per minute — the tempo, adjustable 20-240 (Left/Right +/-1, Up/Down +/-10); drawn top-left as e.g. '120 BPM'",
+   "meaning": "beats per minute — the tempo, adjustable 40-208 (Left/Right +/-1, Up/Down +/-10); drawn top-left as e.g. '120 BPM'",
    "evidence": "visuals/metronome.py:55, 66-75, 206-208"
   },
   {

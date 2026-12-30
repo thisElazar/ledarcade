@@ -301,6 +301,15 @@ def test_baking_bars_match_the_printed_ratio():
             assert abs(p / printed[-1] - b / bars[-1]) < 0.01, (r['name'], p, b)
 
 
+def test_ratios_stay_in_the_sourced_range():
+    from visuals.baking import RECIPES
+    parts = {r['name']: {k: v for k, v, _ in r['bars']} for r in RECIPES}
+    assert parts['DETROIT']['WATER'] >= 70
+    assert 50 <= parts['BAGEL']['WATER'] <= 57
+    assert 55 <= parts['NEAPOLITAN']['WATER'] <= 62
+    assert len(set(parts['POUND CAKE'].values())) == 1
+
+
 def test_marinara_adds_something_to_tomato():
     from visuals.sauces import SAUCES
     by_name = {s['name']: s for s in SAUCES}

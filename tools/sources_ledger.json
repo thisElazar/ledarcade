@@ -873,15 +873,15 @@
     {
      "kind": "data",
      "claim": "Early speeds about 70 to 82 rpm",
-     "source": "NFSA (search excerpt)",
+     "source": "Wikipedia, Phonograph record",
      "evidence": "visuals/gramophone.py",
-     "checked": null,
-     "verdict": null,
-     "url": "https://www.nfsa.gov.au/preservation/preservation-glossary/audio-disc-playing-speed",
+     "checked": "2026-12-30",
+     "verdict": "correct",
+     "url": "https://en.wikipedia.org/wiki/Phonograph_record",
      "proposed_claim": "",
      "code_matches": "yes",
      "code_note": "",
-     "ruling": "Matched to a search excerpt only; the page itself was not opened."
+     "ruling": "Early discs ran anywhere from 60 to 130 rpm. Berliner advertised about 70, and 78 became the standard in the late 1920s."
     }
    ]
   },
@@ -939,15 +939,15 @@
     {
      "kind": "data",
      "claim": "Nearer the loop is quieter",
-     "source": "Physics Today (search excerpt)",
+     "source": "Wikipedia, Theremin",
      "evidence": "visuals/theremin.py",
-     "checked": null,
-     "verdict": null,
-     "url": "https://physicstoday.aip.org/news/playing-with-electromagnetic-waves-the-science-of-the-theremin",
+     "checked": "2026-12-30",
+     "verdict": "correct",
+     "url": "https://en.wikipedia.org/wiki/Theremin",
      "proposed_claim": "",
      "code_matches": "yes",
      "code_note": "",
-     "ruling": "Matched to a search excerpt only; the page itself was not opened."
+     "ruling": "\"Louder notes are played by moving the hand away from the volume antenna.\""
     }
    ]
   },
@@ -1389,15 +1389,15 @@
     {
      "kind": "data",
      "claim": "Bembe bell 0-2-4-5-7-9-11",
-     "source": "Language Log (search excerpt)",
+     "source": "Smithsonian Folkways, Braiding Rhythms lesson plan",
      "evidence": "visuals/latindna.py",
-     "checked": null,
-     "verdict": null,
-     "url": "https://languagelog.ldc.upenn.edu/nll/?p=1420",
+     "checked": "2026-12-30",
+     "verdict": "correct",
+     "url": "https://folkways-media.si.edu/docs/lesson_plans/FLP10117_braiding_rhythms.pdf",
      "proposed_claim": "",
      "code_matches": "yes",
      "code_note": "",
-     "ruling": "Matched to a search excerpt only; the page itself was not opened."
+     "ruling": "Matches the 6/8 bell pattern from Cuba on page 8."
     }
    ]
   },
@@ -1470,6 +1470,45 @@
      "code_matches": "yes",
      "code_note": "visuals/sauces.py:27-192 SAUCES list, 38 entries in 7 families. The five mothers match Escoffier's codification. Daughter sauces and deltas (e.g. Mornay = béchamel + gruyère + parmesan) match standard references. World sauces (chimichurri, pesto, teriyaki, mole poblano, etc.) are traditional recipes with no single originator. No credit field exists; data is standard culinary knowledge.",
      "ruling": "Not an attribution. No credit field exists and the data (parent-daughter sauce relationships, ingredient deltas) is standard culinary pedagogy traceable to Escoffier's 1903 codification but widely taught. Wikipedia's French mother sauces article confirmed the five mothers and their daughter relationships."
+    },
+    {
+     "kind": "data",
+     "claim": "French daughter sauces",
+     "source": "Wikipedia, one article per sauce",
+     "evidence": "visuals/sauces.py",
+     "checked": "2026-12-30",
+     "verdict": "correct",
+     "url": "https://en.wikipedia.org/wiki/French_mother_sauces",
+     "proposed_claim": "",
+     "code_matches": "yes",
+     "code_note": "",
+     "ruling": "Read for 14 sauces, including Hollandaise for CHORON, MALTAISE and MOUSSELINE. SUPREME, ALLEMANDE and NORMANDY were corrected."
+    },
+    {
+     "kind": "data",
+     "claim": "World sauces",
+     "source": "Wikipedia, one article per sauce",
+     "evidence": "visuals/sauces.py",
+     "checked": "2026-12-30",
+     "verdict": "correct",
+     "url": "https://en.wikipedia.org/wiki/Ponzu",
+     "proposed_claim": "",
+     "code_matches": "yes",
+     "code_note": "",
+     "ruling": "Main ingredients match for CHIMICHURRI, PESTO, TERIYAKI, NUOC CHAM, PONZU, THAI PEANUT and SALSA VERDE. TIKKA MASALA has no standard recipe."
+    },
+    {
+     "kind": "data",
+     "claim": "CHASSEUR, GREEN CHUTNEY and serving suggestions",
+     "source": "",
+     "evidence": "visuals/sauces.py",
+     "checked": null,
+     "verdict": null,
+     "url": "",
+     "proposed_claim": "",
+     "code_matches": "yes",
+     "code_note": "",
+     "ruling": "No source opened."
     }
    ]
   },
@@ -1502,6 +1541,58 @@
      "code_matches": "yes",
      "code_note": "",
      "ruling": "Matched to a search excerpt only; the page itself was not opened."
+    },
+    {
+     "kind": "data",
+     "claim": "POUND CAKE equal parts",
+     "source": "Wikipedia, Pound cake",
+     "evidence": "visuals/baking.py",
+     "checked": "2026-12-30",
+     "verdict": "correct",
+     "url": "https://en.wikipedia.org/wiki/Pound_cake",
+     "proposed_claim": "",
+     "code_matches": "yes",
+     "code_note": "",
+     "ruling": "A pound each of flour, eggs, butter and sugar."
+    },
+    {
+     "kind": "data",
+     "claim": "BAGEL and DETROIT water",
+     "source": "Wikipedia, Bagel and Detroit-style pizza",
+     "evidence": "visuals/baking.py",
+     "checked": "2026-12-30",
+     "verdict": "correct",
+     "url": "https://en.wikipedia.org/wiki/Detroit-style_pizza",
+     "proposed_claim": "",
+     "code_matches": "yes",
+     "code_note": "",
+     "ruling": "Bagels take about 50 to 57% water and Detroit 70% or more. DETROIT was raised from 65 to 70."
+    },
+    {
+     "kind": "data",
+     "claim": "Bread 5:3, pie 3:2:1, cookie 3:2:1, biscuit 3:1:2",
+     "source": "Michael Ruhlman, Ratio (search excerpts)",
+     "evidence": "visuals/baking.py",
+     "checked": null,
+     "verdict": null,
+     "url": "https://ruhlman.com/crepes-and-the-power-of-ratios",
+     "proposed_claim": "",
+     "code_matches": "yes",
+     "code_note": "",
+     "ruling": "Matched to search excerpts only."
+    },
+    {
+     "kind": "data",
+     "claim": "Salt, yeast and oil amounts; MUFFINS and PANCAKES",
+     "source": "",
+     "evidence": "visuals/baking.py",
+     "checked": null,
+     "verdict": null,
+     "url": "",
+     "proposed_claim": "",
+     "code_matches": "yes",
+     "code_note": "",
+     "ruling": "Typical amounts. Recipes vary and no source was opened."
     }
    ]
   },
@@ -1521,6 +1612,32 @@
      "code_matches": "yes",
      "code_note": "visuals/knife.py:74-140 CUTS list, 9 entries in 3 families (strips, dice, special). All names and dimensions match standard culinary references verified via Wikipedia's culinary knife cuts article. No credit field exists; data is standard culinary nomenclature.",
      "ruling": "Not an attribution. No credit field exists. The nine cuts (julienne, batonnet, chiffonade, brunoise, small dice, mince, bias cut, oblique, chop) and their dimensions are standard culinary nomenclature with no single originator, taught universally in professional culinary programs."
+    },
+    {
+     "kind": "data",
+     "claim": "JULIENNE, BATONNET, BRUNOISE and SMALL DICE sizes",
+     "source": "Wikipedia, List of culinary knife cuts",
+     "evidence": "visuals/knife.py",
+     "checked": "2026-12-30",
+     "verdict": "correct",
+     "url": "https://en.wikipedia.org/wiki/List_of_culinary_knife_cuts",
+     "proposed_claim": "",
+     "code_matches": "yes",
+     "code_note": "",
+     "ruling": "All four match. The SkillsUSA chart calls the 1/8 inch stick an allumette and gives julienne as 1/16 inch."
+    },
+    {
+     "kind": "data",
+     "claim": "BATONNET, BRUNOISE and SMALL DICE sizes",
+     "source": "SkillsUSA, 2024 Knife Cut Chart",
+     "evidence": "visuals/knife.py",
+     "checked": "2026-12-30",
+     "verdict": "correct",
+     "url": "https://www.skillsusa.org/wp-content/uploads/2024/02/2024-Knife-Cut-Chart.pdf",
+     "proposed_claim": "",
+     "code_matches": "yes",
+     "code_note": "",
+     "ruling": "All three match."
     }
    ]
   },
@@ -1543,16 +1660,172 @@
     },
     {
      "kind": "data",
-     "claim": "Timelines as in LATIN DNA",
-     "source": "see LATIN DNA",
+     "claim": "SALSA and MAMBO bells",
+     "source": "Wikipedia, Bell pattern (printed notation)",
+     "evidence": "visuals/latingrooves.py",
+     "checked": "2026-12-30",
+     "verdict": "correct",
+     "url": "https://en.wikipedia.org/wiki/Bell_pattern",
+     "proposed_claim": "",
+     "code_matches": "yes",
+     "code_note": "",
+     "ruling": "Both bells match the notation. It is printed over 2-3 clave, so they are turned one bar to sit on our 3-2 clave."
+    },
+    {
+     "kind": "data",
+     "claim": "Conga and bass tumbao",
+     "source": "Wikipedia, Tumbao (printed notation)",
+     "evidence": "visuals/latingrooves.py",
+     "checked": "2026-12-30",
+     "verdict": "correct",
+     "url": "https://en.wikipedia.org/wiki/Tumbao",
+     "proposed_claim": "",
+     "code_matches": "yes",
+     "code_note": "",
+     "ruling": "Slaps and open tones match the one-drum tumbao. The bass plays the two offbeats of the tresillo, bombo and ponche."
+    },
+    {
+     "kind": "data",
+     "claim": "MOZAMBIQUE bell",
+     "source": "Wikipedia, Mozambique (printed notation)",
+     "evidence": "visuals/latingrooves.py",
+     "checked": "2026-12-30",
+     "verdict": "correct",
+     "url": "https://en.wikipedia.org/wiki/Mozambique_(music)",
+     "proposed_claim": "",
+     "code_matches": "yes",
+     "code_note": "",
+     "ruling": "The Cuban bell over 2-3 rumba clave matches. The conga and bass drum lines are our own simplification."
+    },
+    {
+     "kind": "data",
+     "claim": "SONGO stick pattern",
+     "source": "Wikipedia, Mozambique (printed notation)",
+     "evidence": "visuals/latingrooves.py",
+     "checked": "2026-12-30",
+     "verdict": "correct",
+     "url": "https://en.wikipedia.org/wiki/Mozambique_(music)",
+     "proposed_claim": "",
+     "code_matches": "yes",
+     "code_note": "",
+     "ruling": "Both hands match the 2-3 songo pattern. The conga and bass lines are our own simplification."
+    },
+    {
+     "kind": "data",
+     "claim": "BOSSA NOVA surdo",
+     "source": "MusicRadar, How to program bossa nova beats",
+     "evidence": "visuals/latingrooves.py",
+     "checked": "2026-12-30",
+     "verdict": "correct",
+     "url": "https://www.musicradar.com/how-to/how-to-program-and-transfer-authentic-bossa-nova-beats",
+     "proposed_claim": "",
+     "code_matches": "yes",
+     "code_note": "",
+     "ruling": "Beats 1 and 3, each led in by an eighth note."
+    },
+    {
+     "kind": "data",
+     "claim": "BOSSA NOVA clave and guitar",
+     "source": "Wikipedia, Bossa nova and Clave (printed notation)",
+     "evidence": "visuals/latingrooves.py",
+     "checked": "2026-12-30",
+     "verdict": "correct",
+     "url": "https://en.wikipedia.org/wiki/Bossa_nova",
+     "proposed_claim": "",
+     "code_matches": "yes",
+     "code_note": "",
+     "ruling": "Clave and chord rhythm match the notation."
+    },
+    {
+     "kind": "data",
+     "claim": "SAMBA bell",
+     "source": "Wikipedia, Bell pattern (printed notation)",
+     "evidence": "visuals/latingrooves.py",
+     "checked": "2026-12-30",
+     "verdict": "correct",
+     "url": "https://en.wikipedia.org/wiki/Bell_pattern",
+     "proposed_claim": "",
+     "code_matches": "yes",
+     "code_note": "",
+     "ruling": "High and low notes of the batucada bell share one lane."
+    },
+    {
+     "kind": "data",
+     "claim": "SAMBA surdos on 1 and 2",
+     "source": "Wikipedia, Surdo",
+     "evidence": "visuals/latingrooves.py",
+     "checked": "2026-12-30",
+     "verdict": "correct",
+     "url": "https://en.wikipedia.org/wiki/Surdo_(drum)",
+     "proposed_claim": "",
+     "code_matches": "yes",
+     "code_note": "",
+     "ruling": "The lowest drum sounds on beat 2 and the second drum answers on 1. The tamborim line is our own."
+    },
+    {
+     "kind": "data",
+     "claim": "MERENGUE figure",
+     "source": "Wikipedia, Merengue music (printed notation)",
+     "evidence": "visuals/latingrooves.py",
+     "checked": "2026-12-30",
+     "verdict": "correct",
+     "url": "https://en.wikipedia.org/wiki/Merengue_music",
+     "proposed_claim": "",
+     "code_matches": "yes",
+     "code_note": "",
+     "ruling": "The printed merengue rhythm, given here to the tambora. Bass and keys are our own."
+    },
+    {
+     "kind": "data",
+     "claim": "REGGAETON dembow",
+     "source": "MusicRadar, How to produce a reggaeton beat",
+     "evidence": "visuals/latingrooves.py",
+     "checked": "2026-12-30",
+     "verdict": "correct",
+     "url": "https://www.musicradar.com/news/beat-building-how-to-produce-a-reggaeton-beat",
+     "proposed_claim": "",
+     "code_matches": "yes",
+     "code_note": "",
+     "ruling": "Kick, snare and tempo match."
+    },
+    {
+     "kind": "data",
+     "claim": "BEMBE bell",
+     "source": "Smithsonian Folkways, Braiding Rhythms lesson plan",
+     "evidence": "visuals/latingrooves.py",
+     "checked": "2026-12-30",
+     "verdict": "correct",
+     "url": "https://folkways-media.si.edu/docs/lesson_plans/FLP10117_braiding_rhythms.pdf",
+     "proposed_claim": "",
+     "code_matches": "yes",
+     "code_note": "",
+     "ruling": "Matches the 6/8 bell pattern from Cuba on page 8."
+    },
+    {
+     "kind": "data",
+     "claim": "CHA-CHA-CHA guiro",
+     "source": "Jazz Education Network (search excerpt)",
+     "evidence": "visuals/latingrooves.py",
+     "checked": null,
+     "verdict": null,
+     "url": "https://jazzednet.org/resources/latin-percussion-applications-in-the-jazz-band/",
+     "proposed_claim": "",
+     "code_matches": "yes",
+     "code_note": "",
+     "ruling": "Matched to a search excerpt only: a long quarter, then two short eighths."
+    },
+    {
+     "kind": "data",
+     "claim": "CUMBIA and GUAGUANCO drum parts",
+     "source": "",
      "evidence": "visuals/latingrooves.py",
      "checked": null,
      "verdict": null,
      "url": "",
      "proposed_claim": "",
      "code_matches": "yes",
-     "code_note": "Other parts are simplified practice grids without a source.",
-     "ruling": "Matched to a search excerpt only; the page itself was not opened."
+     "code_note": "",
+     "ruling": "Simplified parts without an opened source."
     }
    ]
   },
@@ -2384,6 +2657,71 @@
      "code_matches": "yes",
      "code_note": "",
      "ruling": "Matched to a search excerpt only; the page itself was not opened."
+    },
+    {
+     "kind": "data",
+     "claim": "MIREPOIX 2:1:1 and parsnip in WHITE MIREPOIX",
+     "source": "Wikipedia, Mirepoix",
+     "evidence": "visuals/pantry.py",
+     "checked": "2026-12-30",
+     "verdict": "correct",
+     "url": "https://en.wikipedia.org/wiki/Mirepoix",
+     "proposed_claim": "",
+     "code_matches": "yes",
+     "code_note": "",
+     "ruling": "Both match."
+    },
+    {
+     "kind": "data",
+     "claim": "HOLY TRINITY and SOFRITO",
+     "source": "Wikipedia, Holy trinity (cooking) and Sofrito",
+     "evidence": "visuals/pantry.py",
+     "checked": "2026-12-30",
+     "verdict": "correct",
+     "url": "https://en.wikipedia.org/wiki/Holy_trinity_(cooking)",
+     "proposed_claim": "",
+     "code_matches": "yes",
+     "code_note": "",
+     "ruling": "The vegetables match. Trinity recipes use one or two parts onion."
+    },
+    {
+     "kind": "data",
+     "claim": "Roux is equal parts fat and flour by weight",
+     "source": "Wikipedia, Roux",
+     "evidence": "visuals/pantry.py",
+     "checked": "2026-12-30",
+     "verdict": "correct",
+     "url": "https://en.wikipedia.org/wiki/Roux",
+     "proposed_claim": "",
+     "code_matches": "yes",
+     "code_note": "",
+     "ruling": "Matches. Cooking times were not in the article."
+    },
+    {
+     "kind": "data",
+     "claim": "BOUQUET GARNI and SACHET contents",
+     "source": "Wikipedia, Bouquet garni",
+     "evidence": "visuals/pantry.py",
+     "checked": "2026-12-30",
+     "verdict": "correct",
+     "url": "https://en.wikipedia.org/wiki/Bouquet_garni",
+     "proposed_claim": "",
+     "code_matches": "yes",
+     "code_note": "",
+     "ruling": "Contents match. The article gives no fixed amounts."
+    },
+    {
+     "kind": "data",
+     "claim": "FISH FUMET amounts; stock and roux cooking times",
+     "source": "",
+     "evidence": "visuals/pantry.py",
+     "checked": null,
+     "verdict": null,
+     "url": "",
+     "proposed_claim": "",
+     "code_matches": "yes",
+     "code_note": "",
+     "ruling": "No source opened. Recipes disagree on the bones and water."
     }
    ]
   },
@@ -3083,15 +3421,41 @@
     {
      "kind": "data",
      "claim": "Primal and retail cuts of four animals",
-     "source": "opentextbc.ca Meat Cutting and Processing (search excerpts)",
+     "source": "BCcampus, Meat Cutting and Processing for Food Service",
+     "evidence": "visuals/butcher.py",
+     "checked": "2026-12-30",
+     "verdict": "correct",
+     "url": "https://opentextbc.ca/meatcutting/",
+     "proposed_claim": "",
+     "code_matches": "yes",
+     "code_note": "",
+     "ruling": "Most cuts appear in its chapters. Exceptions are listed separately."
+    },
+    {
+     "kind": "data",
+     "claim": "GAMMON and SKIRT STEAK",
+     "source": "Wikipedia, Gammon and Cut of beef",
+     "evidence": "visuals/butcher.py",
+     "checked": "2026-12-30",
+     "verdict": "correct",
+     "url": "https://en.wikipedia.org/wiki/Gammon_(meat)",
+     "proposed_claim": "",
+     "code_matches": "yes",
+     "code_note": "",
+     "ruling": "Gammon is the cured hind leg. Outside skirt comes from the plate."
+    },
+    {
+     "kind": "data",
+     "claim": "HANGER, NOISETTE, DENVER RIBS, RIB TIPS and OYSTER",
+     "source": "",
      "evidence": "visuals/butcher.py",
      "checked": null,
      "verdict": null,
-     "url": "https://opentextbc.ca/meatcutting/",
+     "url": "",
      "proposed_claim": "",
-     "code_matches": "",
+     "code_matches": "yes",
      "code_note": "",
-     "ruling": "Added 2026-12-30 so the table is on record. Matched to search excerpts of an open meat-cutting textbook and a Purdue list. GAMMON, NOISETTE and TROTTERS were not found there."
+     "ruling": "No source opened."
     }
    ]
   },
@@ -3101,16 +3465,42 @@
    "claims": [
     {
      "kind": "data",
-     "claim": "Scale formulas, names and mood words",
+     "claim": "Pentatonic, blues, Hungarian minor, in and whole-tone scales",
+     "source": "Wikipedia, one article per scale",
+     "evidence": "visuals/scales.py",
+     "checked": "2026-12-30",
+     "verdict": "correct",
+     "url": "https://en.wikipedia.org/wiki/Pentatonic_scale",
+     "proposed_claim": "",
+     "code_matches": "yes",
+     "code_note": "",
+     "ruling": "Notes match the Pentatonic scale, Blues scale, Hungarian minor scale, In scale and Whole-tone scale articles."
+    },
+    {
+     "kind": "data",
+     "claim": "Major, minor and modes",
+     "source": "Wikipedia, Mode (music) and Minor scale",
+     "evidence": "visuals/scales.py",
+     "checked": "2026-12-30",
+     "verdict": "correct",
+     "url": "https://en.wikipedia.org/wiki/Mode_(music)",
+     "proposed_claim": "",
+     "code_matches": "yes",
+     "code_note": "",
+     "ruling": "Notes match."
+    },
+    {
+     "kind": "data",
+     "claim": "Mood words such as DREAMY and JAZZY",
      "source": "",
      "evidence": "visuals/scales.py",
      "checked": null,
      "verdict": null,
      "url": "",
      "proposed_claim": "",
-     "code_matches": "",
+     "code_matches": "yes",
      "code_note": "",
-     "ruling": "Added 2026-12-30 so the table is on record. Note spellings are tested over every root; the names and mood words were not looked up."
+     "ruling": "Common descriptions, not measured facts. No source opened."
     }
    ]
   },
@@ -3121,15 +3511,15 @@
     {
      "kind": "data",
      "claim": "Key signatures and relative minors",
-     "source": "",
+     "source": "Wikipedia, Relative key",
      "evidence": "visuals/circle5ths.py",
-     "checked": null,
-     "verdict": null,
-     "url": "",
+     "checked": "2026-12-30",
+     "verdict": "correct",
+     "url": "https://en.wikipedia.org/wiki/Relative_key",
      "proposed_claim": "",
-     "code_matches": "",
+     "code_matches": "yes",
      "code_note": "",
-     "ruling": "Added 2026-12-30 so the table is on record. Standard music theory; not checked against a page."
+     "ruling": "All 12 pairs match the table."
     }
    ]
   },
@@ -3323,6 +3713,95 @@
      "code_matches": "",
      "code_note": "",
      "ruling": "Taken from the bake script only. Recorded on PR #33."
+    }
+   ]
+  },
+  "visuals/turntable.py::Turntable": {
+   "name": "TURNTABLE",
+   "category": "music",
+   "claims": [
+    {
+     "kind": "data",
+     "claim": "Record speeds 33 1/3, 45 and 78 rpm",
+     "source": "Wikipedia, Phonograph record",
+     "evidence": "visuals/turntable.py",
+     "checked": "2026-12-30",
+     "verdict": "correct",
+     "url": "https://en.wikipedia.org/wiki/Phonograph_record",
+     "proposed_claim": "",
+     "code_matches": "yes",
+     "code_note": "",
+     "ruling": "All three speeds match."
+    }
+   ]
+  },
+  "visuals/metronome.py::Metronome": {
+   "name": "METRONOME",
+   "category": "music",
+   "claims": [
+    {
+     "kind": "data",
+     "claim": "Mechanical metronomes run from 40 to 208 BPM",
+     "source": "Wikipedia, Metronome",
+     "evidence": "visuals/metronome.py",
+     "checked": "2026-12-30",
+     "verdict": "correct",
+     "url": "https://en.wikipedia.org/wiki/Metronome",
+     "proposed_claim": "",
+     "code_matches": "yes",
+     "code_note": "",
+     "ruling": "The visual now keeps to this range; it used to run from 20 to 240."
+    }
+   ]
+  },
+  "visuals/hurdygurdy.py::HurdyGurdy": {
+   "name": "HURDY GURDY",
+   "category": "music",
+   "claims": [
+    {
+     "kind": "data",
+     "claim": "Rosined wheel, tangents and drones; medieval origin",
+     "source": "Wikipedia, Hurdy-gurdy",
+     "evidence": "visuals/hurdygurdy.py",
+     "checked": "2026-12-30",
+     "verdict": "correct",
+     "url": "https://en.wikipedia.org/wiki/Hurdy-gurdy",
+     "proposed_claim": "",
+     "code_matches": "yes",
+     "code_note": "",
+     "ruling": "All match. The melody is our own, not a traditional tune."
+    }
+   ]
+  },
+  "visuals/synthesizer.py::Synthesizer": {
+   "name": "SYNTHESIZER",
+   "category": "music",
+   "claims": [
+    {
+     "kind": "data",
+     "claim": "Sine, saw and square oscillators joined by patch cords",
+     "source": "Wikipedia, Modular synthesizer",
+     "evidence": "visuals/synthesizer.py",
+     "checked": "2026-12-30",
+     "verdict": "correct",
+     "url": "https://en.wikipedia.org/wiki/Modular_synthesizer",
+     "proposed_claim": "",
+     "code_matches": "yes",
+     "code_note": "",
+     "ruling": "All match."
+    },
+    {
+     "kind": "data",
+     "claim": "VU stands for volume unit",
+     "source": "Wikipedia, VU meter",
+     "evidence": "visuals/synthesizer.py",
+     "checked": "2026-12-30",
+     "verdict": "correct",
+     "url": "https://en.wikipedia.org/wiki/VU_meter",
+     "proposed_claim": "",
+     "code_matches": "yes",
+     "code_note": "",
+     "ruling": "Matches."
     }
    ]
   }
