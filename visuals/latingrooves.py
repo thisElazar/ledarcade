@@ -32,12 +32,12 @@ INSTRUMENTS = [
 PATTERNS = {
     "Salsa": {
         0: [1,0,0,1,0,0,1,0, 0,0,1,0,1,0,0,0],  # son clave 3-2
-        1: [1,0,0,0,1,0,1,0, 1,0,0,0,1,0,1,0],  # campana bell
-        2: [0,0,1,0,0,0,0,0, 0,0,1,0,0,0,0,0],  # conga slap on 2
-        3: [0,0,0,0,0,0,1,1, 0,0,0,0,0,0,1,1],  # conga open tones
+        1: [1,0,1,1,1,0,1,1, 1,0,1,0,1,0,1,1],  # bongo bell, turned to 3-2
+        2: [0,0,1,0,0,0,0,0, 0,0,1,0,0,0,0,0],  # conga slaps (tumbao)
+        3: [0,0,0,0,0,0,1,0, 0,0,0,0,0,0,1,1],  # conga open tones (tumbao)
         4: [1,0,1,1,0,1,0,1, 1,0,1,0,1,1,0,1],  # cascara on timbales
         5: [1,0,1,0,1,0,1,0, 1,0,1,0,1,0,1,0],  # guiro steady
-        6: [0,0,0,1,0,0,0,0, 0,0,0,1,0,0,0,0],  # bass anticipated
+        6: [0,0,0,1,0,0,1,0, 0,0,0,1,0,0,1,0],  # bass on bombo and ponche
         7: [0,1,0,1,0,1,0,1, 0,1,0,1,0,1,0,1],  # piano montuno
     },
     "Bossa Nova": {
@@ -47,12 +47,12 @@ PATTERNS = {
         3: [0,0,0,0,0,0,0,0, 0,0,0,0,0,0,0,0],  # no lo conga
         4: [1,1,1,1,1,1,1,1, 1,1,1,1,1,1,1,1],  # hi-hat 8ths
         5: [1,1,1,1,1,1,1,1, 1,1,1,1,1,1,1,1],  # shaker 8ths
-        6: [1,0,0,0,1,0,0,0, 1,0,0,0,1,0,0,0],  # bass on 1 and 3
-        7: [1,0,0,1,0,1,0,0, 1,0,0,1,0,1,0,0],  # guitar pattern
+        6: [1,0,0,1,1,0,0,1, 1,0,0,1,1,0,0,1],  # surdo: 1 and 3, each with a pickup
+        7: [1,0,1,0,0,1,0,1, 0,0,1,0,0,1,0,0],  # guitar chords
     },
     "Samba": {
         0: [0,0,0,0,0,0,0,0, 0,0,0,0,0,0,0,0],  # no clave
-        1: [1,0,0,1,0,0,1,0, 1,0,0,0,1,0,0,1],  # agogo bells
+        1: [1,0,0,1,1,0,0,1, 1,0,1,0,1,0,0,1],  # batucada bell
         2: [0,0,0,0,0,0,0,0, 0,0,0,0,0,0,0,0],  # no hi conga
         3: [0,0,0,0,1,0,0,0, 0,0,0,0,1,0,0,0],  # surdo low on beat 2
         4: [1,1,1,1,1,1,1,1, 1,1,1,1,1,1,1,1],  # caixa 16ths
@@ -66,36 +66,36 @@ PATTERNS = {
         2: [0,0,0,0,0,0,0,0, 0,0,0,0,0,0,0,0],  # no hi conga
         3: [0,0,0,0,0,0,0,0, 0,0,0,0,0,0,0,0],  # no lo conga
         4: [0,0,0,0,0,0,0,0, 0,0,0,0,0,0,0,0],  # no timbale
-        5: [1,0,0,0,0,1,0,0, 1,0,0,0,0,1,0,0],  # guiro long-short
+        5: [1,0,1,1,1,0,1,1, 1,0,1,1,1,0,1,1],  # guiro: long, short-short
         6: [1,0,0,0,0,0,0,0, 1,0,0,0,0,0,0,0],  # bass
-        7: [0,0,0,0,0,0,1,1, 1,0,0,0,0,0,1,1],  # cha-cha-CHA
+        7: [1,0,0,0,0,0,1,1, 1,0,0,0,0,0,1,1],  # cha-cha-CHA: 4 & 1
     },
     "Mambo": {
         0: [1,0,0,1,0,0,1,0, 0,0,1,0,1,0,0,0],  # son clave 3-2
-        1: [1,0,1,0,1,0,1,0, 1,0,1,0,1,0,1,0],  # bell quarters
-        2: [0,0,1,0,0,0,0,0, 0,0,1,0,0,0,0,0],  # conga slap on 2
-        3: [0,0,0,0,0,0,1,1, 0,0,0,0,0,0,1,1],  # conga open tones
+        1: [0,1,1,1,0,1,0,1, 1,0,1,0,1,1,0,1],  # mambo bell, turned to 3-2
+        2: [0,0,1,0,0,0,0,0, 0,0,1,0,0,0,0,0],  # conga slaps (tumbao)
+        3: [0,0,0,0,0,0,1,0, 0,0,0,0,0,0,1,1],  # conga open tones (tumbao)
         4: [1,0,1,1,0,1,0,1, 1,0,1,0,1,1,0,1],  # cascara
         5: [0,0,0,0,0,0,0,0, 0,0,0,0,0,0,0,0],  # no guiro
-        6: [0,0,0,1,0,0,0,0, 0,0,0,1,0,0,0,0],  # bass anticipated
+        6: [0,0,0,1,0,0,1,0, 0,0,0,1,0,0,1,0],  # bass on bombo and ponche
         7: [0,0,1,0,0,1,0,0, 0,0,1,0,0,1,0,0],  # horn riffs
     },
     "Cumbia": {
         0: [0,0,0,0,0,0,0,0, 0,0,0,0,0,0,0,0],  # no clave
         1: [0,0,0,0,0,0,0,0, 0,0,0,0,0,0,0,0],  # no bell
-        2: [0,0,0,0,0,0,0,0, 0,0,0,0,0,0,0,0],  # no hi conga
-        3: [0,0,0,0,0,0,0,0, 0,0,0,0,0,0,0,0],  # no lo conga
-        4: [0,0,0,0,1,0,0,0, 0,0,0,0,1,0,0,0],  # snare on 2 and 4
-        5: [1,0,1,0,1,0,1,0, 1,0,1,0,1,0,1,0],  # guacharaca 8ths
-        6: [1,0,0,0,0,0,0,0, 1,0,0,0,0,0,0,0],  # kick on 1 and 3
-        7: [1,0,0,0,1,0,0,0, 1,0,0,0,1,0,0,0],  # accordion/keys
+        2: [0,0,1,0,0,0,1,0, 0,0,1,0,0,0,1,0],  # llamador on every offbeat
+        3: [0,0,0,0,0,0,0,1, 0,0,0,0,0,0,0,1],  # low conga pickup
+        4: [0,0,0,0,0,0,0,0, 0,0,0,0,0,0,0,0],  # no timbale
+        5: [1,0,1,1,1,0,1,1, 1,0,1,1,1,0,1,1],  # maracas and scraper: long, short-short
+        6: [1,0,0,0,0,0,0,0, 1,0,0,0,0,0,0,0],  # tambora low accents
+        7: [0,0,0,0,0,0,0,0, 0,0,0,0,0,0,0,0],  # no keys
     },
     "Merengue": {
         0: [0,0,0,0,0,0,0,0, 0,0,0,0,0,0,0,0],  # no clave
         1: [0,0,0,0,0,0,0,0, 0,0,0,0,0,0,0,0],  # no bell
         2: [0,0,0,0,0,0,0,0, 0,0,0,0,0,0,0,0],  # no hi conga
         3: [0,0,0,0,0,0,0,0, 0,0,0,0,0,0,0,0],  # no lo conga
-        4: [1,0,1,1,0,1,1,0, 1,0,1,1,0,1,1,0],  # tambora
+        4: [1,0,0,1,1,0,1,0, 1,0,1,0,1,1,1,1],  # merengue figure on tambora
         5: [1,1,1,1,1,1,1,1, 1,1,1,1,1,1,1,1],  # guira 16ths
         6: [1,0,0,0,0,0,0,0, 1,0,0,0,0,0,0,0],  # bass on downbeats
         7: [0,1,0,1,0,1,0,1, 0,1,0,1,0,1,0,1],  # keys offbeat
@@ -113,16 +113,16 @@ PATTERNS = {
     "Guaguanco": {
         0: [1,0,0,1,0,0,0,1, 0,0,1,0,1,0,0,0],  # rumba clave 3-2
         1: [0,0,0,0,0,0,0,0, 0,0,0,0,0,0,0,0],  # no bell
-        2: [0,0,1,0,1,0,0,1, 0,0,1,0,1,0,0,1],  # quinto improvise
-        3: [1,0,0,1,0,0,1,0, 1,0,0,1,0,0,1,0],  # tumbadora ostinato
-        4: [1,0,1,1,0,1,0,1, 1,0,1,0,1,1,0,1],  # palitos/cascara
+        2: [0,0,0,0,0,0,0,0, 1,0,0,1,0,0,0,0],  # middle drum open tones, Havana style
+        3: [0,0,0,0,0,0,1,0, 0,0,0,0,0,0,1,0],  # low drum open tone on 4 of each bar
+        4: [1,0,1,1,0,1,0,1, 1,0,1,0,1,1,0,1],  # palitos (cata)
         5: [0,0,0,0,0,0,0,0, 0,0,0,0,0,0,0,0],  # no guiro
         6: [0,0,0,0,0,0,0,0, 0,0,0,0,0,0,0,0],  # no bass
         7: [0,0,0,0,0,0,0,0, 0,0,0,0,0,0,0,0],  # no keys
     },
     "Mozambique": {
         0: [0,0,1,0,1,0,0,0, 1,0,0,1,0,0,0,1],  # rumba clave 2-3
-        1: [1,0,1,0,1,1,0,1, 1,0,1,1,0,1,0,1],  # cascara on bell, turned to 2-3
+        1: [1,0,1,0,1,0,1,1, 0,1,1,1,1,0,1,1],  # Cuban Mozambique bell, 2-3
         2: [0,0,0,0,0,0,0,0, 0,0,0,0,0,0,0,0],  # no hi conga
         3: [1,0,0,1,0,0,1,0, 0,0,1,0,0,1,0,0],  # congas
         4: [0,0,0,0,0,0,0,0, 0,0,0,0,0,0,0,0],  # no timbale
@@ -132,10 +132,10 @@ PATTERNS = {
     },
     "Songo": {
         0: [0,0,1,0,1,0,0,0, 1,0,0,1,0,0,0,1],  # rumba clave 2-3 (loose)
-        1: [1,0,0,0,0,0,0,0, 1,0,0,0,0,0,0,0],  # cymbal bell half-notes
+        1: [1,0,0,0,1,0,0,0, 1,0,0,0,1,0,0,0],  # right hand on the main beats
         2: [0,0,0,0,0,0,0,0, 0,0,0,0,0,0,0,0],  # no hi conga
         3: [0,0,0,1,0,0,0,0, 0,0,0,1,0,0,0,0],  # conga accents
-        4: [0,0,1,0,1,0,0,1, 0,0,0,0,1,0,0,0],  # snare syncopated
+        4: [0,0,1,0,0,1,0,1, 0,1,1,0,0,1,0,1],  # left hand, 2-3 songo stick pattern
         5: [0,0,0,0,0,0,0,0, 0,0,0,0,0,0,0,0],  # no guiro
         6: [0,0,0,1,0,0,0,0, 0,1,0,0,0,0,0,1],  # bass tumbao
         7: [0,0,0,0,0,0,0,0, 0,0,0,0,0,0,0,0],  # no keys
@@ -181,7 +181,7 @@ class LatinGrooves(Visual):
     description = "Latin percussion sequencer"
     category = "music"
     GUIDE = {
-        'desc': 'Latin dance rhythms animated as layered percussion parts. Salsa, samba, bossa nova, cumbia, and more — each groove as a simplified grid of its main instruments.',
+        'desc': 'Latin dance rhythms animated as layered percussion parts. Salsa, samba, bossa nova, cumbia, and more — each groove as a simplified grid of its main instruments. The timelines and main drum parts follow published notation; some supporting parts are our own.',
         'legend': {
             'BPM': 'Tempo of the current groove in beats per minute.',
         },

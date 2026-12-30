@@ -3242,84 +3242,36 @@
    "notes": "All on-screen text is either the flag's country name, a continent/region name, or 'ALL COUNTRIES' — plain proper names or plain English, nothing coded. Some manifest entries abbreviate country names (e.g. 'DR CONGO', 'UAE', 'N. MACEDONIA', 'EQ. GUINEA') but these are the country's own name, not a code needing a legend."
   },
   "visuals/flavors.py::Flavors": {
-   "found": "2026-09-20",
+   "found": "2026-12-30",
    "labels": {
-    "SWT": {
-     "as_drawn": "SWT",
-     "meaning": "sweet: the row names which of the cuisine's listed ingredients bring that taste ('-' for none)",
+    "TOGETHER {n}%": {
+     "as_drawn": "TOGETHER 40%",
+     "meaning": "share of the cuisine's recipes that contain all three flavors named underneath",
      "kind": "abbreviation",
-     "where": "leftmost column of the 5 flavor-bar rows, always visible when a cuisine is shown",
-     "evidence": "visuals/flavors.py:25,244-251",
+     "where": "lower part of the palette page",
+     "evidence": "visuals/flavors.py",
      "explained_same_screen": false,
      "spelled_out_elsewhere": "",
-     "on_site": false,
+     "on_site": true,
      "in_recording": true,
      "checked": true
     },
-    "SOR": {
-     "as_drawn": "SOR",
-     "meaning": "sour: the row names which of the cuisine's listed ingredients bring that taste ('-' for none)",
-     "kind": "abbreviation",
-     "where": "flavor-bar rows, always visible when a cuisine is shown",
-     "evidence": "visuals/flavors.py:25,244-251",
-     "explained_same_screen": false,
-     "spelled_out_elsewhere": "",
-     "on_site": false,
-     "in_recording": true,
-     "checked": true
-    },
-    "SLT": {
-     "as_drawn": "SLT",
-     "meaning": "salty: the row names which of the cuisine's listed ingredients bring that taste ('-' for none)",
-     "kind": "abbreviation",
-     "where": "flavor-bar rows, always visible when a cuisine is shown",
-     "evidence": "visuals/flavors.py:25,244-251",
-     "explained_same_screen": false,
-     "spelled_out_elsewhere": "",
-     "on_site": false,
-     "in_recording": true,
-     "checked": true
-    },
-    "SPC": {
-     "as_drawn": "SPC",
-     "meaning": "spicy: the row names which of the cuisine's listed ingredients bring that taste ('-' for none)",
-     "kind": "abbreviation",
-     "where": "flavor-bar rows, always visible when a cuisine is shown",
-     "evidence": "visuals/flavors.py:25,244-251",
-     "explained_same_screen": false,
-     "spelled_out_elsewhere": "",
-     "on_site": false,
-     "in_recording": true,
-     "checked": true
-    },
-    "UMA": {
-     "as_drawn": "UMA",
-     "meaning": "umami: the row names which of the cuisine's listed ingredients bring that taste ('-' for none)",
-     "kind": "abbreviation",
-     "where": "flavor-bar rows, always visible when a cuisine is shown",
-     "evidence": "visuals/flavors.py:25,244-251",
-     "explained_same_screen": false,
-     "spelled_out_elsewhere": "",
-     "on_site": false,
-     "in_recording": true,
-     "checked": true
-    },
-    "{n}/{n} (footer, right)": {
-     "as_drawn": "2/3",
-     "meaning": "position of the current cuisine within its region's cuisine list (a different, smaller count than the plain '{n}/{n}' shown at bottom-left, which counts across all 13 cuisines) — same format on both sides, distinguished only by colour",
+    "{n} (end of a bar)": {
+     "as_drawn": "62",
+     "meaning": "percentage of the cuisine's recipes with that flavor, or with an ingredient of that kind",
      "kind": "bare-number",
-     "where": "footer, right side, colored in the region's accent color; the left side shows the overall list position in the same '{n}/{n}' format",
-     "evidence": "visuals/flavors.py:283-291",
+     "where": "right end of every bar on both pages",
+     "evidence": "visuals/flavors.py",
      "explained_same_screen": false,
      "spelled_out_elsewhere": "",
-     "on_site": false,
+     "on_site": true,
      "in_recording": true,
      "checked": true
     }
    },
    "other_encodings": [],
-   "confidence": "medium",
-   "notes": "GUIDE.desc names 'sweet, sour, salty, spicy, umami' in that order (matching BAR_LABELS order) but never shows the SWT/SOR/SLT/SPC/UMA text itself, so on_site is false per the rubric's 'naming the feature without the label does not count' rule, even though an attentive reader could infer the mapping from the matching order. Separately, this file's REGIONS list abbreviates 'MIDEAST', while the MIDDLE EASTERN cuisine entry in the same file and the sibling visuals/spices.py file both spell out the region in full — inconsistent, but each individually readable, so not recorded as its own entry."
+   "confidence": "high",
+   "notes": "Rows are ordered by how distinctive a flavor is, not by the length of the bar; the guide says so."
   },
   "visuals/fluid.py::FluidPlay": {
    "found": "2026-09-20",
@@ -6589,12 +6541,6 @@
    "evidence": "games/arkanoid.py:562"
   },
   {
-   "key": "visuals/flavors.py::Flavors",
-   "label": "<bare number: cuisine index in header>",
-   "meaning": "the cuisine's number in the overall 1-13 list, drawn dim in the region colour immediately left of the cuisine name; it duplicates the numerator of the bottom-left '{n}/{n}' with no slash or total to explain it",
-   "evidence": "visuals/flavors.py:222-223 (num_str = str(c['num']) drawn at x=1), 38-85 (num runs 1..13)"
-  },
-  {
    "key": "games/stack.py::Stack",
    "label": "X{n}",
    "meaning": "consecutive perfect drops (streak), NOT a score multiplier despite reading like the universal '2X' notation; at streak >= 2 it also widens the next block by 1px",
@@ -6651,7 +6597,7 @@
   {
    "key": "visuals/metronome.py::Metronome",
    "label": "BPM",
-   "meaning": "beats per minute — the tempo, adjustable 20-240 (Left/Right +/-1, Up/Down +/-10); drawn top-left as e.g. '120 BPM'",
+   "meaning": "beats per minute — the tempo, adjustable 40-208 (Left/Right +/-1, Up/Down +/-10); drawn top-left as e.g. '120 BPM'",
    "evidence": "visuals/metronome.py:55, 66-75, 206-208"
   },
   {

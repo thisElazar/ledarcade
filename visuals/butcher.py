@@ -489,10 +489,10 @@ ANIMALS = [
         'silhouette_w': 46,
         'cuts': [
             {'name': 'SHOULDER', 'retail': 'SHOULDER ROAST / BLADE CHOP / STEW MEAT'},
-            {'name': 'RACK', 'retail': 'RACK OF LAMB / LAMB CHOPS / CROWN ROAST'},
+            {'name': 'RACK', 'retail': 'RACK OF LAMB / RIB CHOPS / RIBLETS'},
             {'name': 'LOIN', 'retail': 'LOIN CHOP / SADDLE / NOISETTE'},
             {'name': 'LEG', 'retail': 'LEG OF LAMB / BONELESS LEG / SHANK END'},
-            {'name': 'BREAST', 'retail': 'BREAST / RIBLETS / DENVER RIBS'},
+            {'name': 'BREAST', 'retail': 'BREAST OF LAMB'},
             {'name': 'SHANK', 'retail': 'LAMB SHANK'},
         ],
     },

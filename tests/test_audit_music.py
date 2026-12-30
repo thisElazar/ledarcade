@@ -10,7 +10,7 @@ import _harness
 from visuals import antikythera, astrolabe, chordchart, curta, gramophone  # noqa: E402
 from visuals import grandfather, gutenberg, gyroscope, highway, interchange  # noqa: E402
 from visuals import intersection, jacquard, latindna, latingrooves, orrery  # noqa: E402
-from visuals import rudiments, scales, signs, singer, theremin, turingmachine  # noqa: E402
+from visuals import metronome, rudiments, scales, signs, singer, theremin, turingmachine  # noqa: E402
 from visuals import turntable, watchgears  # noqa: E402
 
 NOTES = ['C', 'C#', 'D', 'Eb', 'E', 'F', 'F#', 'G', 'Ab', 'A', 'Bb', 'B']
@@ -87,6 +87,41 @@ def test_grooves_use_the_same_timelines():
     for name in ('BEMBE BELL', 'BOSSA NOVA CLAVE', 'CASCARA'):
         assert dna(name) in rows
     assert all(len(g) == 12 for g in latingrooves.PATTERNS['Bembe'].values())
+
+
+def lane(genre, row):
+    return onsets(latingrooves.PATTERNS[genre][row])
+
+
+def test_groove_parts_match_their_printed_notation():
+    bell, slap, opens, timbal, bass = 1, 2, 3, 4, 6
+    # Bell patterns are printed over 2-3 clave; the 3-2 grooves turn them a bar
+    def turned(steps):
+        return sorted((s + 8) % 16 for s in steps)
+    assert lane('Salsa', bell) == turned([0, 2, 4, 6, 7, 8, 10, 11, 12, 14, 15])
+    assert lane('Mambo', bell) == turned([0, 2, 4, 5, 7, 9, 10, 11, 13, 15])
+    assert lane('Mozambique', bell) == [0, 2, 4, 6, 7, 9, 10, 11, 12, 14, 15]
+    assert lane('Songo', timbal) == [2, 5, 7, 9, 10, 13, 15]
+    for genre in ('Salsa', 'Mambo'):
+        assert lane(genre, slap) == [2, 10]
+        assert lane(genre, opens) == [6, 14, 15]
+        assert lane(genre, bass) == [3, 6, 11, 14]      # bombo and ponche
+    # Bossa surdo: beats 1 and 3, each led in by an eighth
+    assert lane('Bossa Nova', bass) == [0, 3, 4, 7, 8, 11, 12, 15]
+    assert lane('Samba', bell) == [0, 3, 4, 7, 8, 10, 12, 15]
+    assert lane('Merengue', timbal) == [0, 3, 4, 6, 8, 10, 12, 13, 14, 15]
+
+
+def test_metronome_keeps_to_a_real_metronomes_range():
+    v = make(metronome.Metronome)
+    keys = type('I', (), {'__getattr__': lambda self, n: n == self.on})
+    for on, limit in (('right_pressed', 208), ('up_pressed', 208),
+                      ('left_pressed', 40), ('down_pressed', 40)):
+        inp = keys()
+        inp.on = on
+        for _ in range(300):
+            v.handle_input(inp)
+        assert v.bpm == limit
 
 
 def test_two_bar_clave_lasts_two_bars():
@@ -450,3 +485,20 @@ def test_accents_follow_the_pas_sheet():
                        'PATAFLAFLA': {0, 3, 4, 7}, 'SWISS ARMY TRIPLET': {0, 3}}.items():
         notes = notes_of(rudiment(name))
         assert {i for i, n in enumerate(notes) if n[1] in ACCENTS} == hits, name
+
+
+def test_drum_patterns_follow_their_printed_sources():
+    from visuals import drummachine as dm, latingrooves as lg
+    on = lambda row: [i for i, x in enumerate(row) if x]
+    P = dm.PATTERNS
+    assert on(P['Punk'][0]) == [0, 4, 5, 8, 12, 13] and on(P['Punk'][1]) == [2, 6, 10, 14]
+    assert on(P['Funk'][0]) == [0, 2, 10] and on(P['Boom Bap'][0]) == [0, 6, 10]
+    # Llamador on every offbeat; low drum on 1 and 9
+    assert on(lg.PATTERNS['Cumbia'][2]) == [2, 6, 10, 14] and on(lg.PATTERNS['Cumbia'][6]) == [0, 8]
+    # Havana style: middle drum answers the clave, low drum opens on beat 4
+    assert on(lg.PATTERNS['Guaguanco'][2]) == [8, 11] and on(lg.PATTERNS['Guaguanco'][3]) == [6, 14]
+
+
+def test_scale_subtitles_fit_the_screen():
+    from visuals import scales
+    assert all(len(s.get('subtitle', '')) <= 15 for s in scales.SCALES)

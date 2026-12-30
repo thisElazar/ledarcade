@@ -21,6 +21,9 @@ METAL_ARM = (200, 200, 210)
 METAL_WEIGHT = (180, 180, 190)
 WEIGHT_HIGHLIGHT = (220, 220, 230)
 FLASH_COLOR = (255, 255, 200)
+# The usual range of a mechanical metronome
+MIN_BPM, MAX_BPM = 40, 208
+
 BPM_COLOR = (220, 200, 160)
 BEAT_ON = (255, 20, 20)
 BEAT_DIM = (60, 10, 10)
@@ -36,7 +39,7 @@ class Metronome(Visual):
         'legend': {
             'bottom-left number': 'Which beat of the measure is sounding now.',
             '#:4': 'Time signature: beats per measure over 4 (4:4 is 4/4 time).',
-            '# BPM': 'Beats per minute — the tempo (adjustable 20–240).',
+            '# BPM': 'Beats per minute — the tempo (adjustable 40–208).',
         },
     }
 
@@ -68,16 +71,16 @@ class Metronome(Visual):
     def handle_input(self, input_state):
         consumed = False
         if input_state.right_pressed:
-            self.bpm = min(240, self.bpm + 1)
+            self.bpm = min(MAX_BPM, self.bpm + 1)
             consumed = True
         elif input_state.left_pressed:
-            self.bpm = max(20, self.bpm - 1)
+            self.bpm = max(MIN_BPM, self.bpm - 1)
             consumed = True
         if input_state.up_pressed:
-            self.bpm = min(240, self.bpm + 10)
+            self.bpm = min(MAX_BPM, self.bpm + 10)
             consumed = True
         elif input_state.down_pressed:
-            self.bpm = max(20, self.bpm - 10)
+            self.bpm = max(MIN_BPM, self.bpm - 10)
             consumed = True
         if input_state.action_l or input_state.action_r:
             # Cycle time signature: 2 -> 3 -> 4 -> 5 -> 2
@@ -145,7 +148,7 @@ class Metronome(Visual):
 
         # -- Draw weight on arm --
         # Higher BPM = weight closer to pivot (lower on arm visually)
-        weight_t = 0.85 - (self.bpm - 20) / (240 - 20) * 0.60
+        weight_t = 0.85 - (self.bpm - MIN_BPM) / (MAX_BPM - MIN_BPM) * 0.60
         wx = self.PIVOT_X + (tip_x - self.PIVOT_X) * weight_t
         wy = self.PIVOT_Y + (tip_y - self.PIVOT_Y) * weight_t
         iwx, iwy = int(round(wx)), int(round(wy))
