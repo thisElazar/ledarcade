@@ -7,14 +7,18 @@ depolarizing=cyan, spike=bright flash, recovering=purple.
 
 Active synapses flash as bright lines between neurons.
 
-Scenarios model different brain states and conditions, each tuning
-the network parameters (stimulation, E/I ratio, connectivity, neuron
-dynamics) to produce distinct firing patterns.
+Each scenario is a hand-tuned mix of firing pattern, wiring and
+stimulation. The names say what the network does; they do not stand for
+states of a real brain.
+
+Excitatory cells use the scenario's firing pattern (regular spiking,
+intrinsic bursting or chattering), inhibitory cells are fast spiking,
+with the parameters of Izhikevich's 2003 paper.
 
 Controls:
   Up/Down    - Cycle color palette
   Left/Right - Adjust stimulation level
-  Button     - Cycle brain state scenario
+  Button     - Cycle scenario
 """
 
 import math
@@ -22,10 +26,11 @@ import random
 from . import Visual, Display, Colors, GRID_SIZE
 
 V_THRESH = 30.0
+FAST_SPIKING = (0.1, 0.2, -65.0, 2.0)  # a, b, c, d for inhibitory cells
 
 SCENARIOS = [
     {
-        'name': 'CALM',
+        'name': 'REGULAR SPIKING',
         'num_neurons': 100,
         'connections': 3,
         'exc_frac': 0.75,
@@ -36,7 +41,7 @@ SCENARIOS = [
         'color': (100, 200, 255),
     },
     {
-        'name': 'FOCUS',
+        'name': 'DENSE WIRING',
         'num_neurons': 140,
         'connections': 6,
         'exc_frac': 0.85,
@@ -47,7 +52,7 @@ SCENARIOS = [
         'color': (255, 255, 100),
     },
     {
-        'name': 'SLEEP',
+        'name': 'SLOW WAVE INPUT',
         'num_neurons': 100,
         'connections': 3,
         'exc_frac': 0.75,
@@ -59,7 +64,7 @@ SCENARIOS = [
         'wave_period': 3.0,
     },
     {
-        'name': 'DREAM',
+        'name': 'BURSTING',
         'num_neurons': 120,
         'connections': 6,
         'exc_frac': 0.85,
@@ -71,7 +76,7 @@ SCENARIOS = [
         'burst_chance': 0.02,
     },
     {
-        'name': 'ALERT',
+        'name': 'CHATTERING',
         'num_neurons': 130,
         'connections': 5,
         'exc_frac': 0.85,
@@ -139,7 +144,7 @@ class Neurons(Visual):
     description = "Spiking neural net"
     category = "science_micro"
     GUIDE = {
-        'desc': 'A spiking neural network with excitatory and inhibitory neurons. Regular spiking, chattering, and bursting patterns. Membrane potential dynamics with real spike generation.',
+        'desc': 'About a hundred simulated neurons wired to their neighbors, some exciting and some calming the next. Five settings change the wiring, the input and how each cell fires: regular spiking, bursting or chattering. It is a small network, not a model of a whole brain.',
         'credit': 'Eugene Izhikevich, 2003',
     }
 
@@ -178,7 +183,8 @@ class Neurons(Visual):
                     positions.add((x, y))
                     break
             is_exc = random.random() < exc_frac
-            n = Neuron(x, y, a, b, c, d, is_exc)
+            params = (a, b, c, d) if is_exc else FAST_SPIKING
+            n = Neuron(x, y, *params, is_exc)
             self.neurons.append(n)
 
         for ni in self.neurons:
@@ -229,7 +235,7 @@ class Neurons(Visual):
         if self.overlay_timer > 0:
             self.overlay_timer = max(0.0, self.overlay_timer - dt)
 
-        # Sleep: slow oscillating wave of stimulation
+        # Slow oscillating wave of stimulation
         if 'wave_period' in sc:
             self.wave_phase += dt
             wave = 0.5 + 0.5 * math.sin(2.0 * math.pi * self.wave_phase / sc['wave_period'])

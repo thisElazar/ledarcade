@@ -4,13 +4,12 @@ Chladni Plates – Vibrating Plate Nodal Patterns
 Sand settles at nodal lines on a vibrating plate,
 revealing standing wave patterns.
 
-Six plate geometries, each with its own physics:
-  Square    — Ritz antisymmetric: cos(nπx)cos(mπy) − cos(mπx)cos(nπy)
-  Circle    — Bessel functions J_m(k·r)·cos(mθ)
-  Rectangle — 3:2 aspect Ritz formula
-  Hexagon   — three-axis plane-wave superposition at 120° intervals
-  Triangle  — barycentric eigenmodes on equilateral triangle
-  Annular   — radial sin modes on a ring with angular cos(mθ)
+Six plate shapes. Only the circle is a solved plate:
+  Circle    — free-edge plate modes [J_m(kr) + C·I_m(kr)]·cos(mθ)
+  Square    — Ritz's approximation: cos(nπx)cos(mπy) − cos(mπx)cos(nπy)
+  Rectangle — the same formula stretched to 3:2
+  Hexagon, Triangle, Annular — wave patterns that fit the outline, made for
+              their looks and not solved from plate theory
 
 Controls:
   Left/Right (held) - Sweep frequency continuously
@@ -84,57 +83,71 @@ class Chladni(Visual):
     description = "Vibrating plate nodal patterns"
     category = "science_bench"
     GUIDE = {
-        'desc': 'Sand on a vibrating plate collects at the nodes, revealing standing wave patterns. Each frequency produces a unique geometric figure.',
+        'desc': 'Sand on a vibrating plate collects where the plate stands still, revealing standing wave patterns. The circle shows the true modes of a free round plate, and the square a classic approximation. The hexagon, triangle and ring are patterns in the same spirit, not solved plates.',
         'credit': 'Ernst Chladni, 1787',
         'legend': {
-            'MODE #.#': 'Vibration mode indices (n, m) of the standing wave pattern.',
+            'MODE #.#': 'Which pattern is showing. On the circle: how many still lines cross the center, then how many still rings.',
         },
     }
 
-    # Square/rect modes sorted by ascending frequency f ∝ (n² + m²).
-    # For a ~20 cm square brass plate, f ≈ 28·(n² + m²) Hz.
-    FREQ_CONST = 28.0
+    # Sorted by n² + m², which sets the order of a square plate's pitches
     MODES = [
-        (1, 2),  #  140 Hz   n²+m²=  5
-        (1, 3),  #  280 Hz   n²+m²= 10
-        (2, 3),  #  364 Hz   n²+m²= 13
-        (1, 4),  #  476 Hz   n²+m²= 17
-        (2, 4),  #  560 Hz   n²+m²= 20
-        (3, 4),  #  700 Hz   n²+m²= 25
-        (1, 5),  #  728 Hz   n²+m²= 26
-        (2, 5),  #  812 Hz   n²+m²= 29
-        (3, 5),  #  952 Hz   n²+m²= 34
-        (4, 5),  # 1148 Hz   n²+m²= 41
-        (3, 7),  # 1624 Hz   n²+m²= 58
-        (5, 6),  # 1708 Hz   n²+m²= 61
-        (4, 7),  # 1820 Hz   n²+m²= 65
-        (6, 7),  # 2380 Hz   n²+m²= 85
-        (5, 8),  # 2492 Hz   n²+m²= 89
-        (6, 8),  # 2800 Hz   n²+m²=100
-        (5, 9),  # 2968 Hz   n²+m²=106
-        (7, 8),  # 3164 Hz   n²+m²=113
-        (6, 9),  # 3276 Hz   n²+m²=117
-        (7, 9),  # 3640 Hz   n²+m²=130
-        (8, 9),  # 4060 Hz   n²+m²=145
-        (7,10),  # 4172 Hz   n²+m²=149
-        (9,10),  # 5068 Hz   n²+m²=181
+        (1, 2),  # 5
+        (1, 3),  # 10
+        (2, 3),  # 13
+        (1, 4),  # 17
+        (2, 4),  # 20
+        (3, 4),  # 25
+        (1, 5),  # 26
+        (2, 5),  # 29
+        (3, 5),  # 34
+        (4, 5),  # 41
+        (3, 7),  # 58
+        (5, 6),  # 61
+        (4, 7),  # 65
+        (6, 7),  # 85
+        (5, 8),  # 89
+        (6, 8),  # 100
+        (5, 9),  # 106
+        (7, 8),  # 113
+        (6, 9),  # 117
+        (7, 9),  # 130
+        (8, 9),  # 145
+        (7,10),  # 149
+        (9,10),  # 181
     ]
 
-    # Zeros of J_m(x) — Abramowitz & Stegun Table 9.5
-    _J_ZEROS = [
-        [2.4048, 5.5201, 8.6537, 11.7915, 14.9309],   # J_0
-        [3.8317, 7.0156, 10.1735, 13.3237, 16.4706],   # J_1
-        [5.1356, 8.4172, 11.6198, 14.7960],             # J_2
-        [6.3802, 9.7610, 13.0152],                       # J_3
-        [7.5883, 11.0647, 14.3725],                      # J_4
-        [8.7715, 12.3386],                                # J_5
-        [9.9361, 13.5893],                                # J_6
-        [11.0864],                                        # J_7
-    ]
+    # Free circular plate, Poisson's ratio 1/3: (diameters, circles) ->
+    # (k, C, scale to unit peak). k and C solve the zero-moment and zero-force
+    # conditions at the edge; pitch goes as k², given at the end of each line.
+    CIRCLE_MODES = {
+        (2, 0): (2.2915, 0.222872, 1.577),  # 5.25
+        (0, 1): (3.0127, -0.0836072, 1.091),  # 9.08
+        (3, 0): (3.4959, 0.0969584, 1.778),  # 12.22
+        (1, 1): (4.5296, -0.0189841, 1.797),  # 20.52
+        (4, 0): (4.6359, 0.0461764, 1.949),  # 21.49
+        (5, 0): (5.7456, 0.0229981, 2.096),  # 33.01
+        (2, 1): (5.9364, -0.00556386, 2.107),  # 35.24
+        (0, 2): (6.2060, 0.00311566, 0.997),  # 38.51
+        (6, 0): (6.8369, 0.011776, 2.228),  # 46.74
+        (3, 1): (7.2740, -0.00186472, 2.305),  # 52.91
+        (1, 2): (7.7372, 0.000704446, 1.716),  # 59.86
+        (7, 0): (7.9156, 0.00614638, 2.346),  # 62.66
+        (4, 1): (8.5650, -0.000679751, 2.472),  # 73.36
+        (8, 0): (8.9851, 0.00325372, 2.455),  # 80.73
+        (2, 2): (9.1857, 0.000189745, 2.054),  # 84.38
+        (0, 3): (9.3712, -0.000127602, 1.000),  # 87.82
+        (5, 1): (9.8224, -0.000262749, 2.621),  # 96.48
+        (9, 0): (10.0474, 0.00174134, 2.555),  # 100.95
+        (3, 2): (10.5782, 5.71551e-05, 2.301),  # 111.90
+        (1, 3): (10.9094, -2.84312e-05, 1.719),  # 119.01
+        (6, 1): (11.0542, -0.0001061, 2.756),  # 122.20
+        (4, 2): (11.9297, 1.86237e-05, 2.501),  # 142.32
+    }
 
     @staticmethod
-    def _bessel_j(n, x):
-        """Bessel function J_n(x) via convergent power series."""
+    def _bessel(n, x, sign):
+        """J_n(x) for sign -1, I_n(x) for sign +1, by power series."""
         half_x = x * 0.5
         if abs(half_x) < 1e-12:
             return 1.0 if n == 0 else 0.0
@@ -143,20 +156,16 @@ class Chladni(Visual):
         for i in range(1, n + 1):
             term *= half_x / i
         total = term
-        hx2 = -(half_x * half_x)
-        for k in range(1, 20):
+        hx2 = sign * half_x * half_x
+        for k in range(1, 30):
             term *= hx2 / (k * (n + k))
             total += term
             if abs(term) < abs(total) * 1e-12:
                 break
         return total
 
-    def _j_zero(self, order, idx):
-        """idx-th zero (1-indexed) of J_{order}. McMahon asymptotic fallback."""
-        if order < len(self._J_ZEROS) and idx <= len(self._J_ZEROS[order]):
-            return self._J_ZEROS[order][idx - 1]
-        # McMahon expansion for large arguments
-        return math.pi * (idx + order * 0.5 - 0.25)
+    def _modes(self, shape):
+        return list(self.CIRCLE_MODES) if shape == 'circle' else self.MODES
 
     # ── lifecycle ─────────────────────────────────────────────────
 
@@ -191,10 +200,9 @@ class Chladni(Visual):
             if r > 1.0:
                 return 1.0
             theta = math.atan2(cy, cx)
-            ang = min(n, m)
-            rad = max(n, m) - ang + 1
-            k = self._j_zero(ang, rad)
-            return self._bessel_j(ang, k * r) * math.cos(ang * theta)
+            k, c, scale = self.CIRCLE_MODES[(n, m)]
+            w = self._bessel(n, k * r, -1) + c * self._bessel(n, k * r, 1)
+            return scale * w * math.cos(n * theta)
 
         if shape == 'rect':
             return (math.cos(n * math.pi * x) * math.cos(m * math.pi * y * 1.5)
@@ -232,25 +240,6 @@ class Chladni(Visual):
         # Square — classic Chladni (Ritz antisymmetric combination)
         return (math.cos(n * math.pi * x) * math.cos(m * math.pi * y)
                 - math.cos(m * math.pi * x) * math.cos(n * math.pi * y))
-
-    def _mode_hz(self, n, m, shape):
-        """Approximate resonant frequency in Hz."""
-        if shape == 'circle':
-            ang = min(n, m)
-            rad = max(n, m) - ang + 1
-            k = self._j_zero(ang, rad)
-            return 2.85 * k * k
-        if shape == 'rect':
-            return self.FREQ_CONST * (n * n + m * m * 2.25)
-        if shape == 'hex':
-            # Hexagonal eigenvalues ∝ n² + nm + m²
-            return self.FREQ_CONST * (n * n + n * m + m * m) * 0.8
-        if shape == 'tri':
-            return self.FREQ_CONST * (n * n + n * m + m * m)
-        if shape == 'ring':
-            # Radial modes spaced more tightly due to narrower domain
-            return self.FREQ_CONST * (n * n * 4 + m * m)
-        return self.FREQ_CONST * (n * n + m * m)
 
     # ── input ─────────────────────────────────────────────────────
 
@@ -305,14 +294,13 @@ class Chladni(Visual):
 
         # Resolve current mode blend once for the whole frame
         idx = self.frequency
-        i = int(idx) % len(self.MODES)
-        j = (i + 1) % len(self.MODES)
+        modes = self._modes(shape_key)
+        i = int(idx) % len(modes)
+        j = (i + 1) % len(modes)
         blend = idx - int(idx)
-        n1, m1 = self.MODES[i]
-        n2, m2 = self.MODES[j]
+        n1, m1 = modes[i]
+        n2, m2 = modes[j]
         inv_blend = 1.0 - blend
-        hz = (self._mode_hz(n1, m1, shape_key) * inv_blend
-              + self._mode_hz(n2, m2, shape_key) * blend)
 
         # Scatter animation state
         disp_amt = (1.0 - self.settle) ** 2          # ease-in settle
@@ -385,13 +373,11 @@ class Chladni(Visual):
                     d.set_pixel(sx, sy, PLATE_COLOR)
 
         # ── HUD ───────────────────────────────────────────────────
-        d.draw_text_small(2, 2, f"{int(hz)} HZ", (220, 190, 130))
+        d.draw_text_small(2, 2, f"MODE {n1}.{m1}", (220, 190, 130))
 
         if self.overlay_timer > 0:
             alpha = min(1.0, self.overlay_timer / 0.5)
             oc = (int(220 * alpha), int(190 * alpha), int(130 * alpha))
             d.draw_text_small(2, 58, shape_name, oc)
         else:
-            phase = int(self.label_timer / 4) % 2
-            label = f"MODE {n1}.{m1}" if phase == 0 else shape_name
-            d.draw_text_small(2, 58, label, Colors.WHITE)
+            d.draw_text_small(2, 58, shape_name, Colors.WHITE)

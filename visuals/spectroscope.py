@@ -16,8 +16,8 @@ from . import Visual, Display, Colors, GRID_SIZE
 
 
 def _wavelength_to_rgb(nm):
-    """Convert visible wavelength (380-700nm) to RGB color."""
-    if nm < 380 or nm > 700:
+    """Convert visible wavelength (380-780nm) to RGB color."""
+    if nm < 380 or nm > 780:
         return (0, 0, 0)
 
     if nm < 440:
@@ -49,7 +49,9 @@ def _wavelength_to_rgb(nm):
     if nm < 420:
         factor = 0.3 + 0.7 * (nm - 380) / 40
     elif nm > 680:
-        factor = 0.3 + 0.7 * (700 - nm) / 20
+        # Dimming toward the infrared, but never to black: the eye still
+        # catches a strong line out here
+        factor = 0.45 + 0.55 * (780 - nm) / 100
     else:
         factor = 1.0
 
@@ -57,16 +59,20 @@ def _wavelength_to_rgb(nm):
 
 
 # Element spectral data: (symbol, name, group, [(wavelength_nm, intensity 0-1), ...])
+# Most He, Ne, Ar, Kr, Xe, Hg, Cu, Zn and Fe positions match the NIST lines
+# shipped with the rascal and PypeIt calibration packages. Not found there:
+# Xe 462.4, 467.1, 529.2, 541.9, 597.0, Hg 615.0 and Zn 530.9, 589.4.
+# Intensities are set by eye: measured ones depend on the lamp.
 ELEMENTS = [
     ('H', 'HYDROGEN', 'nonmetal', [
         (410.2, 0.3), (434.0, 0.5), (486.1, 0.8), (656.3, 1.0),
     ]),
     ('He', 'HELIUM', 'noble', [
         (388.9, 0.4), (447.1, 0.5), (471.3, 0.3), (492.2, 0.6),
-        (501.6, 0.5), (587.6, 1.0), (667.8, 0.7), (706.5, 0.4),
+        (501.6, 0.5), (587.6, 1.0), (667.8, 0.7), (706.5, 0.4), (728.1, 0.2),
     ]),
     ('Li', 'LITHIUM', 'alkali', [
-        (391.5, 0.2), (413.3, 0.3), (460.3, 0.4), (497.2, 0.3), (670.8, 1.0),
+        (391.5, 0.2), (413.3, 0.3), (460.3, 0.4), (497.2, 0.3), (610.4, 0.7), (670.8, 1.0),
     ]),
     ('Na', 'SODIUM', 'alkali', [
         (498.3, 0.2), (568.8, 0.3), (589.0, 1.0), (589.6, 0.95), (616.1, 0.2),
@@ -78,20 +84,23 @@ ELEMENTS = [
         (540.1, 0.3), (585.2, 0.5), (588.2, 0.4), (603.0, 0.6),
         (607.4, 0.5), (616.4, 0.7), (621.7, 0.6), (626.6, 0.8),
         (633.4, 0.7), (638.3, 0.9), (640.2, 1.0), (650.7, 0.6),
-        (659.9, 0.5), (692.9, 0.4),
+        (659.9, 0.5), (692.9, 0.4), (703.2, 0.6), (724.5, 0.4),
+        (743.9, 0.3),
     ]),
     ('Ar', 'ARGON', 'noble', [
         (394.7, 0.3), (404.4, 0.4), (415.9, 0.5), (419.1, 0.4),
         (420.1, 0.6), (425.9, 0.5), (427.2, 0.4), (430.0, 0.3),
-        (696.5, 0.7), (706.7, 0.6), (714.7, 0.5),
+        (696.5, 0.7), (706.7, 0.6), (714.7, 0.3), (738.4, 0.6),
+        (750.4, 0.8), (763.5, 1.0), (772.4, 0.6),
     ]),
     ('Kr', 'KRYPTON', 'noble', [
         (427.4, 0.5), (431.9, 0.4), (436.3, 0.6), (437.6, 0.3),
-        (445.4, 0.4), (450.2, 0.3), (557.0, 0.5), (587.1, 0.6),
+        (445.4, 0.4), (450.2, 0.3), (557.0, 0.5), (587.1, 0.6), (760.2, 0.6),
     ]),
     ('Xe', 'XENON', 'noble', [
         (462.4, 0.6), (467.1, 0.4), (473.4, 0.5), (480.7, 0.7),
         (492.3, 0.4), (529.2, 0.5), (541.9, 0.3), (597.0, 0.4),
+        (712.0, 0.5), (764.2, 0.5),
     ]),
     ('Hg', 'MERCURY', 'transition', [
         (404.7, 0.7), (435.8, 1.0), (491.6, 0.3), (546.1, 0.8),
@@ -121,13 +130,14 @@ ELEMENTS = [
         (659.5, 0.3),
     ]),
     ('N', 'NITROGEN', 'nonmetal', [
-        (391.4, 0.3), (395.6, 0.35), (399.5, 0.4), (404.1, 0.45),
+        (395.6, 0.35), (399.5, 0.4), (404.1, 0.45),
         (444.7, 0.3), (460.1, 0.2), (463.1, 0.25), (500.5, 0.2),
         (567.0, 0.15), (575.3, 0.2), (648.3, 0.3),
     ]),
     ('O', 'OXYGEN', 'nonmetal', [
         (394.7, 0.3), (407.6, 0.2), (436.8, 0.25), (441.5, 0.3),
         (533.0, 0.2), (543.5, 0.15), (615.8, 0.5), (645.4, 0.3),
+        (777.2, 1.0),
     ]),
     ('Cs', 'CAESIUM', 'alkali', [
         (455.5, 0.6), (459.3, 0.4), (535.1, 0.3), (566.5, 0.2),
@@ -172,7 +182,7 @@ class Spectroscope(Visual):
     description = "Element emission spectra"
     category = "science_micro"
     GUIDE = {
-        'desc': 'Real element emission spectra at their correct wavelengths. Each element has a unique fingerprint of spectral lines — this is how we know what distant stars are made of.',
+        'desc': 'Emission lines of twenty elements at their real wavelengths, from violet at 380 nm to deep red at 780 nm. Taller, brighter lines are the stronger ones, roughly: true strengths depend on the lamp. Each element has a unique fingerprint of spectral lines — this is how we know what distant stars are made of.',
         'legend': {
             'H SPECTRUM': "The letters before SPECTRUM are the element's chemical symbol (H is hydrogen).",
         },

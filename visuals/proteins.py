@@ -441,37 +441,68 @@ LYSOZYME = {
     ],
 }
 
-# Insulin A-chain (PDB: 4INS) - 21 residues
+# Insulin, A and B chains (PDB: 4INS) - 51 residues
 # Blood sugar regulation - first protein sequenced (Sanger, Nobel 1958)
 # First recombinant protein drug (1982)
 INSULIN = {
     'name': 'INSULIN',
     'pdb': '4INS',
     'description': 'Blood sugar hormone',
-    'residues': 21,
+    'residues': 51,
     'categories': ['signaling', 'disease', 'nobel'],
+    'chain_starts': [0, 21],
     'backbone': [
-        ( -9.929,  17.026,  13.244, 'H'),  # GLY 1
-        (-10.488,  14.266,  10.600, 'H'),  # ILE 2
-        ( -6.966,  12.901,  10.576, 'H'),  # VAL 3
-        ( -6.889,  12.474,  14.295, 'H'),  # GLU 4
-        (-10.407,  11.299,  14.630, 'H'),  # GLN 5
-        (-10.050,   8.518,  12.065, 'H'),  # CYS 6
-        ( -6.964,   7.186,  13.808, 'H'),  # CYS 7
-        ( -7.862,   7.732,  17.520, 'H'),  # THR 8
-        (-11.509,   6.803,  17.121, 'H'),  # SER 9
-        (-13.350,   5.723,  13.932, 'H'),  # ILE 10
-        (-14.665,   7.679,  10.880, 'C'),  # CYS 11
-        (-16.999,   6.978,   8.005, 'H'),  # SER 12
-        (-16.530,   7.444,   4.259, 'H'),  # LEU 13
-        (-19.282,  10.035,   4.368, 'H'),  # TYR 14
-        (-17.178,  12.138,   6.774, 'H'),  # GLN 15
-        (-14.185,  11.826,   4.470, 'H'),  # LEU 16
-        (-16.223,  13.179,   1.589, 'H'),  # GLU 17
-        (-16.029,  16.534,   3.332, 'C'),  # ASN 18
-        (-12.358,  16.724,   2.380, 'C'),  # TYR 19
-        (-12.838,  16.309,  -1.389, 'C'),  # CYS 20
-        (-12.404,  19.399,  -3.608, 'C'),  # ASN 21
+        ( -9.929,  17.026,  13.244, 'H'),  # A GLY 1
+        (-10.488,  14.266,  10.600, 'H'),  # A ILE 2
+        ( -6.966,  12.901,  10.576, 'H'),  # A VAL 3
+        ( -6.889,  12.474,  14.295, 'H'),  # A GLU 4
+        (-10.407,  11.299,  14.630, 'H'),  # A GLN 5
+        (-10.050,   8.518,  12.065, 'H'),  # A CYS 6
+        ( -6.964,   7.186,  13.808, 'H'),  # A CYS 7
+        ( -7.862,   7.732,  17.520, 'H'),  # A THR 8
+        (-11.509,   6.803,  17.121, 'H'),  # A SER 9
+        (-13.350,   5.723,  13.932, 'H'),  # A ILE 10
+        (-14.665,   7.679,  10.880, 'C'),  # A CYS 11
+        (-16.999,   6.978,   8.005, 'H'),  # A SER 12
+        (-16.530,   7.444,   4.259, 'H'),  # A LEU 13
+        (-19.282,  10.035,   4.368, 'H'),  # A TYR 14
+        (-17.178,  12.138,   6.774, 'H'),  # A GLN 15
+        (-14.185,  11.826,   4.470, 'H'),  # A LEU 16
+        (-16.223,  13.179,   1.589, 'H'),  # A GLU 17
+        (-16.029,  16.534,   3.332, 'C'),  # A ASN 18
+        (-12.358,  16.724,   2.380, 'C'),  # A TYR 19
+        (-12.838,  16.309,  -1.389, 'C'),  # A CYS 20
+        (-12.404,  19.399,  -3.608, 'C'),  # A ASN 21
+        (-20.374,   1.368,   4.053, 'C'),  # B PHE 1
+        (-18.754,   0.598,   7.406, 'C'),  # B VAL 2
+        (-16.872,   2.691,   9.950, 'C'),  # B ASN 3
+        (-13.137,   2.542,   9.571, 'C'),  # B GLN 4
+        (-10.083,   3.000,  11.779, 'C'),  # B HIS 5
+        ( -7.468,   4.709,   9.611, 'C'),  # B LEU 6
+        ( -4.058,   5.835,  10.569, 'C'),  # B CYS 7
+        ( -1.070,   7.261,   8.632, 'C'),  # B GLY 8
+        ( -0.863,   6.544,   4.980, 'H'),  # B SER 9
+        ( -3.940,   4.379,   5.188, 'H'),  # B HIS 10
+        ( -6.071,   7.518,   5.617, 'H'),  # B LEU 11
+        ( -4.579,   9.057,   2.495, 'H'),  # B VAL 12
+        ( -5.432,   5.946,   0.542, 'H'),  # B GLU 13
+        ( -9.061,   6.164,   1.719, 'H'),  # B ALA 14
+        ( -9.224,   9.854,   0.717, 'H'),  # B LEU 15
+        ( -7.838,   8.961,  -2.686, 'H'),  # B TYR 16
+        (-10.566,   6.290,  -3.167, 'H'),  # B LEU 17
+        (-13.351,   8.545,  -1.933, 'H'),  # B VAL 18
+        (-12.433,  11.758,  -3.756, 'H'),  # B CYS 19
+        (-10.685,  10.359,  -6.851, 'H'),  # B GLY 20
+        (-10.398,  13.043,  -9.501, 'C'),  # B GLU 21
+        (-12.089,  15.732,  -7.456, 'C'),  # B ARG 22
+        ( -8.844,  15.673,  -5.491, 'C'),  # B GLY 23
+        ( -8.584,  16.432,  -1.765, 'E'),  # B PHE 24
+        ( -6.813,  18.302,   1.052, 'E'),  # B PHE 25
+        ( -4.996,  16.333,   3.717, 'E'),  # B TYR 26
+        ( -4.902,  18.555,   6.772, 'C'),  # B THR 27
+        ( -3.494,  17.055,   9.954, 'C'),  # B PRO 28
+        ( -3.227,  18.941,  13.307, 'C'),  # B LYS 29
+        (  0.148,  20.539,  13.902, 'C'),  # B ALA 30
     ],
 }
 
@@ -724,6 +755,7 @@ GFP = {
 HEMOGLOBIN = {
     'name': 'HEMOGLOBIN',
     'pdb': '1HHO',
+    'shown': '1 OF 4 CHAINS',
     'description': 'Oxygen transport',
     'residues': 141,
     'categories': ['transport', 'disease', 'nobel'],
@@ -989,38 +1021,106 @@ CYTOCHROME_C = {
     ],
 }
 
-# Collagen triple helix (PDB: 1BKV) - 22 residues
-# The scaffold of life - most abundant protein in mammals
+# Collagen triple helix (PDB: 1BKV) - a short synthetic piece, all three strands
 # Forms skin, bones, tendons, cartilage
 COLLAGEN = {
     'name': 'COLLAGEN',
     'pdb': '1BKV',
+    'shown': 'A SHORT PIECE',
     'description': 'Structural protein',
-    'residues': 22,
+    'residues': 89,
     'categories': ['structural', 'connective', 'ancient'],
+    'chain_starts': [0, 29, 59],
     'backbone': [
-        ( 27.162,  13.836,  28.479, 'C'),  # GLY 3
-        ( 29.409,  10.806,  29.159, 'C'),  # PRO 4
-        ( 31.712,   7.245,  24.282, 'C'),  # GLY 6
-        ( 33.244,   3.743,  24.073, 'C'),  # PRO 7
-        ( 37.406,   3.165,  19.371, 'C'),  # GLY 9
-        ( 38.203,  -0.088,  17.592, 'C'),  # ILE 10
-        ( 41.770,  -1.378,  17.708, 'C'),  # THR 11
-        ( 44.029,  -0.464,  14.789, 'C'),  # GLY 12
-        ( 44.994,  -2.736,  11.905, 'C'),  # ALA 13
-        ( 48.114,  -4.876,  11.965, 'C'),  # ARG 14
-        ( 51.210,  -3.220,  10.578, 'C'),  # GLY 15
-        ( 52.551,  -4.007,   7.110, 'C'),  # LEU 16
-        ( 54.733,  -7.111,   6.720, 'C'),  # ALA 17
-        ( 58.440,  -6.385,   6.992, 'C'),  # GLY 18
-        ( 60.856,  -6.103,   4.020, 'C'),  # PRO 19
-        ( 66.000,  -9.986,   4.656, 'C'),  # GLY 21
-        ( 69.425,  -9.027,   3.291, 'C'),  # PRO 22
-        ( 72.647, -14.267,   1.506, 'C'),  # GLY 24
-        ( 76.420, -14.893,   1.773, 'C'),  # PRO 25
-        ( 78.330, -19.354,  -2.521, 'C'),  # GLY 27
-        ( 80.952, -22.152,  -2.442, 'C'),  # PRO 28
-        ( 83.403, -23.862,  -8.253, 'C'),  # GLY 30
+        ( 26.216,  16.381,  31.120, 'C'),  # A HYP 2
+        ( 27.162,  13.836,  28.479, 'C'),  # A GLY 3
+        ( 29.409,  10.806,  29.159, 'C'),  # A PRO 4
+        ( 32.359,   9.942,  26.859, 'C'),  # A HYP 5
+        ( 31.712,   7.245,  24.282, 'C'),  # A GLY 6
+        ( 33.244,   3.743,  24.073, 'C'),  # A PRO 7
+        ( 36.909,   3.349,  23.126, 'C'),  # A HYP 8
+        ( 37.406,   3.165,  19.371, 'C'),  # A GLY 9
+        ( 38.203,  -0.088,  17.592, 'C'),  # A ILE 10
+        ( 41.770,  -1.378,  17.708, 'C'),  # A THR 11
+        ( 44.029,  -0.464,  14.789, 'C'),  # A GLY 12
+        ( 44.994,  -2.736,  11.905, 'C'),  # A ALA 13
+        ( 48.114,  -4.876,  11.965, 'C'),  # A ARG 14
+        ( 51.210,  -3.220,  10.578, 'C'),  # A GLY 15
+        ( 52.551,  -4.007,   7.110, 'C'),  # A LEU 16
+        ( 54.733,  -7.111,   6.720, 'C'),  # A ALA 17
+        ( 58.440,  -6.385,   6.992, 'C'),  # A GLY 18
+        ( 60.856,  -6.103,   4.020, 'C'),  # A PRO 19
+        ( 62.858,  -9.114,   2.743, 'C'),  # A HYP 20
+        ( 66.000,  -9.986,   4.656, 'C'),  # A GLY 21
+        ( 69.425,  -9.027,   3.291, 'C'),  # A PRO 22
+        ( 71.065, -10.984,   0.447, 'C'),  # A HYP 23
+        ( 72.647, -14.267,   1.506, 'C'),  # A GLY 24
+        ( 76.420, -14.893,   1.773, 'C'),  # A PRO 25
+        ( 78.661, -15.821,  -1.187, 'C'),  # A HYP 26
+        ( 78.330, -19.354,  -2.521, 'C'),  # A GLY 27
+        ( 80.952, -22.152,  -2.442, 'C'),  # A PRO 28
+        ( 83.915, -22.205,  -4.880, 'C'),  # A HYP 29
+        ( 83.403, -23.862,  -8.253, 'C'),  # A GLY 30
+        ( 23.594,  16.548,  24.942, 'C'),  # B PRO 31
+        ( 25.479,  13.339,  24.080, 'C'),  # B HYP 32
+        ( 28.943,  13.143,  25.621, 'C'),  # B GLY 33
+        ( 32.202,  13.628,  23.677, 'C'),  # B PRO 34
+        ( 33.714,  10.977,  21.348, 'C'),  # B HYP 35
+        ( 35.396,   8.063,  23.098, 'C'),  # B GLY 36
+        ( 39.171,   7.684,  23.394, 'C'),  # B PRO 37
+        ( 41.240,   6.432,  20.428, 'C'),  # B HYP 38
+        ( 41.325,   2.680,  19.940, 'C'),  # B GLY 39
+        ( 44.308,   0.567,  20.941, 'C'),  # B ILE 40
+        ( 47.247,   0.831,  18.536, 'C'),  # B THR 41
+        ( 47.583,  -2.034,  16.046, 'C'),  # B GLY 42
+        ( 50.110,  -4.855,  16.361, 'C'),  # B ALA 43
+        ( 53.496,  -4.873,  14.641, 'C'),  # B ARG 44
+        ( 53.526,  -6.528,  11.224, 'C'),  # B GLY 45
+        ( 54.809, -10.019,  10.498, 'C'),  # B LEU 46
+        ( 58.550, -10.270,   9.873, 'C'),  # B ALA 47
+        ( 59.479, -10.046,   6.203, 'C'),  # B GLY 48
+        ( 60.531, -13.060,   4.081, 'C'),  # B PRO 49
+        ( 64.095, -14.414,   3.767, 'C'),  # B HYP 50
+        ( 66.465, -12.301,   1.699, 'C'),  # B GLY 51
+        ( 67.675, -13.251,  -1.808, 'C'),  # B PRO 52
+        ( 70.313, -15.983,  -2.255, 'C'),  # B HYP 53
+        ( 73.923, -14.868,  -1.982, 'C'),  # B GLY 54
+        ( 76.139, -14.292,  -5.044, 'C'),  # B PRO 55
+        ( 77.994, -17.146,  -6.780, 'C'),  # B HYP 56
+        ( 81.190, -18.332,  -5.140, 'C'),  # B GLY 57
+        ( 84.618, -17.802,  -6.727, 'C'),  # B PRO 58
+        ( 86.187, -17.670,  -9.260, 'C'),  # B HYP 59
+        ( 85.395, -15.089, -11.923, 'C'),  # B GLY 60
+        ( 23.468,  10.032,  26.324, 'C'),  # C PRO 61
+        ( 27.015,   8.656,  25.903, 'C'),  # C HYP 62
+        ( 29.243,  10.131,  23.209, 'C'),  # C GLY 63
+        ( 30.198,   8.469,  19.899, 'C'),  # C PRO 64
+        ( 32.983,   5.867,  19.748, 'C'),  # C HYP 65
+        ( 36.545,   7.109,  19.642, 'C'),  # C GLY 66
+        ( 38.462,   6.899,  16.356, 'C'),  # C PRO 67
+        ( 40.169,   3.654,  15.275, 'C'),  # C HYP 68
+        ( 43.609,   3.094,  16.742, 'C'),  # C GLY 69
+        ( 46.555,   3.835,  14.484, 'C'),  # C ILE 70
+        ( 47.947,   1.018,  12.342, 'C'),  # C THR 71
+        ( 50.800,  -0.906,  13.930, 'C'),  # C GLY 72
+        ( 54.482,  -0.554,  13.129, 'C'),  # C ALA 73
+        ( 55.964,  -2.405,  10.151, 'C'),  # C ARG 74
+        ( 57.390,  -5.870,  10.677, 'C'),  # C GLY 75
+        ( 61.142,  -6.240,  11.033, 'C'),  # C LEU 76
+        ( 63.255,  -7.397,   8.087, 'C'),  # C ALA 77
+        ( 63.335, -11.109,   7.340, 'C'),  # C GLY 78
+        ( 66.348, -13.428,   7.781, 'C'),  # C PRO 79
+        ( 69.375, -13.168,   5.477, 'C'),  # C HYP 80
+        ( 69.069, -15.068,   2.217, 'C'),  # C GLY 81
+        ( 70.678, -18.513,   1.778, 'C'),  # C PRO 82
+        ( 74.183, -19.112,   0.342, 'C'),  # C HYP 83
+        ( 74.682, -18.489,  -3.376, 'C'),  # C GLY 84
+        ( 75.374, -21.216,  -5.978, 'C'),  # C PRO 85
+        ( 78.838, -22.708,  -6.659, 'C'),  # C HYP 86
+        ( 81.295, -20.582,  -8.612, 'C'),  # C GLY 87
+        ( 81.974, -21.127, -12.353, 'C'),  # C PRO 88
+        ( 84.105, -24.178, -13.352, 'C'),  # C HYP 89
+        ( 87.826, -23.460, -13.481, 'C'),  # C GLY 90
     ],
 }
 
@@ -1091,6 +1191,7 @@ CRAMBIN = {
 RIBOSOMAL = {
     'name': 'RIBOSOMAL',
     'pdb': '1CTF',
+    'shown': 'ONE DOMAIN',
     'description': 'Ribosome component',
     'residues': 68,
     'categories': ['ancient'],
@@ -1166,13 +1267,13 @@ RIBOSOMAL = {
     ],
 }
 
-# Hydrophobin HFBII (PDB: 2B97) - 71 residues
+# Hydrophobin HFBII (PDB: 2B97) - 70 residues
 # Fungal surface coating protein - makes surfaces hydrophobic
 HYDROPHOBIN = {
     'name': 'HYDROPHOBIN',
     'pdb': '2B97',
     'description': 'Fungal surface coat',
-    'residues': 71,
+    'residues': 70,
     'categories': ['fungi'],
     'backbone': [
         (  1.894,  21.757,  20.360, 'C'),  # ALA 1
@@ -1253,6 +1354,7 @@ HYDROPHOBIN = {
 ATP_SYNTHASE = {
     'name': 'ATP SYNTHASE',
     'pdb': '1C17',
+    'shown': 'ONE C-SUBUNIT',
     'description': 'Molecular turbine',
     'residues': 79,
     'categories': ['nobel', 'ancient'],
@@ -1344,9 +1446,10 @@ ATP_SYNTHASE = {
 K_CHANNEL = {
     'name': 'K CHANNEL',
     'pdb': '1BL8',
-    'description': 'Ion gate',
+    'shown': '1 OF 4 CHAINS',
+    'description': 'Bacterial ion gate',
     'residues': 97,
-    'categories': ['nobel', 'animals'],
+    'categories': ['nobel'],
     'backbone': [
         ( 66.434,  22.838,  48.377, 'C'),  # ALA 23
         ( 66.669,  25.296,  45.483, 'C'),  # LEU 24
@@ -1563,7 +1666,7 @@ FERREDOXIN = {
 PRION = {
     'name': 'PRION',
     'pdb': '1QLX',
-    'description': 'Mad cow protein',
+    'description': 'Healthy human prion',
     'residues': 104,
     'categories': ['disease', 'animals'],
     'backbone': [
@@ -1679,7 +1782,8 @@ PRION = {
 AMYLOID_BETA = {
     'name': 'AMYLOID BETA',
     'pdb': '1IYT',
-    'description': "Alzheimer's plaques",
+    'shown': 'NOT A PLAQUE',
+    'description': "Lone peptide",
     'residues': 42,
     'categories': ['disease'],
     'backbone': [
@@ -1728,13 +1832,13 @@ AMYLOID_BETA = {
     ],
 }
 
-# Thioredoxin (PDB: 2TRX) - 109 residues
+# Thioredoxin (PDB: 2TRX) - 108 residues
 # Ancient redox regulator - protects cells from oxidative stress
 THIOREDOXIN = {
     'name': 'THIOREDOXIN',
     'pdb': '2TRX',
     'description': 'Redox regulator',
-    'residues': 109,
+    'residues': 108,
     'categories': ['ancient'],
     'backbone': [
         ( 21.628,  26.691,  -3.983, 'C'),  # SER 1
@@ -1965,6 +2069,7 @@ PLASTOCYANIN = {
 RUBISCO = {
     'name': 'RUBISCO',
     'pdb': '8RUC',
+    'shown': '1 OF 16 CHAINS',
     'description': 'Most abundant protein',
     'residues': 466,
     'backbone': [
@@ -3009,6 +3114,7 @@ RHODOPSIN = {
 P53 = {
     'name': 'P53',
     'pdb': '1TUP',
+    'shown': 'ONE DOMAIN',
     'description': 'Guardian of genome',
     'residues': 196,
     'backbone': [
@@ -3367,6 +3473,7 @@ SYNUCLEIN = {
 HISTONE = {
     'name': 'HISTONE',
     'pdb': '1KX5',
+    'shown': 'H3, 1 OF 8',
     'description': 'DNA packaging',
     'residues': 135,
     'backbone': [
@@ -3522,7 +3629,7 @@ CATEGORIES = [
                  'NOBEL',   (255, 215,   0)),  # Gold
     (['CYTOCHROME C', 'FERREDOXIN', 'THIOREDOXIN', 'RIBOSOMAL', 'ATP SYNTHASE', 'PLASTOCYANIN', 'HISTONE'],
                  'ANCIENT', (100, 200, 255)),  # Sky blue
-    (['MYOGLOBIN', 'HEMOGLOBIN', 'INSULIN', 'COLLAGEN', 'K CHANNEL', 'PRION', 'RHODOPSIN'],
+    (['MYOGLOBIN', 'HEMOGLOBIN', 'INSULIN', 'COLLAGEN', 'PRION', 'RHODOPSIN'],
                  'ANIMALS', (255, 140,  60)),  # Orange
     (['CRAMBIN', 'PLASTOCYANIN', 'RUBISCO', 'THAUMATIN'],
                  'PLANTS',  ( 80, 220,  80)),  # Green
@@ -3560,6 +3667,9 @@ PROTEINS = [
     HISTONE,
 ]
 
+# Neighboring Cα atoms sit about 3.8 Å apart; a longer step is a gap in the data
+MAX_CA_STEP = 5.0
+
 # Build lookup by name
 PROTEIN_BY_NAME = {p['name']: p for p in PROTEINS}
 
@@ -3569,8 +3679,9 @@ class Proteins(Visual):
     description = "3D protein backbone structures"
     category = "science_micro"
     GUIDE = {
-        'desc': 'Real protein backbone structures from the RCSB Protein Data Bank. Cα coordinates with color-coded secondary structure: helices in red, sheets in yellow, coils in gray.',
+        'desc': 'Real protein backbone structures from the RCSB Protein Data Bank. Cα coordinates with color-coded secondary structure: helices in red, sheets in yellow, coils in gray. Large proteins are shown as one chain or one domain, and a label says so. Breaks in the line are parts the experiment could not see.',
         'legend': {
+            '1 OF 4 CHAINS etc': 'How much of the whole protein is on screen.',
             'PDB:': 'Protein accession code in the RCSB Protein Data Bank.',
         },
     }
@@ -3790,7 +3901,11 @@ class Proteins(Visual):
         # Build draw list: segments between consecutive residues
         # We'll draw back-to-front for proper occlusion
         segments = []
+        starts = protein.get('chain_starts', ())
         for i in range(len(transformed) - 1):
+            # No line between chains, nor across residues the crystal did not show
+            if i + 1 in starts or math.dist(backbone[i][:3], backbone[i + 1][:3]) > MAX_CA_STEP:
+                continue
             x1, y1, z1, ss1 = transformed[i]
             x2, y2, z2, ss2 = transformed[i + 1]
             avg_z = (z1 + z2) / 2
@@ -3843,14 +3958,13 @@ class Proteins(Visual):
                   int(cat_color[2] * alpha))
             self.display.draw_text_small(2, 2, cat_name, oc)
 
-        # Draw label at bottom - cycle through name, description, PDB
-        cycle = int(self.label_timer / 6) % 3
-        if cycle == 0:
-            label = protein['name']
-        elif cycle == 1:
-            label = protein['description']
-        else:
-            label = f"PDB: {protein['pdb']}"
+        # Draw label at bottom - cycle through name, what part is shown (if not
+        # the whole protein), description, PDB
+        labels = [protein['name'], protein['description'], f"PDB: {protein['pdb']}"]
+        if 'shown' in protein:
+            labels.insert(1, protein['shown'])
+        cycle = int(self.label_timer / (18 / len(labels))) % len(labels)
+        label = labels[cycle]
 
         # Reset scroll when label changes
         if not hasattr(self, '_last_cycle') or self._last_cycle != cycle:

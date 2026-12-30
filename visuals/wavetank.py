@@ -117,7 +117,7 @@ class WaveTank(Visual):
             ("AMPLITUDE TRAVELS AS RIPPLES", (150, 200, 255)),
             ("TWO SLITS CREATE INTERFERENCE", (150, 200, 255)),
             ("WAVES REFLECT OFF BARRIERS", (150, 200, 255)),
-            ("CHRISTIAAN HUYGENS 1678", (255, 255, 255)),
+            ("HUYGENS WAVE THEORY OF LIGHT 1678, PRINTED 1690", (255, 255, 255)),
         ]
 
     def _build_notes_segments(self):
@@ -379,7 +379,7 @@ class WaveTank(Visual):
         # Damping
         self.u_next *= DAMPING
 
-        # Absorbing boundary: force edges to zero
+        # Fixed edges: held at zero, so waves reflect off them
         self.u_next[0, :] = 0.0
         self.u_next[-1, :] = 0.0
         self.u_next[:, 0] = 0.0

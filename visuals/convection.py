@@ -1,15 +1,14 @@
 """
 Convection - Rayleigh-Benard Convection Cells
 ==============================================
-Heat at bottom, cool at top. Below a critical temperature difference:
-pure conduction (linear gradient, no motion). Above it: spontaneous
-symmetry breaking as convection rolls self-organise into beautiful
-rolling cells.
+Heat at bottom, cool at top. Buoyancy is switched on above a set heating
+level; the rolls and plumes that follow come out of the fluid solver.
+Below that level heat only conducts and the fluid stays still.
 
 Built on the Stam stable-fluids solver from fluid.py.
 
 Controls:
-  Left/Right  - Temperature gradient (Rayleigh number)
+  Left/Right  - Heating
   Up/Down     - Cycle viz mode (TEMP / FLOW)
   Space       - Reset simulation
 """
@@ -77,10 +76,10 @@ class Convection(Visual):
     description = "Rayleigh-Benard cells"
     category = "science_bench"
     GUIDE = {
-        'desc': 'Rayleigh-Bénard convection cells. Heated fluid rises, cool fluid sinks, forming rolling convection cells with characteristic aspect ratios.',
+        'desc': 'Rayleigh-Bénard convection cells. Heated fluid rises, cool fluid sinks, forming rolling cells. Turn the heat down far enough and the motion stops, as it does in a real shallow layer, though here that switch point is set by hand.',
         'credit': 'Bénard 1900 · Rayleigh 1916',
         'legend': {
-            'RAYLEIGH #': 'Rayleigh number: how strongly heating drives the convection.',
+            'RAYLEIGH #': 'Heating setting on a made-up scale from 2 to 20, named after the Rayleigh number that governs real convection. Motion starts above 5 here.',
             'TEMP': 'Temperature visualization mode (shows the heat field).',
         },
     }
@@ -159,7 +158,7 @@ class Convection(Visual):
 
     # ── Helpers ───────────────────────────────────────────────────
     def _rayleigh(self):
-        """Heating strength shown on the dT overlay (not a real Rayleigh number)."""
+        """Heating setting shown on the overlay (not a real Rayleigh number)."""
         return self.temp_gradient * 10.0
 
     # ── Physics step ─────────────────────────────────────────────
@@ -177,8 +176,8 @@ class Convection(Visual):
         viscosity = 0.0001
         temp_diffusion = 0.0002
 
-        # Heating knob → buoyancy. NOT a real Rayleigh number (Ra_c is 1708 for
-        # a real layer); this is a display-scaled control with an onset at 5.0.
+        # Heating knob → buoyancy. NOT a real Rayleigh number; this is a
+        # display-scaled control with an onset set by hand at 5.0.
         Ra = grad * 10.0
         buoyancy = max(0.0, (Ra - 5.0) * 0.08) if Ra > 5.0 else 0.0
 

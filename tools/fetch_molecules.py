@@ -8,9 +8,9 @@ molecular formula, and rewrites the MOLECULES block in place. Name, order and
 group assignments are preserved; atoms/bonds/formula are replaced with the
 PubChem data and a 'source' key records the CID.
 
-Entries mapped to None (ionic solids, lattices, polymers - things PubChem has
-no single-molecule 3D conformer for) keep their hand-authored geometry and
-are tagged 'source': 'hand-authored'.
+Entries mapped to None (salts, lattices and other things PubChem has no
+single-molecule 3D conformer for) keep the geometry, formula and 'source'
+already in the table. An optional 'note' says what stands in for the thing named.
 
 Usage:
     python3 tools/fetch_molecules.py            # rewrite visuals/molecule.py
@@ -54,8 +54,7 @@ PUBCHEM_SOURCES = {
     'CA GLUE': 'ethyl cyanoacrylate',
     'SALT': None, 'BAKING SODA': None,  # ionic - no covalent conformer
     'VINEGAR': 'acetic acid', 'VANILLIN': 'vanillin',
-    'CREAM OF TARTAR': 444305,       # L-tartaric acid
-    'MSG': 'L-glutamic acid',        # glutamate ion shown as the free acid
+    'CREAM OF TARTAR': None, 'MSG': None,  # salts: an RDKit ion plus the metal
     'CAPSAICIN': 'capsaicin', 'OLIVE OIL': 'oleic acid',
     'RUST': None, 'QUARTZ': None, 'SILICONE': 'hexamethyldisiloxane', 'CARBIDE': None,
     'ALANINE': 'L-alanine', 'VALINE': 'L-valine', 'LEUCINE': 'L-leucine',
@@ -176,6 +175,10 @@ def format_entry(m):
         lines.append(f"        'groups': {m['groups']!r},")
     else:
         lines.append(f"        'group': {m['group']!r},")
+    if 'note' in m:
+        lines.append(f"        'note': {m['note']!r},")
+    if 'zoom' in m:
+        lines.append(f"        'zoom': {m['zoom']!r},")
     lines.append(f"        'source': {m['source']!r},")
     lines.append("        'atoms': [")
     for sym, x, y, z in m['atoms']:
@@ -209,7 +212,6 @@ def main():
     for m in mols:
         source = PUBCHEM_SOURCES[m['name']]
         if source is None:
-            m['source'] = 'hand-authored (no single-molecule PubChem 3D record)'
             kept.append(m['name'])
             continue
         try:
@@ -217,12 +219,10 @@ def main():
             sdf = fetch_3d_sdf(cid)
         except Exception as e:
             print(f"  {m['name']:16s} ERROR {e}", file=sys.stderr)
-            m['source'] = 'hand-authored (PubChem fetch failed)'
             failed.append(m['name'])
             continue
         if sdf is None:
             print(f"  {m['name']:16s} CID {cid}: no 3D conformer, keeping hand model", file=sys.stderr)
-            m['source'] = f'hand-authored (PubChem CID {cid} has no 3D conformer)'
             failed.append(m['name'])
             continue
         atoms, bonds = parse_sdf(sdf)

@@ -56,7 +56,7 @@ SPECIMENS = [
      'group': 'microbe', 'setup': '_setup_paramecium', 'draw': '_draw_paramecium',
      'bg': (5, 5, 10)},
     # WATER group
-    {'name': 'SURFACE TENSION', 'sci_name': 'HYDROGEN BONDS',
+    {'name': 'SURFACE TENSION', 'sci_name': 'WATER MOLECULES, NOT TO SCALE',
      'group': 'water', 'setup': '_setup_surface', 'draw': '_draw_surface',
      'bg': (2, 2, 10)},
     {'name': 'DIATOMS', 'sci_name': 'BACILLARIOPHYCEAE',
@@ -81,7 +81,7 @@ class Microscope(Visual):
     description = "Biological specimens"
     category = "science_micro"
     GUIDE = {
-        'desc': 'Scenes viewed through a virtual microscope: paramecia, amoebae, diatoms and other microorganisms drifting under the lens.',
+        'desc': 'Drawn scenes as if under a microscope: blood cells, plant cells and pollen, bacteria, an amoeba, a paramecium and diatoms. The water scene goes further than any light microscope and draws the molecules at the surface.',
         'controls': {
             'Up/Down': 'Switch category',
             'Left/Right': 'Step through items',

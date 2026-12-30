@@ -107,7 +107,7 @@ SCENES = [
      'groups': ['physics'], 'type': 'cathode_ray', 'detail': 'J.J. THOMSON'},
     {'name': 'DOUBLE SLIT', 'desc': 'INTERFERENCE',
      'groups': ['physics'], 'type': 'double_slit', 'detail': 'WAVE-PARTICLE'},
-    {'name': 'BETA DECAY', 'desc': 'N EMITS E + NU',
+    {'name': 'BETA DECAY', 'desc': 'N TO P + E + NU',
      'groups': ['physics'], 'type': 'beta_decay', 'detail': 'WEAK FORCE'},
     {'name': 'SEM DETECTOR', 'desc': 'SECONDARY E',
      'groups': ['physics'], 'type': 'sem_detector', 'detail': 'EVERHART-THORNLEY'},
@@ -143,7 +143,8 @@ SCENES = [
      'levels': [1, 2, 3, 4, 5],
      'level_labels': ['GND', '3S', '3P', '4S', '4P'],
      'level_energies': [0.0, 16.6, 18.4, 19.7, 20.0],
-     'transitions': [(2, 1, 640), (2, 1, 585), (2, 1, 540)],
+     # The visible lines are 3P to 3S; the drop to ground is far ultraviolet
+     'transitions': [(3, 2, 640), (3, 2, 585), (3, 2, 540)],
      'detail': 'NEON SIGN'},
 
     # ── Chemistry ──────────────────────────────────────────────────
@@ -226,11 +227,11 @@ class Electrons(Visual):
         'legend': {
             'hf > WORK FN': 'Photon energy exceeds the metal\'s work function — the threshold for the photoelectric effect.',
             '+ / -': 'Charge marks: + for anode/positive plate or collector; - for cathode/negative plate.',
-            'N': 'A neutron in BETA DECAY; the N-type region in P-N JUNCTION and SOLAR CELL.',
-            'P': 'A proton in BETA DECAY; the P-type region in P-N JUNCTION and SOLAR CELL.',
+            'N': 'A neutron in BETA DECAY; the N-type region in P-N JUNCTION, LED and SOLAR CELL.',
+            'P': 'A proton in BETA DECAY; the P-type region in P-N JUNCTION, LED and SOLAR CELL.',
             'E-': 'An electron — the negatively charged particle.',
             'VE': 'Electron antineutrino — a ghostly particle released in beta decay.',
-            'N EMITS E + NU': 'A neutron decays into an electron and an antineutrino.',
+            'N TO P + E + NU': 'A neutron turns into a proton, giving off an electron and an antineutrino.',
             'E-GUN': 'Electron gun — source of the primary electron beam.',
             'SECONDARY E': 'Secondary electrons knocked out of the sample by the primary beam.',
             'Shell/orbital': 'Spectroscopic notation for electron energy level (shell number + orbital letter, e.g., 3P).',
@@ -936,11 +937,12 @@ class Electrons(Visual):
         else:
             frac = (cycle - 2.5) / 1.5
             glow = 0.6 + 0.4 * math.sin(t * 4)
+            charge = str(e_count) if e_count > 1 else ''
             self._draw_atom(dx_c, dy_c, r, NUC,
-                            _col_alpha(POS_ION, glow), donor + '+',
+                            _col_alpha(POS_ION, glow), donor + charge + '+',
                             inner_e=d_inner)
             self._draw_atom(ax_c, ay_c, r, NUC,
-                            _col_alpha(NEG_ION, glow), acceptor + '-',
+                            _col_alpha(NEG_ION, glow), acceptor + charge + '-',
                             inner_e=a_inner)
             for i in range(e_count):
                 angle = t * 3.0 + i * math.pi
@@ -1152,33 +1154,42 @@ class Electrons(Visual):
         d = self.display
         t = self.scene_time
         cycle = t % 3.0
+        # N side left, P side right. The P bands sit higher; forward bias has
+        # shrunk the step enough for electrons to climb it.
         for x in range(4, 30):
-            d.set_pixel(x, 24, CONDUCT)
-            d.set_pixel(x, 36, VALENCE)
-        for x in range(34, 60):
             d.set_pixel(x, 30, CONDUCT)
             d.set_pixel(x, 42, VALENCE)
-        d.draw_line(30, 24, 34, 30, (60, 60, 80))
-        d.draw_line(30, 36, 34, 42, (60, 60, 80))
+        for x in range(34, 60):
+            d.set_pixel(x, 24, CONDUCT)
+            d.set_pixel(x, 36, VALENCE)
+        d.draw_line(30, 30, 34, 24, (60, 60, 80))
+        d.draw_line(30, 42, 34, 36, (60, 60, 80))
+        d.draw_text_small(4, 46, 'N', (100, 160, 220))
+        d.draw_text_small(56, 46, 'P', (220, 100, 160))
 
         if cycle < 1.0:
-            ex = int(_lerp(8, 30, cycle))
-            _draw_circle(d, ex, 22, 1, E_COL, filled=True)
-            _draw_circle(d, 46, 44, 1, HOLE, filled=True)
-        elif cycle < 1.5:
-            frac = (cycle - 1.0) / 0.5
-            ex = int(_lerp(30, 40, frac))
-            ey = int(_lerp(22, 42, frac))
+            ex = int(_lerp(8, 28, cycle))
+            _draw_circle(d, ex, 28, 1, E_COL, filled=True)
+            _draw_circle(d, 46, 38, 1, HOLE, filled=True)
+        elif cycle < 1.25:
+            frac = (cycle - 1.0) / 0.25
+            ex = int(_lerp(28, 40, frac))
+            ey = int(_lerp(28, 22, frac))
             _draw_circle(d, ex, ey, 1, E_COL, filled=True)
-            _draw_circle(d, 46, 44, 1, HOLE, filled=True)
+            _draw_circle(d, 46, 38, 1, HOLE, filled=True)
+        elif cycle < 1.5:
+            frac = (cycle - 1.25) / 0.25
+            ey = int(_lerp(22, 36, frac))
+            _draw_circle(d, int(_lerp(40, 42, frac)), ey, 1, E_COL, filled=True)
+            _draw_circle(d, int(_lerp(46, 42, frac)), 38, 1, HOLE, filled=True)
         elif cycle < 1.8:
             frac = (cycle - 1.5) / 0.3
-            _draw_circle(d, 42, 42, int(3 + frac * 3),
+            _draw_circle(d, 42, 36, int(3 + frac * 3),
                          _col_alpha((200, 255, 100), 1.0 - frac), filled=True)
         else:
             frac = (cycle - 1.8) / 1.2
             px_c = 42
-            py_c = int(42 - frac * 36)
+            py_c = int(36 - frac * 30)
             col = (0, 255, 80)
             _safe_pixel(d, px_c, py_c, col)
             _safe_pixel(d, px_c, py_c + 1, _col_alpha(col, 0.4))

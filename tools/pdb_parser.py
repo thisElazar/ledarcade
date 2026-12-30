@@ -68,11 +68,9 @@ def parse_pdb(pdb_text, chain='A'):
     # Parse ATOM records for CA (alpha carbon) atoms
     atoms = []
     for line in lines:
-        if not line.startswith('ATOM'):
-            continue
-
-        atom_name = line[12:16].strip()
-        if atom_name != 'CA':
+        # HETATM too: modified residues such as hydroxyproline are filed there.
+        # The unstripped name keeps calcium ions ('CA  ') out.
+        if not line.startswith(('ATOM', 'HETATM')) or line[12:16] != ' CA ':
             continue
 
         atom_chain = line[21]

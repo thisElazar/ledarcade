@@ -421,12 +421,8 @@ class EMCircuit(Visual):
         # Move dots along perimeter
         base_speed = 0.15 * self.speed * dt
         for i in range(len(self.dot_phases)):
-            # Slow down in resistor zone
-            if self._in_resistor(self.dot_phases[i]):
-                self.dot_phases[i] += base_speed * 0.3
-            else:
-                self.dot_phases[i] += base_speed
-            self.dot_phases[i] %= 1.0
+            # One speed all round: the current is the same everywhere in a loop
+            self.dot_phases[i] = (self.dot_phases[i] + base_speed) % 1.0
 
         # Update charge positions to follow dots (keeps field rendering alive)
         for k, c in enumerate(self._charges):
@@ -626,7 +622,7 @@ class Coulomb(Visual):
     description = "Electrostatics sandbox"
     category = "science_bench"
     GUIDE = {
-        'desc': 'Coulomb electrostatics with field-line tracing and equipotential rendering. Five scenarios — dipole, quadrupole, motor, circuit, and random — all governed by the inverse-square law.',
+        'desc': 'Coulomb electrostatics with field-line tracing and equipotential rendering. Five scenarios: dipole, quadrupole, rotor, circuit, and random. The field and the potential follow the inverse-square law at every moment; the charges themselves ride set paths and do not push each other. The circuit\'s wire view is a simple picture of current flowing, not a field calculation.',
     }
 
     NUM_STATOR = 8
@@ -905,11 +901,8 @@ class Coulomb(Visual):
         elif scenario == 'CIRCUIT':
             base_speed = 0.15 * self.speed * dt
             for i in range(len(self.dot_phases)):
-                if self._in_resistor(self.dot_phases[i]):
-                    self.dot_phases[i] += base_speed * 0.3
-                else:
-                    self.dot_phases[i] += base_speed
-                self.dot_phases[i] %= 1.0
+                # One speed all round: the current is the same everywhere in a loop
+                self.dot_phases[i] = (self.dot_phases[i] + base_speed) % 1.0
             for k, c in enumerate(self.charges):
                 frac = (k / len(self.charges) + self.time * 0.02 * self.speed) % 1.0
                 x, y = self._perimeter_to_xy(frac)
