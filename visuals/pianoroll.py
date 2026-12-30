@@ -82,7 +82,7 @@ class PianoRoll(Visual):
     description = "Player piano"
     category = "music"
     GUIDE = {
-        'desc': 'A player piano with 64 keys. Real pieces - Satie, Bach, Beethoven, Chopin, Sousa, Joplin - scroll past as perforations in a paper roll; each one fires a hammer and presses its key as it crosses the brass tracker bar. Watch what the left hand does: a slow bass-and-chord sway in the Gymnopedie, broken chords in the Bach prelude, the leaping stride of a rag.',
+        'desc': 'A player piano with 64 keys. Real pieces - Satie, Bach, Beethoven, Chopin, Sousa, Joplin - scroll past as perforations in a paper roll; each one fires a hammer and presses its key as it crosses the brass tracker bar. Watch the shapes in the paper: a slow bass note and floating chords in the Gymnopedie, broken chords passed between the hands in the Bach prelude, the leaping left hand of a rag.',
         'credit': 'Scores: Mutopia Project',
         'legend': {
             'top line': 'Title of the roll, alternating with its composer.',

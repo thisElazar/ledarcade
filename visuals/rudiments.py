@@ -10,6 +10,9 @@ FN = 'fn'   # flam + normal
 FA = 'fa'   # flam + accented
 DN = 'dn'   # drag + normal
 DA = 'da'   # drag + accented
+ZN = 'zn'   # buzz (multiple bounce)
+
+ACCENTS = (A, FA, DA)
 
 # ── Categories ──────────────────────────────────────────────────────
 CATEGORIES = ["ROLLS", "DIDDLES", "FLAMS", "DRAGS"]
@@ -40,172 +43,110 @@ R_LANE_Y = 24   # center of right-hand lane
 L_LANE_Y = 46   # center of left-hand lane
 
 # ── All 40 PAS rudiments ───────────────────────────────────────────
+# One token per stroke: optional f (flam), d (drag) or z (buzz), the hand,
+# optional > (accent), optional :n (lasts n of the pattern's shortest strokes).
+# Patterns that swap hands show both leads where they fit.
+
+def _parse(text):
+    """Token string -> [(hand, note type, length)]."""
+    notes = []
+    for tok in text.split():
+        tok, _, length = tok.partition(':')
+        accent = tok.endswith('>')
+        tok = tok.rstrip('>')
+        kind = {'f': (FN, FA), 'd': (DN, DA), 'z': (ZN, ZN)}.get(tok[0], (N, A))
+        notes.append((tok[-1], kind[accent], int(length or 1)))
+    return notes
+
+
 RUDIMENTS = [
-    # ── ROLLS (cat 0) ────────────────────────────────────
-    {'name': 'SINGLE STROKE ROLL', 'short': 'SGL ROLL',
-     'cat': 0, 'pas': 1, 'div': 4,
-     'notes': [('R',N),('L',N),('R',N),('L',N),('R',N),('L',N),('R',N),('L',N)]},
+    # ── ROLLS (cat 0) ─────────────────────────────────
+    {'name': 'SINGLE STROKE ROLL', 'short': 'SGL ROLL', 'cat': 0, 'pas': 1,
+     'notes': _parse('R L R L R L R L')},
+    {'name': 'SINGLE STROKE FOUR', 'short': 'SGL FOUR', 'cat': 0, 'pas': 2,
+     'notes': _parse('R L R L>:3 L R L R>:3')},
+    {'name': 'SINGLE STROKE SEVEN', 'short': 'SGL SEVEN', 'cat': 0, 'pas': 3,
+     'notes': _parse('R L R L R L R>:6 L R L R L R L>:6')},
+    {'name': 'MULTIPLE BOUNCE ROLL', 'short': 'BUZZ ROLL', 'cat': 0, 'pas': 4,
+     'notes': _parse('zR zL zR zL zR zL zR zL')},
+    {'name': 'TRIPLE STROKE ROLL', 'short': 'TRIPLE', 'cat': 0, 'pas': 5,
+     'notes': _parse('R R R L L L')},
+    {'name': 'DOUBLE STROKE OPEN ROLL', 'short': 'DBL OPEN', 'cat': 0, 'pas': 6,
+     'notes': _parse('R R L L R R L L')},
+    {'name': 'FIVE STROKE ROLL', 'short': 'FIVE ROLL', 'cat': 0, 'pas': 7,
+     'notes': _parse('R R L L R>:4 L L R R L>:4')},
+    {'name': 'SIX STROKE ROLL', 'short': 'SIX ROLL', 'cat': 0, 'pas': 8,
+     'notes': _parse('R>:2 L L R R L>:2')},
+    {'name': 'SEVEN STROKE ROLL', 'short': 'SEVEN ROLL', 'cat': 0, 'pas': 9,
+     'notes': _parse('R R L L R R L>:2')},
+    {'name': 'NINE STROKE ROLL', 'short': 'NINE ROLL', 'cat': 0, 'pas': 10,
+     'notes': _parse('R R L L R R L L R>:8')},
+    {'name': 'TEN STROKE ROLL', 'short': 'TEN ROLL', 'cat': 0, 'pas': 11,
+     'notes': _parse('R R L L R R L L R>:4 L>:4')},
+    {'name': 'ELEVEN STROKE ROLL', 'short': 'ELEVEN ROLL', 'cat': 0, 'pas': 12,
+     'notes': _parse('R R L L R R L L R R L>:6')},
+    {'name': 'THIRTEEN STROKE ROLL', 'short': 'THIRTEEN', 'cat': 0, 'pas': 13,
+     'notes': _parse('R R L L R R L L R R L L R>:4')},
+    {'name': 'FIFTEEN STROKE ROLL', 'short': 'FIFTEEN', 'cat': 0, 'pas': 14,
+     'notes': _parse('R R L L R R L L R R L L R R L>:2')},
+    {'name': 'SEVENTEEN STROKE ROLL', 'short': 'SEVENTEEN', 'cat': 0, 'pas': 15,
+     'notes': _parse('R R L L R R L L R R L L R R L L R>:8')},
 
-    {'name': 'SINGLE STROKE FOUR', 'short': 'SGL FOUR',
-     'cat': 0, 'pas': 2, 'div': 4,
-     'notes': [('R',A),('L',N),('R',N),('L',N)]},
+    # ── DIDDLES (cat 1) ───────────────────────────────
+    {'name': 'SINGLE PARADIDDLE', 'short': 'PARADIDDLE', 'cat': 1, 'pas': 16,
+     'notes': _parse('R> L R R L> R L L')},
+    {'name': 'DOUBLE PARADIDDLE', 'short': 'DBL PARA', 'cat': 1, 'pas': 17,
+     'notes': _parse('R> L R L R R L> R L R L L')},
+    {'name': 'TRIPLE PARADIDDLE', 'short': 'TRP PARA', 'cat': 1, 'pas': 18,
+     'notes': _parse('R> L R L R L R R L> R L R L R L L')},
+    {'name': 'SINGLE PARADIDDLE-DIDDLE', 'short': 'PARA-DIDL', 'cat': 1, 'pas': 19,
+     'notes': _parse('R> L R R L L')},
 
-    {'name': 'SINGLE STROKE SEVEN', 'short': 'SGL SEVEN',
-     'cat': 0, 'pas': 3, 'div': 4,
-     'notes': [('R',A),('L',N),('R',N),('L',N),('R',N),('L',N),('R',N)]},
+    # ── FLAMS (cat 2) ─────────────────────────────────
+    {'name': 'FLAM', 'short': 'FLAM', 'cat': 2, 'pas': 20,
+     'notes': _parse('fR fL')},
+    {'name': 'FLAM ACCENT', 'short': 'FLM ACCENT', 'cat': 2, 'pas': 21,
+     'notes': _parse('fR> L R fL> R L')},
+    {'name': 'FLAM TAP', 'short': 'FLM TAP', 'cat': 2, 'pas': 22,
+     'notes': _parse('fR> R fL> L')},
+    {'name': 'FLAMACUE', 'short': 'FLAMACUE', 'cat': 2, 'pas': 23,
+     'notes': _parse('fR L> R L fR:4 fL R> L R fL:4')},
+    {'name': 'FLAM PARADIDDLE', 'short': 'FLM PARA', 'cat': 2, 'pas': 24,
+     'notes': _parse('fR> L R R fL> R L L')},
+    {'name': 'SINGLE FLAMMED MILL', 'short': 'FLM MILL', 'cat': 2, 'pas': 25,
+     'notes': _parse('fR> R L R fL> L R L')},
+    {'name': 'FLAM PARADIDDLE-DIDDLE', 'short': 'FLM PDD', 'cat': 2, 'pas': 26,
+     'notes': _parse('fR> L R R L L fL> R L L R R')},
+    {'name': 'PATAFLAFLA', 'short': 'PATAFLA', 'cat': 2, 'pas': 27,
+     'notes': _parse('fR L R fL fR L R fL')},
+    {'name': 'SWISS ARMY TRIPLET', 'short': 'SWISS TRP', 'cat': 2, 'pas': 28,
+     'notes': _parse('fR R L fR R L')},
+    {'name': 'INVERTED FLAM TAP', 'short': 'INV FLM', 'cat': 2, 'pas': 29,
+     'notes': _parse('fR> L fL> R')},
+    {'name': 'FLAM DRAG', 'short': 'FLM DRAG', 'cat': 2, 'pas': 30,
+     'notes': _parse('fR>:2 L L R:2 fL>:2 R R L:2')},
 
-    {'name': 'MULTIPLE BOUNCE ROLL', 'short': 'BUZZ ROLL',
-     'cat': 0, 'pas': 4, 'div': 4,
-     'notes': [('R',N),('R',N),('L',N),('L',N),('R',N),('R',N),('L',N),('L',N)]},
-
-    {'name': 'TRIPLE STROKE ROLL', 'short': 'TRIPLE',
-     'cat': 0, 'pas': 5, 'div': 6,
-     'notes': [('R',N),('R',N),('R',N),('L',N),('L',N),('L',N)]},
-
-    {'name': 'DOUBLE STROKE OPEN ROLL', 'short': 'DBL OPEN',
-     'cat': 0, 'pas': 6, 'div': 4,
-     'notes': [('R',N),('R',N),('L',N),('L',N),('R',N),('R',N),('L',N),('L',N)]},
-
-    {'name': 'FIVE STROKE ROLL', 'short': 'FIVE ROLL',
-     'cat': 0, 'pas': 7, 'div': 4,
-     'notes': [('R',N),('R',N),('L',N),('L',N),('R',A)]},
-
-    {'name': 'SIX STROKE ROLL', 'short': 'SIX ROLL',
-     'cat': 0, 'pas': 8, 'div': 4,
-     'notes': [('R',A),('L',N),('L',N),('R',N),('R',N),('L',A)]},
-
-    {'name': 'SEVEN STROKE ROLL', 'short': 'SEVEN ROLL',
-     'cat': 0, 'pas': 9, 'div': 4,
-     'notes': [('R',N),('R',N),('L',N),('L',N),('R',N),('R',N),('L',A)]},
-
-    {'name': 'NINE STROKE ROLL', 'short': 'NINE ROLL',
-     'cat': 0, 'pas': 10, 'div': 4,
-     'notes': [('R',N),('R',N),('L',N),('L',N),('R',N),('R',N),('L',N),('L',N),('R',A)]},
-
-    {'name': 'TEN STROKE ROLL', 'short': 'TEN ROLL',
-     'cat': 0, 'pas': 11, 'div': 4,
-     'notes': [('R',N),('R',N),('L',N),('L',N),('R',N),('R',N),('L',N),('L',N),('R',A),('L',A)]},
-
-    {'name': 'ELEVEN STROKE ROLL', 'short': 'ELEVEN ROLL',
-     'cat': 0, 'pas': 12, 'div': 4,
-     'notes': [('R',N),('R',N),('L',N),('L',N),('R',N),('R',N),('L',N),('L',N),('R',N),('R',N),('L',A)]},
-
-    {'name': 'THIRTEEN STROKE ROLL', 'short': 'THIRTEEN',
-     'cat': 0, 'pas': 13, 'div': 4,
-     'notes': [('R',N),('R',N),('L',N),('L',N),('R',N),('R',N),('L',N),('L',N),('R',N),('R',N),('L',N),('L',N),('R',A)]},
-
-    {'name': 'FIFTEEN STROKE ROLL', 'short': 'FIFTEEN',
-     'cat': 0, 'pas': 14, 'div': 4,
-     'notes': [('R',N),('R',N),('L',N),('L',N),('R',N),('R',N),('L',N),('L',N),('R',N),('R',N),('L',N),('L',N),('R',N),('R',N),('L',A)]},
-
-    {'name': 'SEVENTEEN STROKE ROLL', 'short': 'SEVENTEEN',
-     'cat': 0, 'pas': 15, 'div': 4,
-     'notes': [('R',N),('R',N),('L',N),('L',N),('R',N),('R',N),('L',N),('L',N),('R',N),('R',N),('L',N),('L',N),('R',N),('R',N),('L',N),('L',N),('R',A)]},
-
-    # ── DIDDLES (cat 1) ──────────────────────────────────
-    {'name': 'SINGLE PARADIDDLE', 'short': 'PARADIDDLE',
-     'cat': 1, 'pas': 16, 'div': 4,
-     'notes': [('R',A),('L',N),('R',N),('R',N),('L',A),('R',N),('L',N),('L',N)]},
-
-    {'name': 'DOUBLE PARADIDDLE', 'short': 'DBL PARA',
-     'cat': 1, 'pas': 17, 'div': 4,
-     'notes': [('R',A),('L',N),('R',N),('L',N),('R',N),('R',N),('L',A),('R',N),('L',N),('R',N),('L',N),('L',N)]},
-
-    {'name': 'TRIPLE PARADIDDLE', 'short': 'TRP PARA',
-     'cat': 1, 'pas': 18, 'div': 4,
-     'notes': [('R',A),('L',N),('R',N),('L',N),('R',N),('L',N),('R',N),('R',N),
-               ('L',A),('R',N),('L',N),('R',N),('L',N),('R',N),('L',N),('L',N)]},
-
-    {'name': 'SINGLE PARADIDDLE-DIDDLE', 'short': 'PARA-DIDL',
-     'cat': 1, 'pas': 19, 'div': 4,
-     'notes': [('R',A),('L',N),('R',N),('R',N),('L',N),('L',N)]},
-
-    # ── FLAMS (cat 2) ────────────────────────────────────
-    {'name': 'FLAM', 'short': 'FLAM',
-     'cat': 2, 'pas': 20, 'div': 4,
-     'notes': [('R',FA),('L',FA)]},
-
-    {'name': 'FLAM ACCENT', 'short': 'FLM ACCENT',
-     'cat': 2, 'pas': 21, 'div': 3,
-     'notes': [('R',FA),('L',N),('R',N),('L',FA),('R',N),('L',N)]},
-
-    {'name': 'FLAM TAP', 'short': 'FLM TAP',
-     'cat': 2, 'pas': 22, 'div': 4,
-     'notes': [('R',FA),('R',N),('L',FA),('L',N)]},
-
-    {'name': 'FLAMACUE', 'short': 'FLAMACUE',
-     'cat': 2, 'pas': 23, 'div': 4,
-     'notes': [('R',FA),('L',A),('R',N),('L',N),('R',FA)]},
-
-    {'name': 'FLAM PARADIDDLE', 'short': 'FLM PARA',
-     'cat': 2, 'pas': 24, 'div': 4,
-     'notes': [('R',FA),('L',N),('R',N),('R',N),('L',FA),('R',N),('L',N),('L',N)]},
-
-    {'name': 'SINGLE FLAMMED MILL', 'short': 'FLM MILL',
-     'cat': 2, 'pas': 25, 'div': 4,
-     'notes': [('R',FA),('R',N),('L',N),('R',N),('L',FA),('L',N),('R',N),('L',N)]},
-
-    {'name': 'FLAM PARADIDDLE-DIDDLE', 'short': 'FLM PDD',
-     'cat': 2, 'pas': 26, 'div': 4,
-     'notes': [('R',FA),('L',N),('R',N),('R',N),('L',N),('L',N),
-               ('R',FA),('L',N),('R',N),('R',N),('L',N),('L',N)]},
-
-    {'name': 'PATAFLAFLA', 'short': 'PATAFLA',
-     'cat': 2, 'pas': 27, 'div': 4,
-     'notes': [('R',FA),('L',N),('R',N),('L',FA),('R',N),('L',N),('R',FA),('L',N)]},
-
-    {'name': 'SWISS ARMY TRIPLET', 'short': 'SWISS TRP',
-     'cat': 2, 'pas': 28, 'div': 3,
-     'notes': [('R',FA),('R',N),('L',N),('L',FA),('L',N),('R',N)]},
-
-    {'name': 'INVERTED FLAM TAP', 'short': 'INV FLM',
-     'cat': 2, 'pas': 29, 'div': 4,
-     'notes': [('R',FN),('L',A),('L',FN),('R',A)]},
-
-    {'name': 'FLAM DRAG', 'short': 'FLM DRAG',
-     'cat': 2, 'pas': 30, 'div': 4,
-     'notes': [('R',FA),('L',N),('R',N),('L',FA)]},
-
-    # ── DRAGS (cat 3) ────────────────────────────────────
-    {'name': 'DRAG', 'short': 'DRAG',
-     'cat': 3, 'pas': 31, 'div': 4,
-     'notes': [('R',DN),('L',DN)]},
-
-    {'name': 'SINGLE DRAG TAP', 'short': 'SGL DRG T',
-     'cat': 3, 'pas': 32, 'div': 4,
-     'notes': [('R',DN),('L',N),('R',DN),('L',N)]},
-
-    {'name': 'DOUBLE DRAG TAP', 'short': 'DBL DRG T',
-     'cat': 3, 'pas': 33, 'div': 4,
-     'notes': [('R',DN),('R',DN),('L',N),('L',DN),('L',DN),('R',N)]},
-
-    {'name': 'LESSON 25', 'short': 'LESSON 25',
-     'cat': 3, 'pas': 34, 'div': 4,
-     'notes': [('R',DN),('L',DN),('R',A),('L',DN),('R',DN),('L',A)]},
-
-    {'name': 'SINGLE DRAGADIDDLE', 'short': 'DRAGADIDL',
-     'cat': 3, 'pas': 35, 'div': 4,
-     'notes': [('R',DN),('R',N),('R',N),('L',DN),('L',N),('L',N)]},
-
-    {'name': 'DRAG PARADIDDLE 1', 'short': 'DRG PD 1',
-     'cat': 3, 'pas': 36, 'div': 4,
-     'notes': [('R',A),('R',DN),('L',N),('R',N),('R',N),('L',A),('L',DN),('R',N),('L',N),('L',N)]},
-
-    {'name': 'DRAG PARADIDDLE 2', 'short': 'DRG PD 2',
-     'cat': 3, 'pas': 37, 'div': 4,
-     'notes': [('R',A),('R',DN),('L',N),('R',N),('L',N),('R',N),('R',N)]},
-
-    {'name': 'SINGLE RATAMACUE', 'short': 'SGL RATA',
-     'cat': 3, 'pas': 38, 'div': 4,
-     'notes': [('R',DN),('L',N),('R',N),('L',A)]},
-
-    {'name': 'DOUBLE RATAMACUE', 'short': 'DBL RATA',
-     'cat': 3, 'pas': 39, 'div': 4,
-     'notes': [('R',DN),('L',N),('R',N),('R',DN),('L',N),('R',N),('L',A)]},
-
-    {'name': 'TRIPLE RATAMACUE', 'short': 'TRP RATA',
-     'cat': 3, 'pas': 40, 'div': 4,
-     'notes': [('R',DN),('L',N),('R',N),('R',DN),('L',N),('R',N),('R',DN),('L',N),('R',N),('L',A)]},
+    # ── DRAGS (cat 3) ─────────────────────────────────
+    {'name': 'DRAG', 'short': 'DRAG', 'cat': 3, 'pas': 31,
+     'notes': _parse('dR dL')},
+    {'name': 'SINGLE DRAG TAP', 'short': 'SGL DRG T', 'cat': 3, 'pas': 32,
+     'notes': _parse('dR L> dL R>')},
+    {'name': 'DOUBLE DRAG TAP', 'short': 'DBL DRG T', 'cat': 3, 'pas': 33,
+     'notes': _parse('dR dR L> dL dL R>')},
+    {'name': 'LESSON 25', 'short': 'LESSON 25', 'cat': 3, 'pas': 34,
+     'notes': _parse('dR L R>:2 dL R L>:2')},
+    {'name': 'SINGLE DRAGADIDDLE', 'short': 'DRAGADIDL', 'cat': 3, 'pas': 35,
+     'notes': _parse('R> R L:2 R:2 R:2 L> L R:2 L:2 L:2')},
+    {'name': 'DRAG PARADIDDLE 1', 'short': 'DRG PD 1', 'cat': 3, 'pas': 36,
+     'notes': _parse('R>:2 dR L R R L>:2 dL R L L')},
+    {'name': 'DRAG PARADIDDLE 2', 'short': 'DRG PD 2', 'cat': 3, 'pas': 37,
+     'notes': _parse('R>:2 dR:2 dR L R R L>:2 dL:2 dL R L L')},
+    {'name': 'SINGLE RATAMACUE', 'short': 'SGL RATA', 'cat': 3, 'pas': 38,
+     'notes': _parse('dR L R L>:3 dL R L R>:3')},
+    {'name': 'DOUBLE RATAMACUE', 'short': 'DBL RATA', 'cat': 3, 'pas': 39,
+     'notes': _parse('dR:3 dR L R L>:3 dL:3 dL R L R>:3')},
+    {'name': 'TRIPLE RATAMACUE', 'short': 'TRP RATA', 'cat': 3, 'pas': 40,
+     'notes': _parse('dR:3 dR:3 dR L R L>:3 dL:3 dL:3 dL R L R>:3')},
 ]
 
 # Build per-category index
@@ -232,7 +173,7 @@ class DrumRudiments(Visual):
             'PAS #': 'This rudiment\'s official number in the PAS 40 International Drum Rudiments.',
             '#/#': 'Current rudiment\'s position out of the 40 total rudiments.',
             'II': 'Playback is paused.',
-            'Tempo #': 'Sticking pattern tempo in beats per minute.',
+            'Tempo #': 'Tempo in beats per minute; the shortest strokes run two to a beat.',
         },
     }
 
@@ -331,10 +272,11 @@ class DrumRudiments(Visual):
 
         # Trigger flash for current note
         if n > 0:
-            current_note = int(self.playhead * n) % n
+            current_note = self._note_at(rud, self.playhead)
             if len(self._flash) < n:
                 self._flash = [0.0] * n
-            prev_note = int((self.playhead - dt / max(0.01, self._cycle_time(rud))) * n) % n
+            prev_note = self._note_at(
+                rud, (self.playhead - dt / max(0.01, self._cycle_time(rud))) % 1.0)
             if current_note != prev_note or (self.playhead < dt / max(0.01, self._cycle_time(rud))):
                 self._flash[current_note] = 0.15
 
@@ -349,13 +291,23 @@ class DrumRudiments(Visual):
                 self._scroll_x -= total
 
     def _cycle_time(self, rud):
-        notes = rud['notes']
-        n = len(notes)
-        if n == 0:
+        units = sum(length for _, _, length in rud['notes'])
+        if units == 0:
             return 1.0
-        div = rud.get('div', 4)
-        beats = n * (4.0 / div)
-        return beats * 60.0 / self.tempo
+        return units * 30.0 / self.tempo
+
+    def _locate(self, rud, playhead):
+        """(note index, 0..1 progress through that note) at a playhead position."""
+        notes = rud['notes']
+        pos = playhead * sum(length for _, _, length in notes)
+        for i, (_, _, length) in enumerate(notes):
+            if pos < length:
+                return i, pos / length
+            pos -= length
+        return len(notes) - 1, 1.0
+
+    def _note_at(self, rud, playhead):
+        return self._locate(rud, playhead)[0]
 
     def draw(self):
         d = self.display
@@ -412,11 +364,11 @@ class DrumRudiments(Visual):
         # Compute x positions for each note
         xs = self._note_xs(n)
 
-        for i, (hand, ntype) in enumerate(notes):
+        for i, (hand, ntype, _) in enumerate(notes):
             x = xs[i]
             is_r = hand == 'R'
             # Color based on accent
-            if ntype in (A, FA, DA):
+            if ntype in ACCENTS:
                 color = R_ACC if is_r else L_ACC
             else:
                 color = R_NORM if is_r else L_NORM
@@ -438,14 +390,16 @@ class DrumRudiments(Visual):
         xs = self._note_xs(n)
 
         # Playhead position
-        ph_x = NOTE_X_MIN + self.playhead * (NOTE_X_MAX - NOTE_X_MIN)
+        cur, frac = self._locate(rud, self.playhead)
+        next_x = xs[cur + 1] if cur + 1 < n else NOTE_X_MAX + 3
+        ph_x = xs[cur] + frac * (next_x - xs[cur])
 
-        for i, (hand, ntype) in enumerate(notes):
+        for i, (hand, ntype, _) in enumerate(notes):
             x = xs[i]
             is_r = hand == 'R'
             lane_y = R_LANE_Y if is_r else L_LANE_Y
 
-            is_accent = ntype in (A, FA, DA)
+            is_accent = ntype in ACCENTS
             is_flam = ntype in (FN, FA)
             is_drag = ntype in (DN, DA)
 
@@ -455,7 +409,9 @@ class DrumRudiments(Visual):
             else:
                 base_color = R_NORM if is_r else L_NORM
 
-            grace_color = R_GRACE if is_r else L_GRACE
+            # Grace notes are played by the other hand
+            grace_color = L_GRACE if is_r else R_GRACE
+            grace_y = L_LANE_Y if is_r else R_LANE_Y
 
             # Flash
             flash_f = 0.0
@@ -464,26 +420,16 @@ class DrumRudiments(Visual):
 
             color = _blend(base_color, FLASH_COLOR, flash_f)
 
-            # Draw grace notes first (behind main note)
-            if is_flam:
-                # Single grace note: small dot offset to the left
-                gx = max(1, x - 4)
-                gy = lane_y - 3
-                d.set_pixel(gx, gy, _blend(grace_color, FLASH_COLOR, flash_f * 0.5))
-                # Connecting line
-                d.draw_line(gx + 1, gy + 1, x - 1, lane_y - 1,
-                           _blend(grace_color, FLASH_COLOR, flash_f * 0.3))
-
-            if is_drag:
-                # Two stacked grace dots offset to the left
-                gx = max(1, x - 4)
+            # Grace notes just ahead of the main stroke: one for a flam, two for a drag
+            if is_flam or is_drag:
                 gc = _blend(grace_color, FLASH_COLOR, flash_f * 0.5)
-                d.set_pixel(gx, lane_y - 2, gc)
-                d.set_pixel(gx, lane_y + 2, gc)
-                # Connecting lines
-                lc = _blend(grace_color, FLASH_COLOR, flash_f * 0.3)
-                d.draw_line(gx + 1, lane_y - 1, x - 1, lane_y, lc)
-                d.draw_line(gx + 1, lane_y + 1, x - 1, lane_y, lc)
+                for gx in ((x - 3, x - 1) if is_drag else (x - 2,)):
+                    d.draw_line(gx, grace_y - 1, gx, grace_y + 1, gc)
+
+            # Buzz: a fading tail after the stroke
+            if ntype == ZN:
+                for k in range(3):
+                    d.set_pixel(x + 2 + k, lane_y, _blend(color, (0, 0, 0), 0.4 + 0.2 * k))
 
             # Main note
             if is_accent:

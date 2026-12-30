@@ -5,6 +5,10 @@ Five-gear watch train (barrel → center → third → fourth → escape)
 with balance wheel, hairspring, pallet fork, and clock hands.
 Circular watch case with skeleton dial — gears visible through the face.
 
+The order of the wheels is a real watch's; the tooth counts are not. Real
+wheels drive small pinions and step up far more: the fourth wheel turns 60
+times for each turn of the center wheel.
+
 Controls:
   Left/Right - Adjust rotation speed
 """
@@ -72,7 +76,7 @@ GEARS = [
     # 2 Third: intermediate
     {"teeth": 6, "r": 6, "cx": 0, "cy": 0,
      "body": COPPER, "dark": COPPER_DARK, "tooth": COPPER_TOOTH},
-    # 3 Fourth: second-hand speed
+    # 3 Fourth: carries the second hand in a real watch
     {"teeth": 5, "r": 5, "cx": 0, "cy": 0,
      "body": SILVER, "dark": SILVER_DARK, "tooth": SILVER_TOOTH},
     # 4 Escape: fastest, drives balance wheel
@@ -112,7 +116,7 @@ class WatchGears(Visual):
     description = "Swiss watch movement"
     category = "mechanics"
     GUIDE = {
-        'desc': 'A five-gear train: barrel → center → third → fourth → escapement. Balance wheel with hairspring, proper gear meshing, and clock hands. Mechanical timekeeping in miniature.',
+        'desc': 'A five-gear train: barrel → center → third → fourth → escapement. The wheels are in a real watch’s order but have far fewer teeth, so they turn at closer speeds than the real ones: there the fourth wheel turns 60 times for each turn of the center. The minute hand rides on the center wheel.',
     }
 
     def __init__(self, display: Display):
@@ -125,7 +129,7 @@ class WatchGears(Visual):
 
         # Rotation ratios: linear chain, each mesh reverses direction
         self.ratios = [0.0] * len(GEARS)
-        self.ratios[0] = 1.0
+        self.ratios[0] = -1.0  # so the center wheel turns clockwise
         for i, (driver_idx, driven_idx) in enumerate(MESHES):
             self.ratios[driven_idx] = self.ratios[driver_idx] * (
                 -GEARS[driver_idx]["teeth"] / GEARS[driven_idx]["teeth"]
@@ -172,14 +176,14 @@ class WatchGears(Visual):
         for i in range(len(GEARS)):
             self.rotations[i] += self.base_speed * self.ratios[i] * dt
 
-        # Balance wheel: 2 oscillations per escape wheel revolution
+        # Balance wheel: one full swing lets one escape wheel tooth past
         escape_speed = abs(self.base_speed * self.ratios[4])
-        self.balance_phase += escape_speed * 2.0 * dt
+        self.balance_phase += escape_speed * GEARS[4]["teeth"] * dt
 
-        # Clock hands track center wheel (gear 1), negated for clockwise
+        # The minute hand sits on the center wheel (gear 1)
         center_delta = self.base_speed * self.ratios[1] * dt
-        self.minute_angle -= center_delta
-        self.hour_angle -= center_delta / 12.0
+        self.minute_angle += center_delta
+        self.hour_angle += center_delta / 12.0
 
     def draw(self):
         d = self.display

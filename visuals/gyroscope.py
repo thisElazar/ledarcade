@@ -1,13 +1,12 @@
 """
 Gyroscope
 =========
-A heavy disc spinning rapidly inside a gimbal frame. The disc stays
-level (or precesses slowly) while the frame tilts. Shows the gimbal
-rings as concentric circles at varying angles, disc as a bright
-spinning element inside.
+A heavy disc spinning rapidly inside a gimbal frame. The precession rate
+is the push on the axis divided by the spin, so more spin means slower
+precession. The gimbal rings sway with it for looks only.
 
 Controls:
-  Left/Right - Adjust precession rate
+  Left/Right - Adjust the push that causes precession
   Up/Down    - Adjust spin speed
 """
 
@@ -35,9 +34,9 @@ class Gyroscope(Visual):
     description = "Gimbal mechanism"
     category = "mechanics"
     GUIDE = {
-        'desc': 'A spinning rotor that resists changes to its orientation. Demonstrates precession, nutation, and conservation of angular momentum.',
+        'desc': 'A spinning rotor that resists changes to its orientation. Shows precession: push on the axis and it swings round sideways, and the faster the rotor spins, the slower it swings.',
         'legend': {
-            'PREC': 'Precession rate shown as a percentage of maximum.',
+            'PREC': 'Precession: how fast the axis swings round, in degrees per second. It drops as spin goes up.',
             'SPIN #': 'Rotor spin speed shown as a percentage of maximum.',
         },
     }
@@ -100,14 +99,15 @@ class Gyroscope(Visual):
 
         return consumed
 
+    def _precession_rate(self):
+        """Actual precession (rad/s): inversely proportional to spin speed."""
+        return self.base_precession_rate * (
+            self.base_spin_rate / max(self.spin_rate, 0.1))
+
     def update(self, dt):
         self.time += dt
 
-        # Precession rate is inversely proportional to spin speed:
-        # faster spin → slower precession (fundamental gyroscopic effect).
-        effective_precession = self.base_precession_rate * (
-            self.base_spin_rate / max(self.spin_rate, 0.1))
-        self.precession_angle += effective_precession * dt
+        self.precession_angle += self._precession_rate() * dt
 
         # Update gimbal tilt phases (different rates for visual interest)
         self.outer_tilt = self.precession_angle * 0.7
@@ -297,9 +297,8 @@ class Gyroscope(Visual):
     def _draw_hud(self, d):
         """Draw control information."""
         # Precession rate
-        prec_pct = int((self.base_precession_rate - self.min_precession) /
-                       (self.max_precession - self.min_precession) * 100)
-        d.draw_text_small(2, 2, f"PREC {prec_pct}", HUD_COLOR)
+        rate = self._precession_rate()
+        d.draw_text_small(2, 2, f"PREC {round(math.degrees(rate))}", HUD_COLOR)
 
         # Spin rate
         spin_pct = int((self.spin_rate - self.min_spin) /
@@ -311,7 +310,7 @@ class Gyroscope(Visual):
         bar_h = 8
 
         # Precession bar
-        prec_fill = max(1, int(prec_pct / 100.0 * bar_h))
+        prec_fill = max(1, int(min(1.0, rate / self.max_precession) * bar_h))
         d.draw_rect(bar_x, 2, 3, bar_h, (30, 30, 35))
         d.draw_rect(bar_x, 2 + bar_h - prec_fill, 3, prec_fill, STEEL_GRAY)
 

@@ -2,7 +2,7 @@
 
 Controls:
   Left/Right - Rotate selection around the circle (by fifths)
-  Up/Down    - Cycle view: key names / key signatures / chord progressions
+  Up/Down    - Cycle view: key names / key signatures
   Action     - Toggle major/minor emphasis
 """
 
@@ -24,21 +24,6 @@ KEYS = [
     {'major': 'Bb', 'minor': 'Gm',  'sharps': 0, 'flats': 2},
     {'major': 'F',  'minor': 'Dm',  'sharps': 0, 'flats': 1},
 ]
-
-# Common chords in each major key (scale-degree Roman numerals)
-# I  ii  iii  IV  V  vi  vii*
-CHORD_NAMES = ['I', 'ii', 'iii', 'IV', 'V', 'vi', 'vii']
-CHORD_QUALITY = ['', 'm', 'm', '', '', 'm', 'dim']
-
-# Build chord names for each key from scale degrees
-SCALE_NOTES = ['C', 'Db', 'D', 'Eb', 'E', 'F', 'Gb', 'G', 'Ab', 'A', 'Bb', 'B']
-MAJOR_STEPS = [0, 2, 4, 5, 7, 9, 11]  # W W H W W W H
-
-# Map major key names to chromatic index
-_KEY_TO_CHROM = {
-    'C': 0, 'Db': 1, 'D': 2, 'Eb': 3, 'E': 4, 'F': 5,
-    'Gb': 6, 'G': 7, 'Ab': 8, 'A': 9, 'Bb': 10, 'B': 11,
-}
 
 VIEW_NAMES = ['KEYS', 'SIGNATURES']
 NUM_VIEWS = 2
@@ -91,17 +76,6 @@ def _key_hue(i):
     return i * 30  # 360/12 = 30 degrees per step
 
 
-def _chords_for_key(key_name):
-    """Return string of common chords for a major key, e.g. 'C Dm Em F G Am Bdim'."""
-    root = _KEY_TO_CHROM.get(key_name, 0)
-    parts = []
-    for deg, qual in zip(MAJOR_STEPS, CHORD_QUALITY):
-        note_idx = (root + deg) % 12
-        note = SCALE_NOTES[note_idx]
-        parts.append(note + qual)
-    return '  '.join(parts)
-
-
 def _sig_label(key_data):
     """Return key signature label like '2#' or '3b' or '0'."""
     if key_data['sharps'] > 0:
@@ -118,7 +92,7 @@ class CircleOfFifths(Visual):
     description = "Interactive circle of fifths"
     category = "music"
     GUIDE = {
-        'desc': 'The circle of fifths as an interactive wheel. Rotate to any key to see its name, sharps and flats, relative minor, and the chords that live in it — the map every musician keeps in their head.',
+        'desc': 'The circle of fifths as an interactive wheel. Rotate to any key to see its name, sharps and flats, and relative minor — the map every musician keeps in their head.',
         'legend': {
             'sharps/flats': 'Number of sharps (#) or flats (b) in the selected key.',
         },
@@ -127,7 +101,7 @@ class CircleOfFifths(Visual):
     def reset(self):
         self.time = 0.0
         self.selected = 0        # index into KEYS (0=C)
-        self.view = 0            # 0=key names, 1=signatures, 2=chords
+        self.view = 0            # 0=key names, 1=signatures
         self.minor_mode = False  # False=major emphasis, True=minor emphasis
         self._pulse = 0.0       # subtle pulse animation on selected key
 

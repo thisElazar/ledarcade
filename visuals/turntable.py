@@ -29,8 +29,8 @@ ARM_PIVOT_Y = 4
 ARM_LENGTH_1 = 30   # upper arm segment
 ARM_LENGTH_2 = 16   # lower arm segment (to stylus)
 
-# RPM options
-RPM_OPTIONS = [33, 45, 78]
+# RPM options (an LP turns at 33 1/3, written "33" on the player)
+RPM_OPTIONS = [100.0 / 3.0, 45, 78]
 
 # Colors
 VINYL_DARK = (8, 8, 12)
@@ -62,7 +62,7 @@ class Turntable(Visual):
     description = "Spinning vinyl"
     category = "music"
     GUIDE = {
-        'desc': 'A vinyl record spinning with a tonearm tracking the groove. The platter rotates at 33 RPM, the stylus rides the spiral.',
+        'desc': 'A vinyl record spinning with a tonearm tracking the groove. The platter turns at 33 1/3, 45 or 78 RPM, the stylus rides the spiral.',
     }
 
     def __init__(self, display: Display):
@@ -128,7 +128,7 @@ class Turntable(Visual):
 
         # -- HUD: RPM display --
         rpm = RPM_OPTIONS[self.rpm_idx]
-        d.draw_text_small(2, 2, f"{rpm} RPM", HUD_COLOR)
+        d.draw_text_small(2, 2, f"{int(rpm)} RPM", HUD_COLOR)
 
     def _draw_platter(self, d):
         """Draw the metallic platter ring around the record."""

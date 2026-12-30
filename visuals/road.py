@@ -21,7 +21,7 @@ class Road(Visual):
     description = "Desert drive"
     category = "road_rail"
     GUIDE = {
-        'desc': 'A drive down an endless desert two-lane at dusk — dashed centerline, roadside signs and mile markers scrolling past. Adjust speed, look out the side window. (Real traffic-flow simulation lives in HIGHWAY.)',
+        'desc': 'A drive down an endless desert two-lane under a high sun — dashed centerline, roadside signs and mile markers scrolling past. Adjust speed, look out the side window. (Real traffic-flow simulation lives in HIGHWAY.)',
     }
 
     # Color palette - beautiful desert day

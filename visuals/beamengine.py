@@ -6,8 +6,8 @@ the Industrial Revolution. Features the iconic rocking beam pivoting at center,
 with piston/cylinder on one side and flywheel/crank on the other.
 
 Includes Watt's key innovation: the separate condenser, a vessel where exhaust
-steam is condensed without cooling the main cylinder, making the engine ~4x
-more efficient than Newcomen's atmospheric design.
+steam is condensed without cooling the main cylinder. A fully developed Watt
+engine burned about a quarter of the coal of a similar Newcomen engine.
 
 The beam rocks up and down in a slow, powerful rhythm as steam drives the
 piston, which rotates the flywheel through a connecting rod and crank.
@@ -99,7 +99,7 @@ class BeamEngine(Visual):
         'desc': 'Watt’s separate condenser transformed Newcomen’s earlier engine into the workhorse of the Industrial Revolution. The rocking beam links piston to flywheel.',
         'credit': 'James Watt, 1769–1788',
         'legend': {
-            '#SPM': 'Engine speed in strokes per minute.',
+            '#RPM': 'Flywheel turns per minute; the piston goes up and down once per turn.',
         },
     }
 
@@ -464,7 +464,7 @@ class BeamEngine(Visual):
     def _draw_hud(self, d):
         """Draw speed indicator."""
         # Show strokes per minute (steam engine standard)
-        d.draw_text_small(2, 1, f"{self.cpm}SPM", HUD_COLOR)
+        d.draw_text_small(2, 1, f"{self.cpm}RPM", HUD_COLOR)
 
         # Speed bar indicator
         bar_x = 48

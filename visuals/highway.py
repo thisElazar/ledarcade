@@ -2,6 +2,8 @@
 Highway - Nagel-Schreckenberg Traffic Model
 =============================================
 1D cellular automaton per lane. Each timestep:
+  0. Change lane: a blocked car moves over if the next lane has more room
+                  ahead and a safe gap behind
   1. Accelerate: v = min(v+1, v_max)
   2. Brake:      v = min(v, gap-1)
   3. Random slow: with probability p, v = max(v-1, 0)
@@ -55,6 +57,7 @@ class Highway(Visual):
     }
 
     V_MAX = 5
+    P_CHANGE = 0.5       # chance a car takes an open lane change
     LANE_HEIGHT = 8
 
     ROAD_BG = (50, 50, 55)
@@ -98,7 +101,8 @@ class Highway(Visual):
             self._build_ramp()
 
     def _populate(self):
-        """Fill lanes at current density."""
+        """Fill lanes at current density. A car is [position, speed, drift]:
+        drift is how many pixels it still has to slide sideways into its lane."""
         for lane_idx in range(self.num_lanes):
             self.lanes[lane_idx] = []
             positions = list(range(self.road_len))
@@ -106,7 +110,7 @@ class Highway(Visual):
             n_cars = int(self.road_len * self.density)
             chosen = sorted(positions[:n_cars])
             for pos in chosen:
-                self.lanes[lane_idx].append([pos, random.randint(0, self.V_MAX)])
+                self.lanes[lane_idx].append([pos, random.randint(0, self.V_MAX), 0])
 
     # ------------------------------------------------------------------
     # Merge mode: ramp geometry
@@ -203,15 +207,52 @@ class Highway(Visual):
         if self.mode == 'merge':
             self._update_ramp(dt)
 
+    def _gap(self, occupied, pos, direction):
+        """Empty cells next to pos in one direction, counted up to V_MAX."""
+        gap = 0
+        while gap < self.V_MAX and (pos + direction * (gap + 1)) % self.road_len not in occupied:
+            gap += 1
+        return gap
+
+    def _change_lanes(self):
+        """Move blocked cars into a neighbouring lane that is clearer."""
+        occupied = [set(car[0] for car in lane) for lane in self.lanes]
+        for idx in range(self.num_lanes):
+            for car in list(self.lanes[idx]):
+                pos, v, drift = car
+                if drift:
+                    continue
+                ahead = self._gap(occupied[idx], pos, 1)
+                if ahead >= min(v + 1, self.V_MAX):
+                    continue
+                sides = [n for n in (idx - 1, idx + 1)
+                         if 0 <= n < self.num_lanes and pos not in occupied[n]
+                         and self._gap(occupied[n], pos, 1) > ahead
+                         and self._gap(occupied[n], pos, -1) >= self.V_MAX]
+                if not sides or random.random() >= self.P_CHANGE:
+                    continue
+                new = random.choice(sides)
+                self.lanes[idx].remove(car)
+                self.lanes[new].append(car)
+                occupied[idx].discard(pos)
+                occupied[new].add(pos)
+                car[2] = (idx - new) * self.LANE_HEIGHT
+                # A bottom-lane car making room at the ramp gets a glint
+                if (self.mode == 'merge' and idx == self.num_lanes - 1
+                        and abs(pos - self._merge_x) <= 8):
+                    self.coop_flashes.append(
+                        [pos, self._bot_lane_y - self.LANE_HEIGHT - 2, 0.6])
+
     def _step(self):
-        """One NaSch timestep for all lanes."""
+        """One timestep: lane changes, then NaSch in every lane."""
+        self._change_lanes()
         for lane in self.lanes:
             if not lane:
                 continue
             occupied = set(car[0] for car in lane)
 
             for i in range(len(lane)):
-                pos, v = lane[i]
+                pos, v = lane[i][:2]
 
                 # 1. Accelerate
                 v = min(v + 1, self.V_MAX)
@@ -234,6 +275,8 @@ class Highway(Visual):
             # 4. Move
             for car in lane:
                 car[0] = (car[0] + car[1]) % self.road_len
+                if car[2]:
+                    car[2] -= 2 if car[2] > 0 else -2
 
     # ------------------------------------------------------------------
     # Merge mode: ramp update
@@ -259,16 +302,11 @@ class Highway(Visual):
             if rc['idx'] >= self._merge_start_idx - 5:
                 gap = self._find_merge_gap()
                 if gap >= 3:
-                    self.lanes[self.num_lanes - 1].append([self._merge_x, 3])
+                    self.lanes[self.num_lanes - 1].append([self._merge_x, 3, 0])
                     rc['merged'] = True
-                    if random.random() < 0.4:
-                        self.coop_flashes.append([
-                            self._merge_x - 3,
-                            self._bot_lane_y - self.LANE_HEIGHT, 0.6
-                        ])
                     continue
                 elif rc['idx'] >= len(self.ramp_path) - 3:
-                    self.lanes[self.num_lanes - 1].append([self._merge_x, max(1, gap - 1)])
+                    self.lanes[self.num_lanes - 1].append([self._merge_x, max(1, gap - 1), 0])
                     rc['merged'] = True
                     continue
                 else:
@@ -324,7 +362,7 @@ class Highway(Visual):
         first_y, bot_lane_y = self._lane_geometry()
         vp = int(self.viewport)
 
-        # Draw road surface + lane dashes + cars
+        # Draw road surface + lane dashes
         for lane_idx in range(self.num_lanes):
             lane_y = first_y + lane_idx * self.LANE_HEIGHT
 
@@ -343,14 +381,17 @@ class Highway(Visual):
                         else:
                             self.display.set_pixel(x, dash_y, self.ROAD_BG)
 
-            car_y = lane_y + (self.LANE_HEIGHT - 1) // 2
-            for pos, vel in self.lanes[lane_idx]:
+        # Cars go on last, so one sliding between lanes is not painted over
+        for lane_idx in range(self.num_lanes):
+            car_y = first_y + lane_idx * self.LANE_HEIGHT + (self.LANE_HEIGHT - 1) // 2
+            for pos, vel, drift in self.lanes[lane_idx]:
                 screen_x = (pos - vp) % self.road_len
-                if 0 <= screen_x < GRID_SIZE and 0 <= car_y < GRID_SIZE:
+                y = car_y + drift
+                if 0 <= screen_x < GRID_SIZE and 0 <= y < GRID_SIZE:
                     color = speed_color(vel, self.V_MAX)
-                    self.display.set_pixel(screen_x, car_y, color)
+                    self.display.set_pixel(screen_x, y, color)
                     if 0 <= screen_x - 1 < GRID_SIZE:
-                        self.display.set_pixel(screen_x - 1, car_y, color)
+                        self.display.set_pixel(screen_x - 1, y, color)
 
         # Shoulder lines
         top_shoulder = first_y - 1
@@ -407,7 +448,7 @@ class Highway(Visual):
                 if 0 <= ix - 1 < GRID_SIZE:
                     self.display.set_pixel(ix - 1, iy, color)
 
-        # Cooperative lane change flashes
+        # Glint above cars that changed lane at the ramp
         for f in self.coop_flashes:
             fx, fy = int(f[0]), int(f[1])
             bright = int(255 * max(0, f[2] / 0.6))

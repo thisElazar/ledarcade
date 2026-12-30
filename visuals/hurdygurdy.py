@@ -107,9 +107,8 @@ BODY_RIGHT = 60
 # Speed levels (notes per minute)
 SPEED_NPMS = [30, 45, 60, 80, 100, 120]
 
-# Folk melody (relative pitch indices 0-7 for the 8 keys)
-# A simple medieval folk tune pattern
-FOLK_MELODY = [
+# Practice figure up and down the 8 keys (pitch indices 0-7), not a known tune
+MELODY = [
     0, 2, 4, 5, 4, 2, 0, 0,
     2, 4, 5, 7, 5, 4, 2, 2,
     4, 5, 7, 5, 4, 2, 4, 0,
@@ -180,8 +179,8 @@ class HurdyGurdy(Visual):
 
         if self.note_time >= note_duration:
             self.note_time -= note_duration
-            self.melody_index = (self.melody_index + 1) % len(FOLK_MELODY)
-            self.current_key = FOLK_MELODY[self.melody_index]
+            self.melody_index = (self.melody_index + 1) % len(MELODY)
+            self.current_key = MELODY[self.melody_index]
 
         # Animate key presses
         for i in range(NUM_KEYS):

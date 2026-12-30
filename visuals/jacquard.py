@@ -2,24 +2,22 @@
 Jacquard Loom Punch Card
 ========================
 The Jacquard loom (1804) used punch cards to control the weaving of complex patterns.
-Each card row controlled which warp threads were raised. Cards were chained together
-in a continuous loop. This is the direct ancestor of computer programming - Babbage
-saw this mechanism and it inspired the Analytical Engine. Ada Lovelace made the
-connection explicit.
+One whole card sets one row of the cloth (a pick): it decides which warp threads are
+raised. Cards were chained together in a continuous loop. Babbage later borrowed the
+punched cards to control his Analytical Engine.
 
 This visual focuses on the card-reading mechanism:
 - Chain of punch cards feeding through the reader
 - Visible holes in the cards (pattern of punched/unpunched positions)
 - Needle array that passes through holes or is blocked
 - Hook mechanism that raises/lowers based on needle position
-- Cards advance one row at a time
+- Cards advance one whole card per pick; the chain here weaves a diamond twill
 
 Controls:
   Left/Right - Adjust speed (6 levels)
 """
 
 import math
-import random
 from . import Visual, Display, Colors, GRID_SIZE
 
 
@@ -64,16 +62,16 @@ BIT_OFF = (200, 100, 100)  # Solid = 0 = blocked
 
 # Card dimensions
 CARD_WIDTH = 40           # Width of visible card area
-CARD_HEIGHT = 12          # Height of one card
+CARD_HEIGHT = 8           # Height of one card
+CARD_PITCH = CARD_HEIGHT + 2
 CARD_LEFT = 12            # X position of card left edge
 CARD_RIGHT = CARD_LEFT + CARD_WIDTH
 
-# Hole grid on card
-HOLES_PER_ROW = 8         # Number of hole positions per row
+# Holes on a card: one per warp thread
+HOLES_PER_CARD = 8
 HOLE_SPACING = 4          # Pixels between hole centers
 HOLE_SIZE = 2             # Hole width/height
 FIRST_HOLE_X = CARD_LEFT + 6  # X of first hole center
-ROWS_PER_CARD = 3         # Visible rows per card
 
 # Reader mechanism
 READER_Y = 32             # Y position of the reading head
@@ -89,7 +87,23 @@ HOOK_LEFT = CARD_RIGHT + 4
 HOOK_WIDTH = 8
 HOOK_Y = READER_Y
 
-# Speed levels (rows per second)
+# Card chain for a diamond twill: one card per pick, hole = warp thread raised.
+# The chain is a loop, so the pattern repeats up the cloth.
+CARDS = [[hole == '1' for hole in card] for card in (
+    '10000010',
+    '11000110',
+    '01101100',
+    '00111000',
+    '00010000',
+    '00111000',
+    '01101100',
+    '11000110',
+)]
+
+# Share of each pick spent pressing the card; the rest moves the chain along
+PRESS_FRAC = 0.6
+
+# Speed levels (rows of cloth per second, one card each)
 SPEED_RPS = [0.5, 1.0, 2.0, 3.0, 5.0, 8.0]
 
 
@@ -98,11 +112,12 @@ class Jacquard(Visual):
     description = "Punch card loom"
     category = "mechanics"
     GUIDE = {
-        'desc': 'Punch cards controlling a weaving loom — the direct ancestor of computer programming. Babbage modeled his Analytical Engine on its logic; Lovelace saw the deeper computational implications.',
+        'desc': 'Punch cards controlling a weaving loom. One whole card sets one row of cloth: a hole lets a warp thread rise, solid card keeps it down. Babbage later borrowed the cards to control his Analytical Engine.',
         'credit': 'Joseph-Marie Jacquard, 1804',
         'legend': {
-            'rows read': 'Count of card rows read so far.',
-            '#ROW/MIN': 'Rows per minute: current loom speed.',
+            'top right number': 'Cards read so far, which is also rows woven.',
+            '#ROW/MIN': 'Rows of cloth woven per minute, one card each.',
+            '1 / 0': 'The card being read: 1 is a hole (thread raised), 0 is solid.',
         },
     }
 
@@ -113,54 +128,15 @@ class Jacquard(Visual):
         self.time = 0.0
         self.speed_level = 3  # 1-6
 
-        # Card chain - list of cards, each card is list of rows
-        # Each row is a list of booleans (True = hole, False = solid)
-        self.cards = []
-        self._generate_cards(6)  # Generate initial cards
+        self.card_idx = 0      # Card at the reader
+        self.phase = 0.0       # 0-1 through the current pick
+        self.cards_read = 0
 
-        # Scroll position (in pixels)
-        self.scroll_y = 0.0
-        self.row_height = 4  # Pixels per row
-
-        # Current row being read (for needle/hook animation)
-        self.current_row_idx = 0
-        self.current_row_data = self.cards[0][0] if self.cards else [False] * HOLES_PER_ROW
-
-        # Animation phases
-        self.read_phase = 0.0  # 0-1 for needle probe animation
-        self.advancing = False  # True when card is advancing
-
-        # Row counter
-        self.rows_read = 0
-
-    def _generate_cards(self, count):
-        """Generate punch cards with semi-random patterns."""
-        for _ in range(count):
-            card = []
-            for row_idx in range(ROWS_PER_CARD):
-                # Generate pattern - mix of random and structured
-                row = []
-                pattern_type = random.randint(0, 3)
-
-                if pattern_type == 0:
-                    # Random
-                    row = [random.random() < 0.4 for _ in range(HOLES_PER_ROW)]
-                elif pattern_type == 1:
-                    # Alternating
-                    base = random.randint(0, 1)
-                    row = [(i + base) % 2 == 0 for i in range(HOLES_PER_ROW)]
-                elif pattern_type == 2:
-                    # Symmetric
-                    half = [random.random() < 0.5 for _ in range(HOLES_PER_ROW // 2)]
-                    row = half + half[::-1]
-                else:
-                    # Sparse
-                    row = [False] * HOLES_PER_ROW
-                    for _ in range(random.randint(1, 3)):
-                        row[random.randint(0, HOLES_PER_ROW - 1)] = True
-
-                card.append(row)
-            self.cards.append(card)
+    def _press(self):
+        """How far the needles are pressed into the card (0-1)."""
+        if self.phase >= PRESS_FRAC:
+            return 0.0
+        return math.sin(self.phase / PRESS_FRAC * math.pi)
 
     def handle_input(self, input_state):
         consumed = False
@@ -175,41 +151,11 @@ class Jacquard(Visual):
     def update(self, dt):
         self.time += dt
 
-        # Get current speed
-        rps = SPEED_RPS[self.speed_level - 1]
-        row_duration = 1.0 / rps
-
-        # Update read phase
-        self.read_phase += dt / row_duration
-
-        if self.read_phase >= 1.0:
-            self.read_phase = 0.0
-            self.rows_read += 1
-
-            # Advance to next row
-            total_rows = sum(len(card) for card in self.cards)
-            self.current_row_idx = (self.current_row_idx + 1) % total_rows
-
-            # Find which card and row we're on
-            row_count = 0
-            for card in self.cards:
-                if row_count + len(card) > self.current_row_idx:
-                    local_row = self.current_row_idx - row_count
-                    self.current_row_data = card[local_row]
-                    break
-                row_count += len(card)
-
-            # Generate new card if needed (keep buffer)
-            if self.current_row_idx > len(self.cards) * ROWS_PER_CARD // 2:
-                self._generate_cards(1)
-                # Remove old cards to prevent memory growth
-                if len(self.cards) > 10:
-                    self.cards.pop(0)
-                    self.current_row_idx -= ROWS_PER_CARD
-
-        # Scroll position (smooth)
-        total_row_offset = self.current_row_idx + self.read_phase
-        self.scroll_y = total_row_offset * self.row_height
+        self.phase += dt * SPEED_RPS[self.speed_level - 1]
+        while self.phase >= 1.0:
+            self.phase -= 1.0
+            self.cards_read += 1
+            self.card_idx = (self.card_idx + 1) % len(CARDS)
 
     def draw(self):
         d = self.display
@@ -245,21 +191,12 @@ class Jacquard(Visual):
 
     def _draw_cards(self, d):
         """Draw the chain of punch cards scrolling through."""
-        # Calculate visible card range
-        base_y = 10  # Top of card display area
-        visible_height = 44
-
-        # Draw cards from top to bottom
-        y_offset = -(self.scroll_y % (CARD_HEIGHT + 2))
-
-        card_y = base_y + int(y_offset)
-        card_idx = int(self.scroll_y // (CARD_HEIGHT + 2)) % len(self.cards)
-
-        while card_y < base_y + visible_height + CARD_HEIGHT:
-            if card_y + CARD_HEIGHT > base_y and card_y < base_y + visible_height:
-                self._draw_single_card(d, card_y, self.cards[card_idx % len(self.cards)])
-            card_y += CARD_HEIGHT + 2  # Card height + gap
-            card_idx += 1
+        # The chain holds still while a card is pressed, then moves up one card
+        advance = max(0.0, (self.phase - PRESS_FRAC) / (1.0 - PRESS_FRAC))
+        reader_y = READER_Y - int(advance * CARD_PITCH)
+        for k in range(-3, 4):
+            self._draw_single_card(d, reader_y + k * CARD_PITCH,
+                                   CARDS[(self.card_idx + k) % len(CARDS)])
 
     def _draw_single_card(self, d, y, card_data):
         """Draw a single punch card."""
@@ -288,16 +225,14 @@ class Jacquard(Visual):
             d.draw_line(CARD_LEFT, y + CARD_HEIGHT - 1, CARD_RIGHT - 1, y + CARD_HEIGHT - 1, CARD_EDGE)
 
         # Punch holes
-        for row_idx, row_data in enumerate(card_data):
-            hole_y = y + 2 + row_idx * self.row_height
-            if 10 <= hole_y < 54 and 10 <= hole_y + HOLE_SIZE - 1 < 54:
-                for hole_idx, is_punched in enumerate(row_data):
-                    hole_x = FIRST_HOLE_X + hole_idx * HOLE_SPACING
-                    if is_punched:
-                        # Draw hole (dark rectangle)
-                        for dy in range(HOLE_SIZE):
-                            for dx in range(HOLE_SIZE):
-                                d.set_pixel(hole_x + dx, hole_y + dy, HOLE_COLOR)
+        hole_y = y + CARD_HEIGHT // 2 - 1
+        for hole_idx, is_punched in enumerate(card_data):
+            hole_x = FIRST_HOLE_X + hole_idx * HOLE_SPACING
+            if is_punched:
+                for dy in range(HOLE_SIZE):
+                    for dx in range(HOLE_SIZE):
+                        if 10 <= hole_y + dy < 54:
+                            d.set_pixel(hole_x + dx, hole_y + dy, HOLE_COLOR)
 
     def _draw_reader_mechanism(self, d):
         """Draw the card reader mechanism."""
@@ -315,9 +250,9 @@ class Jacquard(Visual):
     def _draw_needles(self, d):
         """Draw the needle array that probes the card."""
         # Needles extend from top, probe through card holes
-        needle_probe_depth = int(4 * math.sin(self.read_phase * math.pi))
+        needle_probe_depth = int(4 * self._press())
 
-        for i, is_through in enumerate(self.current_row_data):
+        for i, is_through in enumerate(CARDS[self.card_idx]):
             nx = FIRST_HOLE_X + i * HOLE_SPACING
 
             # Needle body (vertical line)
@@ -343,9 +278,9 @@ class Jacquard(Visual):
     def _draw_hooks(self, d):
         """Draw the hook mechanism that responds to needle positions."""
         # Hooks are lifted when needles pass through (hole = 1)
-        hook_lift_amount = int(3 * math.sin(self.read_phase * math.pi))
+        hook_lift_amount = int(3 * self._press())
 
-        for i, is_lifted in enumerate(self.current_row_data):
+        for i, is_lifted in enumerate(CARDS[self.card_idx]):
             hx = HOOK_LEFT + 1
             hy_base = READER_Y - 2 + i * 2
 
@@ -372,11 +307,11 @@ class Jacquard(Visual):
         d.draw_line(HOOK_LEFT + 4, READER_Y - 4, HOOK_LEFT + 4, READER_Y + 7, DARK_IRON_DARK)
 
     def _draw_binary_display(self, d):
-        """Draw binary indicator showing current row as 0s and 1s."""
+        """Draw binary indicator showing the current card as 0s and 1s."""
         # Show the binary nature - hole = 1, solid = 0
         binary_y = 58
 
-        for i, is_hole in enumerate(self.current_row_data):
+        for i, is_hole in enumerate(CARDS[self.card_idx]):
             bx = 8 + i * 6
             color = BIT_ON if is_hole else BIT_OFF
 
@@ -403,9 +338,10 @@ class Jacquard(Visual):
                 d.set_pixel(bx + 1, binary_y + 4, color)
 
     def _draw_hud(self, d):
-        """Draw speed and row counter."""
-        rpm = int(SPEED_RPS[self.speed_level - 1] * 60)  # Rows per minute
-        d.draw_text_small(2, 2, f"{rpm}ROW/MIN", HUD_COLOR)
+        """Draw speed and card counter."""
+        per_min = int(SPEED_RPS[self.speed_level - 1] * 60)
+        d.draw_text_small(2, 2, f"{per_min}ROW/MIN", HUD_COLOR)
 
-        # Row counter (right side)
-        d.draw_text_small(42, 2, f"{self.rows_read}", HUD_COLOR)
+        # Card counter (right side)
+        count = f"{self.cards_read % 10000}"
+        d.draw_text_small(64 - 4 * len(count), 2, count, HUD_COLOR)

@@ -3,7 +3,7 @@ Remington Typewriter
 ====================
 Side-view typewriter with type bars swinging from a basket semicircle to
 strike the platen. Each character swings from a different pivot position
-and lights up the matching key. Types Shakespeare soliloquies on repeat.
+and lights up the matching key. Types passages of Shakespeare on repeat.
 
 Controls:
   Left/Right - Adjust typing speed (6 levels)
@@ -84,8 +84,8 @@ for _i, _ch in enumerate(_ALL_KEYS):
 
 SPEED_CPMS = [30, 60, 120, 200, 300, 450]
 
-# Shakespeare soliloquies (most famous passages, letters only)
-SOLILOQUIES = [
+# Shakespeare: speeches, scenes and a sonnet (letters only)
+PASSAGES = [
     "TO BE OR NOT TO BE THAT IS THE QUESTION WHETHER TIS NOBLER "
     "IN THE MIND TO SUFFER THE SLINGS AND ARROWS OF OUTRAGEOUS "
     "FORTUNE OR TO TAKE ARMS AGAINST A SEA OF TROUBLES ",
@@ -130,7 +130,7 @@ SOLILOQUIES = [
     "REFUSE THY NAME OR IF THOU WILT NOT BE BUT SWORN MY LOVE "
     "AND I SHALL NO LONGER BE A CAPULET ",
 ]
-TYPE_TEXT = "".join(SOLILOQUIES)  # each soliloquy has trailing space
+TYPE_TEXT = "".join(PASSAGES)  # each passage has trailing space
 
 # Monkey mode (hold UP to activate)
 MONKEY_FUR = (140, 90, 40)

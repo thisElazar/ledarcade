@@ -1,7 +1,7 @@
 """
-Ford Model T Engine
-===================
-Single-cylinder side-view cutaway of the engine that put the world on wheels.
+Four-Stroke Engine
+==================
+Side-view cutaway of one cylinder of a four-stroke engine.
 Crankshaft rotates continuously, connecting rod drives piston up and down
 inside the cylinder. Flywheel visible with spoked rendering. Full 4-stroke
 cycle with intake/exhaust valves and combustion flash.
@@ -69,7 +69,7 @@ class ModelT(Visual):
     description = "4-stroke engine cutaway"
     category = "mechanics"
     GUIDE = {
-        'desc': 'Animated cross-section showing the engine, transmission, and drive train of the car that introduced mass production to automobiles.',
+        'desc': 'Cutaway of one cylinder of a four-stroke engine: intake, compression, power, exhaust. Two turns of the crank for every spark.',
         'credit': 'Nicolaus Otto, 1876',
         'legend': {
             'INTK': 'The intake stroke phase of the 4-stroke engine cycle.',

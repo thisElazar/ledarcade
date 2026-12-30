@@ -131,7 +131,7 @@ class Projector(Visual):
     description = "Film projector"
     category = "mechanics"
     GUIDE = {
-        'desc': 'A film projector with spinning reels, film threading through the gate, and a beam of light. 24 still images per second creating the illusion of motion.',
+        'desc': 'A film projector with spinning reels, film threading through the gate, and a beam of light. It starts slowed to 8 frames per second so you can follow the Geneva drive, which pulls the film on one frame at a time; the top speed is cinema’s 24.',
     }
 
     def __init__(self, display: Display):

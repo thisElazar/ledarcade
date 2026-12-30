@@ -39,7 +39,7 @@ SIGN_SOURCES = [
     ('SOUTH KOREA', 'kr', 'stop', 'Korean_Traffic_sign_(Stop).svg'),
     ('ISRAEL',      'il', 'stop', 'Israel_road_sign_302.svg'),
     ('THAILAND',    'th', 'stop', 'Thailand_road_sign_บ-1.svg'),
-    ('ETHIOPIA',    'et', 'stop', 'Ethiopian_Stop_Sign.svg'),
+    # Ethiopia stop: Ethiopian_Stop_Sign.svg renders as a blank octagon, so it is left out
     ('INDIA',       'in', 'stop', 'Indian_Road_Sign_I-I-1_(EN).svg'),
     ('CUBA',        'cu', 'stop', 'Cuban_Stop_Sign.svg'),
     ('VIETNAM',     'vn', 'stop', 'Vietnam_road_sign_P122.svg'),
@@ -50,7 +50,7 @@ SIGN_SOURCES = [
     ('GERMANY',     'de', 'yield', 'Zeichen_205_-_Vorfahrt_gewähren!_StVO_1970.svg'),
     ('FRANCE',      'fr', 'yield', 'France_road_sign_AB3a.svg'),
     ('BRAZIL',      'br', 'yield', 'BR_road_sign_R-2.svg'),
-    ('SOUTH KOREA', 'kr', 'yield', 'Korea_Traffic_Safety_Sign_-_Road_Mark_-_522_Yield.svg'),
+    # South Korea yield: the only file found is road mark 522, painted on the road, not a sign
     ('SWEDEN',      'se', 'yield', 'Swedish_yield_sign.svg'),
     ('IRELAND',     'ie', 'yield', 'IE_road_sign_RUS-026.svg'),
     # Turkey yield: no SVG found on Commons
@@ -78,7 +78,8 @@ SIGN_SOURCES = [
     ('SWEDEN',      'se', 'no_entry', 'Sweden_road_sign_C1.svg'),
     ('VIETNAM',     'vn', 'no_entry', 'Vietnam_road_sign_P102.svg'),
 
-    # ========== PEDESTRIAN CROSSING ==========
+    # ========== PEDESTRIAN ==========
+    # Crossing signs where the file is one; visuals/signs.py labels the others by picture
     ('USA',         'us', 'pedestrian', 'MUTCD_W11-2.svg'),
     ('JAPAN',       'jp', 'pedestrian', 'Japan_road_sign_407-A.svg'),
     ('GERMANY',     'de', 'pedestrian', 'Zeichen_133_-_Fußgänger,_StVO_1970.svg'),

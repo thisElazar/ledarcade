@@ -1,10 +1,10 @@
 """
 Gutenberg Press
 ===============
-Front view of a screw press with inking roller, sliding type bed,
+Front view of a screw press with ink balls, sliding type bed,
 and visible printed pages. The handle swings dramatically during press.
 
-5-phase cycle: ink roller sweeps type -> bed slides in -> screw turns /
+5-phase cycle: ink balls dab the type -> bed slides in -> screw turns /
 platen descends with handle swing -> impression flash -> platen rises /
 bed slides out with printed page.
 
@@ -43,9 +43,8 @@ TYPE_BLOCK = (50, 50, 55)
 TYPE_BRIGHT = (80, 80, 90)
 INK_COLOR = (20, 20, 30)
 
-ROLLER_COLOR = (40, 40, 50)
-ROLLER_BRIGHT = (60, 60, 75)
-INK_WET = (10, 10, 20)
+INK_BALL = (70, 50, 40)
+INK_BALL_LIGHT = (110, 80, 60)
 
 RAIL_COLOR = (110, 110, 120)
 
@@ -83,11 +82,12 @@ PLATEN_DOWN_Y = 36
 RAIL_Y = 40
 BED_WIDTH = 30
 BED_HEIGHT = 4
-BED_HOME_X = -BED_WIDTH
+BED_HOME_X = 14 - BED_WIDTH   # rolled out to the left, type still in view
 BED_IN_X = SCREW_CX - BED_WIDTH // 2
 
-# Inking roller
-ROLLER_R = 2
+# Ink balls: leather pads on handles, one in each hand
+INK_BALL_R = 2
+INK_DABS = 4
 
 # Paper output area
 PAPER_Y = 46
@@ -119,10 +119,10 @@ class GutenbergPress(Visual):
     description = "Printing press"
     category = "mechanics"
     GUIDE = {
-        'desc': 'Movable type printing press. The full mechanical cycle: inking, bed slide, press down, impression, release.',
+        'desc': 'Movable type printing press. The full mechanical cycle: inking with leather ink balls, bed slide, press down, impression, release.',
         'credit': 'Johannes Gutenberg, Mainz, 1450s',
         'legend': {
-            '# PPM': 'Press cycles completed per minute (current press-speed setting).',
+            '# PPM': 'Pages per minute at this press speed. A real hand press managed about 4.',
             'PG #': 'Pages printed so far (press cycles completed).',
         },
     }
@@ -139,7 +139,7 @@ class GutenbergPress(Visual):
         self.bed_x = BED_HOME_X
         self.impression_flash = 0.0
         self.handle_swing = 0.0  # -1 to 1 (left to right swing)
-        self.roller_x = 0.0  # inking roller position (0..1 across bed)
+        self.ink_t = 0.0  # progress of inking (0..1), below 0 when put away
         self.print_count = 0
         self.last_cycle_id = 0
         self.printed_pages = []  # list of page line patterns
@@ -191,15 +191,15 @@ class GutenbergPress(Visual):
         eased = 0.5 - 0.5 * math.cos(math.pi * local_t)
 
         if phase == PHASE_INK:
-            # Inking roller sweeps across bed (bed is off-screen)
-            self.roller_x = eased
+            # Ink balls dab the type while the bed is rolled out
+            self.ink_t = local_t
             self.bed_x = BED_HOME_X
             self.platen_y = PLATEN_HOME_Y
             self.handle_swing = 0.0
             self.impression_flash = 0.0
 
         elif phase == PHASE_BED_IN:
-            self.roller_x = -1.0  # hidden
+            self.ink_t = -1.0  # put away
             self.bed_x = BED_HOME_X + (BED_IN_X - BED_HOME_X) * eased
             self.platen_y = PLATEN_HOME_Y
             self.handle_swing = 0.0
@@ -247,7 +247,7 @@ class GutenbergPress(Visual):
         self._draw_screw(d)
         self._draw_platen(d)
         self._draw_handle(d)
-        self._draw_roller(d)
+        self._draw_ink_balls(d)
         self._draw_impression(d)
         self._draw_pages(d)
         self._draw_hud(d)
@@ -361,32 +361,23 @@ class GutenbergPress(Visual):
             if (ix + int(self.time * 3)) % 2 == 0:
                 d.set_pixel(ix, by + 1, INK_COLOR)
 
-    def _draw_roller(self, d):
-        """Draw inking roller sweeping across the bed."""
-        if self.roller_x < 0:
+    def _draw_ink_balls(self, d):
+        """Draw the two ink balls dabbing their way along the type."""
+        if self.ink_t < 0:
             return
-        # Roller position: centered off-screen at bed's home position
-        # roller_x: 0..1 maps across bed width
-        rx = int(BED_HOME_X + 2 + self.roller_x * (BED_WIDTH - 4))
-        ry = RAIL_Y  # on top of the bed
-
-        if rx < 0 or rx >= GRID_SIZE:
-            return
-
-        # Roller circle
-        for dy in range(-ROLLER_R, ROLLER_R + 1):
-            for dx in range(-ROLLER_R, ROLLER_R + 1):
-                if dx * dx + dy * dy <= ROLLER_R * ROLLER_R:
-                    px = rx + dx
-                    py = ry + dy
-                    if 0 <= px < GRID_SIZE and 0 <= py < GRID_SIZE:
-                        d.set_pixel(px, py, ROLLER_COLOR if dy < 0 else ROLLER_BRIGHT)
-
-        # Ink trail behind roller
-        trail_end = max(0, rx - 6)
-        for tx in range(trail_end, rx):
-            if 0 <= tx < GRID_SIZE:
-                d.set_pixel(tx, ry + 1, INK_WET)
+        for side in range(2):
+            beat = self.ink_t * INK_DABS + side * 0.5
+            lift = abs(math.cos(math.pi * beat))   # 0 = on the type
+            bx = 2 + side * 6 + int(self.ink_t * 4)
+            by = RAIL_Y - 1 - int(round(lift * 6))
+            # Handle
+            d.draw_line(bx, by - 6, bx, by - 3, OAK_LIGHT)
+            for dy in range(-INK_BALL_R, INK_BALL_R + 1):
+                for dx in range(-INK_BALL_R, INK_BALL_R + 1):
+                    if dx * dx + dy * dy <= INK_BALL_R * INK_BALL_R + 1:
+                        color = (INK_COLOR if dy == INK_BALL_R else
+                                 INK_BALL if dx > -1 else INK_BALL_LIGHT)
+                        d.set_pixel(bx + dx, by + dy, color)
 
     def _draw_impression(self, d):
         if self.impression_flash <= 0.01:

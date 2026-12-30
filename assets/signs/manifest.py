@@ -4,7 +4,6 @@ SIGN_MANIFEST = [
     # ===== STOP =====
     ('BRAZIL', 'stop', 'br_stop'),
     ('CUBA', 'stop', 'cu_stop'),
-    ('ETHIOPIA', 'stop', 'et_stop'),
     ('FRANCE', 'stop', 'fr_stop'),
     ('GERMANY', 'stop', 'de_stop'),
     ('INDIA', 'stop', 'in_stop'),
@@ -23,7 +22,6 @@ SIGN_MANIFEST = [
     ('GERMANY', 'yield', 'de_yield'),
     ('IRELAND', 'yield', 'ie_yield'),
     ('JAPAN', 'yield', 'jp_yield'),
-    ('SOUTH KOREA', 'yield', 'kr_yield'),
     ('SWEDEN', 'yield', 'se_yield'),
     ('USA', 'yield', 'us_yield'),
     ('VIETNAM', 'yield', 'vn_yield'),
