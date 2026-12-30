@@ -4012,12 +4012,6 @@
           "is_game": false
         },
         {
-          "name": "LOOM",
-          "cls": "Loom",
-          "module": "visuals/loom.py",
-          "is_game": false
-        },
-        {
           "name": "NEWTON",
           "cls": "NewtonCradle",
           "module": "visuals/newtoncradle.py",
@@ -5652,11 +5646,6 @@
               "name": "LOCOMOTIVE",
               "cls": "Locomotive",
               "module": "visuals/locomotive.py"
-            },
-            {
-              "name": "LOOM",
-              "cls": "Loom",
-              "module": "visuals/loom.py"
             },
             {
               "name": "4-STROKE",

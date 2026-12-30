@@ -1,7 +1,7 @@
 {
  "meta": {
   "games": 61,
-  "visuals": 179,
+  "visuals": 178,
   "paintings": 236,
   "demos": 48,
   "titles": 70
@@ -3348,11 +3348,11 @@
      "name": "WEAVING",
      "cls": "Weaving",
      "module": "visuals/weaving.py",
-     "desc": "How cloth is actually made. A top-down view of warp and weft threads interlacing, weft rows building the weave from the top down. 46 structures spanning 7,000 years and every inhabited continent, in 18 traditional palettes.",
+     "desc": "How cloth is actually made. The heddles lift a chosen set of warp threads, the shuttle carries the weft through the gap, and the reed beats it tight. Which threads lift on each pass is the whole pattern: change that and plain cloth becomes twill, herringbone, or satin. Eleven real weave structures.",
      "controls": {
       "Left/Right": "Adjust weaving speed",
-      "Up/Down": "Cycle color palette",
-      "Action": "Next weave technique"
+      "Up/Down": "Change color scheme",
+      "Button": "Next weave"
      }
     }
    ]
@@ -4525,19 +4525,6 @@
      "desc": "Side-view cutaway with driving wheels, coupling rods, and crankshaft. The crank-slider mechanism converts the piston's linear motion into rotary motion.",
      "controls": {
       "Left/Right": "Adjust speed (6 levels)"
-     }
-    },
-    {
-     "name": "LOOM",
-     "cls": "Loom",
-     "module": "visuals/loom.py",
-     "desc": "A working weaving loom. The shuttle passes through the warp threads, the heddles lift, the beater presses. Cloth forms row by row.",
-     "legend": {
-      "# PPM": "Shuttle passes per minute (weaving speed).",
-      "pass #": "Count of completed shuttle passes (rows woven)."
-     },
-     "controls": {
-      "Left/Right": "Adjust weaving speed (6 levels)"
      }
     },
     {
@@ -6356,7 +6343,6 @@
       "GYROSCOPE",
       "JACQUARD",
       "LOCOMOTIVE",
-      "LOOM",
       "4-STROKE",
       "NEWTON",
       "ORRERY",

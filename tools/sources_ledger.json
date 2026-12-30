@@ -1,6 +1,6 @@
 {
  "_about": "Audited record of where the catalog's factual claims come from. Keyed by 'module::cls', one entry per item, one record per claim. Fields: kind (credit = the attribution line the cabinet and the Field Guide show; data = figures or tables typed or generated from somewhere else; experiment = a result of our own); claim (what the cabinet asserts TODAY); verdict (correct | imprecise | wrong | not_an_attribution | unverifiable); source + url (the citation that was actually fetched, not recalled); proposed_claim (what the line should read — a PROPOSAL, not applied to the code); code_matches + code_note (whether the implementation is the thing being credited); ruling (the adversarial checker's reasoning); checked (ISO date a source was read against what ships; null = still unverified). Edit this file, then run tools/build_sources.py to regenerate SOURCES.md. tools/build_credits.py renders the credit claims into the cabinet's CREDITS roll, and tools/build_history.py checks tools/history.json (the public timeline) against them.",
- "_coverage": "Seeded 2026-09-22 from the 56 catalog entries that carry a 'credit', plus 6 items whose data comes from outside the repo and which carry no credit at all. Extended 2026-09-24 with 5 data-provenance entries for items that assert nothing checkable in a credit field but whose data tables come from identifiable traditions. Not covered: the 236 paintings and 70 wondercabinet titles (their provenance is in the gallery data, not in code), the 48 demos (they replay their game's own claims), and every item that asserts nothing checkable. Extended 2026-09-25 with 19 entries for attributions the CREDITS roll made that no module's credit field carried (checked null: not verified).",
+ "_coverage": "Seeded 2026-09-22 from the 56 catalog entries that carry a 'credit', plus 6 items whose data comes from outside the repo and which carry no credit at all. Extended 2026-09-24 with 5 data-provenance entries for items that assert nothing checkable in a credit field but whose data tables come from identifiable traditions. Not covered: the 236 paintings and 70 wondercabinet titles (their provenance is in the gallery data, not in code), the 48 demos (they replay their game's own claims), and every item that asserts nothing checkable. Extended 2026-09-25 with 19 entries for attributions the CREDITS roll made that no module's credit field carried (checked null: not verified). Extended 2026-12-30 with WEAVING's eleven drafts (checked null: matched to search excerpts only).",
  "entries": {
   "visuals/boids.py::Boids": {
    "name": "BOIDS",
@@ -1768,6 +1768,90 @@
      "code_note": "The pins are the piece: tools/build_music_box.py converts the Mutopia MIDI file kept in assets/musicbox/ into visuals/musicbox_data.py, one pin per note (2,621) on a comb with one tooth per pitch used (55), nothing transposed or dropped, repeats played out as the MIDI plays them. Note lengths are discarded because a comb tooth cannot hold a note. The mechanism is a drawing, not a model: a real cylinder carries its tune in one revolution, while this one turns about once every 11 seconds and takes some 22 turns to play the piece (stated in the module's TURN_SPEED comment).",
      "ruling": "",
      "researcher_note": "Added 2026-10-05 when the arbitrary pin pattern was replaced with a real tune. The metadata was read from the hatch library's mirror of the Mutopia tree, not re-fetched from mutopiaproject.org, and no adversarial check has been run on this entry."
+    }
+   ]
+  },
+  "visuals/weaving.py::Weaving": {
+   "name": "WEAVING",
+   "category": "culture",
+   "claims": [
+    {
+     "kind": "data",
+     "claim": "Plain, basket 2/2 and warp rib 2/2 interlacements",
+     "source": "NPTEL, Weave design lecture (warp rib: \"two neighbouring picks move in a group\"); INFLIBNET e-book, \"8 Basic weaves\" (2x2 basket repeats on four ends and four picks)",
+     "evidence": "visuals/weaving.py WEAVES",
+     "checked": null,
+     "verdict": null,
+     "url": "https://archive.nptel.ac.in/content/storage2/courses/116102005/m5-design/l21-weave%20design.htm",
+     "proposed_claim": "",
+     "code_matches": "yes",
+     "code_note": "PLAIN 1/1; BASKET 4 ends x 4 picks; WARP RIB 2 ends x 4 picks. Replaces the old RIB draft, which was not a rib weave.",
+     "ruling": "Matched 2026-12-30 against web-search excerpts of the cited page. The page itself could not be opened from the build session, so this stays unreviewed until someone reads it directly."
+    },
+    {
+     "kind": "data",
+     "claim": "2/2 twill, and herringbone as a twill whose reversal swaps warp floats for weft floats",
+     "source": "CottonWorks, \"Twill Weaves\"; Wikipedia, \"Herringbone (cloth)\"",
+     "evidence": "visuals/weaving.py WEAVES",
+     "checked": null,
+     "verdict": null,
+     "url": "https://cottonworks.com/en/topics/sourcing-manufacturing/weaving/twill-weaves",
+     "proposed_claim": "",
+     "code_matches": "yes",
+     "code_note": "TWILL steps one end per pick on 4 ends x 4 picks. HERRINGBONE reverses every 8 ends with the break; the old draft reversed without it. Eight ends per direction is our choice. The search excerpt did not itself state the one-end step.",
+     "ruling": "Matched 2026-12-30 against web-search excerpts of the cited page. The page itself could not be opened from the build session, so this stays unreviewed until someone reads it directly."
+    },
+    {
+     "kind": "data",
+     "claim": "Denim is a 3/1 warp-faced twill with indigo warp and undyed weft",
+     "source": "CottonWorks, \"Denim Basics\"",
+     "evidence": "visuals/weaving.py WEAVES",
+     "checked": null,
+     "verdict": null,
+     "url": "https://cottonworks.com/learning-hub/denim/denim-basics/",
+     "proposed_claim": "",
+     "code_matches": "yes",
+     "code_note": "DENIM is 3/1. Sources also describe 2/1 denims. The Nimes origin shown before is disputed and is no longer shown.",
+     "ruling": "Matched 2026-12-30 against web-search excerpts of the cited page. The page itself could not be opened from the build session, so this stays unreviewed until someone reads it directly."
+    },
+    {
+     "kind": "data",
+     "claim": "Point twill and diamond twill: point threading, and point threading with reversed treadling",
+     "source": "Handwoven, \"Twills\" glossary",
+     "evidence": "visuals/weaving.py WEAVES",
+     "checked": null,
+     "verdict": null,
+     "url": "https://handwovenmagazine.com/twills-handwoven-archives",
+     "proposed_claim": "",
+     "code_matches": "yes",
+     "code_note": "Both use a 2/2 twill threaded 1-2-3-4-3-2. DIAMOND TWILL is the point-repeat type, not the broken type usual in early northern Europe, so no Norse origin is claimed.",
+     "ruling": "Matched 2026-12-30 against web-search excerpts of the cited page. The page itself could not be opened from the build session, so this stays unreviewed until someone reads it directly."
+    },
+    {
+     "kind": "data",
+     "claim": "Houndstooth is a 2/2 twill in bands of four dark and four light threads in warp and weft",
+     "source": "Wikipedia, \"Houndstooth\"",
+     "evidence": "visuals/weaving.py WEAVES",
+     "checked": null,
+     "verdict": null,
+     "url": "https://en.wikipedia.org/wiki/Houndstooth",
+     "proposed_claim": "",
+     "code_matches": "yes",
+     "code_note": "HOUNDSTOOTH is now made by thread color order over a 2/2 twill; the old draft was not a twill.",
+     "ruling": "Matched 2026-12-30 against web-search excerpts of the cited page. The page itself could not be opened from the build session, so this stays unreviewed until someone reads it directly."
+    },
+    {
+     "kind": "data",
+     "claim": "Five-end satin and sateen, counters 2 and 3",
+     "source": "CottonWorks, \"Satin Weaves\" (the only possible counters for a 5-harness satin are 2 and 3)",
+     "evidence": "visuals/weaving.py WEAVES",
+     "checked": null,
+     "verdict": null,
+     "url": "https://cottonworks.com/en/topics/sourcing-manufacturing/weaving/satin-weaves",
+     "proposed_claim": "",
+     "code_matches": "yes",
+     "code_note": "SATIN is warp-faced, over four and under one; SATEEN is weft-faced. The old SATIN draft was weft-faced.",
+     "ruling": "Matched 2026-12-30 against web-search excerpts of the cited page. The page itself could not be opened from the build session, so this stays unreviewed until someone reads it directly."
     }
    ]
   }
