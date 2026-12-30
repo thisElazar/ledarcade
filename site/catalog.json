@@ -1018,6 +1018,12 @@
           "is_game": false
         },
         {
+          "name": "AKBAR ARRESTS SHAH ABU'L-MAALI",
+          "cls": "PaintingAkbarCourt",
+          "module": "visuals/painting.py",
+          "is_game": false
+        },
+        {
           "name": "ALEXANDER MOSAIC",
           "cls": "PaintingAlexanderMosaic",
           "module": "visuals/painting.py",
@@ -1236,12 +1242,6 @@
         {
           "name": "COTTAGE GARDEN",
           "cls": "PaintingKlimtFlowerGarden",
-          "module": "visuals/painting.py",
-          "is_game": false
-        },
-        {
-          "name": "COURT OF AKBAR",
-          "cls": "PaintingAkbarCourt",
           "module": "visuals/painting.py",
           "is_game": false
         },
@@ -7903,7 +7903,7 @@
               "module": "visuals/painting.py"
             },
             {
-              "name": "COURT OF AKBAR",
+              "name": "AKBAR ARRESTS SHAH ABU'L-MAALI",
               "cls": "PaintingAkbarCourt",
               "module": "visuals/painting.py"
             },

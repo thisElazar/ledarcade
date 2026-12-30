@@ -1223,7 +1223,7 @@
      "works": [
       {
        "title": "Flora",
-       "year": 60
+       "year": -10
       }
      ]
     },
@@ -1250,7 +1250,7 @@
      "works": [
       {
        "title": "Carpet Page",
-       "year": 700
+       "year": 715
       }
      ]
     },
@@ -1313,7 +1313,7 @@
      "works": [
       {
        "title": "Maest\u00e0",
-       "year": 1280
+       "year": 1290
       }
      ]
     },
@@ -1350,6 +1350,15 @@
       {
        "title": "Tr\u00e8s Riches Heures (January)",
        "year": 1416
+      }
+     ]
+    },
+    {
+     "artist": "Anonymous (Ethiopian)",
+     "works": [
+      {
+       "title": "Saint George Icon",
+       "year": 1420
       }
      ]
     },
@@ -1394,7 +1403,16 @@
      "works": [
       {
        "title": "The Flagellation of Christ",
-       "year": 1455
+       "year": 1459
+      }
+     ]
+    },
+    {
+     "artist": "Attributed to Hans Memling",
+     "works": [
+      {
+       "title": "Portrait of a Young Woman",
+       "year": 1472
       }
      ]
     },
@@ -1412,15 +1430,6 @@
      "works": [
       {
        "title": "Lamentation over the Dead Christ",
-       "year": 1480
-      }
-     ]
-    },
-    {
-     "artist": "Attributed to Hans Memling",
-     "works": [
-      {
-       "title": "Portrait of a Young Woman",
        "year": 1480
       }
      ]
@@ -1513,15 +1522,14 @@
       {
        "title": "Young Hare",
        "year": 1502
-      }
-     ]
-    },
-    {
-     "artist": "Anonymous (Ethiopian)",
-     "works": [
+      },
       {
-       "title": "Saint George Icon",
-       "year": 1500
+       "title": "Melencolia I",
+       "year": 1514
+      },
+      {
+       "title": "Rhinoceros",
+       "year": 1515
       }
      ]
     },
@@ -1555,16 +1563,8 @@
      "artist": "Albrecht Durer",
      "works": [
       {
-       "title": "Melencolia I",
-       "year": 1514
-      },
-      {
        "title": "St. Jerome in His Study",
        "year": 1514
-      },
-      {
-       "title": "Rhinoceros",
-       "year": 1515
       }
      ]
     },
@@ -1613,15 +1613,6 @@
      ]
     },
     {
-     "artist": "Giuseppe Arcimboldo",
-     "works": [
-      {
-       "title": "Summer",
-       "year": 1563
-      }
-     ]
-    },
-    {
      "artist": "Paolo Veronese",
      "works": [
       {
@@ -1644,6 +1635,15 @@
      ]
     },
     {
+     "artist": "Giuseppe Arcimboldo",
+     "works": [
+      {
+       "title": "Summer",
+       "year": 1572
+      }
+     ]
+    },
+    {
      "artist": "Anonymous (Ottoman)",
      "works": [
       {
@@ -1653,10 +1653,10 @@
      ]
     },
     {
-     "artist": "Anonymous (Mughal)",
+     "artist": "Basawan",
      "works": [
       {
-       "title": "Court of Akbar",
+       "title": "Akbar Arrests Shah Abu'l-Maali",
        "year": 1590
       }
      ]
@@ -1786,7 +1786,7 @@
      "works": [
       {
        "title": "The Cheat with the Ace of Diamonds",
-       "year": 1635
+       "year": 1636
       },
       {
        "title": "The Penitent Magdalene",
@@ -1868,10 +1868,6 @@
       {
        "title": "Ragamala: Dhanasri Ragini",
        "year": 1690
-      },
-      {
-       "title": "Radha and Krishna in the Boat of Love",
-       "year": 1750
       }
      ]
     },
@@ -1908,6 +1904,15 @@
       {
        "title": "View of Geumgangsan",
        "year": 1734
+      }
+     ]
+    },
+    {
+     "artist": "Nihal Chand",
+     "works": [
+      {
+       "title": "Radha and Krishna in the Boat of Love",
+       "year": 1750
       }
      ]
     },
@@ -2035,7 +2040,7 @@
       },
       {
        "title": "Cloud Study",
-       "year": 1822
+       "year": 1821
       }
      ]
     },
@@ -2153,11 +2158,15 @@
      ]
     },
     {
-     "artist": "Edouard Manet",
+     "artist": "\u00c9douard Manet",
      "works": [
       {
        "title": "The Fifer",
        "year": 1866
+      },
+      {
+       "title": "A Bar at the Folies-Berg\u00e8re",
+       "year": 1882
       }
      ]
     },
@@ -2229,7 +2238,7 @@
       },
       {
        "title": "Rouen Cathedral (Sunset)",
-       "year": 1894
+       "year": 1892
       },
       {
        "title": "Water Lilies and Japanese Bridge",
@@ -2265,15 +2274,6 @@
       {
        "title": "Paris Street; Rainy Day",
        "year": 1877
-      }
-     ]
-    },
-    {
-     "artist": "\u00c9douard Manet",
-     "works": [
-      {
-       "title": "A Bar at the Folies-Berg\u00e8re",
-       "year": 1882
       }
      ]
     },
@@ -2409,7 +2409,7 @@
       },
       {
        "title": "Still Life with a Curtain",
-       "year": 1895
+       "year": 1898
       },
       {
        "title": "Bib\u00e9mus Quarries",
@@ -2526,6 +2526,10 @@
      "artist": "Gustav Klimt",
      "works": [
       {
+       "title": "Farm Garden with Sunflowers",
+       "year": 1906
+      },
+      {
        "title": "The Kiss",
        "year": 1907
       },
@@ -2535,10 +2539,6 @@
       },
       {
        "title": "Cottage Garden",
-       "year": 1907
-      },
-      {
-       "title": "Farm Garden with Sunflowers",
        "year": 1907
       },
       {
@@ -6811,7 +6811,7 @@
       "SAINT GEORGE ICON",
       "BODHISATTVA PADMAPANI",
       "JAHANGIR PREFERRING A SUFI SHAIKH TO KINGS",
-      "COURT OF AKBAR",
+      "AKBAR ARRESTS SHAH ABU'L-MAALI",
       "RADHA AND KRISHNA IN THE BOAT OF LOVE",
       "RAGAMALA: DHANASRI RAGINI",
       "BATTLE OF MOHACS",
