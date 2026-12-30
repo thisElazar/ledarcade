@@ -48,7 +48,6 @@ WEFT_DIM = (140, 45, 45)
 # Woven fabric
 FABRIC_LIGHT = (200, 180, 140)
 FABRIC_DARK = (160, 140, 100)
-FABRIC_EDGE = (130, 115, 85)
 
 # HUD
 HUD_COLOR = (160, 160, 170)
@@ -69,7 +68,9 @@ WARP_BEAM_R = 4
 # Cloth beam (front roller where fabric accumulates)
 CLOTH_BEAM_CX = 8
 CLOTH_BEAM_CY = 50
-CLOTH_BEAM_R = 5
+CLOTH_BEAM_R = 4        # bare roller plus the first few turns of cloth
+CLOTH_BEAM_R_MAX = 7
+CLOTH_ROWS_PER_TURN = 20  # rows wound on per extra pixel of roll radius
 
 # Heddle frames (control warp thread up/down)
 HEDDLE_LEFT = 28
@@ -101,6 +102,17 @@ NUM_WARP_THREADS = 12
 WARP_THREAD_START = 16
 WARP_THREAD_END = 50
 WARP_THREAD_SPACING = (WARP_THREAD_END - WARP_THREAD_START) // (NUM_WARP_THREADS - 1)
+
+# Woven cloth: hangs from the fell (where the beater packs the weft) and grows
+# downward one pixel row per shuttle pass until it reaches the bottom beam.
+# After that it scrolls, and the surplus winds onto the cloth beam.
+CLOTH_LEFT = WARP_THREAD_START
+CLOTH_RIGHT = WARP_THREAD_START + (NUM_WARP_THREADS - 1) * WARP_THREAD_SPACING
+CLOTH_TOP = BEATER_Y_BACK + 2
+CLOTH_BOT = FRAME_BOT - 4
+CLOTH_MAX_ROWS = CLOTH_BOT - CLOTH_TOP + 1
+CLOTH_START_ROWS = 3
+CLOTH_BAND_ROWS = 4  # weft shade alternates in bands, so scrolling is visible
 
 # Speed levels (passes per minute)
 SPEED_PPMS = [15, 30, 50, 80, 120, 160]
@@ -141,12 +153,15 @@ class Loom(Visual):
         self.beater_forward = False
 
         # Woven fabric tracking
-        self.fabric_rows = []  # list of (weft_y, heddle_state) tuples
+        # One (heddle_state, weft_color) per woven row, oldest first
+        self.fabric_rows = []
+        self.rows_woven = 0
         self.pass_count = 0
 
-        # Initialize some pre-woven fabric
-        for i in range(8):
-            self.fabric_rows.append((CLOTH_BEAM_CY - 15 + i, i % 2))
+        # A few rows already woven; the last one used the opposite shed to
+        # the pass now in progress
+        for i in range(CLOTH_START_ROWS):
+            self._weave_row((CLOTH_START_ROWS - i) % 2)
 
     def handle_input(self, input_state):
         consumed = False
@@ -204,18 +219,20 @@ class Loom(Visual):
         self.shuttle_direction *= -1
         self.shuttle_phase = 0.0
 
-        # Record fabric row
-        fabric_y = BEATER_Y_FRONT - 2  # where weft gets pushed
-        self.fabric_rows.append((fabric_y, self.heddle_state))
-
-        # Limit fabric rows to prevent memory growth
-        if len(self.fabric_rows) > 30:
-            self.fabric_rows = self.fabric_rows[-25:]
+        # Record the row just woven, before the shed changes
+        self._weave_row(self.heddle_state)
 
         # Start heddle transition and beater beat
         self.heddle_state = 1 - self.heddle_state
         self.heddle_transitioning = True
         self.beater_forward = True
+
+    def _weave_row(self, heddle_state):
+        """Add one row at the fell, keeping only the rows still in view."""
+        band = (self.rows_woven // CLOTH_BAND_ROWS) % 2
+        self.fabric_rows.append((heddle_state, WEFT_DIM if band else WEFT_COLOR))
+        self.fabric_rows = self.fabric_rows[-CLOTH_MAX_ROWS:]
+        self.rows_woven += 1
 
     def draw(self):
         d = self.display
@@ -279,7 +296,9 @@ class Loom(Visual):
 
     def _draw_cloth_beam(self, d):
         """Draw the front roller where woven fabric accumulates."""
-        cx, cy, r = CLOTH_BEAM_CX, CLOTH_BEAM_CY, CLOTH_BEAM_R
+        cx, cy = CLOTH_BEAM_CX, CLOTH_BEAM_CY
+        rows_wound = max(0, self.rows_woven - CLOTH_MAX_ROWS)
+        r = min(CLOTH_BEAM_R_MAX, CLOTH_BEAM_R + rows_wound // CLOTH_ROWS_PER_TURN)
 
         # Beam core
         self._draw_circle_filled(d, cx, cy, r, STEEL_DARK)
@@ -444,34 +463,13 @@ class Loom(Visual):
             d.draw_line(sx + SHUTTLE_WIDTH, sy, BEATER_RIGHT - 1, sy, WEFT_COLOR)
 
     def _draw_fabric(self, d):
-        """Draw the woven fabric accumulating at the cloth beam."""
-        # Draw fabric area (between beater and cloth beam)
-        fabric_left = CLOTH_BEAM_CX + CLOTH_BEAM_R + 2
-        fabric_right = BEATER_LEFT - 2
-        fabric_top = BEATER_Y_FRONT + 3
-        fabric_bot = CLOTH_BEAM_CY - 2
-
-        # Draw woven pattern
-        for y in range(fabric_top, fabric_bot):
-            for x in range(fabric_left, fabric_right):
-                # Weave pattern based on position
-                row_offset = (y - fabric_top) % 2
-                col_offset = (x - fabric_left) % 2
-
-                if (row_offset + col_offset) % 2 == 0:
-                    color = FABRIC_LIGHT
-                else:
-                    color = FABRIC_DARK
-
-                # Add weft color every few rows
-                if (y - fabric_top) % 3 == 0:
-                    if col_offset == 0:
-                        color = WEFT_DIM
-
-                d.set_pixel(x, y, color)
-
-        # Fabric edge highlight
-        d.draw_line(fabric_left, fabric_top, fabric_right - 1, fabric_top, FABRIC_EDGE)
+        """Draw the cloth from its woven rows, newest at the fell."""
+        for i, (heddle_state, weft_color) in enumerate(reversed(self.fabric_rows)):
+            y = CLOTH_TOP + i
+            for x in range(CLOTH_LEFT, CLOTH_RIGHT + 1):
+                # Raised warp threads pass over the weft, lowered ones under it
+                warp_over = (x - CLOTH_LEFT) % 2 == heddle_state
+                d.set_pixel(x, y, FABRIC_LIGHT if warp_over else weft_color)
 
     def _draw_circle_filled(self, d, cx, cy, r, color):
         """Draw a filled circle."""
