@@ -112,7 +112,7 @@ class ParticleLifeLab(Visual):
     category = "automata"
     GUIDE = {
         'desc': 'Explore Particle Life regimes. Cycle named attraction-matrix presets — orbits, symbiosis, flocking, chaos — and adjust species count to see how the same rules scale.',
-        'credit': 'Jeffrey Ventrella, 2007',
+        'credit': 'Jeffrey Ventrella, c. 2016',
     }
 
     def __init__(self, display: Display):

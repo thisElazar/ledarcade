@@ -1337,7 +1337,7 @@ CHARACTERS = [
     # ── HEBREW ─────────────────────────────────────────────────
     {
         'name': 'HEBREW ACCEN', 'script': 'HEBREW', 'concept': 'HEBREW ACCEN',
-        'origin': 'PALEO-HEBREW ~1000 BC',
+        'origin': 'FROM ARAMAIC SCRIPT ~300 BC',
         'ink': (30, 25, 20), 'paper': (225, 220, 200),
         'strokes': [
             [(52, 51), (42, 51), (40, 45), (34, 41), (25, 44), (22, 51), (12, 51), (14, 41), (18, 36), (27, 31), (27, 19), (37, 19), (37, 31), (46, 36), (50, 41), (52, 51)],
@@ -1345,7 +1345,7 @@ CHARACTERS = [
     },
     {
         'name': 'HEBREW ACCEN', 'script': 'HEBREW', 'concept': 'HEBREW ACCEN',
-        'origin': 'PALEO-HEBREW ~1000 BC',
+        'origin': 'FROM ARAMAIC SCRIPT ~300 BC',
         'ink': (30, 25, 20), 'paper': (225, 220, 200),
         'strokes': [
             [(32, 28), (37, 33), (34, 37), (29, 37), (27, 32), (32, 28)],
@@ -1355,7 +1355,7 @@ CHARACTERS = [
     },
     {
         'name': 'HEBREW ACCEN', 'script': 'HEBREW', 'concept': 'HEBREW ACCEN',
-        'origin': 'PALEO-HEBREW ~1000 BC',
+        'origin': 'FROM ARAMAIC SCRIPT ~300 BC',
         'ink': (30, 25, 20), 'paper': (225, 220, 200),
         'strokes': [
             [(44, 42), (20, 54), (20, 49), (35, 42), (21, 42), (20, 38), (34, 31), (21, 31), (20, 27), (41, 16), (44, 19), (30, 27), (44, 27), (44, 31), (30, 38), (44, 38), (44, 42)],
@@ -1363,7 +1363,7 @@ CHARACTERS = [
     },
     {
         'name': 'HEBREW ACCEN', 'script': 'HEBREW', 'concept': 'HEBREW ACCEN',
-        'origin': 'PALEO-HEBREW ~1000 BC',
+        'origin': 'FROM ARAMAIC SCRIPT ~300 BC',
         'ink': (30, 25, 20), 'paper': (225, 220, 200),
         'strokes': [
             [(32, 16), (38, 18), (40, 22), (39, 28), (32, 32), (26, 29), (24, 25), (26, 18), (32, 16)],
@@ -1372,7 +1372,7 @@ CHARACTERS = [
     },
     {
         'name': 'HEBREW ACCEN', 'script': 'HEBREW', 'concept': 'HEBREW ACCEN',
-        'origin': 'PALEO-HEBREW ~1000 BC',
+        'origin': 'FROM ARAMAIC SCRIPT ~300 BC',
         'ink': (30, 25, 20), 'paper': (225, 220, 200),
         'strokes': [
             [(43, 16), (47, 17), (51, 24), (43, 32), (35, 27), (37, 18), (43, 16)],
@@ -1382,7 +1382,7 @@ CHARACTERS = [
     },
     {
         'name': 'HEBREW ACCEN', 'script': 'HEBREW', 'concept': 'HEBREW ACCEN',
-        'origin': 'PALEO-HEBREW ~1000 BC',
+        'origin': 'FROM ARAMAIC SCRIPT ~300 BC',
         'ink': (30, 25, 20), 'paper': (225, 220, 200),
         'strokes': [
             [(51, 54), (36, 51), (24, 43), (16, 30), (13, 16), (22, 16), (27, 32), (40, 43), (51, 45), (51, 54)],
@@ -1390,7 +1390,7 @@ CHARACTERS = [
     },
     {
         'name': 'HEBREW ACCEN', 'script': 'HEBREW', 'concept': 'HEBREW ACCEN',
-        'origin': 'PALEO-HEBREW ~1000 BC',
+        'origin': 'FROM ARAMAIC SCRIPT ~300 BC',
         'ink': (30, 25, 20), 'paper': (225, 220, 200),
         'strokes': [
             [(51, 35), (32, 54), (13, 35), (32, 16), (51, 35)],
@@ -1398,7 +1398,7 @@ CHARACTERS = [
     },
     {
         'name': 'HEBREW ACCEN', 'script': 'HEBREW', 'concept': 'HEBREW ACCEN',
-        'origin': 'PALEO-HEBREW ~1000 BC',
+        'origin': 'FROM ARAMAIC SCRIPT ~300 BC',
         'ink': (30, 25, 20), 'paper': (225, 220, 200),
         'strokes': [
             [(40, 23), (47, 25), (52, 33), (51, 40), (47, 45), (43, 47), (34, 45), (30, 42), (26, 31), (21, 31), (19, 34), (24, 39), (24, 47), (15, 43), (12, 37), (13, 30), (22, 23), (26, 23), (34, 28), (36, 37), (43, 39), (45, 35), (40, 31), (40, 23)],
@@ -1406,7 +1406,7 @@ CHARACTERS = [
     },
     {
         'name': 'HEBREW ACCEN', 'script': 'HEBREW', 'concept': 'HEBREW ACCEN',
-        'origin': 'PALEO-HEBREW ~1000 BC',
+        'origin': 'FROM ARAMAIC SCRIPT ~300 BC',
         'ink': (30, 25, 20), 'paper': (225, 220, 200),
         'strokes': [
             [(51, 54), (42, 54), (42, 48), (34, 34), (24, 27), (13, 25), (13, 16), (28, 19), (40, 27), (48, 40), (51, 54)],
@@ -1414,7 +1414,7 @@ CHARACTERS = [
     },
     {
         'name': 'HEBREW ACCEN', 'script': 'HEBREW', 'concept': 'HEBREW ACCEN',
-        'origin': 'PALEO-HEBREW ~1000 BC',
+        'origin': 'FROM ARAMAIC SCRIPT ~300 BC',
         'ink': (30, 25, 20), 'paper': (225, 220, 200),
         'strokes': [
             [(45, 47), (38, 54), (19, 35), (38, 16), (45, 23), (33, 35), (45, 47)],
@@ -1422,7 +1422,7 @@ CHARACTERS = [
     },
     {
         'name': 'HEBREW ACCEN', 'script': 'HEBREW', 'concept': 'HEBREW ACCEN',
-        'origin': 'PALEO-HEBREW ~1000 BC',
+        'origin': 'FROM ARAMAIC SCRIPT ~300 BC',
         'ink': (30, 25, 20), 'paper': (225, 220, 200),
         'strokes': [
             [(20, 16), (25, 18), (27, 23), (25, 28), (20, 30), (13, 25), (13, 20), (20, 16)],
@@ -1431,7 +1431,7 @@ CHARACTERS = [
     },
     {
         'name': 'HEBREW ACCEN', 'script': 'HEBREW', 'concept': 'HEBREW ACCEN',
-        'origin': 'PALEO-HEBREW ~1000 BC',
+        'origin': 'FROM ARAMAIC SCRIPT ~300 BC',
         'ink': (30, 25, 20), 'paper': (225, 220, 200),
         'strokes': [
             [(51, 25), (35, 30), (24, 43), (22, 54), (13, 54), (19, 33), (30, 22), (51, 16), (51, 25)],
@@ -1439,7 +1439,7 @@ CHARACTERS = [
     },
     {
         'name': 'HEBREW ACCEN', 'script': 'HEBREW', 'concept': 'HEBREW ACCEN',
-        'origin': 'PALEO-HEBREW ~1000 BC',
+        'origin': 'FROM ARAMAIC SCRIPT ~300 BC',
         'ink': (30, 25, 20), 'paper': (225, 220, 200),
         'strokes': [
             [(51, 25), (35, 30), (24, 43), (22, 54), (13, 54), (19, 33), (30, 22), (51, 16), (51, 25)],
@@ -1447,7 +1447,7 @@ CHARACTERS = [
     },
     {
         'name': 'HEBREW ACCEN', 'script': 'HEBREW', 'concept': 'HEBREW ACCEN',
-        'origin': 'PALEO-HEBREW ~1000 BC',
+        'origin': 'FROM ARAMAIC SCRIPT ~300 BC',
         'ink': (30, 25, 20), 'paper': (225, 220, 200),
         'strokes': [
             [(36, 26), (26, 29), (21, 34), (18, 45), (12, 45), (14, 35), (19, 28), (31, 21), (36, 21), (36, 26)],
@@ -1456,7 +1456,7 @@ CHARACTERS = [
     },
     {
         'name': 'HEBREW ACCEN', 'script': 'HEBREW', 'concept': 'HEBREW ACCEN',
-        'origin': 'PALEO-HEBREW ~1000 BC',
+        'origin': 'FROM ARAMAIC SCRIPT ~300 BC',
         'ink': (30, 25, 20), 'paper': (225, 220, 200),
         'strokes': [
             [(38, 37), (38, 31), (41, 27), (46, 26), (51, 29), (52, 35), (48, 40), (42, 40), (38, 44), (34, 41), (38, 37)],
@@ -1467,7 +1467,7 @@ CHARACTERS = [
     },
     {
         'name': 'HEBREW ACCEN', 'script': 'HEBREW', 'concept': 'HEBREW ACCEN',
-        'origin': 'PALEO-HEBREW ~1000 BC',
+        'origin': 'FROM ARAMAIC SCRIPT ~300 BC',
         'ink': (30, 25, 20), 'paper': (225, 220, 200),
         'strokes': [
             [(22, 38), (20, 28), (32, 16), (41, 17), (51, 28), (50, 37), (44, 44), (36, 47), (29, 45), (20, 54), (13, 47), (22, 38)],
@@ -1476,7 +1476,7 @@ CHARACTERS = [
     },
     {
         'name': 'HEBREW ACCEN', 'script': 'HEBREW', 'concept': 'HEBREW ACCEN',
-        'origin': 'PALEO-HEBREW ~1000 BC',
+        'origin': 'FROM ARAMAIC SCRIPT ~300 BC',
         'ink': (30, 25, 20), 'paper': (225, 220, 200),
         'strokes': [
             [(52, 23), (42, 32), (25, 36), (19, 47), (12, 47), (26, 23), (32, 23), (28, 31), (34, 30), (44, 23), (52, 23)],
@@ -1484,7 +1484,7 @@ CHARACTERS = [
     },
     {
         'name': 'HEBREW ACCEN', 'script': 'HEBREW', 'concept': 'HEBREW ACCEN',
-        'origin': 'PALEO-HEBREW ~1000 BC',
+        'origin': 'FROM ARAMAIC SCRIPT ~300 BC',
         'ink': (30, 25, 20), 'paper': (225, 220, 200),
         'strokes': [
             [(51, 54), (13, 54), (13, 42), (39, 42), (39, 16), (51, 16), (51, 54)],
@@ -1492,7 +1492,7 @@ CHARACTERS = [
     },
     {
         'name': 'HEBREW ACCEN', 'script': 'HEBREW', 'concept': 'HEBREW ACCEN',
-        'origin': 'PALEO-HEBREW ~1000 BC',
+        'origin': 'FROM ARAMAIC SCRIPT ~300 BC',
         'ink': (30, 25, 20), 'paper': (225, 220, 200),
         'strokes': [
             [(45, 47), (38, 54), (19, 35), (38, 16), (45, 23), (33, 35), (45, 47)],
@@ -1500,7 +1500,7 @@ CHARACTERS = [
     },
     {
         'name': 'HEBREW ACCEN', 'script': 'HEBREW', 'concept': 'HEBREW ACCEN',
-        'origin': 'PALEO-HEBREW ~1000 BC',
+        'origin': 'FROM ARAMAIC SCRIPT ~300 BC',
         'ink': (30, 25, 20), 'paper': (225, 220, 200),
         'strokes': [
             [(51, 16), (48, 30), (40, 43), (28, 51), (13, 54), (13, 45), (19, 45), (34, 37), (42, 22), (42, 16), (51, 16)],
@@ -1508,7 +1508,7 @@ CHARACTERS = [
     },
     {
         'name': 'HEBREW ACCEN', 'script': 'HEBREW', 'concept': 'HEBREW ACCEN',
-        'origin': 'PALEO-HEBREW ~1000 BC',
+        'origin': 'FROM ARAMAIC SCRIPT ~300 BC',
         'ink': (30, 25, 20), 'paper': (225, 220, 200),
         'strokes': [
             [(36, 21), (34, 30), (29, 38), (21, 43), (12, 45), (12, 39), (19, 38), (25, 34), (29, 28), (30, 21), (36, 21)],
@@ -1517,7 +1517,7 @@ CHARACTERS = [
     },
     {
         'name': 'HEBREW ACCEN', 'script': 'HEBREW', 'concept': 'HEBREW ACCEN',
-        'origin': 'PALEO-HEBREW ~1000 BC',
+        'origin': 'FROM ARAMAIC SCRIPT ~300 BC',
         'ink': (30, 25, 20), 'paper': (225, 220, 200),
         'strokes': [
             [(39, 28), (32, 23), (26, 26), (28, 30), (39, 33), (44, 37), (46, 43), (42, 51), (29, 54), (18, 48), (24, 42), (33, 47), (38, 43), (36, 39), (25, 36), (19, 31), (19, 22), (22, 19), (36, 16), (45, 23), (39, 28)],
@@ -1525,7 +1525,7 @@ CHARACTERS = [
     },
     {
         'name': 'HEBREW ACCEN', 'script': 'HEBREW', 'concept': 'HEBREW ACCEN',
-        'origin': 'PALEO-HEBREW ~1000 BC',
+        'origin': 'FROM ARAMAIC SCRIPT ~300 BC',
         'ink': (30, 25, 20), 'paper': (225, 220, 200),
         'strokes': [
             [(51, 54), (42, 54), (42, 48), (34, 33), (24, 27), (13, 25), (13, 16), (28, 19), (40, 27), (48, 40), (51, 54)],
@@ -1533,7 +1533,7 @@ CHARACTERS = [
     },
     {
         'name': 'HEBREW ACCEN', 'script': 'HEBREW', 'concept': 'HEBREW ACCEN',
-        'origin': 'PALEO-HEBREW ~1000 BC',
+        'origin': 'FROM ARAMAIC SCRIPT ~300 BC',
         'ink': (30, 25, 20), 'paper': (225, 220, 200),
         'strokes': [
             [(51, 47), (44, 54), (35, 45), (30, 47), (22, 46), (14, 37), (14, 26), (22, 17), (34, 17), (43, 26), (44, 33), (42, 38), (51, 47)],
@@ -1542,7 +1542,7 @@ CHARACTERS = [
     },
     {
         'name': 'HEBREW ACCEN', 'script': 'HEBREW', 'concept': 'HEBREW ACCEN',
-        'origin': 'PALEO-HEBREW ~1000 BC',
+        'origin': 'FROM ARAMAIC SCRIPT ~300 BC',
         'ink': (30, 25, 20), 'paper': (225, 220, 200),
         'strokes': [
             [(52, 19), (50, 29), (46, 34), (37, 39), (37, 51), (27, 51), (27, 39), (18, 34), (14, 29), (12, 19), (22, 19), (24, 25), (30, 29), (39, 26), (42, 19), (52, 19)],
@@ -1550,7 +1550,7 @@ CHARACTERS = [
     },
     {
         'name': 'HEBREW ACCEN', 'script': 'HEBREW', 'concept': 'HEBREW ACCEN',
-        'origin': 'PALEO-HEBREW ~1000 BC',
+        'origin': 'FROM ARAMAIC SCRIPT ~300 BC',
         'ink': (30, 25, 20), 'paper': (225, 220, 200),
         'strokes': [
             [(45, 47), (38, 54), (19, 35), (38, 16), (45, 23), (33, 35), (45, 47)],
@@ -1558,7 +1558,7 @@ CHARACTERS = [
     },
     {
         'name': 'HEBREW ACCEN', 'script': 'HEBREW', 'concept': 'HEBREW ACCEN',
-        'origin': 'PALEO-HEBREW ~1000 BC',
+        'origin': 'FROM ARAMAIC SCRIPT ~300 BC',
         'ink': (30, 25, 20), 'paper': (225, 220, 200),
         'strokes': [
             [(51, 54), (13, 54), (13, 42), (39, 42), (39, 16), (51, 16), (51, 54)],
@@ -1566,7 +1566,7 @@ CHARACTERS = [
     },
     {
         'name': 'HEBREW ACCEN', 'script': 'HEBREW', 'concept': 'HEBREW ACCEN',
-        'origin': 'PALEO-HEBREW ~1000 BC',
+        'origin': 'FROM ARAMAIC SCRIPT ~300 BC',
         'ink': (30, 25, 20), 'paper': (225, 220, 200),
         'strokes': [
             [(51, 54), (36, 51), (24, 43), (16, 30), (13, 16), (22, 16), (27, 32), (40, 43), (51, 45), (51, 54)],
@@ -1574,7 +1574,7 @@ CHARACTERS = [
     },
     {
         'name': 'HEBREW ACCEN', 'script': 'HEBREW', 'concept': 'HEBREW ACCEN',
-        'origin': 'PALEO-HEBREW ~1000 BC',
+        'origin': 'FROM ARAMAIC SCRIPT ~300 BC',
         'ink': (30, 25, 20), 'paper': (225, 220, 200),
         'strokes': [
             [(40, 23), (47, 25), (52, 33), (51, 40), (47, 45), (43, 47), (34, 45), (30, 42), (26, 31), (21, 31), (19, 34), (24, 39), (24, 47), (15, 43), (12, 37), (13, 30), (22, 23), (26, 23), (34, 28), (36, 37), (43, 39), (45, 35), (40, 31), (40, 23)],
@@ -1582,7 +1582,7 @@ CHARACTERS = [
     },
     {
         'name': 'MASORA CIRCL', 'script': 'HEBREW', 'concept': 'MASORA CIRCL',
-        'origin': 'PALEO-HEBREW ~1000 BC',
+        'origin': 'FROM ARAMAIC SCRIPT ~300 BC',
         'ink': (30, 25, 20), 'paper': (225, 220, 200),
         'strokes': [
             [(32, 16), (42, 19), (51, 31), (50, 42), (42, 51), (36, 54), (25, 53), (16, 45), (13, 39), (13, 31), (16, 25), (25, 17), (32, 16)],
@@ -1591,7 +1591,7 @@ CHARACTERS = [
     },
     {
         'name': 'SHEVA', 'script': 'HEBREW', 'concept': 'SHEVA',
-        'origin': 'PALEO-HEBREW ~1000 BC',
+        'origin': 'FROM ARAMAIC SCRIPT ~300 BC',
         'ink': (30, 25, 20), 'paper': (225, 220, 200),
         'strokes': [
             [(32, 16), (38, 18), (40, 22), (39, 28), (34, 32), (30, 32), (24, 25), (26, 18), (32, 16)],
@@ -1600,7 +1600,7 @@ CHARACTERS = [
     },
     {
         'name': 'HATAF SEGOL', 'script': 'HEBREW', 'concept': 'HATAF SEGOL',
-        'origin': 'PALEO-HEBREW ~1000 BC',
+        'origin': 'FROM ARAMAIC SCRIPT ~300 BC',
         'ink': (30, 25, 20), 'paper': (225, 220, 200),
         'strokes': [
             [(47, 22), (52, 26), (52, 30), (48, 33), (42, 30), (42, 25), (47, 22)],
@@ -1612,7 +1612,7 @@ CHARACTERS = [
     },
     {
         'name': 'HATAF PATAH', 'script': 'HEBREW', 'concept': 'HATAF PATAH',
-        'origin': 'PALEO-HEBREW ~1000 BC',
+        'origin': 'FROM ARAMAIC SCRIPT ~300 BC',
         'ink': (30, 25, 20), 'paper': (225, 220, 200),
         'strokes': [
             [(46, 20), (52, 24), (52, 29), (48, 32), (40, 29), (40, 24), (46, 20)],
@@ -1622,7 +1622,7 @@ CHARACTERS = [
     },
     {
         'name': 'HATAF QAMATS', 'script': 'HEBREW', 'concept': 'HATAF QAMATS',
-        'origin': 'PALEO-HEBREW ~1000 BC',
+        'origin': 'FROM ARAMAIC SCRIPT ~300 BC',
         'ink': (30, 25, 20), 'paper': (225, 220, 200),
         'strokes': [
             [(46, 20), (52, 24), (52, 29), (48, 32), (40, 29), (40, 24), (46, 20)],
@@ -1632,7 +1632,7 @@ CHARACTERS = [
     },
     {
         'name': 'HIRIQ', 'script': 'HEBREW', 'concept': 'HIRIQ',
-        'origin': 'PALEO-HEBREW ~1000 BC',
+        'origin': 'FROM ARAMAIC SCRIPT ~300 BC',
         'ink': (30, 25, 20), 'paper': (225, 220, 200),
         'strokes': [
             [(32, 16), (42, 19), (51, 31), (51, 39), (48, 45), (36, 54), (25, 53), (16, 45), (13, 39), (13, 31), (16, 25), (25, 17), (32, 16)],
@@ -1640,7 +1640,7 @@ CHARACTERS = [
     },
     {
         'name': 'TSERE', 'script': 'HEBREW', 'concept': 'TSERE',
-        'origin': 'PALEO-HEBREW ~1000 BC',
+        'origin': 'FROM ARAMAIC SCRIPT ~300 BC',
         'ink': (30, 25, 20), 'paper': (225, 220, 200),
         'strokes': [
             [(44, 27), (50, 29), (52, 33), (51, 40), (47, 43), (39, 42), (35, 35), (39, 28), (44, 27)],
@@ -1649,7 +1649,7 @@ CHARACTERS = [
     },
     {
         'name': 'SEGOL', 'script': 'HEBREW', 'concept': 'SEGOL',
-        'origin': 'PALEO-HEBREW ~1000 BC',
+        'origin': 'FROM ARAMAIC SCRIPT ~300 BC',
         'ink': (30, 25, 20), 'paper': (225, 220, 200),
         'strokes': [
             [(43, 16), (49, 18), (51, 22), (50, 28), (45, 32), (40, 31), (35, 25), (38, 18), (43, 16)],
@@ -1659,7 +1659,7 @@ CHARACTERS = [
     },
     {
         'name': 'PATAH', 'script': 'HEBREW', 'concept': 'PATAH',
-        'origin': 'PALEO-HEBREW ~1000 BC',
+        'origin': 'FROM ARAMAIC SCRIPT ~300 BC',
         'ink': (30, 25, 20), 'paper': (225, 220, 200),
         'strokes': [
             [(52, 42), (12, 42), (12, 28), (52, 28), (52, 42)],
@@ -1667,7 +1667,7 @@ CHARACTERS = [
     },
     {
         'name': 'QAMATS', 'script': 'HEBREW', 'concept': 'QAMATS',
-        'origin': 'PALEO-HEBREW ~1000 BC',
+        'origin': 'FROM ARAMAIC SCRIPT ~300 BC',
         'ink': (30, 25, 20), 'paper': (225, 220, 200),
         'strokes': [
             [(52, 35), (39, 35), (39, 48), (25, 48), (25, 35), (12, 35), (12, 22), (52, 22), (52, 35)],
@@ -1675,7 +1675,7 @@ CHARACTERS = [
     },
     {
         'name': 'HOLAM', 'script': 'HEBREW', 'concept': 'HOLAM',
-        'origin': 'PALEO-HEBREW ~1000 BC',
+        'origin': 'FROM ARAMAIC SCRIPT ~300 BC',
         'ink': (30, 25, 20), 'paper': (225, 220, 200),
         'strokes': [
             [(32, 16), (42, 19), (51, 31), (50, 42), (42, 51), (36, 54), (25, 53), (16, 45), (13, 39), (13, 31), (16, 25), (25, 17), (32, 16)],
@@ -1683,7 +1683,7 @@ CHARACTERS = [
     },
     {
         'name': 'QUBUTS', 'script': 'HEBREW', 'concept': 'QUBUTS',
-        'origin': 'PALEO-HEBREW ~1000 BC',
+        'origin': 'FROM ARAMAIC SCRIPT ~300 BC',
         'ink': (30, 25, 20), 'paper': (225, 220, 200),
         'strokes': [
             [(17, 22), (22, 25), (22, 30), (18, 33), (12, 30), (12, 26), (17, 22)],
@@ -1693,7 +1693,7 @@ CHARACTERS = [
     },
     {
         'name': 'DAGESH OR MA', 'script': 'HEBREW', 'concept': 'DAGESH OR MA',
-        'origin': 'PALEO-HEBREW ~1000 BC',
+        'origin': 'FROM ARAMAIC SCRIPT ~300 BC',
         'ink': (30, 25, 20), 'paper': (225, 220, 200),
         'strokes': [
             [(32, 16), (42, 19), (51, 31), (50, 42), (42, 51), (36, 54), (25, 53), (16, 45), (13, 39), (13, 31), (16, 25), (25, 17), (32, 16)],
@@ -1701,7 +1701,7 @@ CHARACTERS = [
     },
     {
         'name': 'METEG', 'script': 'HEBREW', 'concept': 'METEG',
-        'origin': 'PALEO-HEBREW ~1000 BC',
+        'origin': 'FROM ARAMAIC SCRIPT ~300 BC',
         'ink': (30, 25, 20), 'paper': (225, 220, 200),
         'strokes': [
             [(39, 54), (25, 54), (25, 16), (39, 16), (39, 54)],
@@ -1709,7 +1709,7 @@ CHARACTERS = [
     },
     {
         'name': 'HEBREW PUNCT', 'script': 'HEBREW', 'concept': 'HEBREW PUNCT',
-        'origin': 'PALEO-HEBREW ~1000 BC',
+        'origin': 'FROM ARAMAIC SCRIPT ~300 BC',
         'ink': (30, 25, 20), 'paper': (225, 220, 200),
         'strokes': [
             [(52, 41), (12, 41), (12, 29), (52, 29), (52, 41)],
@@ -1717,7 +1717,7 @@ CHARACTERS = [
     },
     {
         'name': 'RAFE', 'script': 'HEBREW', 'concept': 'RAFE',
-        'origin': 'PALEO-HEBREW ~1000 BC',
+        'origin': 'FROM ARAMAIC SCRIPT ~300 BC',
         'ink': (30, 25, 20), 'paper': (225, 220, 200),
         'strokes': [
             [(52, 42), (12, 42), (12, 28), (52, 28), (52, 42)],
@@ -1725,7 +1725,7 @@ CHARACTERS = [
     },
     {
         'name': 'HEBREW PUNCT', 'script': 'HEBREW', 'concept': 'HEBREW PUNCT',
-        'origin': 'PALEO-HEBREW ~1000 BC',
+        'origin': 'FROM ARAMAIC SCRIPT ~300 BC',
         'ink': (30, 25, 20), 'paper': (225, 220, 200),
         'strokes': [
             [(34, 54), (30, 54), (30, 16), (34, 16), (34, 54)],
@@ -1733,7 +1733,7 @@ CHARACTERS = [
     },
     {
         'name': 'SHIN DOT', 'script': 'HEBREW', 'concept': 'SHIN DOT',
-        'origin': 'PALEO-HEBREW ~1000 BC',
+        'origin': 'FROM ARAMAIC SCRIPT ~300 BC',
         'ink': (30, 25, 20), 'paper': (225, 220, 200),
         'strokes': [
             [(32, 16), (42, 19), (51, 31), (50, 42), (42, 51), (36, 54), (25, 53), (16, 45), (13, 39), (13, 31), (16, 25), (25, 17), (32, 16)],
@@ -1741,7 +1741,7 @@ CHARACTERS = [
     },
     {
         'name': 'SIN DOT', 'script': 'HEBREW', 'concept': 'SIN DOT',
-        'origin': 'PALEO-HEBREW ~1000 BC',
+        'origin': 'FROM ARAMAIC SCRIPT ~300 BC',
         'ink': (30, 25, 20), 'paper': (225, 220, 200),
         'strokes': [
             [(32, 16), (42, 19), (51, 31), (50, 42), (42, 51), (36, 54), (25, 53), (16, 45), (13, 39), (13, 31), (16, 25), (25, 17), (32, 16)],
@@ -1749,7 +1749,7 @@ CHARACTERS = [
     },
     {
         'name': 'HEBREW PUNCT', 'script': 'HEBREW', 'concept': 'HEBREW PUNCT',
-        'origin': 'PALEO-HEBREW ~1000 BC',
+        'origin': 'FROM ARAMAIC SCRIPT ~300 BC',
         'ink': (30, 25, 20), 'paper': (225, 220, 200),
         'strokes': [
             [(36, 23), (28, 23), (28, 16), (36, 16), (36, 23)],
@@ -1758,7 +1758,7 @@ CHARACTERS = [
     },
     {
         'name': 'UPPER DOT', 'script': 'HEBREW', 'concept': 'UPPER DOT',
-        'origin': 'PALEO-HEBREW ~1000 BC',
+        'origin': 'FROM ARAMAIC SCRIPT ~300 BC',
         'ink': (30, 25, 20), 'paper': (225, 220, 200),
         'strokes': [
             [(32, 16), (42, 19), (51, 31), (50, 42), (42, 51), (36, 54), (25, 53), (16, 45), (13, 39), (13, 31), (16, 25), (25, 17), (32, 16)],
@@ -1766,7 +1766,7 @@ CHARACTERS = [
     },
     {
         'name': 'ALEF', 'script': 'HEBREW', 'concept': 'ALEF',
-        'origin': 'PALEO-HEBREW ~1000 BC',
+        'origin': 'FROM ARAMAIC SCRIPT ~300 BC',
         'ink': (30, 25, 20), 'paper': (225, 220, 200),
         'strokes': [
             [(49, 54), (41, 54), (27, 33), (22, 42), (22, 54), (16, 54), (16, 41), (20, 32), (24, 29), (15, 16), (23, 16), (35, 33), (42, 25), (42, 16), (48, 16), (45, 31), (37, 37), (49, 54)],
@@ -1774,7 +1774,7 @@ CHARACTERS = [
     },
     {
         'name': 'BET', 'script': 'HEBREW', 'concept': 'BET',
-        'origin': 'PALEO-HEBREW ~1000 BC',
+        'origin': 'FROM ARAMAIC SCRIPT ~300 BC',
         'ink': (30, 25, 20), 'paper': (225, 220, 200),
         'strokes': [
             [(50, 54), (14, 54), (14, 48), (38, 48), (37, 26), (29, 22), (15, 23), (14, 17), (30, 16), (38, 18), (42, 22), (44, 48), (50, 48), (50, 54)],
@@ -1782,7 +1782,7 @@ CHARACTERS = [
     },
     {
         'name': 'GIMEL', 'script': 'HEBREW', 'concept': 'GIMEL',
-        'origin': 'PALEO-HEBREW ~1000 BC',
+        'origin': 'FROM ARAMAIC SCRIPT ~300 BC',
         'ink': (30, 25, 20), 'paper': (225, 220, 200),
         'strokes': [
             [(45, 54), (39, 54), (36, 42), (27, 54), (19, 54), (34, 36), (34, 26), (30, 22), (24, 23), (24, 16), (32, 16), (39, 21), (40, 37), (45, 54)],
@@ -1790,7 +1790,7 @@ CHARACTERS = [
     },
     {
         'name': 'DALET', 'script': 'HEBREW', 'concept': 'DALET',
-        'origin': 'PALEO-HEBREW ~1000 BC',
+        'origin': 'FROM ARAMAIC SCRIPT ~300 BC',
         'ink': (30, 25, 20), 'paper': (225, 220, 200),
         'strokes': [
             [(49, 22), (43, 22), (43, 54), (37, 54), (37, 22), (15, 22), (15, 16), (49, 16), (49, 22)],
@@ -1798,7 +1798,7 @@ CHARACTERS = [
     },
     {
         'name': 'HE', 'script': 'HEBREW', 'concept': 'HE',
-        'origin': 'PALEO-HEBREW ~1000 BC',
+        'origin': 'FROM ARAMAIC SCRIPT ~300 BC',
         'ink': (30, 25, 20), 'paper': (225, 220, 200),
         'strokes': [
             [(48, 54), (42, 54), (41, 26), (33, 22), (17, 23), (16, 17), (34, 16), (46, 22), (48, 29), (48, 54)],
@@ -1807,7 +1807,7 @@ CHARACTERS = [
     },
     {
         'name': 'VAV', 'script': 'HEBREW', 'concept': 'VAV',
-        'origin': 'PALEO-HEBREW ~1000 BC',
+        'origin': 'FROM ARAMAIC SCRIPT ~300 BC',
         'ink': (30, 25, 20), 'paper': (225, 220, 200),
         'strokes': [
             [(40, 54), (34, 54), (34, 25), (30, 22), (25, 23), (25, 16), (35, 17), (40, 23), (40, 54)],
@@ -1815,7 +1815,7 @@ CHARACTERS = [
     },
     {
         'name': 'ZAYIN', 'script': 'HEBREW', 'concept': 'ZAYIN',
-        'origin': 'PALEO-HEBREW ~1000 BC',
+        'origin': 'FROM ARAMAIC SCRIPT ~300 BC',
         'ink': (30, 25, 20), 'paper': (225, 220, 200),
         'strokes': [
             [(42, 30), (34, 29), (33, 54), (27, 54), (27, 32), (32, 26), (22, 22), (22, 16), (42, 23), (42, 30)],
@@ -1823,7 +1823,7 @@ CHARACTERS = [
     },
     {
         'name': 'HET', 'script': 'HEBREW', 'concept': 'HET',
-        'origin': 'PALEO-HEBREW ~1000 BC',
+        'origin': 'FROM ARAMAIC SCRIPT ~300 BC',
         'ink': (30, 25, 20), 'paper': (225, 220, 200),
         'strokes': [
             [(48, 54), (42, 54), (42, 28), (33, 22), (22, 23), (22, 54), (16, 54), (16, 17), (34, 16), (46, 22), (48, 29), (48, 54)],
@@ -1831,7 +1831,7 @@ CHARACTERS = [
     },
     {
         'name': 'TET', 'script': 'HEBREW', 'concept': 'TET',
-        'origin': 'PALEO-HEBREW ~1000 BC',
+        'origin': 'FROM ARAMAIC SCRIPT ~300 BC',
         'ink': (30, 25, 20), 'paper': (225, 220, 200),
         'strokes': [
             [(48, 35), (47, 43), (39, 53), (25, 53), (17, 43), (16, 17), (21, 17), (21, 35), (25, 46), (35, 48), (42, 41), (42, 25), (40, 22), (33, 23), (32, 17), (41, 16), (46, 19), (48, 35)],
@@ -1839,7 +1839,7 @@ CHARACTERS = [
     },
     {
         'name': 'YOD', 'script': 'HEBREW', 'concept': 'YOD',
-        'origin': 'PALEO-HEBREW ~1000 BC',
+        'origin': 'FROM ARAMAIC SCRIPT ~300 BC',
         'ink': (30, 25, 20), 'paper': (225, 220, 200),
         'strokes': [
             [(48, 54), (37, 54), (37, 38), (34, 31), (29, 28), (18, 30), (16, 17), (37, 17), (43, 22), (47, 29), (48, 54)],
@@ -1847,7 +1847,7 @@ CHARACTERS = [
     },
     {
         'name': 'FINAL KAF', 'script': 'HEBREW', 'concept': 'FINAL KAF',
-        'origin': 'PALEO-HEBREW ~1000 BC',
+        'origin': 'FROM ARAMAIC SCRIPT ~300 BC',
         'ink': (30, 25, 20), 'paper': (225, 220, 200),
         'strokes': [
             [(43, 54), (39, 54), (39, 27), (37, 22), (22, 21), (21, 17), (33, 16), (41, 20), (43, 25), (43, 54)],
@@ -1855,7 +1855,7 @@ CHARACTERS = [
     },
     {
         'name': 'KAF', 'script': 'HEBREW', 'concept': 'KAF',
-        'origin': 'PALEO-HEBREW ~1000 BC',
+        'origin': 'FROM ARAMAIC SCRIPT ~300 BC',
         'ink': (30, 25, 20), 'paper': (225, 220, 200),
         'strokes': [
             [(17, 17), (33, 16), (43, 20), (47, 30), (47, 40), (43, 49), (33, 54), (17, 53), (18, 47), (31, 48), (38, 45), (41, 41), (40, 27), (31, 22), (18, 23), (17, 17)],
@@ -1863,7 +1863,7 @@ CHARACTERS = [
     },
     {
         'name': 'LAMED', 'script': 'HEBREW', 'concept': 'LAMED',
-        'origin': 'PALEO-HEBREW ~1000 BC',
+        'origin': 'FROM ARAMAIC SCRIPT ~300 BC',
         'ink': (30, 25, 20), 'paper': (225, 220, 200),
         'strokes': [
             [(26, 26), (37, 27), (42, 31), (43, 35), (39, 45), (27, 54), (25, 50), (35, 43), (38, 33), (35, 31), (21, 31), (21, 16), (26, 16), (26, 26)],
@@ -1871,7 +1871,7 @@ CHARACTERS = [
     },
     {
         'name': 'FINAL MEM', 'script': 'HEBREW', 'concept': 'FINAL MEM',
-        'origin': 'PALEO-HEBREW ~1000 BC',
+        'origin': 'FROM ARAMAIC SCRIPT ~300 BC',
         'ink': (30, 25, 20), 'paper': (225, 220, 200),
         'strokes': [
             [(49, 54), (15, 54), (15, 16), (34, 16), (42, 18), (46, 22), (49, 34), (49, 54)],
@@ -1880,7 +1880,7 @@ CHARACTERS = [
     },
     {
         'name': 'MEM', 'script': 'HEBREW', 'concept': 'MEM',
-        'origin': 'PALEO-HEBREW ~1000 BC',
+        'origin': 'FROM ARAMAIC SCRIPT ~300 BC',
         'ink': (30, 25, 20), 'paper': (225, 220, 200),
         'strokes': [
             [(50, 54), (32, 54), (32, 48), (44, 48), (43, 27), (37, 22), (28, 25), (25, 31), (21, 54), (15, 54), (20, 29), (14, 17), (21, 17), (23, 22), (32, 16), (39, 16), (46, 20), (50, 30), (50, 54)],
@@ -1888,7 +1888,7 @@ CHARACTERS = [
     },
     {
         'name': 'FINAL NUN', 'script': 'HEBREW', 'concept': 'FINAL NUN',
-        'origin': 'PALEO-HEBREW ~1000 BC',
+        'origin': 'FROM ARAMAIC SCRIPT ~300 BC',
         'ink': (30, 25, 20), 'paper': (225, 220, 200),
         'strokes': [
             [(38, 54), (34, 54), (34, 23), (27, 21), (27, 16), (34, 17), (38, 21), (38, 54)],
@@ -1896,7 +1896,7 @@ CHARACTERS = [
     },
     {
         'name': 'NUN', 'script': 'HEBREW', 'concept': 'NUN',
-        'origin': 'PALEO-HEBREW ~1000 BC',
+        'origin': 'FROM ARAMAIC SCRIPT ~300 BC',
         'ink': (30, 25, 20), 'paper': (225, 220, 200),
         'strokes': [
             [(40, 54), (24, 54), (24, 48), (34, 48), (34, 25), (30, 22), (25, 23), (25, 16), (35, 17), (40, 23), (40, 54)],
@@ -1904,7 +1904,7 @@ CHARACTERS = [
     },
     {
         'name': 'SAMEKH', 'script': 'HEBREW', 'concept': 'SAMEKH',
-        'origin': 'PALEO-HEBREW ~1000 BC',
+        'origin': 'FROM ARAMAIC SCRIPT ~300 BC',
         'ink': (30, 25, 20), 'paper': (225, 220, 200),
         'strokes': [
             [(14, 18), (36, 16), (43, 19), (48, 24), (50, 31), (48, 47), (37, 54), (23, 51), (19, 47), (17, 39), (19, 23), (15, 24), (14, 18)],
@@ -1913,7 +1913,7 @@ CHARACTERS = [
     },
     {
         'name': 'AYIN', 'script': 'HEBREW', 'concept': 'AYIN',
-        'origin': 'PALEO-HEBREW ~1000 BC',
+        'origin': 'FROM ARAMAIC SCRIPT ~300 BC',
         'ink': (30, 25, 20), 'paper': (225, 220, 200),
         'strokes': [
             [(47, 16), (45, 32), (39, 44), (29, 52), (18, 54), (17, 48), (27, 46), (18, 16), (24, 16), (32, 44), (39, 33), (42, 16), (47, 16)],
@@ -1921,7 +1921,7 @@ CHARACTERS = [
     },
     {
         'name': 'FINAL PE', 'script': 'HEBREW', 'concept': 'FINAL PE',
-        'origin': 'PALEO-HEBREW ~1000 BC',
+        'origin': 'FROM ARAMAIC SCRIPT ~300 BC',
         'ink': (30, 25, 20), 'paper': (225, 220, 200),
         'strokes': [
             [(44, 54), (40, 54), (40, 30), (38, 24), (35, 21), (24, 21), (25, 27), (29, 27), (30, 32), (24, 32), (20, 25), (20, 17), (34, 16), (41, 19), (44, 27), (44, 54)],
@@ -1929,7 +1929,7 @@ CHARACTERS = [
     },
     {
         'name': 'PE', 'script': 'HEBREW', 'concept': 'PE',
-        'origin': 'PALEO-HEBREW ~1000 BC',
+        'origin': 'FROM ARAMAIC SCRIPT ~300 BC',
         'ink': (30, 25, 20), 'paper': (225, 220, 200),
         'strokes': [
             [(17, 17), (35, 16), (46, 23), (49, 35), (44, 49), (38, 53), (30, 54), (15, 51), (18, 45), (27, 48), (36, 47), (40, 45), (43, 38), (40, 25), (33, 22), (23, 23), (23, 31), (29, 31), (30, 37), (19, 36), (17, 33), (17, 17)],
@@ -1937,7 +1937,7 @@ CHARACTERS = [
     },
     {
         'name': 'FINAL TSADI', 'script': 'HEBREW', 'concept': 'FINAL TSADI',
-        'origin': 'PALEO-HEBREW ~1000 BC',
+        'origin': 'FROM ARAMAIC SCRIPT ~300 BC',
         'ink': (30, 25, 20), 'paper': (225, 220, 200),
         'strokes': [
             [(43, 16), (40, 28), (33, 33), (35, 36), (35, 54), (30, 54), (30, 34), (22, 25), (21, 16), (25, 16), (27, 26), (31, 30), (36, 27), (39, 16), (43, 16)],
@@ -1945,7 +1945,7 @@ CHARACTERS = [
     },
     {
         'name': 'TSADI', 'script': 'HEBREW', 'concept': 'TSADI',
-        'origin': 'PALEO-HEBREW ~1000 BC',
+        'origin': 'FROM ARAMAIC SCRIPT ~300 BC',
         'ink': (30, 25, 20), 'paper': (225, 220, 200),
         'strokes': [
             [(39, 37), (44, 39), (48, 45), (46, 52), (43, 54), (16, 54), (16, 48), (42, 47), (42, 45), (24, 36), (19, 31), (16, 16), (23, 16), (24, 27), (34, 34), (40, 26), (41, 16), (47, 16), (46, 28), (39, 37)],
@@ -1953,7 +1953,7 @@ CHARACTERS = [
     },
     {
         'name': 'QOF', 'script': 'HEBREW', 'concept': 'QOF',
-        'origin': 'PALEO-HEBREW ~1000 BC',
+        'origin': 'FROM ARAMAIC SCRIPT ~300 BC',
         'ink': (30, 25, 20), 'paper': (225, 220, 200),
         'strokes': [
             [(20, 16), (36, 16), (44, 21), (41, 35), (30, 44), (27, 40), (37, 33), (40, 23), (37, 21), (20, 21), (20, 16)],
@@ -1962,7 +1962,7 @@ CHARACTERS = [
     },
     {
         'name': 'RESH', 'script': 'HEBREW', 'concept': 'RESH',
-        'origin': 'PALEO-HEBREW ~1000 BC',
+        'origin': 'FROM ARAMAIC SCRIPT ~300 BC',
         'ink': (30, 25, 20), 'paper': (225, 220, 200),
         'strokes': [
             [(47, 54), (41, 54), (40, 26), (32, 22), (18, 23), (17, 17), (33, 16), (45, 22), (47, 29), (47, 54)],
@@ -1970,7 +1970,7 @@ CHARACTERS = [
     },
     {
         'name': 'SHIN', 'script': 'HEBREW', 'concept': 'SHIN',
-        'origin': 'PALEO-HEBREW ~1000 BC',
+        'origin': 'FROM ARAMAIC SCRIPT ~300 BC',
         'ink': (30, 25, 20), 'paper': (225, 220, 200),
         'strokes': [
             [(52, 17), (43, 45), (36, 51), (26, 53), (12, 51), (12, 17), (17, 17), (17, 35), (22, 35), (28, 27), (30, 17), (35, 17), (30, 34), (24, 40), (17, 41), (17, 46), (21, 47), (36, 43), (43, 31), (46, 17), (52, 17)],
@@ -1978,7 +1978,7 @@ CHARACTERS = [
     },
     {
         'name': 'TAV', 'script': 'HEBREW', 'concept': 'TAV',
-        'origin': 'PALEO-HEBREW ~1000 BC',
+        'origin': 'FROM ARAMAIC SCRIPT ~300 BC',
         'ink': (30, 25, 20), 'paper': (225, 220, 200),
         'strokes': [
             [(51, 53), (45, 53), (45, 31), (43, 26), (35, 22), (27, 22), (25, 23), (25, 48), (23, 52), (14, 54), (14, 47), (19, 47), (19, 23), (15, 24), (13, 18), (27, 16), (44, 18), (51, 29), (51, 53)],
@@ -1986,7 +1986,7 @@ CHARACTERS = [
     },
     {
         'name': 'HEBREW LIGAT', 'script': 'HEBREW', 'concept': 'HEBREW LIGAT',
-        'origin': 'PALEO-HEBREW ~1000 BC',
+        'origin': 'FROM ARAMAIC SCRIPT ~300 BC',
         'ink': (30, 25, 20), 'paper': (225, 220, 200),
         'strokes': [
             [(30, 54), (25, 54), (25, 27), (23, 23), (15, 23), (15, 16), (25, 17), (30, 23), (30, 54)],
@@ -1995,7 +1995,7 @@ CHARACTERS = [
     },
     {
         'name': 'HEBREW LIGAT', 'script': 'HEBREW', 'concept': 'HEBREW LIGAT',
-        'origin': 'PALEO-HEBREW ~1000 BC',
+        'origin': 'FROM ARAMAIC SCRIPT ~300 BC',
         'ink': (30, 25, 20), 'paper': (225, 220, 200),
         'strokes': [
             [(30, 36), (25, 36), (23, 23), (15, 23), (15, 16), (28, 19), (30, 23), (30, 36)],
@@ -2004,7 +2004,7 @@ CHARACTERS = [
     },
     {
         'name': 'HEBREW LIGAT', 'script': 'HEBREW', 'concept': 'HEBREW LIGAT',
-        'origin': 'PALEO-HEBREW ~1000 BC',
+        'origin': 'FROM ARAMAIC SCRIPT ~300 BC',
         'ink': (30, 25, 20), 'paper': (225, 220, 200),
         'strokes': [
             [(30, 46), (24, 46), (23, 33), (19, 31), (13, 32), (12, 25), (19, 24), (28, 28), (30, 32), (30, 46)],
@@ -2013,7 +2013,7 @@ CHARACTERS = [
     },
     {
         'name': 'HEBREW PUNCT', 'script': 'HEBREW', 'concept': 'HEBREW PUNCT',
-        'origin': 'PALEO-HEBREW ~1000 BC',
+        'origin': 'FROM ARAMAIC SCRIPT ~300 BC',
         'ink': (30, 25, 20), 'paper': (225, 220, 200),
         'strokes': [
             [(46, 16), (29, 54), (18, 54), (28, 16), (46, 16)],
@@ -2021,7 +2021,7 @@ CHARACTERS = [
     },
     {
         'name': 'HEBREW PUNCT', 'script': 'HEBREW', 'concept': 'HEBREW PUNCT',
-        'origin': 'PALEO-HEBREW ~1000 BC',
+        'origin': 'FROM ARAMAIC SCRIPT ~300 BC',
         'ink': (30, 25, 20), 'paper': (225, 220, 200),
         'strokes': [
             [(52, 22), (40, 48), (33, 48), (40, 22), (52, 22)],
@@ -3353,7 +3353,7 @@ CHARACTERS = [
     # ── CYRILLIC ───────────────────────────────────────────────
     {
         'name': 'IO', 'script': 'CYRILLIC', 'concept': 'IO',
-        'origin': 'SAINTS CYRIL & METHODIUS ~900 AD',
+        'origin': 'PRESLAV SCHOOL, BULGARIA ~890 AD',
         'ink': (20, 20, 20), 'paper': (225, 225, 230),
         'strokes': [
             [(44, 54), (20, 54), (20, 22), (43, 22), (43, 26), (24, 26), (24, 36), (42, 36), (42, 40), (24, 40), (24, 50), (44, 50), (44, 54)],
@@ -3363,7 +3363,7 @@ CHARACTERS = [
     },
     {
         'name': 'DJE', 'script': 'CYRILLIC', 'concept': 'DJE',
-        'origin': 'SAINTS CYRIL & METHODIUS ~900 AD',
+        'origin': 'PRESLAV SCHOOL, BULGARIA ~890 AD',
         'ink': (20, 20, 20), 'paper': (225, 225, 230),
         'strokes': [
             [(29, 32), (34, 30), (47, 32), (52, 39), (49, 50), (43, 53), (35, 52), (36, 48), (43, 49), (47, 45), (47, 38), (42, 34), (34, 34), (29, 36), (29, 53), (24, 53), (24, 21), (12, 21), (12, 17), (41, 17), (41, 21), (29, 21), (29, 32)],
@@ -3371,7 +3371,7 @@ CHARACTERS = [
     },
     {
         'name': 'GJE', 'script': 'CYRILLIC', 'concept': 'GJE',
-        'origin': 'SAINTS CYRIL & METHODIUS ~900 AD',
+        'origin': 'PRESLAV SCHOOL, BULGARIA ~890 AD',
         'ink': (20, 20, 20), 'paper': (225, 225, 230),
         'strokes': [
             [(42, 26), (26, 26), (26, 54), (22, 54), (22, 23), (42, 23), (42, 26)],
@@ -3380,7 +3380,7 @@ CHARACTERS = [
     },
     {
         'name': 'UKRAINIAN IE', 'script': 'CYRILLIC', 'concept': 'UKRAINIAN IE',
-        'origin': 'SAINTS CYRIL & METHODIUS ~900 AD',
+        'origin': 'PRESLAV SCHOOL, BULGARIA ~890 AD',
         'ink': (20, 20, 20), 'paper': (225, 225, 230),
         'strokes': [
             [(48, 42), (45, 49), (41, 52), (36, 54), (25, 53), (18, 45), (16, 39), (18, 24), (29, 16), (36, 16), (44, 20), (48, 27), (43, 28), (39, 22), (33, 20), (26, 22), (21, 32), (34, 32), (34, 37), (21, 37), (21, 40), (23, 45), (30, 50), (40, 47), (43, 40), (48, 42)],
@@ -3388,7 +3388,7 @@ CHARACTERS = [
     },
     {
         'name': 'DZE', 'script': 'CYRILLIC', 'concept': 'DZE',
-        'origin': 'SAINTS CYRIL & METHODIUS ~900 AD',
+        'origin': 'PRESLAV SCHOOL, BULGARIA ~890 AD',
         'ink': (20, 20, 20), 'paper': (225, 225, 230),
         'strokes': [
             [(41, 27), (34, 20), (27, 21), (23, 26), (24, 29), (45, 37), (47, 41), (45, 49), (36, 54), (21, 51), (17, 42), (22, 41), (25, 48), (33, 50), (38, 49), (42, 45), (38, 38), (25, 35), (19, 30), (21, 20), (29, 16), (35, 16), (43, 20), (45, 27), (41, 27)],
@@ -3396,7 +3396,7 @@ CHARACTERS = [
     },
     {
         'name': 'BYELORUSSIAN', 'script': 'CYRILLIC', 'concept': 'BYELORUSSIAN',
-        'origin': 'SAINTS CYRIL & METHODIUS ~900 AD',
+        'origin': 'PRESLAV SCHOOL, BULGARIA ~890 AD',
         'ink': (20, 20, 20), 'paper': (225, 225, 230),
         'strokes': [
             [(35, 54), (29, 54), (29, 16), (35, 16), (35, 54)],
@@ -3404,7 +3404,7 @@ CHARACTERS = [
     },
     {
         'name': 'YI', 'script': 'CYRILLIC', 'concept': 'YI',
-        'origin': 'SAINTS CYRIL & METHODIUS ~900 AD',
+        'origin': 'PRESLAV SCHOOL, BULGARIA ~890 AD',
         'ink': (20, 20, 20), 'paper': (225, 225, 230),
         'strokes': [
             [(34, 54), (30, 54), (30, 22), (34, 22), (34, 54)],
@@ -3414,7 +3414,7 @@ CHARACTERS = [
     },
     {
         'name': 'JE', 'script': 'CYRILLIC', 'concept': 'JE',
-        'origin': 'SAINTS CYRIL & METHODIUS ~900 AD',
+        'origin': 'PRESLAV SCHOOL, BULGARIA ~890 AD',
         'ink': (20, 20, 20), 'paper': (225, 225, 230),
         'strokes': [
             [(42, 41), (41, 49), (34, 54), (29, 54), (22, 48), (22, 43), (26, 42), (29, 49), (32, 50), (37, 47), (37, 16), (42, 16), (42, 41)],
@@ -3422,7 +3422,7 @@ CHARACTERS = [
     },
     {
         'name': 'LJE', 'script': 'CYRILLIC', 'concept': 'LJE',
-        'origin': 'SAINTS CYRIL & METHODIUS ~900 AD',
+        'origin': 'PRESLAV SCHOOL, BULGARIA ~890 AD',
         'ink': (20, 20, 20), 'paper': (225, 225, 230),
         'strokes': [
             [(35, 33), (49, 34), (52, 39), (51, 45), (47, 48), (32, 48), (32, 24), (20, 24), (20, 45), (16, 49), (12, 48), (17, 42), (17, 21), (35, 21), (35, 33)],
@@ -3431,7 +3431,7 @@ CHARACTERS = [
     },
     {
         'name': 'NJE', 'script': 'CYRILLIC', 'concept': 'NJE',
-        'origin': 'SAINTS CYRIL & METHODIUS ~900 AD',
+        'origin': 'PRESLAV SCHOOL, BULGARIA ~890 AD',
         'ink': (20, 20, 20), 'paper': (225, 225, 230),
         'strokes': [
             [(32, 33), (46, 33), (50, 35), (52, 39), (51, 47), (44, 51), (28, 51), (28, 36), (16, 36), (16, 51), (12, 51), (12, 19), (16, 19), (16, 33), (28, 33), (28, 19), (32, 19), (32, 33)],
@@ -3440,7 +3440,7 @@ CHARACTERS = [
     },
     {
         'name': 'TSHE', 'script': 'CYRILLIC', 'concept': 'TSHE',
-        'origin': 'SAINTS CYRIL & METHODIUS ~900 AD',
+        'origin': 'PRESLAV SCHOOL, BULGARIA ~890 AD',
         'ink': (20, 20, 20), 'paper': (225, 225, 230),
         'strokes': [
             [(52, 53), (47, 53), (47, 39), (40, 34), (29, 36), (29, 53), (24, 53), (24, 21), (12, 21), (12, 17), (41, 17), (41, 21), (29, 21), (29, 32), (40, 30), (49, 33), (52, 53)],
@@ -3448,7 +3448,7 @@ CHARACTERS = [
     },
     {
         'name': 'KJE', 'script': 'CYRILLIC', 'concept': 'KJE',
-        'origin': 'SAINTS CYRIL & METHODIUS ~900 AD',
+        'origin': 'PRESLAV SCHOOL, BULGARIA ~890 AD',
         'ink': (20, 20, 20), 'paper': (225, 225, 230),
         'strokes': [
             [(43, 54), (38, 54), (29, 40), (26, 39), (25, 54), (21, 54), (21, 23), (25, 23), (25, 36), (30, 35), (34, 25), (43, 23), (43, 26), (39, 26), (31, 38), (43, 54)],
@@ -3457,7 +3457,7 @@ CHARACTERS = [
     },
     {
         'name': 'SHORT U', 'script': 'CYRILLIC', 'concept': 'SHORT U',
-        'origin': 'SAINTS CYRIL & METHODIUS ~900 AD',
+        'origin': 'PRESLAV SCHOOL, BULGARIA ~890 AD',
         'ink': (20, 20, 20), 'paper': (225, 225, 230),
         'strokes': [
             [(45, 23), (32, 51), (29, 54), (24, 54), (23, 50), (28, 50), (31, 45), (19, 23), (23, 23), (33, 41), (41, 23), (45, 23)],
@@ -3466,7 +3466,7 @@ CHARACTERS = [
     },
     {
         'name': 'DZHE', 'script': 'CYRILLIC', 'concept': 'DZHE',
-        'origin': 'SAINTS CYRIL & METHODIUS ~900 AD',
+        'origin': 'PRESLAV SCHOOL, BULGARIA ~890 AD',
         'ink': (20, 20, 20), 'paper': (225, 225, 230),
         'strokes': [
             [(44, 46), (34, 46), (34, 54), (30, 54), (30, 46), (20, 46), (20, 16), (24, 16), (24, 42), (40, 42), (40, 16), (44, 16), (44, 46)],
@@ -3474,7 +3474,7 @@ CHARACTERS = [
     },
     {
         'name': 'A', 'script': 'CYRILLIC', 'concept': 'A',
-        'origin': 'SAINTS CYRIL & METHODIUS ~900 AD',
+        'origin': 'PRESLAV SCHOOL, BULGARIA ~890 AD',
         'ink': (20, 20, 20), 'paper': (225, 225, 230),
         'strokes': [
             [(50, 54), (44, 54), (40, 42), (24, 42), (20, 54), (14, 54), (29, 16), (34, 16), (50, 54)],
@@ -3483,7 +3483,7 @@ CHARACTERS = [
     },
     {
         'name': 'BE', 'script': 'CYRILLIC', 'concept': 'BE',
-        'origin': 'SAINTS CYRIL & METHODIUS ~900 AD',
+        'origin': 'PRESLAV SCHOOL, BULGARIA ~890 AD',
         'ink': (20, 20, 20), 'paper': (225, 225, 230),
         'strokes': [
             [(23, 32), (36, 32), (43, 35), (46, 39), (45, 49), (36, 54), (18, 54), (18, 16), (42, 16), (42, 20), (23, 20), (23, 32)],
@@ -3492,7 +3492,7 @@ CHARACTERS = [
     },
     {
         'name': 'VE', 'script': 'CYRILLIC', 'concept': 'VE',
-        'origin': 'SAINTS CYRIL & METHODIUS ~900 AD',
+        'origin': 'PRESLAV SCHOOL, BULGARIA ~890 AD',
         'ink': (20, 20, 20), 'paper': (225, 225, 230),
         'strokes': [
             [(39, 34), (44, 36), (46, 40), (46, 46), (42, 52), (37, 54), (18, 54), (18, 16), (35, 16), (42, 19), (44, 29), (39, 34)],
@@ -3502,7 +3502,7 @@ CHARACTERS = [
     },
     {
         'name': 'GHE', 'script': 'CYRILLIC', 'concept': 'GHE',
-        'origin': 'SAINTS CYRIL & METHODIUS ~900 AD',
+        'origin': 'PRESLAV SCHOOL, BULGARIA ~890 AD',
         'ink': (20, 20, 20), 'paper': (225, 225, 230),
         'strokes': [
             [(44, 20), (25, 20), (25, 54), (20, 54), (20, 16), (44, 16), (44, 20)],
@@ -3510,7 +3510,7 @@ CHARACTERS = [
     },
     {
         'name': 'DE', 'script': 'CYRILLIC', 'concept': 'DE',
-        'origin': 'SAINTS CYRIL & METHODIUS ~900 AD',
+        'origin': 'PRESLAV SCHOOL, BULGARIA ~890 AD',
         'ink': (20, 20, 20), 'paper': (225, 225, 230),
         'strokes': [
             [(46, 54), (42, 54), (42, 47), (22, 47), (22, 54), (18, 54), (18, 43), (21, 43), (24, 33), (24, 16), (43, 16), (43, 43), (46, 43), (46, 54)],
@@ -3519,7 +3519,7 @@ CHARACTERS = [
     },
     {
         'name': 'IE', 'script': 'CYRILLIC', 'concept': 'IE',
-        'origin': 'SAINTS CYRIL & METHODIUS ~900 AD',
+        'origin': 'PRESLAV SCHOOL, BULGARIA ~890 AD',
         'ink': (20, 20, 20), 'paper': (225, 225, 230),
         'strokes': [
             [(46, 54), (18, 54), (18, 16), (45, 16), (45, 21), (23, 21), (23, 32), (44, 32), (44, 37), (23, 37), (23, 49), (46, 49), (46, 54)],
@@ -3527,7 +3527,7 @@ CHARACTERS = [
     },
     {
         'name': 'ZHE', 'script': 'CYRILLIC', 'concept': 'ZHE',
-        'origin': 'SAINTS CYRIL & METHODIUS ~900 AD',
+        'origin': 'PRESLAV SCHOOL, BULGARIA ~890 AD',
         'ink': (20, 20, 20), 'paper': (225, 225, 230),
         'strokes': [
             [(52, 51), (47, 51), (36, 36), (34, 36), (34, 51), (30, 51), (30, 36), (24, 39), (17, 51), (12, 51), (19, 39), (24, 35), (21, 33), (18, 25), (12, 23), (12, 19), (20, 21), (27, 33), (30, 33), (30, 19), (34, 19), (34, 33), (40, 30), (44, 21), (52, 19), (52, 23), (48, 23), (40, 35), (43, 36), (52, 51)],
@@ -3535,7 +3535,7 @@ CHARACTERS = [
     },
     {
         'name': 'ZE', 'script': 'CYRILLIC', 'concept': 'ZE',
-        'origin': 'SAINTS CYRIL & METHODIUS ~900 AD',
+        'origin': 'PRESLAV SCHOOL, BULGARIA ~890 AD',
         'ink': (20, 20, 20), 'paper': (225, 225, 230),
         'strokes': [
             [(38, 34), (43, 36), (45, 40), (45, 47), (42, 51), (35, 54), (24, 51), (19, 43), (23, 42), (27, 48), (34, 50), (40, 46), (40, 40), (37, 37), (29, 36), (29, 32), (38, 30), (38, 23), (32, 20), (26, 22), (24, 28), (19, 27), (22, 20), (30, 16), (41, 19), (44, 28), (38, 34)],
@@ -3543,7 +3543,7 @@ CHARACTERS = [
     },
     {
         'name': 'I', 'script': 'CYRILLIC', 'concept': 'I',
-        'origin': 'SAINTS CYRIL & METHODIUS ~900 AD',
+        'origin': 'PRESLAV SCHOOL, BULGARIA ~890 AD',
         'ink': (20, 20, 20), 'paper': (225, 225, 230),
         'strokes': [
             [(47, 54), (42, 54), (42, 23), (22, 54), (17, 54), (17, 16), (22, 16), (22, 47), (42, 16), (47, 16), (47, 54)],
@@ -3551,7 +3551,7 @@ CHARACTERS = [
     },
     {
         'name': 'SHORT I', 'script': 'CYRILLIC', 'concept': 'SHORT I',
-        'origin': 'SAINTS CYRIL & METHODIUS ~900 AD',
+        'origin': 'PRESLAV SCHOOL, BULGARIA ~890 AD',
         'ink': (20, 20, 20), 'paper': (225, 225, 230),
         'strokes': [
             [(44, 54), (40, 54), (40, 29), (24, 54), (20, 54), (20, 23), (24, 23), (24, 48), (40, 23), (44, 23), (44, 54)],
@@ -3560,7 +3560,7 @@ CHARACTERS = [
     },
     {
         'name': 'KA', 'script': 'CYRILLIC', 'concept': 'KA',
-        'origin': 'SAINTS CYRIL & METHODIUS ~900 AD',
+        'origin': 'PRESLAV SCHOOL, BULGARIA ~890 AD',
         'ink': (20, 20, 20), 'paper': (225, 225, 230),
         'strokes': [
             [(45, 54), (39, 54), (29, 38), (25, 36), (24, 54), (19, 54), (19, 16), (24, 16), (24, 33), (30, 30), (37, 17), (45, 16), (45, 20), (39, 21), (34, 32), (30, 35), (36, 39), (45, 54)],
@@ -3568,7 +3568,7 @@ CHARACTERS = [
     },
     {
         'name': 'EL', 'script': 'CYRILLIC', 'concept': 'EL',
-        'origin': 'SAINTS CYRIL & METHODIUS ~900 AD',
+        'origin': 'PRESLAV SCHOOL, BULGARIA ~890 AD',
         'ink': (20, 20, 20), 'paper': (225, 225, 230),
         'strokes': [
             [(48, 53), (43, 53), (43, 20), (27, 20), (27, 48), (22, 54), (16, 53), (17, 49), (19, 50), (22, 47), (22, 16), (48, 16), (48, 53)],
@@ -3576,7 +3576,7 @@ CHARACTERS = [
     },
     {
         'name': 'EM', 'script': 'CYRILLIC', 'concept': 'EM',
-        'origin': 'SAINTS CYRIL & METHODIUS ~900 AD',
+        'origin': 'PRESLAV SCHOOL, BULGARIA ~890 AD',
         'ink': (20, 20, 20), 'paper': (225, 225, 230),
         'strokes': [
             [(50, 54), (45, 54), (45, 22), (34, 54), (30, 54), (19, 22), (19, 54), (14, 54), (14, 16), (21, 16), (32, 49), (43, 16), (50, 16), (50, 54)],
@@ -3584,7 +3584,7 @@ CHARACTERS = [
     },
     {
         'name': 'EN', 'script': 'CYRILLIC', 'concept': 'EN',
-        'origin': 'SAINTS CYRIL & METHODIUS ~900 AD',
+        'origin': 'PRESLAV SCHOOL, BULGARIA ~890 AD',
         'ink': (20, 20, 20), 'paper': (225, 225, 230),
         'strokes': [
             [(47, 54), (42, 54), (42, 36), (22, 36), (22, 54), (17, 54), (17, 16), (22, 16), (22, 32), (42, 32), (42, 16), (47, 16), (47, 54)],
@@ -3592,7 +3592,7 @@ CHARACTERS = [
     },
     {
         'name': 'O', 'script': 'CYRILLIC', 'concept': 'O',
-        'origin': 'SAINTS CYRIL & METHODIUS ~900 AD',
+        'origin': 'PRESLAV SCHOOL, BULGARIA ~890 AD',
         'ink': (20, 20, 20), 'paper': (225, 225, 230),
         'strokes': [
             [(32, 16), (39, 17), (45, 21), (50, 35), (45, 49), (36, 54), (28, 54), (19, 49), (14, 35), (19, 21), (25, 17), (32, 16)],
@@ -3601,7 +3601,7 @@ CHARACTERS = [
     },
     {
         'name': 'PE', 'script': 'CYRILLIC', 'concept': 'PE',
-        'origin': 'SAINTS CYRIL & METHODIUS ~900 AD',
+        'origin': 'PRESLAV SCHOOL, BULGARIA ~890 AD',
         'ink': (20, 20, 20), 'paper': (225, 225, 230),
         'strokes': [
             [(47, 54), (42, 54), (42, 20), (22, 20), (22, 54), (17, 54), (17, 16), (47, 16), (47, 54)],
@@ -3609,7 +3609,7 @@ CHARACTERS = [
     },
     {
         'name': 'ER', 'script': 'CYRILLIC', 'concept': 'ER',
-        'origin': 'SAINTS CYRIL & METHODIUS ~900 AD',
+        'origin': 'PRESLAV SCHOOL, BULGARIA ~890 AD',
         'ink': (20, 20, 20), 'paper': (225, 225, 230),
         'strokes': [
             [(18, 16), (38, 16), (46, 23), (46, 32), (41, 37), (23, 39), (23, 54), (18, 54), (18, 16)],
@@ -3618,7 +3618,7 @@ CHARACTERS = [
     },
     {
         'name': 'ES', 'script': 'CYRILLIC', 'concept': 'ES',
-        'origin': 'SAINTS CYRIL & METHODIUS ~900 AD',
+        'origin': 'PRESLAV SCHOOL, BULGARIA ~890 AD',
         'ink': (20, 20, 20), 'paper': (225, 225, 230),
         'strokes': [
             [(48, 42), (41, 52), (36, 54), (25, 53), (18, 45), (16, 39), (18, 24), (29, 16), (36, 16), (44, 20), (48, 27), (43, 28), (35, 20), (26, 22), (21, 32), (21, 38), (24, 46), (30, 50), (40, 48), (43, 40), (48, 42)],
@@ -3626,7 +3626,7 @@ CHARACTERS = [
     },
     {
         'name': 'TE', 'script': 'CYRILLIC', 'concept': 'TE',
-        'origin': 'SAINTS CYRIL & METHODIUS ~900 AD',
+        'origin': 'PRESLAV SCHOOL, BULGARIA ~890 AD',
         'ink': (20, 20, 20), 'paper': (225, 225, 230),
         'strokes': [
             [(47, 21), (34, 21), (34, 54), (29, 54), (29, 21), (17, 21), (17, 16), (47, 16), (47, 21)],
@@ -3634,7 +3634,7 @@ CHARACTERS = [
     },
     {
         'name': 'U', 'script': 'CYRILLIC', 'concept': 'U',
-        'origin': 'SAINTS CYRIL & METHODIUS ~900 AD',
+        'origin': 'PRESLAV SCHOOL, BULGARIA ~890 AD',
         'ink': (20, 20, 20), 'paper': (225, 225, 230),
         'strokes': [
             [(48, 16), (31, 52), (27, 54), (20, 53), (20, 49), (26, 50), (31, 43), (16, 16), (21, 16), (33, 38), (43, 16), (48, 16)],
@@ -3642,7 +3642,7 @@ CHARACTERS = [
     },
     {
         'name': 'EF', 'script': 'CYRILLIC', 'concept': 'EF',
-        'origin': 'SAINTS CYRIL & METHODIUS ~900 AD',
+        'origin': 'PRESLAV SCHOOL, BULGARIA ~890 AD',
         'ink': (20, 20, 20), 'paper': (225, 225, 230),
         'strokes': [
             [(34, 21), (44, 23), (48, 27), (50, 38), (46, 45), (34, 49), (34, 54), (30, 54), (30, 49), (20, 47), (16, 43), (14, 32), (20, 23), (30, 21), (30, 16), (34, 16), (34, 21)],
@@ -3652,7 +3652,7 @@ CHARACTERS = [
     },
     {
         'name': 'HA', 'script': 'CYRILLIC', 'concept': 'HA',
-        'origin': 'SAINTS CYRIL & METHODIUS ~900 AD',
+        'origin': 'PRESLAV SCHOOL, BULGARIA ~890 AD',
         'ink': (20, 20, 20), 'paper': (225, 225, 230),
         'strokes': [
             [(49, 54), (43, 54), (32, 38), (21, 54), (15, 54), (29, 34), (16, 16), (22, 16), (32, 30), (43, 16), (48, 16), (35, 34), (49, 54)],
@@ -3660,7 +3660,7 @@ CHARACTERS = [
     },
     {
         'name': 'TSE', 'script': 'CYRILLIC', 'concept': 'TSE',
-        'origin': 'SAINTS CYRIL & METHODIUS ~900 AD',
+        'origin': 'PRESLAV SCHOOL, BULGARIA ~890 AD',
         'ink': (20, 20, 20), 'paper': (225, 225, 230),
         'strokes': [
             [(45, 54), (42, 54), (42, 46), (19, 46), (19, 16), (23, 16), (23, 42), (38, 42), (38, 16), (42, 16), (42, 42), (45, 42), (45, 54)],
@@ -3668,7 +3668,7 @@ CHARACTERS = [
     },
     {
         'name': 'CHE', 'script': 'CYRILLIC', 'concept': 'CHE',
-        'origin': 'SAINTS CYRIL & METHODIUS ~900 AD',
+        'origin': 'PRESLAV SCHOOL, BULGARIA ~890 AD',
         'ink': (20, 20, 20), 'paper': (225, 225, 230),
         'strokes': [
             [(46, 54), (41, 54), (41, 39), (27, 41), (19, 36), (18, 16), (23, 16), (23, 32), (30, 37), (41, 34), (41, 16), (46, 16), (46, 54)],
@@ -3676,7 +3676,7 @@ CHARACTERS = [
     },
     {
         'name': 'SHA', 'script': 'CYRILLIC', 'concept': 'SHA',
-        'origin': 'SAINTS CYRIL & METHODIUS ~900 AD',
+        'origin': 'PRESLAV SCHOOL, BULGARIA ~890 AD',
         'ink': (20, 20, 20), 'paper': (225, 225, 230),
         'strokes': [
             [(52, 54), (12, 54), (12, 16), (17, 16), (17, 49), (30, 49), (30, 16), (35, 16), (35, 49), (47, 49), (47, 16), (52, 16), (52, 54)],
@@ -3684,7 +3684,7 @@ CHARACTERS = [
     },
     {
         'name': 'SHCHA', 'script': 'CYRILLIC', 'concept': 'SHCHA',
-        'origin': 'SAINTS CYRIL & METHODIUS ~900 AD',
+        'origin': 'PRESLAV SCHOOL, BULGARIA ~890 AD',
         'ink': (20, 20, 20), 'paper': (225, 225, 230),
         'strokes': [
             [(49, 54), (46, 54), (46, 46), (15, 46), (15, 16), (19, 16), (19, 42), (29, 42), (29, 16), (33, 16), (33, 42), (43, 42), (43, 16), (46, 16), (46, 42), (49, 42), (49, 54)],
@@ -3692,7 +3692,7 @@ CHARACTERS = [
     },
     {
         'name': 'HARD SIGN', 'script': 'CYRILLIC', 'concept': 'HARD SIGN',
-        'origin': 'SAINTS CYRIL & METHODIUS ~900 AD',
+        'origin': 'PRESLAV SCHOOL, BULGARIA ~890 AD',
         'ink': (20, 20, 20), 'paper': (225, 225, 230),
         'strokes': [
             [(29, 32), (42, 32), (49, 35), (52, 41), (49, 51), (42, 54), (24, 54), (24, 21), (12, 21), (12, 16), (29, 16), (29, 32)],
@@ -3701,7 +3701,7 @@ CHARACTERS = [
     },
     {
         'name': 'YERU', 'script': 'CYRILLIC', 'concept': 'YERU',
-        'origin': 'SAINTS CYRIL & METHODIUS ~900 AD',
+        'origin': 'PRESLAV SCHOOL, BULGARIA ~890 AD',
         'ink': (20, 20, 20), 'paper': (225, 225, 230),
         'strokes': [
             [(18, 32), (31, 32), (39, 35), (42, 43), (40, 49), (31, 54), (13, 54), (13, 16), (18, 16), (18, 32)],
@@ -3711,7 +3711,7 @@ CHARACTERS = [
     },
     {
         'name': 'SOFT SIGN', 'script': 'CYRILLIC', 'concept': 'SOFT SIGN',
-        'origin': 'SAINTS CYRIL & METHODIUS ~900 AD',
+        'origin': 'PRESLAV SCHOOL, BULGARIA ~890 AD',
         'ink': (20, 20, 20), 'paper': (225, 225, 230),
         'strokes': [
             [(23, 32), (42, 34), (46, 39), (46, 46), (43, 51), (36, 54), (18, 54), (18, 16), (23, 16), (23, 32)],
@@ -3720,7 +3720,7 @@ CHARACTERS = [
     },
     {
         'name': 'E', 'script': 'CYRILLIC', 'concept': 'E',
-        'origin': 'SAINTS CYRIL & METHODIUS ~900 AD',
+        'origin': 'PRESLAV SCHOOL, BULGARIA ~890 AD',
         'ink': (20, 20, 20), 'paper': (225, 225, 230),
         'strokes': [
             [(16, 27), (20, 20), (28, 16), (35, 16), (41, 19), (46, 24), (48, 31), (48, 41), (45, 48), (36, 54), (28, 54), (21, 51), (16, 42), (21, 40), (22, 45), (29, 50), (38, 48), (43, 37), (30, 37), (30, 32), (43, 32), (38, 22), (31, 20), (25, 22), (21, 28), (16, 27)],
@@ -3728,7 +3728,7 @@ CHARACTERS = [
     },
     {
         'name': 'YU', 'script': 'CYRILLIC', 'concept': 'YU',
-        'origin': 'SAINTS CYRIL & METHODIUS ~900 AD',
+        'origin': 'PRESLAV SCHOOL, BULGARIA ~890 AD',
         'ink': (20, 20, 20), 'paper': (225, 225, 230),
         'strokes': [
             [(23, 33), (25, 24), (29, 20), (40, 18), (50, 25), (52, 39), (46, 49), (34, 52), (27, 48), (23, 37), (16, 37), (16, 51), (12, 51), (12, 19), (16, 19), (16, 33), (23, 33)],
@@ -3737,7 +3737,7 @@ CHARACTERS = [
     },
     {
         'name': 'YA', 'script': 'CYRILLIC', 'concept': 'YA',
-        'origin': 'SAINTS CYRIL & METHODIUS ~900 AD',
+        'origin': 'PRESLAV SCHOOL, BULGARIA ~890 AD',
         'ink': (20, 20, 20), 'paper': (225, 225, 230),
         'strokes': [
             [(49, 54), (44, 54), (44, 37), (33, 38), (22, 54), (15, 54), (24, 40), (29, 37), (19, 30), (19, 21), (23, 17), (49, 16), (49, 54)],
@@ -3746,7 +3746,7 @@ CHARACTERS = [
     },
     {
         'name': 'A', 'script': 'CYRILLIC', 'concept': 'A',
-        'origin': 'SAINTS CYRIL & METHODIUS ~900 AD',
+        'origin': 'PRESLAV SCHOOL, BULGARIA ~890 AD',
         'ink': (20, 20, 20), 'paper': (225, 225, 230),
         'strokes': [
             [(49, 53), (42, 53), (41, 49), (31, 54), (25, 54), (17, 50), (15, 41), (18, 36), (41, 30), (40, 24), (36, 21), (28, 21), (24, 23), (22, 28), (16, 27), (21, 19), (29, 16), (38, 16), (46, 21), (47, 49), (49, 53)],
@@ -3755,7 +3755,7 @@ CHARACTERS = [
     },
     {
         'name': 'BE', 'script': 'CYRILLIC', 'concept': 'BE',
-        'origin': 'SAINTS CYRIL & METHODIUS ~900 AD',
+        'origin': 'PRESLAV SCHOOL, BULGARIA ~890 AD',
         'ink': (20, 20, 20), 'paper': (225, 225, 230),
         'strokes': [
             [(23, 32), (27, 28), (35, 27), (43, 33), (44, 46), (39, 52), (29, 54), (22, 49), (20, 45), (20, 25), (26, 18), (44, 16), (42, 21), (28, 22), (24, 26), (23, 32)],
@@ -3764,7 +3764,7 @@ CHARACTERS = [
     },
     {
         'name': 'VE', 'script': 'CYRILLIC', 'concept': 'VE',
-        'origin': 'SAINTS CYRIL & METHODIUS ~900 AD',
+        'origin': 'PRESLAV SCHOOL, BULGARIA ~890 AD',
         'ink': (20, 20, 20), 'paper': (225, 225, 230),
         'strokes': [
             [(41, 34), (48, 42), (46, 50), (37, 54), (16, 54), (16, 16), (36, 16), (43, 19), (46, 29), (41, 34)],
@@ -3774,7 +3774,7 @@ CHARACTERS = [
     },
     {
         'name': 'GHE', 'script': 'CYRILLIC', 'concept': 'GHE',
-        'origin': 'SAINTS CYRIL & METHODIUS ~900 AD',
+        'origin': 'PRESLAV SCHOOL, BULGARIA ~890 AD',
         'ink': (20, 20, 20), 'paper': (225, 225, 230),
         'strokes': [
             [(43, 21), (28, 21), (28, 54), (21, 54), (21, 16), (43, 16), (43, 21)],
@@ -3782,7 +3782,7 @@ CHARACTERS = [
     },
     {
         'name': 'DE', 'script': 'CYRILLIC', 'concept': 'DE',
-        'origin': 'SAINTS CYRIL & METHODIUS ~900 AD',
+        'origin': 'PRESLAV SCHOOL, BULGARIA ~890 AD',
         'ink': (20, 20, 20), 'paper': (225, 225, 230),
         'strokes': [
             [(48, 54), (44, 54), (44, 46), (20, 46), (20, 54), (16, 54), (16, 41), (20, 40), (23, 32), (24, 16), (45, 16), (45, 41), (48, 41), (48, 54)],
@@ -3791,7 +3791,7 @@ CHARACTERS = [
     },
     {
         'name': 'IE', 'script': 'CYRILLIC', 'concept': 'IE',
-        'origin': 'SAINTS CYRIL & METHODIUS ~900 AD',
+        'origin': 'PRESLAV SCHOOL, BULGARIA ~890 AD',
         'ink': (20, 20, 20), 'paper': (225, 225, 230),
         'strokes': [
             [(49, 37), (22, 37), (25, 46), (30, 49), (39, 47), (42, 41), (49, 42), (41, 52), (36, 54), (25, 53), (16, 43), (16, 27), (25, 17), (36, 16), (45, 22), (49, 37)],
@@ -3800,7 +3800,7 @@ CHARACTERS = [
     },
     {
         'name': 'ZHE', 'script': 'CYRILLIC', 'concept': 'ZHE',
-        'origin': 'SAINTS CYRIL & METHODIUS ~900 AD',
+        'origin': 'PRESLAV SCHOOL, BULGARIA ~890 AD',
         'ink': (20, 20, 20), 'paper': (225, 225, 230),
         'strokes': [
             [(52, 50), (46, 50), (37, 36), (35, 36), (35, 50), (29, 50), (29, 36), (25, 38), (18, 50), (12, 50), (19, 38), (24, 35), (18, 25), (13, 24), (13, 20), (19, 20), (27, 33), (29, 33), (29, 20), (35, 20), (35, 33), (39, 31), (45, 20), (51, 20), (51, 24), (47, 24), (40, 35), (44, 37), (52, 50)],
@@ -3808,7 +3808,7 @@ CHARACTERS = [
     },
     {
         'name': 'ZE', 'script': 'CYRILLIC', 'concept': 'ZE',
-        'origin': 'SAINTS CYRIL & METHODIUS ~900 AD',
+        'origin': 'PRESLAV SCHOOL, BULGARIA ~890 AD',
         'ink': (20, 20, 20), 'paper': (225, 225, 230),
         'strokes': [
             [(41, 34), (46, 40), (46, 45), (42, 51), (32, 54), (20, 48), (18, 43), (24, 42), (31, 49), (37, 48), (40, 44), (38, 38), (29, 37), (29, 32), (34, 32), (38, 29), (38, 24), (35, 21), (30, 21), (25, 27), (19, 26), (26, 17), (35, 16), (43, 21), (45, 29), (41, 34)],
@@ -3816,7 +3816,7 @@ CHARACTERS = [
     },
     {
         'name': 'I', 'script': 'CYRILLIC', 'concept': 'I',
-        'origin': 'SAINTS CYRIL & METHODIUS ~900 AD',
+        'origin': 'PRESLAV SCHOOL, BULGARIA ~890 AD',
         'ink': (20, 20, 20), 'paper': (225, 225, 230),
         'strokes': [
             [(48, 54), (41, 54), (41, 25), (23, 54), (16, 54), (16, 16), (23, 16), (23, 45), (41, 16), (48, 16), (48, 54)],
@@ -3824,7 +3824,7 @@ CHARACTERS = [
     },
     {
         'name': 'SHORT I', 'script': 'CYRILLIC', 'concept': 'SHORT I',
-        'origin': 'SAINTS CYRIL & METHODIUS ~900 AD',
+        'origin': 'PRESLAV SCHOOL, BULGARIA ~890 AD',
         'ink': (20, 20, 20), 'paper': (225, 225, 230),
         'strokes': [
             [(43, 54), (39, 54), (39, 33), (26, 54), (21, 54), (21, 26), (25, 26), (25, 47), (38, 26), (43, 26), (43, 54)],
@@ -3833,7 +3833,7 @@ CHARACTERS = [
     },
     {
         'name': 'KA', 'script': 'CYRILLIC', 'concept': 'KA',
-        'origin': 'SAINTS CYRIL & METHODIUS ~900 AD',
+        'origin': 'PRESLAV SCHOOL, BULGARIA ~890 AD',
         'ink': (20, 20, 20), 'paper': (225, 225, 230),
         'strokes': [
             [(46, 54), (39, 54), (31, 40), (26, 36), (25, 54), (18, 54), (18, 16), (25, 16), (25, 32), (30, 30), (37, 17), (44, 16), (44, 21), (39, 22), (36, 30), (31, 34), (38, 40), (46, 54)],
@@ -3841,7 +3841,7 @@ CHARACTERS = [
     },
     {
         'name': 'EL', 'script': 'CYRILLIC', 'concept': 'EL',
-        'origin': 'SAINTS CYRIL & METHODIUS ~900 AD',
+        'origin': 'PRESLAV SCHOOL, BULGARIA ~890 AD',
         'ink': (20, 20, 20), 'paper': (225, 225, 230),
         'strokes': [
             [(50, 54), (44, 54), (44, 21), (27, 21), (27, 49), (24, 53), (14, 54), (14, 48), (20, 48), (21, 46), (21, 16), (50, 16), (50, 54)],
@@ -3849,7 +3849,7 @@ CHARACTERS = [
     },
     {
         'name': 'EM', 'script': 'CYRILLIC', 'concept': 'EM',
-        'origin': 'SAINTS CYRIL & METHODIUS ~900 AD',
+        'origin': 'PRESLAV SCHOOL, BULGARIA ~890 AD',
         'ink': (20, 20, 20), 'paper': (225, 225, 230),
         'strokes': [
             [(52, 54), (46, 54), (46, 22), (34, 54), (29, 54), (18, 22), (18, 54), (12, 54), (12, 16), (22, 16), (32, 46), (42, 16), (52, 16), (52, 54)],
@@ -3857,7 +3857,7 @@ CHARACTERS = [
     },
     {
         'name': 'EN', 'script': 'CYRILLIC', 'concept': 'EN',
-        'origin': 'SAINTS CYRIL & METHODIUS ~900 AD',
+        'origin': 'PRESLAV SCHOOL, BULGARIA ~890 AD',
         'ink': (20, 20, 20), 'paper': (225, 225, 230),
         'strokes': [
             [(47, 54), (41, 54), (41, 37), (23, 37), (23, 54), (17, 54), (17, 16), (23, 16), (23, 32), (41, 32), (41, 16), (47, 16), (47, 54)],
@@ -3865,7 +3865,7 @@ CHARACTERS = [
     },
     {
         'name': 'O', 'script': 'CYRILLIC', 'concept': 'O',
-        'origin': 'SAINTS CYRIL & METHODIUS ~900 AD',
+        'origin': 'PRESLAV SCHOOL, BULGARIA ~890 AD',
         'ink': (20, 20, 20), 'paper': (225, 225, 230),
         'strokes': [
             [(32, 16), (42, 19), (49, 30), (48, 44), (44, 50), (35, 54), (29, 54), (20, 49), (15, 40), (15, 31), (18, 23), (25, 17), (32, 16)],
@@ -3874,7 +3874,7 @@ CHARACTERS = [
     },
     {
         'name': 'PE', 'script': 'CYRILLIC', 'concept': 'PE',
-        'origin': 'SAINTS CYRIL & METHODIUS ~900 AD',
+        'origin': 'PRESLAV SCHOOL, BULGARIA ~890 AD',
         'ink': (20, 20, 20), 'paper': (225, 225, 230),
         'strokes': [
             [(47, 54), (41, 54), (41, 21), (23, 21), (23, 54), (17, 54), (17, 16), (47, 16), (47, 54)],
@@ -3882,7 +3882,7 @@ CHARACTERS = [
     },
     {
         'name': 'ER', 'script': 'CYRILLIC', 'concept': 'ER',
-        'origin': 'SAINTS CYRIL & METHODIUS ~900 AD',
+        'origin': 'PRESLAV SCHOOL, BULGARIA ~890 AD',
         'ink': (20, 20, 20), 'paper': (225, 225, 230),
         'strokes': [
             [(25, 20), (30, 16), (39, 18), (43, 24), (44, 33), (37, 43), (30, 44), (25, 41), (25, 54), (20, 54), (20, 17), (24, 17), (25, 20)],
@@ -3891,7 +3891,7 @@ CHARACTERS = [
     },
     {
         'name': 'ES', 'script': 'CYRILLIC', 'concept': 'ES',
-        'origin': 'SAINTS CYRIL & METHODIUS ~900 AD',
+        'origin': 'PRESLAV SCHOOL, BULGARIA ~890 AD',
         'ink': (20, 20, 20), 'paper': (225, 225, 230),
         'strokes': [
             [(48, 41), (46, 47), (35, 54), (29, 54), (20, 49), (16, 39), (16, 32), (21, 20), (29, 16), (35, 16), (42, 19), (47, 25), (47, 27), (41, 28), (36, 21), (28, 22), (25, 25), (22, 35), (23, 41), (28, 48), (38, 48), (42, 40), (48, 41)],
@@ -3899,7 +3899,7 @@ CHARACTERS = [
     },
     {
         'name': 'TE', 'script': 'CYRILLIC', 'concept': 'TE',
-        'origin': 'SAINTS CYRIL & METHODIUS ~900 AD',
+        'origin': 'PRESLAV SCHOOL, BULGARIA ~890 AD',
         'ink': (20, 20, 20), 'paper': (225, 225, 230),
         'strokes': [
             [(47, 21), (35, 21), (35, 54), (29, 54), (29, 21), (17, 21), (17, 16), (47, 16), (47, 21)],
@@ -3907,7 +3907,7 @@ CHARACTERS = [
     },
     {
         'name': 'U', 'script': 'CYRILLIC', 'concept': 'U',
-        'origin': 'SAINTS CYRIL & METHODIUS ~900 AD',
+        'origin': 'PRESLAV SCHOOL, BULGARIA ~890 AD',
         'ink': (20, 20, 20), 'paper': (225, 225, 230),
         'strokes': [
             [(44, 16), (32, 50), (27, 54), (23, 54), (22, 49), (27, 49), (30, 43), (20, 16), (25, 16), (32, 38), (40, 16), (44, 16)],
@@ -3915,7 +3915,7 @@ CHARACTERS = [
     },
     {
         'name': 'EF', 'script': 'CYRILLIC', 'concept': 'EF',
-        'origin': 'SAINTS CYRIL & METHODIUS ~900 AD',
+        'origin': 'PRESLAV SCHOOL, BULGARIA ~890 AD',
         'ink': (20, 20, 20), 'paper': (225, 225, 230),
         'strokes': [
             [(34, 26), (36, 24), (43, 24), (48, 35), (47, 40), (41, 46), (34, 44), (34, 54), (30, 54), (30, 44), (23, 46), (19, 43), (16, 35), (21, 24), (28, 24), (30, 26), (30, 16), (34, 16), (34, 26)],
@@ -3925,7 +3925,7 @@ CHARACTERS = [
     },
     {
         'name': 'HA', 'script': 'CYRILLIC', 'concept': 'HA',
-        'origin': 'SAINTS CYRIL & METHODIUS ~900 AD',
+        'origin': 'PRESLAV SCHOOL, BULGARIA ~890 AD',
         'ink': (20, 20, 20), 'paper': (225, 225, 230),
         'strokes': [
             [(50, 54), (42, 54), (32, 39), (22, 54), (14, 54), (28, 34), (15, 16), (23, 16), (32, 29), (41, 16), (49, 16), (36, 34), (50, 54)],
@@ -3933,7 +3933,7 @@ CHARACTERS = [
     },
     {
         'name': 'TSE', 'script': 'CYRILLIC', 'concept': 'TSE',
-        'origin': 'SAINTS CYRIL & METHODIUS ~900 AD',
+        'origin': 'PRESLAV SCHOOL, BULGARIA ~890 AD',
         'ink': (20, 20, 20), 'paper': (225, 225, 230),
         'strokes': [
             [(44, 54), (40, 54), (40, 43), (20, 43), (20, 16), (24, 16), (24, 40), (37, 40), (37, 16), (41, 16), (41, 40), (44, 40), (44, 54)],
@@ -3941,7 +3941,7 @@ CHARACTERS = [
     },
     {
         'name': 'CHE', 'script': 'CYRILLIC', 'concept': 'CHE',
-        'origin': 'SAINTS CYRIL & METHODIUS ~900 AD',
+        'origin': 'PRESLAV SCHOOL, BULGARIA ~890 AD',
         'ink': (20, 20, 20), 'paper': (225, 225, 230),
         'strokes': [
             [(47, 54), (41, 54), (41, 39), (25, 40), (20, 37), (17, 32), (17, 16), (23, 16), (23, 29), (29, 35), (41, 33), (41, 16), (47, 16), (47, 54)],
@@ -3949,7 +3949,7 @@ CHARACTERS = [
     },
     {
         'name': 'SHA', 'script': 'CYRILLIC', 'concept': 'SHA',
-        'origin': 'SAINTS CYRIL & METHODIUS ~900 AD',
+        'origin': 'PRESLAV SCHOOL, BULGARIA ~890 AD',
         'ink': (20, 20, 20), 'paper': (225, 225, 230),
         'strokes': [
             [(52, 51), (12, 51), (12, 19), (17, 19), (17, 46), (29, 46), (29, 19), (35, 19), (35, 46), (47, 46), (47, 19), (52, 19), (52, 51)],
@@ -3957,7 +3957,7 @@ CHARACTERS = [
     },
     {
         'name': 'SHCHA', 'script': 'CYRILLIC', 'concept': 'SHCHA',
-        'origin': 'SAINTS CYRIL & METHODIUS ~900 AD',
+        'origin': 'PRESLAV SCHOOL, BULGARIA ~890 AD',
         'ink': (20, 20, 20), 'paper': (225, 225, 230),
         'strokes': [
             [(51, 54), (47, 54), (47, 43), (13, 43), (13, 16), (18, 16), (18, 40), (28, 40), (28, 16), (33, 16), (33, 40), (43, 40), (43, 16), (48, 16), (48, 40), (51, 40), (51, 54)],
@@ -3965,7 +3965,7 @@ CHARACTERS = [
     },
     {
         'name': 'HARD SIGN', 'script': 'CYRILLIC', 'concept': 'HARD SIGN',
-        'origin': 'SAINTS CYRIL & METHODIUS ~900 AD',
+        'origin': 'PRESLAV SCHOOL, BULGARIA ~890 AD',
         'ink': (20, 20, 20), 'paper': (225, 225, 230),
         'strokes': [
             [(29, 31), (41, 31), (48, 34), (52, 40), (49, 50), (39, 53), (23, 53), (23, 22), (12, 22), (12, 17), (29, 17), (29, 31)],
@@ -3974,7 +3974,7 @@ CHARACTERS = [
     },
     {
         'name': 'YERU', 'script': 'CYRILLIC', 'concept': 'YERU',
-        'origin': 'SAINTS CYRIL & METHODIUS ~900 AD',
+        'origin': 'PRESLAV SCHOOL, BULGARIA ~890 AD',
         'ink': (20, 20, 20), 'paper': (225, 225, 230),
         'strokes': [
             [(18, 31), (30, 31), (37, 34), (41, 40), (41, 46), (38, 50), (31, 53), (12, 53), (12, 17), (18, 17), (18, 31)],
@@ -3984,7 +3984,7 @@ CHARACTERS = [
     },
     {
         'name': 'SOFT SIGN', 'script': 'CYRILLIC', 'concept': 'SOFT SIGN',
-        'origin': 'SAINTS CYRIL & METHODIUS ~900 AD',
+        'origin': 'PRESLAV SCHOOL, BULGARIA ~890 AD',
         'ink': (20, 20, 20), 'paper': (225, 225, 230),
         'strokes': [
             [(23, 31), (35, 31), (43, 34), (48, 42), (46, 49), (37, 54), (16, 54), (16, 16), (23, 16), (23, 31)],
@@ -3993,7 +3993,7 @@ CHARACTERS = [
     },
     {
         'name': 'E', 'script': 'CYRILLIC', 'concept': 'E',
-        'origin': 'SAINTS CYRIL & METHODIUS ~900 AD',
+        'origin': 'PRESLAV SCHOOL, BULGARIA ~890 AD',
         'ink': (20, 20, 20), 'paper': (225, 225, 230),
         'strokes': [
             [(17, 28), (18, 23), (22, 19), (29, 16), (38, 17), (47, 27), (47, 43), (41, 51), (35, 54), (21, 51), (16, 41), (22, 40), (25, 47), (35, 48), (38, 46), (41, 37), (29, 37), (29, 32), (41, 32), (41, 29), (33, 21), (26, 23), (23, 28), (17, 28)],
@@ -4001,7 +4001,7 @@ CHARACTERS = [
     },
     {
         'name': 'YU', 'script': 'CYRILLIC', 'concept': 'YU',
-        'origin': 'SAINTS CYRIL & METHODIUS ~900 AD',
+        'origin': 'PRESLAV SCHOOL, BULGARIA ~890 AD',
         'ink': (20, 20, 20), 'paper': (225, 225, 230),
         'strokes': [
             [(24, 32), (30, 20), (35, 18), (44, 19), (50, 25), (52, 31), (50, 45), (44, 51), (35, 52), (28, 48), (24, 37), (17, 37), (17, 51), (12, 51), (12, 19), (17, 19), (17, 32), (24, 32)],
@@ -4010,7 +4010,7 @@ CHARACTERS = [
     },
     {
         'name': 'YA', 'script': 'CYRILLIC', 'concept': 'YA',
-        'origin': 'SAINTS CYRIL & METHODIUS ~900 AD',
+        'origin': 'PRESLAV SCHOOL, BULGARIA ~890 AD',
         'ink': (20, 20, 20), 'paper': (225, 225, 230),
         'strokes': [
             [(49, 54), (42, 54), (42, 39), (36, 39), (31, 42), (23, 54), (15, 54), (22, 43), (28, 39), (20, 35), (18, 31), (18, 23), (21, 19), (28, 16), (49, 16), (49, 54)],
@@ -4019,7 +4019,7 @@ CHARACTERS = [
     },
     {
         'name': 'IO', 'script': 'CYRILLIC', 'concept': 'IO',
-        'origin': 'SAINTS CYRIL & METHODIUS ~900 AD',
+        'origin': 'PRESLAV SCHOOL, BULGARIA ~890 AD',
         'ink': (20, 20, 20), 'paper': (225, 225, 230),
         'strokes': [
             [(44, 41), (24, 41), (29, 50), (35, 50), (40, 45), (44, 45), (40, 52), (30, 54), (25, 52), (20, 46), (20, 34), (25, 28), (35, 26), (43, 32), (44, 41)],
@@ -4030,7 +4030,7 @@ CHARACTERS = [
     },
     {
         'name': 'DJE', 'script': 'CYRILLIC', 'concept': 'DJE',
-        'origin': 'SAINTS CYRIL & METHODIUS ~900 AD',
+        'origin': 'PRESLAV SCHOOL, BULGARIA ~890 AD',
         'ink': (20, 20, 20), 'paper': (225, 225, 230),
         'strokes': [
             [(42, 47), (39, 54), (34, 54), (38, 50), (38, 30), (36, 27), (29, 29), (28, 45), (25, 45), (25, 21), (22, 21), (22, 19), (25, 19), (25, 16), (28, 16), (28, 19), (35, 19), (35, 21), (28, 21), (28, 27), (31, 24), (38, 24), (42, 28), (42, 47)],
@@ -4038,7 +4038,7 @@ CHARACTERS = [
     },
     {
         'name': 'GJE', 'script': 'CYRILLIC', 'concept': 'GJE',
-        'origin': 'SAINTS CYRIL & METHODIUS ~900 AD',
+        'origin': 'PRESLAV SCHOOL, BULGARIA ~890 AD',
         'ink': (20, 20, 20), 'paper': (225, 225, 230),
         'strokes': [
             [(40, 31), (29, 31), (29, 54), (24, 54), (24, 27), (40, 27), (40, 31)],
@@ -4047,7 +4047,7 @@ CHARACTERS = [
     },
     {
         'name': 'UKRAINIAN IE', 'script': 'CYRILLIC', 'concept': 'UKRAINIAN IE',
-        'origin': 'SAINTS CYRIL & METHODIUS ~900 AD',
+        'origin': 'PRESLAV SCHOOL, BULGARIA ~890 AD',
         'ink': (20, 20, 20), 'paper': (225, 225, 230),
         'strokes': [
             [(48, 41), (43, 51), (35, 54), (26, 53), (17, 43), (17, 27), (26, 17), (38, 17), (44, 21), (47, 28), (41, 28), (36, 22), (31, 21), (27, 23), (23, 32), (35, 32), (35, 37), (23, 37), (24, 42), (26, 46), (32, 49), (39, 47), (42, 40), (48, 41)],
@@ -4055,7 +4055,7 @@ CHARACTERS = [
     },
     {
         'name': 'DZE', 'script': 'CYRILLIC', 'concept': 'DZE',
-        'origin': 'SAINTS CYRIL & METHODIUS ~900 AD',
+        'origin': 'PRESLAV SCHOOL, BULGARIA ~890 AD',
         'ink': (20, 20, 20), 'paper': (225, 225, 230),
         'strokes': [
             [(40, 27), (35, 21), (29, 21), (24, 24), (24, 28), (45, 36), (47, 39), (45, 49), (36, 54), (22, 51), (17, 42), (23, 41), (24, 45), (30, 49), (36, 49), (40, 46), (41, 42), (38, 39), (20, 33), (18, 28), (19, 22), (28, 16), (39, 17), (46, 26), (40, 27)],
@@ -4063,7 +4063,7 @@ CHARACTERS = [
     },
     {
         'name': 'BYELORUSSIAN', 'script': 'CYRILLIC', 'concept': 'BYELORUSSIAN',
-        'origin': 'SAINTS CYRIL & METHODIUS ~900 AD',
+        'origin': 'PRESLAV SCHOOL, BULGARIA ~890 AD',
         'ink': (20, 20, 20), 'paper': (225, 225, 230),
         'strokes': [
             [(34, 54), (30, 54), (30, 26), (34, 26), (34, 54)],
@@ -4072,7 +4072,7 @@ CHARACTERS = [
     },
     {
         'name': 'YI', 'script': 'CYRILLIC', 'concept': 'YI',
-        'origin': 'SAINTS CYRIL & METHODIUS ~900 AD',
+        'origin': 'PRESLAV SCHOOL, BULGARIA ~890 AD',
         'ink': (20, 20, 20), 'paper': (225, 225, 230),
         'strokes': [
             [(34, 54), (30, 54), (30, 27), (34, 27), (34, 54)],
@@ -4082,7 +4082,7 @@ CHARACTERS = [
     },
     {
         'name': 'JE', 'script': 'CYRILLIC', 'concept': 'JE',
-        'origin': 'SAINTS CYRIL & METHODIUS ~900 AD',
+        'origin': 'PRESLAV SCHOOL, BULGARIA ~890 AD',
         'ink': (20, 20, 20), 'paper': (225, 225, 230),
         'strokes': [
             [(36, 47), (36, 51), (33, 54), (28, 54), (32, 50), (32, 24), (36, 24), (36, 47)],
@@ -4091,7 +4091,7 @@ CHARACTERS = [
     },
     {
         'name': 'LJE', 'script': 'CYRILLIC', 'concept': 'LJE',
-        'origin': 'SAINTS CYRIL & METHODIUS ~900 AD',
+        'origin': 'PRESLAV SCHOOL, BULGARIA ~890 AD',
         'ink': (20, 20, 20), 'paper': (225, 225, 230),
         'strokes': [
             [(36, 32), (48, 33), (52, 38), (51, 44), (47, 47), (32, 47), (32, 26), (21, 26), (21, 44), (19, 47), (12, 47), (12, 44), (17, 42), (17, 22), (36, 22), (36, 32)],
@@ -4100,7 +4100,7 @@ CHARACTERS = [
     },
     {
         'name': 'NJE', 'script': 'CYRILLIC', 'concept': 'NJE',
-        'origin': 'SAINTS CYRIL & METHODIUS ~900 AD',
+        'origin': 'PRESLAV SCHOOL, BULGARIA ~890 AD',
         'ink': (20, 20, 20), 'paper': (225, 225, 230),
         'strokes': [
             [(33, 33), (49, 35), (52, 43), (46, 49), (28, 50), (28, 37), (17, 37), (17, 50), (12, 50), (12, 20), (17, 20), (17, 33), (28, 33), (28, 20), (33, 20), (33, 33)],
@@ -4109,7 +4109,7 @@ CHARACTERS = [
     },
     {
         'name': 'TSHE', 'script': 'CYRILLIC', 'concept': 'TSHE',
-        'origin': 'SAINTS CYRIL & METHODIUS ~900 AD',
+        'origin': 'PRESLAV SCHOOL, BULGARIA ~890 AD',
         'ink': (20, 20, 20), 'paper': (225, 225, 230),
         'strokes': [
             [(45, 54), (40, 54), (40, 34), (37, 30), (32, 30), (28, 33), (27, 54), (22, 54), (22, 22), (19, 22), (22, 16), (27, 16), (27, 19), (36, 19), (36, 22), (27, 22), (27, 30), (33, 26), (41, 27), (44, 30), (45, 54)],
@@ -4117,7 +4117,7 @@ CHARACTERS = [
     },
     {
         'name': 'KJE', 'script': 'CYRILLIC', 'concept': 'KJE',
-        'origin': 'SAINTS CYRIL & METHODIUS ~900 AD',
+        'origin': 'PRESLAV SCHOOL, BULGARIA ~890 AD',
         'ink': (20, 20, 20), 'paper': (225, 225, 230),
         'strokes': [
             [(42, 54), (37, 54), (28, 41), (27, 54), (22, 54), (22, 27), (27, 27), (27, 38), (31, 36), (36, 27), (41, 27), (41, 31), (37, 31), (35, 37), (31, 40), (35, 42), (42, 54)],
@@ -4126,7 +4126,7 @@ CHARACTERS = [
     },
     {
         'name': 'SHORT U', 'script': 'CYRILLIC', 'concept': 'SHORT U',
-        'origin': 'SAINTS CYRIL & METHODIUS ~900 AD',
+        'origin': 'PRESLAV SCHOOL, BULGARIA ~890 AD',
         'ink': (20, 20, 20), 'paper': (225, 225, 230),
         'strokes': [
             [(42, 24), (32, 51), (24, 54), (24, 50), (28, 50), (30, 45), (22, 24), (26, 24), (32, 41), (38, 24), (42, 24)],
@@ -4135,7 +4135,7 @@ CHARACTERS = [
     },
     {
         'name': 'DZHE', 'script': 'CYRILLIC', 'concept': 'DZHE',
-        'origin': 'SAINTS CYRIL & METHODIUS ~900 AD',
+        'origin': 'PRESLAV SCHOOL, BULGARIA ~890 AD',
         'ink': (20, 20, 20), 'paper': (225, 225, 230),
         'strokes': [
             [(43, 43), (34, 43), (34, 54), (30, 54), (30, 43), (21, 43), (21, 16), (26, 16), (26, 40), (38, 40), (38, 16), (43, 16), (43, 43)],
@@ -4143,7 +4143,7 @@ CHARACTERS = [
     },
     {
         'name': 'OMEGA', 'script': 'CYRILLIC', 'concept': 'OMEGA',
-        'origin': 'SAINTS CYRIL & METHODIUS ~900 AD',
+        'origin': 'PRESLAV SCHOOL, BULGARIA ~890 AD',
         'ink': (20, 20, 20), 'paper': (225, 225, 230),
         'strokes': [
             [(46, 18), (52, 31), (49, 48), (39, 52), (32, 46), (25, 52), (18, 51), (15, 48), (12, 36), (12, 31), (18, 18), (23, 18), (18, 26), (16, 36), (17, 43), (22, 48), (27, 47), (29, 44), (30, 32), (34, 32), (34, 40), (37, 47), (42, 48), (46, 45), (48, 36), (46, 26), (41, 18), (46, 18)],
@@ -4151,7 +4151,7 @@ CHARACTERS = [
     },
     {
         'name': 'OMEGA', 'script': 'CYRILLIC', 'concept': 'OMEGA',
-        'origin': 'SAINTS CYRIL & METHODIUS ~900 AD',
+        'origin': 'PRESLAV SCHOOL, BULGARIA ~890 AD',
         'ink': (20, 20, 20), 'paper': (225, 225, 230),
         'strokes': [
             [(48, 20), (52, 31), (52, 39), (47, 48), (38, 50), (32, 44), (28, 49), (21, 50), (15, 46), (12, 39), (12, 31), (16, 20), (21, 20), (17, 31), (17, 38), (22, 46), (26, 46), (29, 42), (29, 27), (35, 27), (35, 42), (38, 46), (43, 46), (47, 38), (47, 31), (43, 20), (48, 20)],
@@ -4159,7 +4159,7 @@ CHARACTERS = [
     },
     {
         'name': 'YAT', 'script': 'CYRILLIC', 'concept': 'YAT',
-        'origin': 'SAINTS CYRIL & METHODIUS ~900 AD',
+        'origin': 'PRESLAV SCHOOL, BULGARIA ~890 AD',
         'ink': (20, 20, 20), 'paper': (225, 225, 230),
         'strokes': [
             [(25, 32), (38, 32), (46, 35), (49, 43), (48, 48), (39, 54), (20, 54), (20, 25), (15, 25), (15, 21), (20, 21), (20, 16), (25, 16), (25, 21), (37, 21), (37, 25), (25, 25), (25, 32)],
@@ -4168,7 +4168,7 @@ CHARACTERS = [
     },
     {
         'name': 'YAT', 'script': 'CYRILLIC', 'concept': 'YAT',
-        'origin': 'SAINTS CYRIL & METHODIUS ~900 AD',
+        'origin': 'PRESLAV SCHOOL, BULGARIA ~890 AD',
         'ink': (20, 20, 20), 'paper': (225, 225, 230),
         'strokes': [
             [(27, 37), (36, 37), (42, 40), (45, 44), (44, 50), (37, 54), (22, 54), (22, 30), (19, 30), (19, 26), (22, 26), (22, 16), (27, 16), (27, 26), (36, 26), (36, 30), (27, 30), (27, 37)],
@@ -4177,7 +4177,7 @@ CHARACTERS = [
     },
     {
         'name': 'IOTIFIED E', 'script': 'CYRILLIC', 'concept': 'IOTIFIED E',
-        'origin': 'SAINTS CYRIL & METHODIUS ~900 AD',
+        'origin': 'PRESLAV SCHOOL, BULGARIA ~890 AD',
         'ink': (20, 20, 20), 'paper': (225, 225, 230),
         'strokes': [
             [(52, 41), (47, 50), (34, 53), (25, 48), (21, 36), (17, 36), (17, 52), (12, 52), (12, 18), (17, 18), (17, 32), (21, 32), (24, 23), (29, 19), (34, 17), (44, 18), (51, 27), (47, 28), (41, 21), (31, 23), (28, 25), (26, 32), (39, 32), (39, 36), (26, 36), (27, 42), (31, 47), (41, 49), (45, 46), (47, 40), (52, 41)],
@@ -4185,7 +4185,7 @@ CHARACTERS = [
     },
     {
         'name': 'IOTIFIED E', 'script': 'CYRILLIC', 'concept': 'IOTIFIED E',
-        'origin': 'SAINTS CYRIL & METHODIUS ~900 AD',
+        'origin': 'PRESLAV SCHOOL, BULGARIA ~890 AD',
         'ink': (20, 20, 20), 'paper': (225, 225, 230),
         'strokes': [
             [(52, 40), (47, 50), (34, 53), (27, 49), (22, 37), (18, 37), (18, 52), (12, 52), (12, 18), (18, 18), (18, 32), (22, 32), (25, 23), (29, 19), (40, 17), (49, 21), (51, 28), (46, 29), (41, 22), (31, 24), (28, 32), (40, 32), (40, 37), (28, 37), (31, 45), (38, 48), (41, 48), (46, 40), (52, 40)],
@@ -4193,7 +4193,7 @@ CHARACTERS = [
     },
     {
         'name': 'LITTLE YUS', 'script': 'CYRILLIC', 'concept': 'LITTLE YUS',
-        'origin': 'SAINTS CYRIL & METHODIUS ~900 AD',
+        'origin': 'PRESLAV SCHOOL, BULGARIA ~890 AD',
         'ink': (20, 20, 20), 'paper': (225, 225, 230),
         'strokes': [
             [(50, 54), (44, 54), (39, 40), (34, 40), (34, 54), (29, 54), (29, 40), (25, 40), (20, 54), (14, 54), (29, 16), (34, 16), (50, 54)],
@@ -4202,7 +4202,7 @@ CHARACTERS = [
     },
     {
         'name': 'LITTLE YUS', 'script': 'CYRILLIC', 'concept': 'LITTLE YUS',
-        'origin': 'SAINTS CYRIL & METHODIUS ~900 AD',
+        'origin': 'PRESLAV SCHOOL, BULGARIA ~890 AD',
         'ink': (20, 20, 20), 'paper': (225, 225, 230),
         'strokes': [
             [(52, 52), (46, 52), (39, 38), (35, 38), (35, 52), (29, 52), (29, 38), (25, 38), (18, 52), (12, 52), (29, 18), (35, 18), (52, 52)],
@@ -4211,7 +4211,7 @@ CHARACTERS = [
     },
     {
         'name': 'IOTIFIED LIT', 'script': 'CYRILLIC', 'concept': 'IOTIFIED LIT',
-        'origin': 'SAINTS CYRIL & METHODIUS ~900 AD',
+        'origin': 'PRESLAV SCHOOL, BULGARIA ~890 AD',
         'ink': (20, 20, 20), 'paper': (225, 225, 230),
         'strokes': [
             [(52, 52), (47, 52), (42, 39), (38, 39), (38, 52), (34, 52), (34, 39), (30, 39), (26, 52), (21, 52), (26, 39), (16, 39), (16, 52), (12, 52), (12, 18), (16, 18), (16, 35), (27, 35), (34, 18), (38, 18), (52, 52)],
@@ -4220,7 +4220,7 @@ CHARACTERS = [
     },
     {
         'name': 'IOTIFIED LIT', 'script': 'CYRILLIC', 'concept': 'IOTIFIED LIT',
-        'origin': 'SAINTS CYRIL & METHODIUS ~900 AD',
+        'origin': 'PRESLAV SCHOOL, BULGARIA ~890 AD',
         'ink': (20, 20, 20), 'paper': (225, 225, 230),
         'strokes': [
             [(52, 49), (47, 49), (42, 38), (39, 38), (39, 49), (34, 49), (34, 38), (31, 38), (25, 49), (20, 49), (26, 38), (17, 38), (17, 49), (12, 49), (12, 21), (17, 21), (17, 34), (28, 34), (34, 21), (38, 21), (52, 49)],
@@ -4229,7 +4229,7 @@ CHARACTERS = [
     },
     {
         'name': 'BIG YUS', 'script': 'CYRILLIC', 'concept': 'BIG YUS',
-        'origin': 'SAINTS CYRIL & METHODIUS ~900 AD',
+        'origin': 'PRESLAV SCHOOL, BULGARIA ~890 AD',
         'ink': (20, 20, 20), 'paper': (225, 225, 230),
         'strokes': [
             [(49, 54), (44, 54), (43, 46), (35, 37), (35, 54), (29, 54), (29, 37), (21, 46), (20, 54), (15, 54), (18, 42), (28, 33), (16, 16), (48, 16), (36, 33), (46, 42), (49, 54)],
@@ -4238,7 +4238,7 @@ CHARACTERS = [
     },
     {
         'name': 'BIG YUS', 'script': 'CYRILLIC', 'concept': 'BIG YUS',
-        'origin': 'SAINTS CYRIL & METHODIUS ~900 AD',
+        'origin': 'PRESLAV SCHOOL, BULGARIA ~890 AD',
         'ink': (20, 20, 20), 'paper': (225, 225, 230),
         'strokes': [
             [(52, 52), (46, 52), (42, 43), (36, 38), (35, 52), (29, 52), (29, 38), (22, 43), (18, 52), (12, 52), (16, 41), (26, 34), (15, 18), (49, 18), (37, 34), (47, 40), (52, 52)],
@@ -4247,7 +4247,7 @@ CHARACTERS = [
     },
     {
         'name': 'IOTIFIED BIG', 'script': 'CYRILLIC', 'concept': 'IOTIFIED BIG',
-        'origin': 'SAINTS CYRIL & METHODIUS ~900 AD',
+        'origin': 'PRESLAV SCHOOL, BULGARIA ~890 AD',
         'ink': (20, 20, 20), 'paper': (225, 225, 230),
         'strokes': [
             [(52, 52), (47, 52), (44, 41), (39, 37), (39, 52), (34, 52), (34, 37), (29, 41), (26, 52), (21, 52), (23, 43), (29, 36), (17, 36), (17, 52), (12, 52), (12, 18), (17, 18), (17, 32), (32, 32), (22, 18), (51, 18), (40, 34), (47, 39), (52, 52)],
@@ -4256,7 +4256,7 @@ CHARACTERS = [
     },
     {
         'name': 'IOTIFIED BIG', 'script': 'CYRILLIC', 'concept': 'IOTIFIED BIG',
-        'origin': 'SAINTS CYRIL & METHODIUS ~900 AD',
+        'origin': 'PRESLAV SCHOOL, BULGARIA ~890 AD',
         'ink': (20, 20, 20), 'paper': (225, 225, 230),
         'strokes': [
             [(52, 49), (47, 49), (44, 41), (38, 37), (38, 49), (34, 49), (34, 37), (28, 41), (25, 49), (20, 49), (27, 37), (17, 37), (17, 49), (12, 49), (12, 21), (17, 21), (17, 33), (31, 33), (22, 21), (50, 21), (40, 34), (48, 39), (52, 49)],
@@ -4265,7 +4265,7 @@ CHARACTERS = [
     },
     {
         'name': 'KSI', 'script': 'CYRILLIC', 'concept': 'KSI',
-        'origin': 'SAINTS CYRIL & METHODIUS ~900 AD',
+        'origin': 'PRESLAV SCHOOL, BULGARIA ~890 AD',
         'ink': (20, 20, 20), 'paper': (225, 225, 230),
         'strokes': [
             [(36, 34), (41, 38), (40, 44), (36, 47), (27, 47), (26, 50), (38, 51), (38, 54), (24, 53), (24, 45), (35, 44), (38, 41), (37, 37), (30, 36), (30, 33), (37, 30), (36, 26), (30, 25), (27, 30), (24, 29), (25, 25), (29, 22), (37, 23), (40, 30), (36, 34)],
@@ -4274,7 +4274,7 @@ CHARACTERS = [
     },
     {
         'name': 'KSI', 'script': 'CYRILLIC', 'concept': 'KSI',
-        'origin': 'SAINTS CYRIL & METHODIUS ~900 AD',
+        'origin': 'PRESLAV SCHOOL, BULGARIA ~890 AD',
         'ink': (20, 20, 20), 'paper': (225, 225, 230),
         'strokes': [
             [(37, 34), (40, 42), (36, 46), (29, 46), (28, 50), (37, 50), (39, 51), (38, 54), (27, 54), (24, 51), (24, 46), (27, 43), (36, 42), (36, 37), (30, 36), (30, 33), (36, 30), (34, 27), (24, 30), (26, 26), (35, 24), (39, 28), (39, 33), (37, 34)],
@@ -4283,7 +4283,7 @@ CHARACTERS = [
     },
     {
         'name': 'PSI', 'script': 'CYRILLIC', 'concept': 'PSI',
-        'origin': 'SAINTS CYRIL & METHODIUS ~900 AD',
+        'origin': 'PRESLAV SCHOOL, BULGARIA ~890 AD',
         'ink': (20, 20, 20), 'paper': (225, 225, 230),
         'strokes': [
             [(51, 27), (47, 38), (35, 42), (35, 54), (29, 54), (29, 42), (20, 40), (14, 34), (13, 16), (18, 16), (18, 29), (21, 35), (27, 38), (29, 38), (29, 16), (35, 16), (35, 38), (43, 35), (46, 29), (46, 16), (51, 16), (51, 27)],
@@ -4291,7 +4291,7 @@ CHARACTERS = [
     },
     {
         'name': 'PSI', 'script': 'CYRILLIC', 'concept': 'PSI',
-        'origin': 'SAINTS CYRIL & METHODIUS ~900 AD',
+        'origin': 'PRESLAV SCHOOL, BULGARIA ~890 AD',
         'ink': (20, 20, 20), 'paper': (225, 225, 230),
         'strokes': [
             [(48, 32), (44, 41), (34, 44), (34, 54), (30, 54), (30, 44), (20, 41), (17, 37), (16, 16), (21, 16), (21, 35), (26, 40), (30, 40), (30, 16), (34, 16), (34, 40), (40, 39), (43, 35), (43, 16), (48, 16), (48, 32)],
@@ -4299,7 +4299,7 @@ CHARACTERS = [
     },
     {
         'name': 'FITA', 'script': 'CYRILLIC', 'concept': 'FITA',
-        'origin': 'SAINTS CYRIL & METHODIUS ~900 AD',
+        'origin': 'PRESLAV SCHOOL, BULGARIA ~890 AD',
         'ink': (20, 20, 20), 'paper': (225, 225, 230),
         'strokes': [
             [(32, 16), (39, 17), (45, 21), (50, 35), (45, 49), (36, 54), (28, 54), (19, 49), (14, 35), (19, 21), (25, 17), (32, 16)],
@@ -4309,7 +4309,7 @@ CHARACTERS = [
     },
     {
         'name': 'FITA', 'script': 'CYRILLIC', 'concept': 'FITA',
-        'origin': 'SAINTS CYRIL & METHODIUS ~900 AD',
+        'origin': 'PRESLAV SCHOOL, BULGARIA ~890 AD',
         'ink': (20, 20, 20), 'paper': (225, 225, 230),
         'strokes': [
             [(32, 16), (42, 19), (49, 30), (47, 46), (36, 54), (28, 54), (22, 51), (15, 39), (16, 27), (20, 21), (25, 17), (32, 16)],
@@ -4319,7 +4319,7 @@ CHARACTERS = [
     },
     {
         'name': 'IZHITSA', 'script': 'CYRILLIC', 'concept': 'IZHITSA',
-        'origin': 'SAINTS CYRIL & METHODIUS ~900 AD',
+        'origin': 'PRESLAV SCHOOL, BULGARIA ~890 AD',
         'ink': (20, 20, 20), 'paper': (225, 225, 230),
         'strokes': [
             [(50, 20), (45, 24), (34, 54), (29, 54), (14, 16), (20, 16), (32, 50), (42, 19), (50, 16), (50, 20)],
@@ -4327,7 +4327,7 @@ CHARACTERS = [
     },
     {
         'name': 'IZHITSA', 'script': 'CYRILLIC', 'concept': 'IZHITSA',
-        'origin': 'SAINTS CYRIL & METHODIUS ~900 AD',
+        'origin': 'PRESLAV SCHOOL, BULGARIA ~890 AD',
         'ink': (20, 20, 20), 'paper': (225, 225, 230),
         'strokes': [
             [(50, 21), (45, 24), (35, 54), (29, 54), (14, 16), (21, 16), (31, 46), (41, 19), (45, 16), (50, 16), (50, 21)],
@@ -4335,7 +4335,7 @@ CHARACTERS = [
     },
     {
         'name': 'IZHITSA WITH', 'script': 'CYRILLIC', 'concept': 'IZHITSA WITH',
-        'origin': 'SAINTS CYRIL & METHODIUS ~900 AD',
+        'origin': 'PRESLAV SCHOOL, BULGARIA ~890 AD',
         'ink': (20, 20, 20), 'paper': (225, 225, 230),
         'strokes': [
             [(46, 27), (43, 28), (34, 54), (30, 54), (18, 24), (22, 24), (32, 51), (40, 26), (46, 24), (46, 27)],
@@ -4345,7 +4345,7 @@ CHARACTERS = [
     },
     {
         'name': 'IZHITSA WITH', 'script': 'CYRILLIC', 'concept': 'IZHITSA WITH',
-        'origin': 'SAINTS CYRIL & METHODIUS ~900 AD',
+        'origin': 'PRESLAV SCHOOL, BULGARIA ~890 AD',
         'ink': (20, 20, 20), 'paper': (225, 225, 230),
         'strokes': [
             [(45, 31), (41, 33), (34, 54), (30, 54), (19, 27), (24, 27), (32, 49), (38, 29), (45, 27), (45, 31)],
@@ -4355,7 +4355,7 @@ CHARACTERS = [
     },
     {
         'name': 'UK', 'script': 'CYRILLIC', 'concept': 'UK',
-        'origin': 'SAINTS CYRIL & METHODIUS ~900 AD',
+        'origin': 'PRESLAV SCHOOL, BULGARIA ~890 AD',
         'ink': (20, 20, 20), 'paper': (225, 225, 230),
         'strokes': [
             [(23, 20), (28, 20), (34, 27), (34, 37), (26, 44), (17, 42), (12, 34), (15, 23), (23, 20)],
@@ -4365,7 +4365,7 @@ CHARACTERS = [
     },
     {
         'name': 'UK', 'script': 'CYRILLIC', 'concept': 'UK',
-        'origin': 'SAINTS CYRIL & METHODIUS ~900 AD',
+        'origin': 'PRESLAV SCHOOL, BULGARIA ~890 AD',
         'ink': (20, 20, 20), 'paper': (225, 225, 230),
         'strokes': [
             [(22, 20), (30, 25), (31, 34), (30, 38), (20, 42), (14, 38), (12, 29), (16, 22), (22, 20)],
@@ -4375,7 +4375,7 @@ CHARACTERS = [
     },
     {
         'name': 'ROUND OMEGA', 'script': 'CYRILLIC', 'concept': 'ROUND OMEGA',
-        'origin': 'SAINTS CYRIL & METHODIUS ~900 AD',
+        'origin': 'PRESLAV SCHOOL, BULGARIA ~890 AD',
         'ink': (20, 20, 20), 'paper': (225, 225, 230),
         'strokes': [
             [(34, 17), (45, 23), (49, 35), (45, 47), (34, 54), (30, 54), (19, 47), (15, 35), (16, 28), (21, 21), (30, 16), (34, 17)],
@@ -4384,7 +4384,7 @@ CHARACTERS = [
     },
     {
         'name': 'ROUND OMEGA', 'script': 'CYRILLIC', 'concept': 'ROUND OMEGA',
-        'origin': 'SAINTS CYRIL & METHODIUS ~900 AD',
+        'origin': 'PRESLAV SCHOOL, BULGARIA ~890 AD',
         'ink': (20, 20, 20), 'paper': (225, 225, 230),
         'strokes': [
             [(34, 17), (42, 20), (46, 25), (48, 39), (43, 50), (30, 54), (22, 50), (18, 45), (16, 31), (21, 20), (30, 16), (34, 17)],
@@ -4393,7 +4393,7 @@ CHARACTERS = [
     },
     {
         'name': 'OMEGA WITH T', 'script': 'CYRILLIC', 'concept': 'OMEGA WITH T',
-        'origin': 'SAINTS CYRIL & METHODIUS ~900 AD',
+        'origin': 'PRESLAV SCHOOL, BULGARIA ~890 AD',
         'ink': (20, 20, 20), 'paper': (225, 225, 230),
         'strokes': [
             [(44, 24), (50, 38), (47, 51), (40, 54), (35, 53), (32, 49), (27, 54), (17, 51), (14, 38), (19, 25), (24, 24), (18, 38), (20, 48), (23, 51), (27, 50), (30, 45), (30, 36), (34, 36), (34, 45), (37, 50), (41, 51), (46, 43), (45, 34), (40, 24), (44, 24)],
@@ -4402,7 +4402,7 @@ CHARACTERS = [
     },
     {
         'name': 'OMEGA WITH T', 'script': 'CYRILLIC', 'concept': 'OMEGA WITH T',
-        'origin': 'SAINTS CYRIL & METHODIUS ~900 AD',
+        'origin': 'PRESLAV SCHOOL, BULGARIA ~890 AD',
         'ink': (20, 20, 20), 'paper': (225, 225, 230),
         'strokes': [
             [(45, 28), (49, 38), (47, 51), (42, 54), (35, 53), (32, 48), (27, 54), (17, 51), (15, 38), (19, 28), (23, 28), (19, 43), (22, 50), (25, 51), (30, 44), (30, 34), (34, 34), (36, 49), (42, 50), (45, 39), (41, 28), (45, 28)],
@@ -4411,7 +4411,7 @@ CHARACTERS = [
     },
     {
         'name': 'OT', 'script': 'CYRILLIC', 'concept': 'OT',
-        'origin': 'SAINTS CYRIL & METHODIUS ~900 AD',
+        'origin': 'PRESLAV SCHOOL, BULGARIA ~890 AD',
         'ink': (20, 20, 20), 'paper': (225, 225, 230),
         'strokes': [
             [(45, 22), (51, 37), (48, 50), (45, 53), (38, 54), (32, 48), (26, 54), (19, 53), (14, 46), (13, 39), (19, 22), (24, 22), (18, 32), (17, 42), (19, 48), (24, 51), (30, 45), (30, 35), (34, 35), (34, 45), (38, 50), (40, 51), (45, 48), (47, 37), (40, 22), (45, 22)],
@@ -4420,7 +4420,7 @@ CHARACTERS = [
     },
     {
         'name': 'OT', 'script': 'CYRILLIC', 'concept': 'OT',
-        'origin': 'SAINTS CYRIL & METHODIUS ~900 AD',
+        'origin': 'PRESLAV SCHOOL, BULGARIA ~890 AD',
         'ink': (20, 20, 20), 'paper': (225, 225, 230),
         'strokes': [
             [(46, 26), (50, 37), (50, 46), (46, 52), (38, 54), (32, 48), (26, 54), (18, 52), (14, 46), (14, 37), (18, 26), (22, 26), (18, 38), (19, 46), (22, 50), (26, 50), (29, 47), (30, 33), (34, 33), (35, 47), (38, 50), (42, 50), (46, 43), (42, 26), (46, 26)],
@@ -10313,7 +10313,7 @@ CHARACTERS = [
     # ── TELUGU ─────────────────────────────────────────────────
     {
         'name': 'CANDRABINDU', 'script': 'TELUGU', 'concept': 'CANDRABINDU',
-        'origin': 'BHATTIPROLU ~400 AD',
+        'origin': 'BHATTIPROLU ~300-100 BC',
         'ink': (30, 60, 130), 'paper': (230, 225, 210),
         'strokes': [
             [(43, 16), (43, 19), (37, 20), (32, 24), (28, 35), (32, 47), (43, 51), (43, 54), (38, 54), (27, 49), (21, 35), (27, 22), (34, 17), (43, 16)],
@@ -10321,7 +10321,7 @@ CHARACTERS = [
     },
     {
         'name': 'ANUSVARA', 'script': 'TELUGU', 'concept': 'ANUSVARA',
-        'origin': 'BHATTIPROLU ~400 AD',
+        'origin': 'BHATTIPROLU ~300-100 BC',
         'ink': (30, 60, 130), 'paper': (230, 225, 210),
         'strokes': [
             [(13, 35), (16, 24), (28, 16), (36, 16), (43, 19), (51, 31), (51, 39), (48, 46), (36, 54), (28, 54), (21, 51), (16, 46), (13, 35)],
@@ -10330,7 +10330,7 @@ CHARACTERS = [
     },
     {
         'name': 'VISARGA', 'script': 'TELUGU', 'concept': 'VISARGA',
-        'origin': 'BHATTIPROLU ~400 AD',
+        'origin': 'BHATTIPROLU ~300-100 BC',
         'ink': (30, 60, 130), 'paper': (230, 225, 210),
         'strokes': [
             [(24, 24), (27, 17), (34, 16), (40, 21), (40, 28), (32, 33), (24, 28), (24, 24)],
@@ -10341,7 +10341,7 @@ CHARACTERS = [
     },
     {
         'name': 'A', 'script': 'TELUGU', 'concept': 'A',
-        'origin': 'BHATTIPROLU ~400 AD',
+        'origin': 'BHATTIPROLU ~300-100 BC',
         'ink': (30, 60, 130), 'paper': (230, 225, 210),
         'strokes': [
             [(16, 28), (15, 34), (20, 42), (25, 45), (39, 45), (48, 37), (48, 25), (45, 22), (40, 24), (40, 28), (45, 32), (45, 35), (29, 35), (31, 32), (40, 32), (37, 28), (37, 23), (45, 19), (51, 25), (51, 40), (41, 50), (24, 50), (13, 40), (12, 30), (15, 23), (19, 20), (24, 19), (29, 22), (30, 28), (26, 33), (19, 33), (16, 28)],
@@ -10350,7 +10350,7 @@ CHARACTERS = [
     },
     {
         'name': 'AA', 'script': 'TELUGU', 'concept': 'AA',
-        'origin': 'BHATTIPROLU ~400 AD',
+        'origin': 'BHATTIPROLU ~300-100 BC',
         'ink': (30, 60, 130), 'paper': (230, 225, 210),
         'strokes': [
             [(15, 28), (16, 38), (22, 43), (31, 45), (44, 43), (48, 39), (46, 34), (28, 34), (30, 31), (41, 31), (40, 24), (43, 21), (48, 21), (52, 25), (52, 29), (48, 33), (51, 35), (51, 41), (49, 45), (40, 49), (20, 47), (13, 40), (12, 30), (15, 24), (20, 21), (24, 21), (28, 25), (28, 30), (23, 34), (19, 34), (15, 28)],
@@ -10360,7 +10360,7 @@ CHARACTERS = [
     },
     {
         'name': 'I', 'script': 'TELUGU', 'concept': 'I',
-        'origin': 'BHATTIPROLU ~400 AD',
+        'origin': 'BHATTIPROLU ~300-100 BC',
         'ink': (30, 60, 130), 'paper': (230, 225, 210),
         'strokes': [
             [(40, 38), (34, 42), (27, 42), (22, 38), (22, 33), (28, 29), (34, 30), (40, 35), (42, 32), (42, 23), (40, 21), (35, 20), (32, 21), (32, 24), (29, 24), (25, 20), (19, 24), (22, 17), (28, 16), (30, 19), (38, 16), (43, 19), (45, 25), (44, 34), (41, 37), (45, 46), (43, 54), (40, 53), (42, 44), (40, 38)],
@@ -10369,7 +10369,7 @@ CHARACTERS = [
     },
     {
         'name': 'II', 'script': 'TELUGU', 'concept': 'II',
-        'origin': 'BHATTIPROLU ~400 AD',
+        'origin': 'BHATTIPROLU ~300-100 BC',
         'ink': (30, 60, 130), 'paper': (230, 225, 210),
         'strokes': [
             [(35, 39), (31, 46), (22, 47), (18, 44), (17, 39), (12, 38), (17, 38), (17, 35), (24, 30), (20, 28), (20, 24), (27, 28), (34, 23), (27, 30), (31, 31), (35, 38), (50, 37), (49, 34), (43, 36), (48, 31), (52, 34), (50, 38), (52, 44), (50, 46), (44, 44), (45, 39), (35, 39)],
@@ -10380,7 +10380,7 @@ CHARACTERS = [
     },
     {
         'name': 'U', 'script': 'TELUGU', 'concept': 'U',
-        'origin': 'BHATTIPROLU ~400 AD',
+        'origin': 'BHATTIPROLU ~300-100 BC',
         'ink': (30, 60, 130), 'paper': (230, 225, 210),
         'strokes': [
             [(32, 45), (36, 51), (39, 51), (38, 46), (44, 43), (48, 50), (44, 54), (38, 54), (32, 49), (29, 53), (23, 54), (16, 45), (17, 37), (23, 30), (32, 28), (31, 17), (35, 16), (34, 28), (40, 28), (47, 32), (45, 34), (39, 30), (29, 30), (21, 35), (19, 39), (48, 39), (48, 41), (19, 41), (19, 45), (25, 50), (32, 45)],
@@ -10389,7 +10389,7 @@ CHARACTERS = [
     },
     {
         'name': 'UU', 'script': 'TELUGU', 'concept': 'UU',
-        'origin': 'BHATTIPROLU ~400 AD',
+        'origin': 'BHATTIPROLU ~300-100 BC',
         'ink': (30, 60, 130), 'paper': (230, 225, 210),
         'strokes': [
             [(24, 46), (22, 49), (17, 50), (12, 45), (13, 36), (17, 31), (21, 30), (21, 20), (24, 21), (23, 29), (28, 29), (27, 21), (30, 20), (30, 30), (36, 33), (22, 31), (14, 38), (49, 37), (50, 34), (48, 33), (42, 36), (44, 31), (50, 31), (52, 34), (49, 39), (52, 41), (52, 45), (49, 48), (43, 46), (44, 40), (14, 40), (17, 46), (25, 43), (30, 48), (29, 43), (33, 41), (37, 45), (33, 50), (27, 49), (24, 46)],
@@ -10399,7 +10399,7 @@ CHARACTERS = [
     },
     {
         'name': 'VOCALIC R', 'script': 'TELUGU', 'concept': 'VOCALIC R',
-        'origin': 'BHATTIPROLU ~400 AD',
+        'origin': 'BHATTIPROLU ~300-100 BC',
         'ink': (30, 60, 130), 'paper': (230, 225, 210),
         'strokes': [
             [(40, 40), (38, 43), (30, 41), (24, 43), (22, 40), (19, 43), (14, 43), (12, 38), (19, 32), (19, 29), (16, 28), (15, 33), (12, 32), (12, 29), (15, 27), (21, 29), (21, 32), (15, 36), (15, 40), (20, 40), (21, 37), (24, 40), (28, 40), (30, 34), (23, 29), (27, 27), (31, 32), (31, 39), (35, 41), (40, 37), (39, 31), (33, 28), (37, 27), (41, 32), (41, 39), (45, 41), (49, 40), (51, 36), (50, 32), (44, 29), (44, 27), (48, 27), (52, 34), (51, 40), (49, 43), (43, 43), (40, 40)],
@@ -10407,7 +10407,7 @@ CHARACTERS = [
     },
     {
         'name': 'VOCALIC L', 'script': 'TELUGU', 'concept': 'VOCALIC L',
-        'origin': 'BHATTIPROLU ~400 AD',
+        'origin': 'BHATTIPROLU ~300-100 BC',
         'ink': (30, 60, 130), 'paper': (230, 225, 210),
         'strokes': [
             [(26, 33), (21, 29), (17, 29), (15, 30), (14, 37), (12, 29), (17, 25), (21, 25), (25, 29), (29, 25), (33, 25), (39, 33), (37, 44), (39, 46), (46, 44), (49, 41), (50, 33), (41, 22), (44, 20), (47, 21), (50, 27), (52, 38), (44, 49), (38, 50), (34, 48), (36, 32), (29, 29), (26, 33)],
@@ -10415,7 +10415,7 @@ CHARACTERS = [
     },
     {
         'name': 'E', 'script': 'TELUGU', 'concept': 'E',
-        'origin': 'BHATTIPROLU ~400 AD',
+        'origin': 'BHATTIPROLU ~300-100 BC',
         'ink': (30, 60, 130), 'paper': (230, 225, 210),
         'strokes': [
             [(30, 50), (28, 53), (22, 54), (18, 47), (21, 43), (26, 42), (34, 49), (39, 50), (43, 44), (43, 35), (36, 23), (27, 20), (28, 16), (39, 21), (43, 27), (46, 39), (41, 53), (35, 54), (30, 50)],
@@ -10424,7 +10424,7 @@ CHARACTERS = [
     },
     {
         'name': 'EE', 'script': 'TELUGU', 'concept': 'EE',
-        'origin': 'BHATTIPROLU ~400 AD',
+        'origin': 'BHATTIPROLU ~300-100 BC',
         'ink': (30, 60, 130), 'paper': (230, 225, 210),
         'strokes': [
             [(26, 33), (23, 31), (21, 24), (24, 16), (27, 17), (24, 26), (26, 33)],
@@ -10434,7 +10434,7 @@ CHARACTERS = [
     },
     {
         'name': 'AI', 'script': 'TELUGU', 'concept': 'AI',
-        'origin': 'BHATTIPROLU ~400 AD',
+        'origin': 'BHATTIPROLU ~300-100 BC',
         'ink': (30, 60, 130), 'paper': (230, 225, 210),
         'strokes': [
             [(32, 45), (27, 50), (17, 51), (13, 49), (12, 42), (16, 39), (21, 39), (24, 42), (23, 48), (25, 48), (29, 46), (30, 40), (33, 40), (34, 44), (42, 46), (48, 42), (49, 33), (47, 27), (39, 24), (33, 28), (33, 31), (30, 31), (30, 27), (22, 23), (17, 27), (16, 31), (13, 31), (15, 24), (22, 19), (28, 20), (32, 25), (38, 19), (47, 21), (52, 32), (49, 47), (43, 51), (38, 51), (32, 45)],
@@ -10443,7 +10443,7 @@ CHARACTERS = [
     },
     {
         'name': 'O', 'script': 'TELUGU', 'concept': 'O',
-        'origin': 'BHATTIPROLU ~400 AD',
+        'origin': 'BHATTIPROLU ~300-100 BC',
         'ink': (30, 60, 130), 'paper': (230, 225, 210),
         'strokes': [
             [(34, 40), (35, 44), (41, 47), (47, 45), (48, 37), (51, 36), (52, 44), (46, 52), (39, 52), (33, 46), (25, 52), (18, 52), (14, 49), (12, 46), (14, 38), (28, 27), (26, 21), (19, 21), (18, 30), (13, 30), (12, 25), (16, 19), (26, 18), (31, 22), (30, 29), (17, 40), (17, 44), (22, 47), (28, 46), (31, 40), (34, 40)],
@@ -10451,7 +10451,7 @@ CHARACTERS = [
     },
     {
         'name': 'OO', 'script': 'TELUGU', 'concept': 'OO',
-        'origin': 'BHATTIPROLU ~400 AD',
+        'origin': 'BHATTIPROLU ~300-100 BC',
         'ink': (30, 60, 130), 'paper': (230, 225, 210),
         'strokes': [
             [(32, 49), (26, 54), (21, 54), (16, 49), (19, 41), (29, 33), (24, 28), (21, 30), (20, 36), (16, 35), (17, 29), (21, 26), (18, 22), (19, 18), (22, 16), (28, 16), (33, 23), (30, 23), (28, 20), (21, 21), (23, 25), (30, 28), (31, 35), (20, 44), (20, 48), (29, 49), (31, 44), (34, 44), (36, 49), (42, 49), (45, 46), (45, 42), (48, 42), (48, 49), (45, 53), (38, 54), (32, 49)],
@@ -10459,7 +10459,7 @@ CHARACTERS = [
     },
     {
         'name': 'AU', 'script': 'TELUGU', 'concept': 'AU',
-        'origin': 'BHATTIPROLU ~400 AD',
+        'origin': 'BHATTIPROLU ~300-100 BC',
         'ink': (30, 60, 130), 'paper': (230, 225, 210),
         'strokes': [
             [(44, 21), (35, 22), (34, 28), (27, 29), (31, 32), (31, 36), (22, 46), (27, 48), (33, 43), (35, 48), (39, 48), (37, 47), (37, 42), (43, 39), (47, 42), (47, 47), (42, 51), (36, 51), (32, 47), (28, 51), (22, 51), (19, 48), (20, 42), (29, 36), (29, 32), (24, 31), (23, 37), (20, 37), (19, 33), (24, 29), (20, 29), (20, 27), (32, 27), (33, 23), (12, 22), (13, 19), (49, 19), (52, 27), (48, 30), (44, 29), (42, 27), (42, 22), (44, 21)],
@@ -10469,7 +10469,7 @@ CHARACTERS = [
     },
     {
         'name': 'KA', 'script': 'TELUGU', 'concept': 'KA',
-        'origin': 'BHATTIPROLU ~400 AD',
+        'origin': 'BHATTIPROLU ~300-100 BC',
         'ink': (30, 60, 130), 'paper': (230, 225, 210),
         'strokes': [
             [(20, 48), (22, 45), (29, 49), (39, 49), (41, 47), (38, 42), (23, 38), (22, 31), (28, 27), (23, 25), (21, 21), (26, 19), (28, 24), (32, 25), (43, 16), (44, 18), (33, 27), (41, 29), (43, 34), (39, 34), (32, 29), (26, 30), (24, 34), (27, 37), (41, 41), (44, 44), (44, 50), (38, 54), (30, 54), (20, 48)],
@@ -10477,7 +10477,7 @@ CHARACTERS = [
     },
     {
         'name': 'KHA', 'script': 'TELUGU', 'concept': 'KHA',
-        'origin': 'BHATTIPROLU ~400 AD',
+        'origin': 'BHATTIPROLU ~300-100 BC',
         'ink': (30, 60, 130), 'paper': (230, 225, 210),
         'strokes': [
             [(28, 43), (19, 46), (15, 42), (16, 36), (23, 35), (29, 38), (31, 33), (28, 23), (25, 29), (17, 29), (14, 24), (15, 19), (20, 16), (28, 18), (33, 28), (31, 40), (42, 41), (47, 35), (47, 28), (44, 24), (35, 20), (36, 16), (40, 16), (48, 23), (50, 31), (48, 40), (41, 46), (31, 43), (31, 54), (27, 53), (28, 43)],
@@ -10487,7 +10487,7 @@ CHARACTERS = [
     },
     {
         'name': 'GA', 'script': 'TELUGU', 'concept': 'GA',
-        'origin': 'BHATTIPROLU ~400 AD',
+        'origin': 'BHATTIPROLU ~300-100 BC',
         'ink': (30, 60, 130), 'paper': (230, 225, 210),
         'strokes': [
             [(30, 27), (23, 23), (23, 19), (27, 19), (33, 25), (44, 16), (45, 18), (33, 27), (42, 42), (43, 54), (39, 53), (39, 43), (31, 29), (23, 43), (24, 53), (19, 53), (21, 42), (30, 27)],
@@ -10495,7 +10495,7 @@ CHARACTERS = [
     },
     {
         'name': 'GHA', 'script': 'TELUGU', 'concept': 'GHA',
-        'origin': 'BHATTIPROLU ~400 AD',
+        'origin': 'BHATTIPROLU ~300-100 BC',
         'ink': (30, 60, 130), 'paper': (230, 225, 210),
         'strokes': [
             [(31, 18), (20, 26), (12, 21), (15, 18), (20, 24), (30, 16), (31, 18)],
@@ -10505,7 +10505,7 @@ CHARACTERS = [
     },
     {
         'name': 'NGA', 'script': 'TELUGU', 'concept': 'NGA',
-        'origin': 'BHATTIPROLU ~400 AD',
+        'origin': 'BHATTIPROLU ~300-100 BC',
         'ink': (30, 60, 130), 'paper': (230, 225, 210),
         'strokes': [
             [(34, 40), (37, 46), (43, 47), (47, 45), (49, 42), (48, 37), (51, 36), (52, 44), (46, 52), (38, 52), (33, 46), (26, 52), (18, 52), (14, 49), (12, 46), (14, 38), (28, 27), (26, 21), (19, 21), (18, 30), (13, 30), (12, 25), (16, 19), (25, 18), (31, 23), (37, 23), (37, 18), (40, 18), (40, 23), (48, 23), (48, 26), (31, 26), (30, 30), (18, 39), (17, 44), (18, 46), (25, 47), (31, 43), (31, 40), (34, 40)],
@@ -10513,7 +10513,7 @@ CHARACTERS = [
     },
     {
         'name': 'CA', 'script': 'TELUGU', 'concept': 'CA',
-        'origin': 'BHATTIPROLU ~400 AD',
+        'origin': 'BHATTIPROLU ~300-100 BC',
         'ink': (30, 60, 130), 'paper': (230, 225, 210),
         'strokes': [
             [(34, 49), (31, 53), (24, 54), (20, 49), (22, 40), (15, 40), (15, 38), (26, 38), (23, 43), (25, 49), (31, 49), (33, 45), (37, 49), (44, 49), (47, 43), (46, 38), (41, 32), (27, 25), (25, 19), (29, 19), (35, 25), (46, 16), (48, 18), (36, 27), (46, 34), (49, 48), (43, 54), (37, 53), (34, 49)],
@@ -10521,7 +10521,7 @@ CHARACTERS = [
     },
     {
         'name': 'CHA', 'script': 'TELUGU', 'concept': 'CHA',
-        'origin': 'BHATTIPROLU ~400 AD',
+        'origin': 'BHATTIPROLU ~300-100 BC',
         'ink': (30, 60, 130), 'paper': (230, 225, 210),
         'strokes': [
             [(33, 46), (25, 48), (22, 45), (24, 37), (18, 37), (18, 35), (27, 35), (24, 40), (26, 44), (31, 44), (33, 40), (36, 44), (43, 43), (44, 37), (41, 31), (28, 24), (26, 19), (29, 18), (33, 24), (44, 16), (45, 18), (36, 25), (44, 31), (46, 43), (41, 48), (37, 48), (34, 45), (35, 54), (31, 52), (33, 46)],
@@ -10529,7 +10529,7 @@ CHARACTERS = [
     },
     {
         'name': 'JA', 'script': 'TELUGU', 'concept': 'JA',
-        'origin': 'BHATTIPROLU ~400 AD',
+        'origin': 'BHATTIPROLU ~300-100 BC',
         'ink': (30, 60, 130), 'paper': (230, 225, 210),
         'strokes': [
             [(33, 46), (26, 52), (18, 52), (12, 46), (14, 38), (28, 27), (26, 21), (20, 21), (18, 23), (18, 30), (13, 30), (12, 25), (16, 19), (29, 19), (42, 29), (46, 29), (49, 24), (45, 20), (40, 22), (40, 18), (47, 18), (51, 21), (52, 27), (49, 32), (43, 34), (31, 25), (30, 30), (17, 41), (18, 46), (25, 47), (31, 43), (31, 40), (34, 40), (37, 46), (43, 47), (47, 45), (49, 42), (48, 37), (51, 36), (52, 44), (48, 51), (38, 52), (33, 46)],
@@ -10537,7 +10537,7 @@ CHARACTERS = [
     },
     {
         'name': 'JHA', 'script': 'TELUGU', 'concept': 'JHA',
-        'origin': 'BHATTIPROLU ~400 AD',
+        'origin': 'BHATTIPROLU ~300-100 BC',
         'ink': (30, 60, 130), 'paper': (230, 225, 210),
         'strokes': [
             [(42, 44), (47, 48), (46, 50), (42, 48), (39, 42), (36, 45), (28, 42), (24, 45), (16, 44), (12, 38), (12, 33), (19, 28), (15, 25), (15, 22), (22, 26), (29, 20), (30, 22), (22, 27), (28, 30), (30, 35), (29, 41), (31, 42), (36, 42), (39, 38), (38, 32), (32, 30), (33, 27), (39, 31), (41, 42), (47, 42), (50, 39), (50, 33), (43, 30), (44, 27), (48, 28), (51, 31), (52, 40), (47, 45), (42, 44)],
@@ -10546,7 +10546,7 @@ CHARACTERS = [
     },
     {
         'name': 'NYA', 'script': 'TELUGU', 'concept': 'NYA',
-        'origin': 'BHATTIPROLU ~400 AD',
+        'origin': 'BHATTIPROLU ~300-100 BC',
         'ink': (30, 60, 130), 'paper': (230, 225, 210),
         'strokes': [
             [(34, 38), (28, 42), (22, 42), (17, 39), (16, 34), (20, 30), (29, 30), (35, 35), (37, 30), (37, 24), (32, 20), (27, 21), (26, 24), (21, 20), (14, 24), (17, 17), (22, 16), (25, 19), (28, 16), (33, 16), (38, 20), (42, 20), (42, 16), (44, 16), (44, 20), (50, 20), (50, 23), (39, 23), (39, 32), (36, 37), (39, 45), (38, 54), (34, 52), (36, 47), (34, 38)],
@@ -10555,7 +10555,7 @@ CHARACTERS = [
     },
     {
         'name': 'TTA', 'script': 'TELUGU', 'concept': 'TTA',
-        'origin': 'BHATTIPROLU ~400 AD',
+        'origin': 'BHATTIPROLU ~300-100 BC',
         'ink': (30, 60, 130), 'paper': (230, 225, 210),
         'strokes': [
             [(34, 40), (38, 45), (45, 45), (49, 42), (50, 34), (40, 29), (40, 25), (46, 25), (52, 35), (48, 48), (38, 49), (33, 44), (28, 49), (23, 50), (15, 46), (12, 39), (13, 31), (17, 29), (17, 20), (20, 20), (20, 29), (24, 31), (24, 36), (20, 40), (14, 38), (15, 41), (20, 45), (28, 45), (34, 40)],
@@ -10564,7 +10564,7 @@ CHARACTERS = [
     },
     {
         'name': 'TTHA', 'script': 'TELUGU', 'concept': 'TTHA',
-        'origin': 'BHATTIPROLU ~400 AD',
+        'origin': 'BHATTIPROLU ~300-100 BC',
         'ink': (30, 60, 130), 'paper': (230, 225, 210),
         'strokes': [
             [(36, 25), (34, 27), (39, 28), (44, 33), (45, 46), (40, 52), (29, 54), (22, 50), (18, 41), (21, 32), (29, 27), (23, 23), (23, 19), (27, 19), (33, 25), (44, 16), (46, 18), (36, 25)],
@@ -10574,7 +10574,7 @@ CHARACTERS = [
     },
     {
         'name': 'DDA', 'script': 'TELUGU', 'concept': 'DDA',
-        'origin': 'BHATTIPROLU ~400 AD',
+        'origin': 'BHATTIPROLU ~300-100 BC',
         'ink': (30, 60, 130), 'paper': (230, 225, 210),
         'strokes': [
             [(36, 25), (35, 27), (47, 31), (45, 33), (37, 29), (24, 31), (18, 39), (18, 45), (22, 49), (27, 49), (32, 44), (35, 50), (40, 51), (37, 43), (45, 40), (49, 43), (49, 47), (45, 53), (37, 54), (31, 49), (28, 53), (22, 54), (18, 51), (15, 40), (21, 31), (30, 27), (24, 24), (23, 20), (28, 19), (30, 24), (34, 25), (45, 16), (46, 18), (36, 25)],
@@ -10583,7 +10583,7 @@ CHARACTERS = [
     },
     {
         'name': 'DDHA', 'script': 'TELUGU', 'concept': 'DDHA',
-        'origin': 'BHATTIPROLU ~400 AD',
+        'origin': 'BHATTIPROLU ~300-100 BC',
         'ink': (30, 60, 130), 'paper': (230, 225, 210),
         'strokes': [
             [(30, 45), (24, 48), (18, 42), (21, 30), (30, 25), (25, 22), (25, 19), (29, 19), (32, 24), (43, 16), (44, 18), (34, 25), (42, 27), (43, 31), (36, 27), (30, 27), (22, 32), (20, 40), (23, 44), (28, 44), (32, 40), (35, 45), (39, 45), (36, 40), (39, 36), (43, 36), (46, 39), (46, 44), (40, 48), (32, 45), (32, 54), (29, 53), (30, 45)],
@@ -10592,7 +10592,7 @@ CHARACTERS = [
     },
     {
         'name': 'NNA', 'script': 'TELUGU', 'concept': 'NNA',
-        'origin': 'BHATTIPROLU ~400 AD',
+        'origin': 'BHATTIPROLU ~300-100 BC',
         'ink': (30, 60, 130), 'paper': (230, 225, 210),
         'strokes': [
             [(49, 40), (49, 33), (43, 26), (36, 26), (30, 30), (27, 26), (20, 25), (16, 29), (17, 32), (24, 34), (24, 36), (19, 37), (17, 44), (19, 46), (30, 44), (31, 46), (18, 49), (12, 43), (13, 37), (17, 35), (13, 32), (12, 26), (20, 21), (27, 22), (31, 27), (37, 21), (45, 22), (52, 33), (51, 44), (45, 49), (41, 49), (37, 44), (38, 39), (42, 36), (47, 37), (49, 40)],
@@ -10601,7 +10601,7 @@ CHARACTERS = [
     },
     {
         'name': 'TA', 'script': 'TELUGU', 'concept': 'TA',
-        'origin': 'BHATTIPROLU ~400 AD',
+        'origin': 'BHATTIPROLU ~300-100 BC',
         'ink': (30, 60, 130), 'paper': (230, 225, 210),
         'strokes': [
             [(18, 41), (19, 45), (26, 49), (38, 49), (44, 46), (47, 41), (40, 43), (36, 40), (36, 35), (43, 31), (25, 25), (23, 20), (27, 19), (33, 25), (45, 16), (46, 18), (36, 26), (44, 29), (49, 37), (48, 46), (42, 52), (28, 54), (22, 52), (16, 46), (15, 38), (18, 32), (26, 32), (28, 40), (24, 43), (18, 41)],
@@ -10611,7 +10611,7 @@ CHARACTERS = [
     },
     {
         'name': 'THA', 'script': 'TELUGU', 'concept': 'THA',
-        'origin': 'BHATTIPROLU ~400 AD',
+        'origin': 'BHATTIPROLU ~300-100 BC',
         'ink': (30, 60, 130), 'paper': (230, 225, 210),
         'strokes': [
             [(31, 45), (27, 48), (22, 47), (18, 40), (19, 33), (21, 29), (29, 25), (25, 22), (26, 18), (32, 24), (43, 16), (44, 18), (34, 25), (43, 29), (46, 35), (45, 44), (40, 48), (33, 45), (33, 54), (30, 53), (31, 45)],
@@ -10621,7 +10621,7 @@ CHARACTERS = [
     },
     {
         'name': 'DA', 'script': 'TELUGU', 'concept': 'DA',
-        'origin': 'BHATTIPROLU ~400 AD',
+        'origin': 'BHATTIPROLU ~300-100 BC',
         'ink': (30, 60, 130), 'paper': (230, 225, 210),
         'strokes': [
             [(32, 49), (27, 54), (18, 51), (16, 47), (17, 34), (29, 27), (24, 24), (24, 19), (27, 19), (33, 25), (45, 16), (46, 18), (34, 27), (45, 31), (48, 36), (48, 47), (42, 54), (38, 54), (32, 49)],
@@ -10630,7 +10630,7 @@ CHARACTERS = [
     },
     {
         'name': 'DHA', 'script': 'TELUGU', 'concept': 'DHA',
-        'origin': 'BHATTIPROLU ~400 AD',
+        'origin': 'BHATTIPROLU ~300-100 BC',
         'ink': (30, 60, 130), 'paper': (230, 225, 210),
         'strokes': [
             [(31, 45), (27, 48), (22, 47), (18, 40), (19, 33), (21, 29), (29, 25), (25, 22), (26, 18), (32, 24), (43, 16), (44, 18), (34, 25), (43, 29), (46, 35), (45, 44), (40, 48), (33, 45), (33, 54), (30, 53), (31, 45)],
@@ -10639,7 +10639,7 @@ CHARACTERS = [
     },
     {
         'name': 'NA', 'script': 'TELUGU', 'concept': 'NA',
-        'origin': 'BHATTIPROLU ~400 AD',
+        'origin': 'BHATTIPROLU ~300-100 BC',
         'ink': (30, 60, 130), 'paper': (230, 225, 210),
         'strokes': [
             [(45, 18), (35, 26), (45, 34), (45, 48), (39, 54), (35, 54), (31, 51), (28, 43), (23, 41), (20, 45), (25, 50), (25, 53), (20, 53), (18, 43), (22, 39), (28, 40), (35, 49), (40, 49), (44, 43), (39, 31), (28, 27), (22, 20), (27, 19), (29, 24), (33, 25), (44, 16), (45, 18)],
@@ -10647,7 +10647,7 @@ CHARACTERS = [
     },
     {
         'name': 'PA', 'script': 'TELUGU', 'concept': 'PA',
-        'origin': 'BHATTIPROLU ~400 AD',
+        'origin': 'BHATTIPROLU ~300-100 BC',
         'ink': (30, 60, 130), 'paper': (230, 225, 210),
         'strokes': [
             [(30, 25), (26, 28), (23, 27), (17, 20), (21, 19), (27, 25), (39, 16), (40, 18), (30, 25)],
@@ -10657,7 +10657,7 @@ CHARACTERS = [
     },
     {
         'name': 'PHA', 'script': 'TELUGU', 'concept': 'PHA',
-        'origin': 'BHATTIPROLU ~400 AD',
+        'origin': 'BHATTIPROLU ~300-100 BC',
         'ink': (30, 60, 130), 'paper': (230, 225, 210),
         'strokes': [
             [(31, 24), (26, 26), (19, 20), (22, 18), (27, 24), (37, 16), (39, 18), (31, 24)],
@@ -10667,7 +10667,7 @@ CHARACTERS = [
     },
     {
         'name': 'BA', 'script': 'TELUGU', 'concept': 'BA',
-        'origin': 'BHATTIPROLU ~400 AD',
+        'origin': 'BHATTIPROLU ~300-100 BC',
         'ink': (30, 60, 130), 'paper': (230, 225, 210),
         'strokes': [
             [(33, 40), (37, 46), (45, 46), (47, 44), (49, 32), (45, 27), (37, 24), (36, 20), (37, 18), (42, 18), (48, 23), (52, 32), (52, 39), (48, 50), (39, 52), (32, 46), (25, 52), (18, 52), (12, 46), (12, 42), (16, 36), (27, 28), (28, 24), (20, 21), (18, 29), (15, 31), (12, 29), (12, 25), (16, 19), (24, 18), (31, 24), (29, 31), (17, 40), (17, 45), (27, 46), (33, 40)],
@@ -10675,7 +10675,7 @@ CHARACTERS = [
     },
     {
         'name': 'BHA', 'script': 'TELUGU', 'concept': 'BHA',
-        'origin': 'BHATTIPROLU ~400 AD',
+        'origin': 'BHATTIPROLU ~300-100 BC',
         'ink': (30, 60, 130), 'paper': (230, 225, 210),
         'strokes': [
             [(30, 45), (26, 48), (18, 45), (20, 37), (28, 32), (28, 29), (23, 27), (21, 34), (19, 34), (19, 27), (27, 25), (30, 28), (29, 34), (21, 40), (22, 44), (28, 44), (30, 40), (34, 44), (39, 44), (42, 40), (42, 34), (39, 29), (28, 23), (27, 19), (30, 18), (35, 24), (45, 16), (46, 18), (37, 25), (44, 34), (42, 45), (39, 48), (35, 48), (32, 45), (32, 54), (29, 53), (30, 45)],
@@ -10683,7 +10683,7 @@ CHARACTERS = [
     },
     {
         'name': 'MA', 'script': 'TELUGU', 'concept': 'MA',
-        'origin': 'BHATTIPROLU ~400 AD',
+        'origin': 'BHATTIPROLU ~300-100 BC',
         'ink': (30, 60, 130), 'paper': (230, 225, 210),
         'strokes': [
             [(35, 47), (31, 51), (26, 51), (22, 47), (20, 51), (15, 51), (12, 48), (14, 41), (20, 41), (27, 47), (32, 47), (35, 42), (32, 33), (18, 28), (14, 23), (15, 21), (24, 26), (34, 20), (25, 27), (34, 32), (37, 38), (36, 45), (39, 47), (46, 47), (50, 43), (49, 35), (41, 32), (41, 28), (49, 31), (52, 38), (50, 48), (40, 51), (35, 47)],
@@ -10692,7 +10692,7 @@ CHARACTERS = [
     },
     {
         'name': 'YA', 'script': 'TELUGU', 'concept': 'YA',
-        'origin': 'BHATTIPROLU ~400 AD',
+        'origin': 'BHATTIPROLU ~300-100 BC',
         'ink': (30, 60, 130), 'paper': (230, 225, 210),
         'strokes': [
             [(39, 44), (37, 47), (31, 47), (28, 44), (25, 47), (18, 47), (13, 43), (12, 37), (16, 31), (24, 30), (30, 37), (29, 43), (37, 44), (39, 37), (29, 25), (31, 24), (34, 28), (37, 28), (43, 23), (36, 30), (40, 35), (40, 43), (45, 45), (51, 40), (50, 35), (44, 33), (43, 30), (50, 32), (52, 42), (48, 47), (42, 47), (39, 44)],
@@ -10701,7 +10701,7 @@ CHARACTERS = [
     },
     {
         'name': 'RA', 'script': 'TELUGU', 'concept': 'RA',
-        'origin': 'BHATTIPROLU ~400 AD',
+        'origin': 'BHATTIPROLU ~300-100 BC',
         'ink': (30, 60, 130), 'paper': (230, 225, 210),
         'strokes': [
             [(36, 25), (34, 27), (39, 28), (44, 33), (45, 46), (40, 52), (29, 54), (22, 50), (18, 41), (21, 32), (29, 27), (23, 23), (23, 19), (27, 19), (33, 25), (44, 16), (46, 18), (36, 25)],
@@ -10710,7 +10710,7 @@ CHARACTERS = [
     },
     {
         'name': 'RRA', 'script': 'TELUGU', 'concept': 'RRA',
-        'origin': 'BHATTIPROLU ~400 AD',
+        'origin': 'BHATTIPROLU ~300-100 BC',
         'ink': (30, 60, 130), 'paper': (230, 225, 210),
         'strokes': [
             [(32, 42), (27, 47), (17, 45), (12, 36), (14, 25), (24, 23), (26, 26), (24, 33), (43, 33), (40, 27), (42, 23), (48, 23), (52, 29), (52, 37), (49, 44), (45, 47), (38, 47), (32, 42)],
@@ -10720,7 +10720,7 @@ CHARACTERS = [
     },
     {
         'name': 'LA', 'script': 'TELUGU', 'concept': 'LA',
-        'origin': 'BHATTIPROLU ~400 AD',
+        'origin': 'BHATTIPROLU ~300-100 BC',
         'ink': (30, 60, 130), 'paper': (230, 225, 210),
         'strokes': [
             [(17, 25), (15, 35), (18, 41), (22, 45), (36, 47), (42, 45), (49, 36), (47, 26), (37, 20), (40, 16), (44, 16), (51, 26), (51, 42), (44, 51), (32, 54), (20, 51), (12, 38), (14, 23), (23, 16), (29, 17), (34, 23), (33, 30), (29, 33), (22, 33), (18, 30), (17, 25)],
@@ -10729,7 +10729,7 @@ CHARACTERS = [
     },
     {
         'name': 'LLA', 'script': 'TELUGU', 'concept': 'LLA',
-        'origin': 'BHATTIPROLU ~400 AD',
+        'origin': 'BHATTIPROLU ~300-100 BC',
         'ink': (30, 60, 130), 'paper': (230, 225, 210),
         'strokes': [
             [(36, 25), (44, 30), (46, 40), (37, 46), (38, 50), (36, 53), (30, 54), (27, 52), (27, 46), (19, 42), (18, 35), (21, 31), (26, 31), (30, 35), (30, 39), (26, 44), (36, 44), (42, 41), (44, 38), (43, 33), (29, 27), (23, 20), (27, 19), (33, 25), (45, 16), (46, 18), (36, 25)],
@@ -10739,7 +10739,7 @@ CHARACTERS = [
     },
     {
         'name': 'VA', 'script': 'TELUGU', 'concept': 'VA',
-        'origin': 'BHATTIPROLU ~400 AD',
+        'origin': 'BHATTIPROLU ~300-100 BC',
         'ink': (30, 60, 130), 'paper': (230, 225, 210),
         'strokes': [
             [(33, 26), (39, 28), (45, 34), (46, 46), (39, 54), (35, 54), (30, 50), (26, 54), (21, 54), (17, 48), (21, 42), (27, 42), (37, 49), (44, 45), (41, 33), (26, 27), (20, 20), (25, 19), (31, 25), (42, 16), (43, 18), (33, 26)],
@@ -10748,7 +10748,7 @@ CHARACTERS = [
     },
     {
         'name': 'SHA', 'script': 'TELUGU', 'concept': 'SHA',
-        'origin': 'BHATTIPROLU ~400 AD',
+        'origin': 'BHATTIPROLU ~300-100 BC',
         'ink': (30, 60, 130), 'paper': (230, 225, 210),
         'strokes': [
             [(35, 26), (43, 30), (43, 35), (39, 38), (42, 42), (42, 49), (39, 53), (31, 54), (26, 50), (26, 44), (34, 37), (30, 35), (23, 36), (24, 41), (21, 44), (19, 36), (24, 33), (38, 36), (41, 31), (37, 28), (26, 26), (23, 23), (23, 19), (27, 19), (33, 25), (44, 16), (45, 18), (35, 26)],
@@ -10757,7 +10757,7 @@ CHARACTERS = [
     },
     {
         'name': 'SSA', 'script': 'TELUGU', 'concept': 'SSA',
-        'origin': 'BHATTIPROLU ~400 AD',
+        'origin': 'BHATTIPROLU ~300-100 BC',
         'ink': (30, 60, 130), 'paper': (230, 225, 210),
         'strokes': [
             [(26, 24), (21, 26), (15, 22), (15, 19), (18, 18), (22, 24), (33, 16), (34, 18), (26, 24)],
@@ -10767,7 +10767,7 @@ CHARACTERS = [
     },
     {
         'name': 'SA', 'script': 'TELUGU', 'concept': 'SA',
-        'origin': 'BHATTIPROLU ~400 AD',
+        'origin': 'BHATTIPROLU ~300-100 BC',
         'ink': (30, 60, 130), 'paper': (230, 225, 210),
         'strokes': [
             [(29, 25), (25, 28), (22, 27), (16, 20), (20, 19), (26, 25), (38, 16), (39, 18), (29, 25)],
@@ -10776,7 +10776,7 @@ CHARACTERS = [
     },
     {
         'name': 'HA', 'script': 'TELUGU', 'concept': 'HA',
-        'origin': 'BHATTIPROLU ~400 AD',
+        'origin': 'BHATTIPROLU ~300-100 BC',
         'ink': (30, 60, 130), 'paper': (230, 225, 210),
         'strokes': [
             [(23, 27), (18, 29), (13, 26), (12, 22), (15, 22), (20, 27), (30, 19), (31, 21), (23, 27)],
@@ -10787,7 +10787,7 @@ CHARACTERS = [
     },
     {
         'name': 'AA', 'script': 'TELUGU', 'concept': 'AA',
-        'origin': 'BHATTIPROLU ~400 AD',
+        'origin': 'BHATTIPROLU ~300-100 BC',
         'ink': (30, 60, 130), 'paper': (230, 225, 210),
         'strokes': [
             [(14, 27), (44, 27), (51, 32), (52, 37), (49, 42), (43, 43), (38, 38), (40, 30), (12, 32), (14, 27)],
@@ -10796,7 +10796,7 @@ CHARACTERS = [
     },
     {
         'name': 'I', 'script': 'TELUGU', 'concept': 'I',
-        'origin': 'BHATTIPROLU ~400 AD',
+        'origin': 'BHATTIPROLU ~300-100 BC',
         'ink': (30, 60, 130), 'paper': (230, 225, 210),
         'strokes': [
             [(41, 35), (34, 41), (23, 39), (19, 35), (17, 28), (21, 19), (27, 16), (37, 17), (45, 24), (48, 35), (45, 45), (37, 53), (26, 54), (16, 51), (19, 47), (28, 49), (36, 47), (41, 35)],
@@ -10805,7 +10805,7 @@ CHARACTERS = [
     },
     {
         'name': 'II', 'script': 'TELUGU', 'concept': 'II',
-        'origin': 'BHATTIPROLU ~400 AD',
+        'origin': 'BHATTIPROLU ~300-100 BC',
         'ink': (30, 60, 130), 'paper': (230, 225, 210),
         'strokes': [
             [(39, 25), (34, 20), (28, 22), (28, 25), (41, 37), (42, 44), (39, 50), (33, 54), (22, 52), (23, 50), (33, 50), (37, 46), (37, 42), (35, 45), (29, 46), (23, 41), (24, 33), (29, 31), (25, 26), (25, 20), (31, 16), (38, 17), (42, 23), (42, 25), (39, 25)],
@@ -10814,7 +10814,7 @@ CHARACTERS = [
     },
     {
         'name': 'U', 'script': 'TELUGU', 'concept': 'U',
-        'origin': 'BHATTIPROLU ~400 AD',
+        'origin': 'BHATTIPROLU ~300-100 BC',
         'ink': (30, 60, 130), 'paper': (230, 225, 210),
         'strokes': [
             [(18, 48), (20, 44), (26, 48), (33, 48), (40, 44), (43, 38), (42, 30), (39, 26), (27, 21), (29, 16), (36, 17), (45, 28), (46, 39), (44, 46), (35, 54), (25, 53), (18, 48)],
@@ -10822,7 +10822,7 @@ CHARACTERS = [
     },
     {
         'name': 'UU', 'script': 'TELUGU', 'concept': 'UU',
-        'origin': 'BHATTIPROLU ~400 AD',
+        'origin': 'BHATTIPROLU ~300-100 BC',
         'ink': (30, 60, 130), 'paper': (230, 225, 210),
         'strokes': [
             [(12, 46), (13, 44), (24, 46), (29, 41), (28, 32), (21, 24), (22, 19), (43, 19), (51, 23), (52, 29), (47, 33), (42, 32), (40, 29), (42, 22), (25, 24), (31, 34), (29, 47), (21, 51), (12, 46)],
@@ -10831,7 +10831,7 @@ CHARACTERS = [
     },
     {
         'name': 'VOCALIC R', 'script': 'TELUGU', 'concept': 'VOCALIC R',
-        'origin': 'BHATTIPROLU ~400 AD',
+        'origin': 'BHATTIPROLU ~300-100 BC',
         'ink': (30, 60, 130), 'paper': (230, 225, 210),
         'strokes': [
             [(24, 51), (33, 52), (42, 45), (42, 34), (38, 26), (31, 20), (31, 16), (35, 16), (41, 23), (44, 31), (44, 45), (39, 52), (28, 54), (21, 51), (19, 47), (24, 42), (30, 45), (29, 50), (24, 51)],
@@ -10840,7 +10840,7 @@ CHARACTERS = [
     },
     {
         'name': 'VOCALIC RR', 'script': 'TELUGU', 'concept': 'VOCALIC RR',
-        'origin': 'BHATTIPROLU ~400 AD',
+        'origin': 'BHATTIPROLU ~300-100 BC',
         'ink': (30, 60, 130), 'paper': (230, 225, 210),
         'strokes': [
             [(17, 49), (24, 50), (31, 46), (32, 42), (31, 33), (22, 22), (23, 19), (49, 19), (52, 22), (52, 26), (49, 29), (43, 27), (42, 23), (44, 21), (27, 22), (33, 32), (34, 43), (29, 50), (18, 51), (13, 49), (12, 46), (15, 41), (19, 41), (22, 45), (17, 49)],
@@ -10850,7 +10850,7 @@ CHARACTERS = [
     },
     {
         'name': 'E', 'script': 'TELUGU', 'concept': 'E',
-        'origin': 'BHATTIPROLU ~400 AD',
+        'origin': 'BHATTIPROLU ~300-100 BC',
         'ink': (30, 60, 130), 'paper': (230, 225, 210),
         'strokes': [
             [(44, 42), (30, 42), (30, 39), (48, 39), (49, 35), (47, 33), (12, 33), (14, 28), (47, 28), (51, 31), (52, 37), (49, 41), (44, 42)],
@@ -10858,7 +10858,7 @@ CHARACTERS = [
     },
     {
         'name': 'EE', 'script': 'TELUGU', 'concept': 'EE',
-        'origin': 'BHATTIPROLU ~400 AD',
+        'origin': 'BHATTIPROLU ~300-100 BC',
         'ink': (30, 60, 130), 'paper': (230, 225, 210),
         'strokes': [
             [(52, 29), (49, 29), (46, 25), (39, 27), (42, 33), (52, 39), (51, 46), (46, 49), (30, 49), (30, 46), (47, 46), (49, 42), (46, 39), (12, 39), (14, 34), (40, 34), (36, 30), (36, 25), (41, 21), (48, 22), (52, 29)],
@@ -10866,7 +10866,7 @@ CHARACTERS = [
     },
     {
         'name': 'AI', 'script': 'TELUGU', 'concept': 'AI',
-        'origin': 'BHATTIPROLU ~400 AD',
+        'origin': 'BHATTIPROLU ~300-100 BC',
         'ink': (30, 60, 130), 'paper': (230, 225, 210),
         'strokes': [
             [(45, 25), (36, 25), (36, 23), (47, 23), (46, 19), (25, 19), (26, 16), (47, 16), (50, 21), (45, 25)],
@@ -10876,7 +10876,7 @@ CHARACTERS = [
     },
     {
         'name': 'O', 'script': 'TELUGU', 'concept': 'O',
-        'origin': 'BHATTIPROLU ~400 AD',
+        'origin': 'BHATTIPROLU ~300-100 BC',
         'ink': (30, 60, 130), 'paper': (230, 225, 210),
         'strokes': [
             [(43, 32), (28, 33), (27, 36), (23, 33), (15, 33), (14, 35), (17, 38), (14, 38), (12, 35), (12, 32), (16, 29), (21, 29), (26, 33), (30, 29), (46, 29), (51, 32), (52, 38), (48, 41), (44, 40), (42, 38), (43, 32)],
@@ -10885,7 +10885,7 @@ CHARACTERS = [
     },
     {
         'name': 'OO', 'script': 'TELUGU', 'concept': 'OO',
-        'origin': 'BHATTIPROLU ~400 AD',
+        'origin': 'BHATTIPROLU ~300-100 BC',
         'ink': (30, 60, 130), 'paper': (230, 225, 210),
         'strokes': [
             [(51, 30), (46, 27), (42, 28), (42, 31), (52, 38), (50, 45), (42, 43), (43, 36), (28, 38), (27, 41), (22, 37), (16, 37), (14, 39), (17, 43), (12, 40), (12, 36), (15, 34), (22, 34), (26, 37), (29, 34), (42, 34), (39, 30), (42, 25), (48, 25), (51, 30)],
@@ -10894,7 +10894,7 @@ CHARACTERS = [
     },
     {
         'name': 'AU', 'script': 'TELUGU', 'concept': 'AU',
-        'origin': 'BHATTIPROLU ~400 AD',
+        'origin': 'BHATTIPROLU ~300-100 BC',
         'ink': (30, 60, 130), 'paper': (230, 225, 210),
         'strokes': [
             [(13, 30), (48, 30), (52, 33), (52, 37), (46, 40), (43, 37), (45, 32), (42, 32), (37, 33), (35, 39), (23, 39), (23, 37), (35, 37), (35, 34), (12, 33), (13, 30)],
@@ -10903,7 +10903,7 @@ CHARACTERS = [
     },
     {
         'name': 'VIRAMA', 'script': 'TELUGU', 'concept': 'VIRAMA',
-        'origin': 'BHATTIPROLU ~400 AD',
+        'origin': 'BHATTIPROLU ~300-100 BC',
         'ink': (30, 60, 130), 'paper': (230, 225, 210),
         'strokes': [
             [(19, 27), (15, 29), (17, 33), (34, 34), (34, 38), (18, 38), (15, 41), (18, 45), (28, 45), (28, 48), (18, 48), (13, 45), (12, 39), (15, 35), (12, 31), (13, 25), (16, 22), (52, 22), (52, 27), (19, 27)],
@@ -10911,7 +10911,7 @@ CHARACTERS = [
     },
     {
         'name': 'TELUGU LENGT', 'script': 'TELUGU', 'concept': 'TELUGU LENGT',
-        'origin': 'BHATTIPROLU ~400 AD',
+        'origin': 'BHATTIPROLU ~300-100 BC',
         'ink': (30, 60, 130), 'paper': (230, 225, 210),
         'strokes': [
             [(52, 38), (46, 38), (41, 30), (34, 27), (23, 29), (20, 33), (22, 41), (37, 53), (26, 53), (17, 46), (12, 36), (12, 30), (17, 22), (30, 17), (46, 22), (52, 38)],
@@ -10919,7 +10919,7 @@ CHARACTERS = [
     },
     {
         'name': 'TELUGU AI LE', 'script': 'TELUGU', 'concept': 'TELUGU AI LE',
-        'origin': 'BHATTIPROLU ~400 AD',
+        'origin': 'BHATTIPROLU ~300-100 BC',
         'ink': (30, 60, 130), 'paper': (230, 225, 210),
         'strokes': [
             [(52, 37), (51, 41), (17, 41), (13, 38), (12, 32), (15, 29), (20, 29), (23, 32), (21, 39), (28, 37), (52, 37)],
@@ -10928,7 +10928,7 @@ CHARACTERS = [
     },
     {
         'name': 'VOCALIC RR', 'script': 'TELUGU', 'concept': 'VOCALIC RR',
-        'origin': 'BHATTIPROLU ~400 AD',
+        'origin': 'BHATTIPROLU ~300-100 BC',
         'ink': (30, 60, 130), 'paper': (230, 225, 210),
         'strokes': [
             [(26, 39), (31, 40), (34, 36), (29, 30), (34, 33), (35, 40), (41, 39), (38, 28), (50, 28), (52, 30), (51, 34), (46, 32), (47, 29), (39, 30), (42, 33), (42, 40), (40, 42), (34, 40), (32, 42), (26, 40), (24, 42), (20, 40), (14, 42), (12, 38), (18, 32), (14, 31), (14, 34), (12, 32), (14, 30), (19, 31), (14, 40), (19, 38), (24, 40), (26, 36), (21, 32), (21, 30), (24, 30), (27, 35), (26, 39)],
@@ -10937,7 +10937,7 @@ CHARACTERS = [
     },
     {
         'name': 'VOCALIC LL', 'script': 'TELUGU', 'concept': 'VOCALIC LL',
-        'origin': 'BHATTIPROLU ~400 AD',
+        'origin': 'BHATTIPROLU ~300-100 BC',
         'ink': (30, 60, 130), 'paper': (230, 225, 210),
         'strokes': [
             [(21, 33), (16, 30), (13, 35), (12, 30), (14, 28), (19, 28), (20, 30), (27, 28), (30, 32), (28, 40), (33, 41), (37, 37), (37, 31), (34, 26), (49, 26), (52, 28), (52, 32), (49, 34), (45, 32), (46, 28), (36, 28), (39, 35), (35, 43), (32, 44), (26, 42), (28, 32), (24, 30), (21, 33)],
@@ -10946,7 +10946,7 @@ CHARACTERS = [
     },
     {
         'name': 'ZERO', 'script': 'TELUGU', 'concept': 'ZERO',
-        'origin': 'BHATTIPROLU ~400 AD',
+        'origin': 'BHATTIPROLU ~300-100 BC',
         'ink': (30, 60, 130), 'paper': (230, 225, 210),
         'strokes': [
             [(13, 35), (16, 25), (28, 16), (36, 16), (43, 19), (51, 31), (51, 39), (48, 46), (36, 54), (28, 54), (22, 51), (16, 46), (13, 35)],
@@ -10955,7 +10955,7 @@ CHARACTERS = [
     },
     {
         'name': 'ONE', 'script': 'TELUGU', 'concept': 'ONE',
-        'origin': 'BHATTIPROLU ~400 AD',
+        'origin': 'BHATTIPROLU ~300-100 BC',
         'ink': (30, 60, 130), 'paper': (230, 225, 210),
         'strokes': [
             [(36, 48), (48, 40), (50, 37), (49, 31), (39, 25), (24, 25), (17, 29), (14, 37), (19, 43), (27, 46), (27, 50), (24, 51), (16, 46), (12, 38), (13, 29), (17, 24), (24, 20), (32, 19), (40, 20), (49, 26), (52, 32), (50, 43), (44, 50), (38, 51), (36, 48)],
@@ -10963,7 +10963,7 @@ CHARACTERS = [
     },
     {
         'name': 'TWO', 'script': 'TELUGU', 'concept': 'TWO',
-        'origin': 'BHATTIPROLU ~400 AD',
+        'origin': 'BHATTIPROLU ~300-100 BC',
         'ink': (30, 60, 130), 'paper': (230, 225, 210),
         'strokes': [
             [(39, 50), (12, 50), (12, 45), (44, 45), (48, 42), (49, 32), (45, 26), (39, 23), (41, 26), (40, 31), (33, 35), (27, 31), (27, 23), (31, 20), (42, 21), (51, 30), (52, 40), (49, 47), (39, 50)],
@@ -10972,7 +10972,7 @@ CHARACTERS = [
     },
     {
         'name': 'THREE', 'script': 'TELUGU', 'concept': 'THREE',
-        'origin': 'BHATTIPROLU ~400 AD',
+        'origin': 'BHATTIPROLU ~300-100 BC',
         'ink': (30, 60, 130), 'paper': (230, 225, 210),
         'strokes': [
             [(28, 37), (28, 33), (34, 33), (43, 29), (43, 23), (38, 20), (31, 20), (20, 27), (17, 25), (17, 22), (24, 17), (30, 16), (36, 16), (45, 20), (47, 28), (45, 32), (38, 35), (47, 42), (45, 50), (36, 54), (20, 51), (17, 48), (17, 45), (20, 43), (30, 50), (38, 50), (43, 47), (43, 41), (34, 37), (28, 37)],
@@ -10980,7 +10980,7 @@ CHARACTERS = [
     },
     {
         'name': 'FOUR', 'script': 'TELUGU', 'concept': 'FOUR',
-        'origin': 'BHATTIPROLU ~400 AD',
+        'origin': 'BHATTIPROLU ~300-100 BC',
         'ink': (30, 60, 130), 'paper': (230, 225, 210),
         'strokes': [
             [(38, 43), (40, 50), (34, 54), (28, 53), (24, 47), (26, 43), (16, 38), (12, 32), (15, 20), (22, 16), (25, 18), (25, 21), (16, 27), (16, 32), (23, 39), (32, 41), (46, 36), (49, 29), (46, 24), (39, 21), (40, 17), (46, 17), (52, 27), (52, 32), (49, 38), (38, 43)],
@@ -10989,7 +10989,7 @@ CHARACTERS = [
     },
     {
         'name': 'FIVE', 'script': 'TELUGU', 'concept': 'FIVE',
-        'origin': 'BHATTIPROLU ~400 AD',
+        'origin': 'BHATTIPROLU ~300-100 BC',
         'ink': (30, 60, 130), 'paper': (230, 225, 210),
         'strokes': [
             [(41, 33), (44, 37), (44, 47), (48, 45), (47, 41), (49, 39), (52, 40), (49, 49), (42, 49), (40, 45), (41, 37), (37, 34), (24, 37), (19, 49), (14, 49), (16, 40), (28, 32), (24, 27), (14, 26), (12, 21), (18, 20), (22, 22), (28, 27), (30, 32), (33, 31), (31, 27), (33, 23), (40, 21), (45, 26), (44, 31), (41, 33)],
@@ -10998,7 +10998,7 @@ CHARACTERS = [
     },
     {
         'name': 'SIX', 'script': 'TELUGU', 'concept': 'SIX',
-        'origin': 'BHATTIPROLU ~400 AD',
+        'origin': 'BHATTIPROLU ~300-100 BC',
         'ink': (30, 60, 130), 'paper': (230, 225, 210),
         'strokes': [
             [(21, 50), (16, 49), (12, 42), (17, 36), (13, 33), (12, 26), (16, 21), (20, 20), (30, 20), (30, 23), (19, 23), (15, 29), (19, 32), (36, 32), (36, 36), (19, 37), (16, 39), (16, 44), (52, 45), (52, 50), (21, 50)],
@@ -11006,7 +11006,7 @@ CHARACTERS = [
     },
     {
         'name': 'SEVEN', 'script': 'TELUGU', 'concept': 'SEVEN',
-        'origin': 'BHATTIPROLU ~400 AD',
+        'origin': 'BHATTIPROLU ~300-100 BC',
         'ink': (30, 60, 130), 'paper': (230, 225, 210),
         'strokes': [
             [(46, 42), (49, 46), (37, 53), (27, 54), (19, 51), (15, 46), (17, 38), (38, 30), (42, 24), (36, 19), (27, 21), (22, 25), (17, 25), (17, 21), (24, 17), (35, 16), (40, 17), (45, 22), (45, 29), (43, 31), (29, 36), (20, 42), (22, 47), (33, 48), (46, 42)],
@@ -11014,7 +11014,7 @@ CHARACTERS = [
     },
     {
         'name': 'EIGHT', 'script': 'TELUGU', 'concept': 'EIGHT',
-        'origin': 'BHATTIPROLU ~400 AD',
+        'origin': 'BHATTIPROLU ~300-100 BC',
         'ink': (30, 60, 130), 'paper': (230, 225, 210),
         'strokes': [
             [(36, 25), (40, 32), (38, 43), (29, 49), (18, 47), (12, 38), (13, 29), (17, 24), (20, 22), (21, 24), (15, 31), (17, 40), (22, 44), (31, 44), (37, 36), (37, 31), (30, 24), (30, 21), (52, 21), (52, 25), (36, 25)],
@@ -11022,7 +11022,7 @@ CHARACTERS = [
     },
     {
         'name': 'NINE', 'script': 'TELUGU', 'concept': 'NINE',
-        'origin': 'BHATTIPROLU ~400 AD',
+        'origin': 'BHATTIPROLU ~300-100 BC',
         'ink': (30, 60, 130), 'paper': (230, 225, 210),
         'strokes': [
             [(22, 25), (16, 27), (17, 32), (36, 34), (36, 38), (19, 38), (15, 43), (19, 47), (30, 47), (30, 50), (20, 50), (13, 45), (12, 39), (17, 35), (12, 29), (14, 23), (20, 20), (52, 20), (52, 25), (22, 25)],
@@ -23346,14 +23346,19 @@ CHARACTERS = [
         ],
     },
     {
-        'name': '9244', 'script': 'CHINESE', 'concept': 'IRON',
+        'name': '9435', 'script': 'CHINESE', 'concept': 'IRON',
         'origin': 'ORACLE BONE ~1200 BC',
         'ink': (180, 30, 20), 'paper': (230, 220, 190),
-        'thick': True,
         'strokes': [
-            [(29, 48), (15, 52), (13, 49), (19, 47), (19, 36), (14, 36), (14, 33), (19, 33), (19, 29), (15, 31), (12, 29), (20, 16), (29, 24), (26, 26), (21, 22), (19, 25), (26, 26), (26, 29), (23, 29), (23, 33), (28, 33), (28, 36), (23, 36), (23, 44), (25, 37), (28, 38), (23, 47), (29, 45), (29, 48)],
-            [(52, 51), (50, 54), (48, 53), (40, 39), (33, 50), (28, 54), (25, 52), (36, 41), (37, 37), (28, 37), (28, 34), (37, 34), (38, 31), (38, 27), (33, 27), (31, 32), (28, 32), (32, 18), (34, 23), (38, 23), (38, 16), (41, 16), (41, 23), (49, 23), (49, 27), (41, 27), (41, 34), (51, 34), (51, 37), (43, 37), (46, 45), (52, 51)],
-            [(19, 46), (16, 47), (14, 39), (17, 37), (19, 46)],
+            [(28, 20), (28, 22), (33, 22), (33, 26), (26, 26), (26, 28), (42, 29), (43, 45), (37, 53), (39, 54), (44, 48), (46, 53), (49, 54), (51, 52), (51, 46), (48, 52), (46, 50), (45, 45), (50, 33), (48, 32), (44, 43), (43, 28), (51, 28), (51, 26), (43, 26), (43, 16), (41, 16), (41, 26), (35, 26), (35, 22), (40, 22), (40, 20), (35, 20), (35, 16), (33, 16), (33, 20), (28, 20)],
+            [(16, 27), (16, 29), (20, 29), (20, 34), (14, 34), (14, 36), (20, 36), (20, 49), (13, 50), (14, 52), (26, 49), (26, 47), (21, 49), (21, 36), (26, 36), (26, 34), (21, 34), (21, 29), (25, 29), (25, 27), (16, 27)],
+            [(28, 30), (28, 38), (40, 38), (40, 30), (28, 30)],
+            [(28, 44), (28, 46), (33, 46), (33, 49), (26, 50), (27, 52), (40, 49), (35, 49), (35, 46), (40, 46), (40, 44), (35, 44), (35, 41), (40, 40), (39, 39), (27, 40), (27, 42), (33, 41), (33, 44), (28, 44)],
+            [(21, 16), (13, 27), (14, 29), (20, 20), (26, 26), (27, 23), (21, 18), (21, 16)],
+            [(30, 32), (38, 32), (38, 36), (30, 36), (30, 32)],
+            [(45, 18), (48, 23), (51, 24), (47, 17), (45, 18)],
+            [(15, 39), (16, 47), (18, 46), (17, 40), (16, 38), (15, 39)],
+            [(24, 38), (22, 46), (24, 47), (26, 40), (24, 38)],
         ],
     },
     {
@@ -23443,14 +23448,14 @@ CHARACTERS = [
         ],
     },
     {
-        'name': '6765', 'script': 'CHINESE', 'concept': 'COME',
+        'name': '4F86', 'script': 'CHINESE', 'concept': 'COME',
         'origin': 'ORACLE BONE ~1200 BC',
         'ink': (180, 30, 20), 'paper': (230, 220, 190),
         'thick': True,
         'strokes': [
-            [(51, 49), (49, 52), (44, 49), (33, 37), (33, 54), (30, 54), (30, 37), (24, 46), (15, 52), (13, 49), (22, 44), (27, 37), (14, 37), (14, 34), (30, 34), (30, 24), (15, 24), (15, 21), (30, 21), (30, 16), (33, 16), (33, 21), (49, 21), (49, 24), (33, 24), (33, 34), (50, 34), (50, 37), (37, 37), (39, 41), (51, 49)],
-            [(28, 31), (25, 33), (19, 26), (21, 24), (28, 31)],
-            [(45, 26), (41, 32), (36, 31), (42, 25), (45, 26)],
+            [(14, 22), (14, 24), (31, 24), (31, 35), (21, 46), (13, 50), (14, 52), (25, 45), (31, 38), (31, 54), (33, 54), (33, 38), (41, 47), (51, 51), (33, 35), (33, 24), (50, 24), (50, 22), (33, 22), (33, 16), (31, 16), (31, 22), (14, 22)],
+            [(42, 26), (36, 38), (42, 33), (49, 40), (49, 36), (42, 31), (44, 26), (42, 26)],
+            [(22, 26), (15, 40), (21, 33), (26, 38), (27, 35), (22, 31), (24, 26), (22, 26)],
         ],
     },
     {
@@ -23587,12 +23592,12 @@ CHARACTERS = [
         ],
     },
     {
-        'name': '5185', 'script': 'CHINESE', 'concept': 'INSIDE',
+        'name': '5167', 'script': 'CHINESE', 'concept': 'INSIDE',
         'origin': 'ORACLE BONE ~1200 BC',
         'ink': (180, 30, 20), 'paper': (230, 220, 190),
         'thick': True,
         'strokes': [
-            [(48, 51), (41, 54), (39, 50), (45, 50), (45, 26), (34, 26), (34, 32), (43, 43), (40, 45), (33, 35), (23, 45), (21, 43), (28, 37), (31, 26), (20, 26), (20, 54), (16, 54), (16, 23), (31, 23), (31, 16), (34, 16), (34, 23), (48, 23), (48, 51)],
+            [(15, 24), (15, 54), (17, 54), (17, 26), (30, 26), (27, 35), (18, 42), (20, 44), (30, 34), (32, 27), (35, 36), (44, 44), (46, 42), (38, 36), (34, 26), (47, 26), (47, 52), (39, 52), (40, 54), (49, 53), (49, 24), (33, 24), (33, 16), (23, 16), (23, 18), (31, 18), (31, 24), (15, 24)],
         ],
     },
     {
@@ -23662,15 +23667,16 @@ CHARACTERS = [
         ],
     },
     {
-        'name': '6C17', 'script': 'CHINESE', 'concept': 'SPIRIT / QI',
+        'name': '6C23', 'script': 'CHINESE', 'concept': 'SPIRIT / QI',
         'origin': 'ORACLE BONE ~1200 BC',
         'ink': (180, 30, 20), 'paper': (230, 220, 190),
-        'thick': True,
         'strokes': [
-            [(51, 24), (22, 24), (18, 34), (15, 36), (13, 34), (21, 16), (24, 17), (23, 21), (51, 21), (51, 24)],
-            [(47, 30), (22, 30), (22, 27), (47, 27), (47, 30)],
-            [(51, 46), (50, 52), (47, 54), (42, 49), (40, 36), (19, 36), (19, 32), (43, 32), (45, 48), (47, 50), (48, 44), (51, 46)],
-            [(38, 39), (32, 45), (38, 52), (35, 54), (30, 48), (20, 54), (18, 51), (28, 46), (21, 40), (23, 38), (30, 43), (36, 37), (38, 39)],
+            [(14, 41), (14, 43), (24, 43), (17, 50), (13, 51), (14, 53), (17, 52), (26, 43), (26, 54), (28, 54), (28, 45), (37, 52), (39, 51), (28, 43), (40, 43), (40, 41), (28, 41), (28, 33), (26, 33), (26, 41), (14, 41)],
+            [(17, 30), (17, 32), (41, 32), (43, 49), (46, 54), (50, 53), (50, 46), (49, 52), (47, 52), (45, 49), (43, 30), (17, 30)],
+            [(22, 16), (21, 20), (13, 29), (15, 30), (22, 22), (49, 22), (49, 20), (23, 20), (24, 17), (22, 16)],
+            [(21, 25), (21, 27), (46, 27), (46, 25), (21, 25)],
+            [(35, 34), (31, 40), (33, 40), (37, 35), (35, 34)],
+            [(17, 35), (20, 37), (21, 40), (23, 39), (20, 34), (17, 35)],
         ],
     },
     {
@@ -23720,15 +23726,17 @@ CHARACTERS = [
         ],
     },
     {
-        'name': '56FD', 'script': 'CHINESE', 'concept': 'COUNTRY',
+        'name': '570B', 'script': 'CHINESE', 'concept': 'COUNTRY',
         'origin': 'ORACLE BONE ~1200 BC',
         'ink': (180, 30, 20), 'paper': (230, 220, 190),
-        'thick': True,
         'strokes': [
-            [(49, 54), (46, 54), (46, 51), (18, 51), (18, 54), (15, 54), (15, 16), (49, 16), (49, 54)],
-            [(46, 48), (46, 19), (18, 19), (18, 48), (46, 48)],
-            [(45, 45), (19, 45), (19, 41), (30, 41), (30, 34), (21, 34), (21, 31), (30, 31), (30, 25), (20, 25), (20, 22), (44, 22), (44, 25), (33, 25), (33, 31), (43, 31), (43, 34), (33, 34), (33, 41), (45, 41), (45, 45)],
-            [(43, 39), (40, 41), (35, 36), (37, 34), (43, 39)],
+            [(14, 16), (14, 54), (16, 54), (16, 52), (48, 52), (48, 54), (50, 54), (50, 16), (14, 16)],
+            [(48, 50), (16, 50), (16, 18), (48, 18), (48, 50)],
+            [(19, 25), (33, 26), (36, 40), (29, 47), (30, 48), (34, 46), (37, 42), (37, 44), (40, 47), (43, 48), (45, 46), (45, 41), (43, 46), (38, 41), (43, 29), (41, 29), (37, 38), (35, 29), (35, 26), (45, 25), (35, 25), (34, 19), (33, 25), (19, 25)],
+            [(21, 30), (21, 38), (30, 38), (30, 30), (21, 30)],
+            [(22, 31), (29, 31), (29, 37), (22, 37), (22, 31)],
+            [(18, 43), (19, 45), (25, 44), (32, 42), (32, 40), (18, 43)],
+            [(38, 20), (43, 24), (43, 21), (39, 19), (38, 20)],
         ],
     },
     # ── ETHIOPIC ───────────────────────────────────────────────
@@ -26082,7 +26090,7 @@ CHARACTERS = [
     # ── VAI ────────────────────────────────────────────────────
     {
         'name': 'EE', 'script': 'VAI', 'concept': 'EE',
-        'origin': 'MƆMƆLU DUWALU BUKƐLƐ ~1833 AD',
+        'origin': 'MOMOLU DUWALU BUKELE ~1833 AD',
         'ink': (40, 30, 20), 'paper': (225, 215, 195),
         'strokes': [
             [(19, 54), (19, 50), (30, 50), (30, 20), (19, 20), (19, 16), (45, 16), (45, 20), (34, 20), (34, 50), (45, 50), (45, 54), (19, 54)],
@@ -26094,7 +26102,7 @@ CHARACTERS = [
     },
     {
         'name': 'EEN', 'script': 'VAI', 'concept': 'EEN',
-        'origin': 'MƆMƆLU DUWALU BUKƐLƐ ~1833 AD',
+        'origin': 'MOMOLU DUWALU BUKELE ~1833 AD',
         'ink': (40, 30, 20), 'paper': (225, 215, 195),
         'strokes': [
             [(19, 54), (19, 50), (30, 50), (30, 48), (19, 48), (19, 44), (30, 44), (30, 26), (19, 26), (19, 22), (30, 22), (30, 20), (19, 20), (19, 16), (45, 16), (45, 20), (34, 20), (34, 22), (45, 22), (45, 26), (34, 26), (34, 44), (45, 44), (45, 48), (34, 48), (34, 50), (45, 50), (45, 54), (19, 54)],
@@ -26106,7 +26114,7 @@ CHARACTERS = [
     },
     {
         'name': 'HEE', 'script': 'VAI', 'concept': 'HEE',
-        'origin': 'MƆMƆLU DUWALU BUKƐLƐ ~1833 AD',
+        'origin': 'MOMOLU DUWALU BUKELE ~1833 AD',
         'ink': (40, 30, 20), 'paper': (225, 215, 195),
         'strokes': [
             [(34, 54), (31, 52), (33, 49), (30, 46), (30, 37), (33, 30), (29, 26), (25, 30), (18, 29), (15, 17), (19, 17), (19, 23), (22, 27), (27, 25), (27, 17), (31, 17), (31, 23), (34, 27), (42, 16), (45, 18), (34, 36), (33, 43), (35, 46), (40, 37), (43, 39), (38, 47), (43, 46), (46, 41), (49, 42), (45, 48), (36, 50), (34, 54)],
@@ -26114,7 +26122,7 @@ CHARACTERS = [
     },
     {
         'name': 'WEE', 'script': 'VAI', 'concept': 'WEE',
-        'origin': 'MƆMƆLU DUWALU BUKƐLƐ ~1833 AD',
+        'origin': 'MOMOLU DUWALU BUKELE ~1833 AD',
         'ink': (40, 30, 20), 'paper': (225, 215, 195),
         'strokes': [
             [(33, 53), (33, 50), (40, 50), (40, 41), (28, 41), (28, 34), (22, 33), (20, 30), (20, 20), (12, 20), (12, 17), (31, 17), (31, 20), (24, 20), (24, 29), (26, 31), (33, 31), (44, 27), (44, 50), (52, 50), (52, 53), (33, 53)],
@@ -26123,7 +26131,7 @@ CHARACTERS = [
     },
     {
         'name': 'WEEN', 'script': 'VAI', 'concept': 'WEEN',
-        'origin': 'MƆMƆLU DUWALU BUKƐLƐ ~1833 AD',
+        'origin': 'MOMOLU DUWALU BUKELE ~1833 AD',
         'ink': (40, 30, 20), 'paper': (225, 215, 195),
         'strokes': [
             [(33, 53), (33, 50), (40, 50), (40, 47), (33, 47), (33, 43), (40, 43), (40, 41), (28, 41), (28, 34), (22, 33), (20, 27), (12, 27), (12, 23), (20, 23), (20, 20), (12, 20), (12, 17), (31, 17), (31, 20), (24, 20), (24, 23), (31, 23), (31, 27), (24, 27), (26, 31), (33, 31), (44, 27), (44, 43), (52, 43), (52, 47), (44, 47), (44, 50), (52, 50), (52, 53), (33, 53)],
@@ -26132,7 +26140,7 @@ CHARACTERS = [
     },
     {
         'name': 'PEE', 'script': 'VAI', 'concept': 'PEE',
-        'origin': 'MƆMƆLU DUWALU BUKƐLƐ ~1833 AD',
+        'origin': 'MOMOLU DUWALU BUKELE ~1833 AD',
         'ink': (40, 30, 20), 'paper': (225, 215, 195),
         'strokes': [
             [(32, 53), (26, 51), (23, 46), (24, 40), (30, 36), (30, 27), (24, 34), (17, 34), (12, 28), (13, 21), (18, 17), (26, 18), (29, 24), (35, 24), (36, 20), (41, 17), (48, 18), (52, 23), (52, 28), (47, 34), (40, 34), (34, 27), (34, 36), (40, 40), (41, 46), (38, 51), (32, 53)],
@@ -26143,7 +26151,7 @@ CHARACTERS = [
     },
     {
         'name': 'BHEE', 'script': 'VAI', 'concept': 'BHEE',
-        'origin': 'MƆMƆLU DUWALU BUKƐLƐ ~1833 AD',
+        'origin': 'MOMOLU DUWALU BUKELE ~1833 AD',
         'ink': (40, 30, 20), 'paper': (225, 215, 195),
         'strokes': [
             [(19, 49), (13, 47), (13, 38), (22, 36), (26, 41), (31, 41), (31, 34), (28, 34), (25, 30), (26, 23), (29, 21), (35, 21), (39, 26), (39, 30), (36, 34), (33, 34), (33, 41), (38, 41), (42, 36), (48, 36), (52, 41), (51, 47), (48, 49), (42, 49), (38, 44), (26, 44), (24, 48), (19, 49)],
@@ -26156,7 +26164,7 @@ CHARACTERS = [
     },
     {
         'name': 'BEE', 'script': 'VAI', 'concept': 'BEE',
-        'origin': 'MƆMƆLU DUWALU BUKƐLƐ ~1833 AD',
+        'origin': 'MOMOLU DUWALU BUKELE ~1833 AD',
         'ink': (40, 30, 20), 'paper': (225, 215, 195),
         'strokes': [
             [(30, 54), (30, 50), (37, 50), (37, 24), (33, 30), (26, 34), (19, 33), (14, 25), (19, 16), (22, 18), (18, 25), (22, 30), (29, 29), (37, 17), (42, 17), (42, 50), (50, 50), (50, 54), (30, 54)],
@@ -26164,7 +26172,7 @@ CHARACTERS = [
     },
     {
         'name': 'MBEE', 'script': 'VAI', 'concept': 'MBEE',
-        'origin': 'MƆMƆLU DUWALU BUKƐLƐ ~1833 AD',
+        'origin': 'MOMOLU DUWALU BUKELE ~1833 AD',
         'ink': (40, 30, 20), 'paper': (225, 215, 195),
         'strokes': [
             [(30, 54), (30, 50), (37, 50), (37, 24), (33, 30), (26, 34), (19, 33), (14, 25), (19, 16), (22, 18), (18, 25), (22, 30), (29, 29), (37, 17), (42, 17), (42, 50), (50, 50), (50, 54), (30, 54)],
@@ -26174,7 +26182,7 @@ CHARACTERS = [
     },
     {
         'name': 'KPEE', 'script': 'VAI', 'concept': 'KPEE',
-        'origin': 'MƆMƆLU DUWALU BUKƐLƐ ~1833 AD',
+        'origin': 'MOMOLU DUWALU BUKELE ~1833 AD',
         'ink': (40, 30, 20), 'paper': (225, 215, 195),
         'strokes': [
             [(30, 54), (30, 20), (16, 20), (16, 16), (48, 16), (48, 20), (34, 20), (34, 54), (30, 54)],
@@ -26184,7 +26192,7 @@ CHARACTERS = [
     },
     {
         'name': 'MGBEE', 'script': 'VAI', 'concept': 'MGBEE',
-        'origin': 'MƆMƆLU DUWALU BUKƐLƐ ~1833 AD',
+        'origin': 'MOMOLU DUWALU BUKELE ~1833 AD',
         'ink': (40, 30, 20), 'paper': (225, 215, 195),
         'strokes': [
             [(30, 54), (30, 45), (20, 45), (20, 41), (30, 41), (30, 20), (16, 20), (16, 16), (48, 16), (48, 20), (34, 20), (34, 41), (44, 41), (44, 45), (34, 45), (34, 54), (30, 54)],
@@ -26194,7 +26202,7 @@ CHARACTERS = [
     },
     {
         'name': 'GBEE', 'script': 'VAI', 'concept': 'GBEE',
-        'origin': 'MƆMƆLU DUWALU BUKƐLƐ ~1833 AD',
+        'origin': 'MOMOLU DUWALU BUKELE ~1833 AD',
         'ink': (40, 30, 20), 'paper': (225, 215, 195),
         'strokes': [
             [(30, 54), (30, 20), (16, 20), (16, 16), (48, 16), (48, 20), (34, 20), (34, 54), (30, 54)],
@@ -26202,7 +26210,7 @@ CHARACTERS = [
     },
     {
         'name': 'FEE', 'script': 'VAI', 'concept': 'FEE',
-        'origin': 'MƆMƆLU DUWALU BUKƐLƐ ~1833 AD',
+        'origin': 'MOMOLU DUWALU BUKELE ~1833 AD',
         'ink': (40, 30, 20), 'paper': (225, 215, 195),
         'strokes': [
             [(22, 54), (22, 50), (30, 50), (30, 39), (22, 34), (21, 23), (26, 17), (38, 17), (43, 23), (43, 32), (38, 38), (34, 39), (34, 50), (42, 50), (42, 54), (22, 54)],
@@ -26211,7 +26219,7 @@ CHARACTERS = [
     },
     {
         'name': 'VEE', 'script': 'VAI', 'concept': 'VEE',
-        'origin': 'MƆMƆLU DUWALU BUKƐLƐ ~1833 AD',
+        'origin': 'MOMOLU DUWALU BUKELE ~1833 AD',
         'ink': (40, 30, 20), 'paper': (225, 215, 195),
         'strokes': [
             [(22, 54), (22, 50), (30, 50), (30, 48), (22, 48), (22, 44), (30, 44), (30, 39), (22, 34), (21, 23), (26, 17), (38, 17), (43, 23), (43, 32), (38, 38), (34, 39), (34, 44), (42, 44), (42, 48), (34, 48), (34, 50), (42, 50), (42, 54), (22, 54)],
@@ -26220,7 +26228,7 @@ CHARACTERS = [
     },
     {
         'name': 'TEE', 'script': 'VAI', 'concept': 'TEE',
-        'origin': 'MƆMƆLU DUWALU BUKƐLƐ ~1833 AD',
+        'origin': 'MOMOLU DUWALU BUKELE ~1833 AD',
         'ink': (40, 30, 20), 'paper': (225, 215, 195),
         'strokes': [
             [(38, 53), (38, 28), (34, 32), (30, 31), (27, 27), (24, 31), (16, 31), (12, 24), (12, 17), (16, 17), (16, 24), (19, 28), (24, 27), (25, 17), (29, 17), (30, 27), (36, 28), (38, 17), (42, 17), (42, 35), (52, 35), (52, 38), (42, 38), (42, 50), (52, 50), (52, 53), (38, 53)],
@@ -26228,7 +26236,7 @@ CHARACTERS = [
     },
     {
         'name': 'THEE', 'script': 'VAI', 'concept': 'THEE',
-        'origin': 'MƆMƆLU DUWALU BUKƐLƐ ~1833 AD',
+        'origin': 'MOMOLU DUWALU BUKELE ~1833 AD',
         'ink': (40, 30, 20), 'paper': (225, 215, 195),
         'strokes': [
             [(38, 53), (38, 28), (34, 32), (30, 31), (27, 27), (24, 31), (16, 31), (12, 24), (12, 17), (16, 17), (16, 24), (19, 28), (24, 27), (25, 17), (29, 17), (29, 25), (32, 28), (36, 28), (38, 25), (38, 17), (42, 17), (42, 20), (52, 20), (52, 24), (42, 24), (42, 35), (52, 35), (52, 38), (42, 38), (42, 50), (52, 50), (52, 53), (38, 53)],
@@ -26236,7 +26244,7 @@ CHARACTERS = [
     },
     {
         'name': 'DHEE', 'script': 'VAI', 'concept': 'DHEE',
-        'origin': 'MƆMƆLU DUWALU BUKƐLƐ ~1833 AD',
+        'origin': 'MOMOLU DUWALU BUKELE ~1833 AD',
         'ink': (40, 30, 20), 'paper': (225, 215, 195),
         'strokes': [
             [(28, 48), (24, 46), (24, 39), (31, 35), (31, 30), (25, 32), (23, 29), (20, 32), (15, 32), (12, 28), (12, 22), (15, 22), (17, 30), (21, 28), (21, 22), (24, 22), (26, 30), (30, 29), (31, 22), (33, 22), (33, 34), (36, 31), (39, 31), (40, 34), (44, 31), (47, 34), (52, 34), (50, 37), (47, 37), (45, 34), (40, 37), (37, 34), (33, 37), (32, 46), (28, 48)],
@@ -26245,7 +26253,7 @@ CHARACTERS = [
     },
     {
         'name': 'DHHEE', 'script': 'VAI', 'concept': 'DHHEE',
-        'origin': 'MƆMƆLU DUWALU BUKƐLƐ ~1833 AD',
+        'origin': 'MOMOLU DUWALU BUKELE ~1833 AD',
         'ink': (40, 30, 20), 'paper': (225, 215, 195),
         'strokes': [
             [(28, 48), (24, 46), (24, 39), (31, 35), (31, 30), (25, 32), (23, 29), (20, 32), (15, 32), (12, 28), (12, 22), (15, 22), (17, 30), (21, 28), (21, 22), (24, 22), (26, 30), (30, 29), (31, 22), (33, 22), (33, 34), (36, 31), (39, 31), (40, 34), (44, 31), (47, 34), (52, 34), (50, 37), (47, 37), (45, 34), (40, 37), (37, 34), (33, 37), (32, 46), (28, 48)],
@@ -26256,7 +26264,7 @@ CHARACTERS = [
     },
     {
         'name': 'LEE', 'script': 'VAI', 'concept': 'LEE',
-        'origin': 'MƆMƆLU DUWALU BUKƐLƐ ~1833 AD',
+        'origin': 'MOMOLU DUWALU BUKELE ~1833 AD',
         'ink': (40, 30, 20), 'paper': (225, 215, 195),
         'strokes': [
             [(40, 54), (40, 28), (37, 31), (31, 31), (28, 27), (23, 31), (17, 31), (13, 27), (12, 16), (16, 16), (16, 23), (20, 28), (24, 27), (26, 16), (30, 16), (30, 24), (34, 28), (38, 27), (40, 16), (44, 16), (44, 35), (48, 35), (48, 30), (52, 30), (52, 43), (48, 43), (48, 38), (44, 38), (44, 54), (40, 54)],
@@ -26264,7 +26272,7 @@ CHARACTERS = [
     },
     {
         'name': 'REE', 'script': 'VAI', 'concept': 'REE',
-        'origin': 'MƆMƆLU DUWALU BUKƐLƐ ~1833 AD',
+        'origin': 'MOMOLU DUWALU BUKELE ~1833 AD',
         'ink': (40, 30, 20), 'paper': (225, 215, 195),
         'strokes': [
             [(38, 47), (38, 26), (34, 29), (29, 25), (26, 28), (19, 28), (16, 24), (16, 16), (19, 16), (19, 22), (22, 26), (27, 23), (27, 16), (30, 16), (31, 24), (34, 26), (38, 23), (38, 16), (42, 16), (42, 31), (45, 31), (45, 27), (48, 27), (48, 38), (45, 38), (45, 34), (42, 34), (42, 47), (38, 47)],
@@ -26273,7 +26281,7 @@ CHARACTERS = [
     },
     {
         'name': 'DEE', 'script': 'VAI', 'concept': 'DEE',
-        'origin': 'MƆMƆLU DUWALU BUKƐLƐ ~1833 AD',
+        'origin': 'MOMOLU DUWALU BUKELE ~1833 AD',
         'ink': (40, 30, 20), 'paper': (225, 215, 195),
         'strokes': [
             [(43, 54), (43, 20), (36, 29), (33, 26), (43, 16), (47, 16), (47, 54), (43, 54)],
@@ -26282,7 +26290,7 @@ CHARACTERS = [
     },
     {
         'name': 'NDEE', 'script': 'VAI', 'concept': 'NDEE',
-        'origin': 'MƆMƆLU DUWALU BUKƐLƐ ~1833 AD',
+        'origin': 'MOMOLU DUWALU BUKELE ~1833 AD',
         'ink': (40, 30, 20), 'paper': (225, 215, 195),
         'strokes': [
             [(27, 54), (21, 53), (18, 50), (17, 41), (21, 35), (32, 32), (32, 20), (18, 20), (18, 16), (36, 16), (36, 32), (47, 32), (47, 53), (43, 53), (43, 36), (36, 36), (35, 50), (27, 54)],
@@ -26291,7 +26299,7 @@ CHARACTERS = [
     },
     {
         'name': 'SEE', 'script': 'VAI', 'concept': 'SEE',
-        'origin': 'MƆMƆLU DUWALU BUKƐLƐ ~1833 AD',
+        'origin': 'MOMOLU DUWALU BUKELE ~1833 AD',
         'ink': (40, 30, 20), 'paper': (225, 215, 195),
         'strokes': [
             [(41, 54), (41, 16), (45, 16), (45, 54), (41, 54)],
@@ -26301,7 +26309,7 @@ CHARACTERS = [
     },
     {
         'name': 'SHEE', 'script': 'VAI', 'concept': 'SHEE',
-        'origin': 'MƆMƆLU DUWALU BUKƐLƐ ~1833 AD',
+        'origin': 'MOMOLU DUWALU BUKELE ~1833 AD',
         'ink': (40, 30, 20), 'paper': (225, 215, 195),
         'strokes': [
             [(41, 47), (41, 16), (45, 16), (45, 47), (41, 47)],
@@ -26312,7 +26320,7 @@ CHARACTERS = [
     },
     {
         'name': 'ZEE', 'script': 'VAI', 'concept': 'ZEE',
-        'origin': 'MƆMƆLU DUWALU BUKƐLƐ ~1833 AD',
+        'origin': 'MOMOLU DUWALU BUKELE ~1833 AD',
         'ink': (40, 30, 20), 'paper': (225, 215, 195),
         'strokes': [
             [(41, 30), (41, 16), (45, 16), (45, 30), (41, 30)],
@@ -26324,7 +26332,7 @@ CHARACTERS = [
     },
     {
         'name': 'ZHEE', 'script': 'VAI', 'concept': 'ZHEE',
-        'origin': 'MƆMƆLU DUWALU BUKƐLƐ ~1833 AD',
+        'origin': 'MOMOLU DUWALU BUKELE ~1833 AD',
         'ink': (40, 30, 20), 'paper': (225, 215, 195),
         'strokes': [
             [(19, 30), (19, 16), (23, 16), (23, 20), (41, 20), (41, 16), (45, 16), (45, 30), (41, 30), (41, 23), (23, 23), (23, 30), (19, 30)],
@@ -26334,7 +26342,7 @@ CHARACTERS = [
     },
     {
         'name': 'CEE', 'script': 'VAI', 'concept': 'CEE',
-        'origin': 'MƆMƆLU DUWALU BUKƐLƐ ~1833 AD',
+        'origin': 'MOMOLU DUWALU BUKELE ~1833 AD',
         'ink': (40, 30, 20), 'paper': (225, 215, 195),
         'strokes': [
             [(22, 45), (15, 43), (12, 37), (14, 36), (19, 42), (24, 42), (20, 37), (20, 29), (24, 25), (28, 26), (31, 31), (29, 42), (36, 42), (33, 30), (37, 25), (44, 28), (44, 36), (40, 42), (45, 42), (50, 36), (52, 37), (46, 45), (38, 43), (35, 45), (22, 45)],
@@ -26342,7 +26350,7 @@ CHARACTERS = [
     },
     {
         'name': 'JEE', 'script': 'VAI', 'concept': 'JEE',
-        'origin': 'MƆMƆLU DUWALU BUKƐLƐ ~1833 AD',
+        'origin': 'MOMOLU DUWALU BUKELE ~1833 AD',
         'ink': (40, 30, 20), 'paper': (225, 215, 195),
         'strokes': [
             [(22, 45), (15, 43), (12, 37), (14, 36), (19, 42), (24, 42), (20, 37), (20, 29), (24, 25), (28, 26), (31, 31), (29, 42), (36, 42), (33, 30), (37, 25), (44, 28), (44, 36), (40, 42), (45, 42), (50, 36), (52, 37), (46, 45), (38, 43), (35, 45), (22, 45)],
@@ -26352,7 +26360,7 @@ CHARACTERS = [
     },
     {
         'name': 'NJEE', 'script': 'VAI', 'concept': 'NJEE',
-        'origin': 'MƆMƆLU DUWALU BUKƐLƐ ~1833 AD',
+        'origin': 'MOMOLU DUWALU BUKELE ~1833 AD',
         'ink': (40, 30, 20), 'paper': (225, 215, 195),
         'strokes': [
             [(38, 26), (35, 22), (40, 20), (41, 25), (38, 26)],
@@ -26363,7 +26371,7 @@ CHARACTERS = [
     },
     {
         'name': 'YEE', 'script': 'VAI', 'concept': 'YEE',
-        'origin': 'MƆMƆLU DUWALU BUKƐLƐ ~1833 AD',
+        'origin': 'MOMOLU DUWALU BUKELE ~1833 AD',
         'ink': (40, 30, 20), 'paper': (225, 215, 195),
         'strokes': [
             [(12, 49), (12, 21), (17, 21), (17, 33), (44, 33), (44, 37), (17, 37), (17, 49), (12, 49)],
@@ -26374,7 +26382,7 @@ CHARACTERS = [
     },
     {
         'name': 'KEE', 'script': 'VAI', 'concept': 'KEE',
-        'origin': 'MƆMƆLU DUWALU BUKƐLƐ ~1833 AD',
+        'origin': 'MOMOLU DUWALU BUKELE ~1833 AD',
         'ink': (40, 30, 20), 'paper': (225, 215, 195),
         'strokes': [
             [(12, 47), (12, 23), (15, 23), (15, 40), (17, 40), (17, 23), (20, 23), (20, 40), (24, 40), (21, 34), (24, 26), (29, 26), (31, 29), (29, 40), (35, 40), (33, 29), (36, 26), (40, 26), (43, 31), (40, 40), (44, 40), (44, 23), (47, 23), (47, 40), (49, 40), (49, 23), (52, 23), (52, 47), (49, 47), (49, 42), (47, 42), (47, 47), (44, 47), (44, 42), (37, 41), (20, 42), (20, 47), (17, 47), (17, 42), (15, 42), (15, 47), (12, 47)],
@@ -26384,7 +26392,7 @@ CHARACTERS = [
     },
     {
         'name': 'NGGEE', 'script': 'VAI', 'concept': 'NGGEE',
-        'origin': 'MƆMƆLU DUWALU BUKƐLƐ ~1833 AD',
+        'origin': 'MOMOLU DUWALU BUKELE ~1833 AD',
         'ink': (40, 30, 20), 'paper': (225, 215, 195),
         'strokes': [
             [(12, 52), (12, 18), (16, 18), (16, 26), (24, 23), (32, 25), (40, 23), (48, 26), (48, 18), (52, 18), (52, 52), (48, 52), (48, 29), (44, 27), (35, 27), (40, 39), (34, 47), (27, 46), (24, 40), (25, 32), (29, 27), (17, 28), (16, 52), (12, 52)],
@@ -26393,7 +26401,7 @@ CHARACTERS = [
     },
     {
         'name': 'GEE', 'script': 'VAI', 'concept': 'GEE',
-        'origin': 'MƆMƆLU DUWALU BUKƐLƐ ~1833 AD',
+        'origin': 'MOMOLU DUWALU BUKELE ~1833 AD',
         'ink': (40, 30, 20), 'paper': (225, 215, 195),
         'strokes': [
             [(22, 54), (22, 36), (13, 36), (13, 32), (22, 32), (22, 16), (26, 16), (26, 32), (38, 32), (38, 16), (42, 16), (42, 32), (51, 32), (51, 36), (42, 36), (42, 54), (38, 54), (38, 36), (26, 36), (26, 54), (22, 54)],
@@ -26401,7 +26409,7 @@ CHARACTERS = [
     },
     {
         'name': 'MEE', 'script': 'VAI', 'concept': 'MEE',
-        'origin': 'MƆMƆLU DUWALU BUKƐLƐ ~1833 AD',
+        'origin': 'MOMOLU DUWALU BUKELE ~1833 AD',
         'ink': (40, 30, 20), 'paper': (225, 215, 195),
         'strokes': [
             [(29, 54), (29, 50), (38, 50), (38, 24), (29, 33), (20, 34), (16, 32), (14, 23), (18, 18), (24, 19), (26, 25), (24, 28), (19, 29), (25, 31), (32, 26), (38, 16), (42, 16), (42, 50), (50, 50), (50, 54), (29, 54)],
@@ -26410,7 +26418,7 @@ CHARACTERS = [
     },
     {
         'name': 'NEE', 'script': 'VAI', 'concept': 'NEE',
-        'origin': 'MƆMƆLU DUWALU BUKƐLƐ ~1833 AD',
+        'origin': 'MOMOLU DUWALU BUKELE ~1833 AD',
         'ink': (40, 30, 20), 'paper': (225, 215, 195),
         'strokes': [
             [(32, 54), (27, 53), (22, 44), (23, 35), (29, 25), (24, 21), (16, 27), (13, 25), (22, 16), (32, 22), (43, 16), (51, 25), (48, 27), (41, 21), (34, 25), (41, 37), (42, 44), (39, 51), (32, 54)],
@@ -26421,7 +26429,7 @@ CHARACTERS = [
     },
     {
         'name': 'NYEE', 'script': 'VAI', 'concept': 'NYEE',
-        'origin': 'MƆMƆLU DUWALU BUKƐLƐ ~1833 AD',
+        'origin': 'MOMOLU DUWALU BUKELE ~1833 AD',
         'ink': (40, 30, 20), 'paper': (225, 215, 195),
         'strokes': [
             [(25, 27), (23, 24), (27, 23), (25, 27)],
@@ -26433,7 +26441,7 @@ CHARACTERS = [
     },
     {
         'name': 'I', 'script': 'VAI', 'concept': 'I',
-        'origin': 'MƆMƆLU DUWALU BUKƐLƐ ~1833 AD',
+        'origin': 'MOMOLU DUWALU BUKELE ~1833 AD',
         'ink': (40, 30, 20), 'paper': (225, 215, 195),
         'strokes': [
             [(32, 54), (32, 50), (40, 50), (40, 28), (37, 31), (31, 31), (28, 27), (23, 31), (17, 31), (13, 27), (12, 16), (16, 16), (16, 23), (20, 28), (24, 27), (26, 16), (30, 16), (30, 24), (34, 28), (38, 27), (40, 16), (44, 16), (44, 35), (48, 35), (48, 30), (52, 30), (52, 43), (48, 43), (48, 38), (44, 38), (44, 50), (52, 50), (52, 54), (32, 54)],
@@ -26441,7 +26449,7 @@ CHARACTERS = [
     },
     {
         'name': 'IN', 'script': 'VAI', 'concept': 'IN',
-        'origin': 'MƆMƆLU DUWALU BUKƐLƐ ~1833 AD',
+        'origin': 'MOMOLU DUWALU BUKELE ~1833 AD',
         'ink': (40, 30, 20), 'paper': (225, 215, 195),
         'strokes': [
             [(29, 52), (29, 49), (37, 49), (37, 29), (30, 32), (26, 27), (25, 30), (17, 32), (13, 29), (12, 18), (16, 18), (16, 26), (19, 29), (24, 26), (24, 18), (28, 18), (28, 25), (32, 29), (36, 26), (37, 18), (40, 18), (40, 35), (48, 35), (48, 30), (52, 30), (52, 42), (48, 42), (48, 38), (40, 38), (40, 49), (48, 49), (48, 52), (29, 52)],
@@ -26451,7 +26459,7 @@ CHARACTERS = [
     },
     {
         'name': 'HI', 'script': 'VAI', 'concept': 'HI',
-        'origin': 'MƆMƆLU DUWALU BUKƐLƐ ~1833 AD',
+        'origin': 'MOMOLU DUWALU BUKELE ~1833 AD',
         'ink': (40, 30, 20), 'paper': (225, 215, 195),
         'strokes': [
             [(30, 52), (30, 49), (37, 49), (37, 41), (29, 41), (29, 45), (25, 45), (25, 33), (29, 33), (29, 38), (37, 38), (37, 29), (31, 32), (26, 27), (23, 31), (18, 32), (13, 29), (12, 18), (16, 18), (16, 26), (20, 29), (24, 26), (24, 18), (28, 18), (28, 24), (33, 29), (36, 27), (37, 18), (41, 18), (41, 38), (48, 38), (48, 33), (52, 33), (52, 45), (48, 45), (48, 41), (41, 41), (41, 49), (48, 49), (48, 52), (30, 52)],
@@ -26459,7 +26467,7 @@ CHARACTERS = [
     },
     {
         'name': 'HIN', 'script': 'VAI', 'concept': 'HIN',
-        'origin': 'MƆMƆLU DUWALU BUKƐLƐ ~1833 AD',
+        'origin': 'MOMOLU DUWALU BUKELE ~1833 AD',
         'ink': (40, 30, 20), 'paper': (225, 215, 195),
         'strokes': [
             [(32, 54), (27, 53), (24, 48), (27, 41), (24, 36), (25, 31), (28, 28), (34, 28), (36, 25), (34, 20), (30, 20), (28, 24), (25, 23), (29, 16), (37, 17), (40, 22), (37, 29), (40, 34), (39, 39), (36, 42), (30, 42), (28, 45), (30, 50), (34, 50), (36, 46), (39, 47), (39, 50), (32, 54)],
@@ -26468,7 +26476,7 @@ CHARACTERS = [
     },
     {
         'name': 'WI', 'script': 'VAI', 'concept': 'WI',
-        'origin': 'MƆMƆLU DUWALU BUKƐLƐ ~1833 AD',
+        'origin': 'MOMOLU DUWALU BUKELE ~1833 AD',
         'ink': (40, 30, 20), 'paper': (225, 215, 195),
         'strokes': [
             [(32, 54), (24, 45), (27, 42), (30, 46), (39, 38), (39, 32), (37, 35), (32, 36), (27, 31), (23, 36), (19, 36), (13, 32), (12, 26), (16, 26), (18, 32), (24, 32), (26, 26), (30, 26), (32, 32), (36, 32), (39, 30), (39, 22), (35, 26), (30, 25), (28, 21), (24, 25), (16, 25), (13, 22), (12, 16), (16, 16), (19, 22), (23, 22), (26, 16), (30, 16), (30, 20), (33, 22), (36, 22), (39, 16), (43, 16), (43, 36), (48, 35), (51, 37), (52, 42), (48, 47), (43, 47), (39, 42), (32, 48), (35, 52), (32, 54)],
@@ -26477,7 +26485,7 @@ CHARACTERS = [
     },
     {
         'name': 'WIN', 'script': 'VAI', 'concept': 'WIN',
-        'origin': 'MƆMƆLU DUWALU BUKƐLƐ ~1833 AD',
+        'origin': 'MOMOLU DUWALU BUKELE ~1833 AD',
         'ink': (40, 30, 20), 'paper': (225, 215, 195),
         'strokes': [
             [(30, 53), (23, 44), (26, 42), (28, 45), (37, 37), (37, 33), (31, 36), (26, 31), (22, 36), (18, 36), (14, 34), (12, 27), (16, 27), (16, 30), (20, 33), (23, 32), (25, 27), (28, 27), (30, 32), (33, 33), (37, 30), (37, 23), (34, 26), (30, 26), (26, 22), (22, 26), (17, 26), (14, 24), (12, 17), (16, 17), (16, 21), (19, 23), (22, 23), (25, 17), (28, 17), (31, 23), (35, 23), (37, 17), (41, 17), (41, 36), (46, 35), (49, 38), (45, 49), (47, 50), (49, 47), (52, 47), (52, 49), (50, 52), (44, 52), (42, 46), (37, 42), (30, 48), (33, 51), (30, 53)],
@@ -26486,7 +26494,7 @@ CHARACTERS = [
     },
     {
         'name': 'PI', 'script': 'VAI', 'concept': 'PI',
-        'origin': 'MƆMƆLU DUWALU BUKƐLƐ ~1833 AD',
+        'origin': 'MOMOLU DUWALU BUKELE ~1833 AD',
         'ink': (40, 30, 20), 'paper': (225, 215, 195),
         'strokes': [
             [(21, 54), (21, 16), (43, 26), (27, 34), (43, 44), (21, 54)],
@@ -26494,7 +26502,7 @@ CHARACTERS = [
     },
     {
         'name': 'BHI', 'script': 'VAI', 'concept': 'BHI',
-        'origin': 'MƆMƆLU DUWALU BUKƐLƐ ~1833 AD',
+        'origin': 'MOMOLU DUWALU BUKELE ~1833 AD',
         'ink': (40, 30, 20), 'paper': (225, 215, 195),
         'strokes': [
             [(14, 53), (20, 35), (20, 31), (16, 30), (12, 25), (12, 20), (15, 17), (21, 18), (24, 28), (28, 27), (31, 22), (34, 22), (35, 26), (40, 28), (41, 21), (45, 17), (49, 17), (52, 20), (50, 29), (44, 31), (46, 45), (50, 53), (45, 53), (43, 49), (40, 31), (32, 27), (24, 31), (21, 49), (18, 53), (14, 53)],
@@ -26504,7 +26512,7 @@ CHARACTERS = [
     },
     {
         'name': 'BI', 'script': 'VAI', 'concept': 'BI',
-        'origin': 'MƆMƆLU DUWALU BUKƐLƐ ~1833 AD',
+        'origin': 'MOMOLU DUWALU BUKELE ~1833 AD',
         'ink': (40, 30, 20), 'paper': (225, 215, 195),
         'strokes': [
             [(27, 54), (22, 53), (18, 47), (18, 41), (24, 35), (19, 31), (18, 23), (25, 16), (29, 16), (35, 21), (36, 27), (32, 33), (42, 33), (42, 28), (46, 28), (46, 41), (42, 41), (42, 37), (32, 36), (36, 42), (35, 50), (27, 54)],
@@ -26514,7 +26522,7 @@ CHARACTERS = [
     },
     {
         'name': 'MBI', 'script': 'VAI', 'concept': 'MBI',
-        'origin': 'MƆMƆLU DUWALU BUKƐLƐ ~1833 AD',
+        'origin': 'MOMOLU DUWALU BUKELE ~1833 AD',
         'ink': (40, 30, 20), 'paper': (225, 215, 195),
         'strokes': [
             [(26, 54), (21, 53), (17, 47), (17, 41), (23, 35), (18, 31), (17, 23), (24, 16), (28, 16), (34, 21), (35, 27), (30, 33), (43, 33), (43, 28), (47, 28), (47, 41), (43, 41), (43, 37), (30, 36), (33, 38), (35, 46), (32, 52), (26, 54)],
@@ -26526,7 +26534,7 @@ CHARACTERS = [
     },
     {
         'name': 'KPI', 'script': 'VAI', 'concept': 'KPI',
-        'origin': 'MƆMƆLU DUWALU BUKƐLƐ ~1833 AD',
+        'origin': 'MOMOLU DUWALU BUKELE ~1833 AD',
         'ink': (40, 30, 20), 'paper': (225, 215, 195),
         'strokes': [
             [(32, 54), (21, 51), (16, 46), (14, 39), (14, 30), (17, 23), (29, 16), (41, 18), (47, 23), (50, 30), (50, 41), (47, 47), (42, 52), (32, 54)],
@@ -26538,7 +26546,7 @@ CHARACTERS = [
     },
     {
         'name': 'MGBI', 'script': 'VAI', 'concept': 'MGBI',
-        'origin': 'MƆMƆLU DUWALU BUKƐLƐ ~1833 AD',
+        'origin': 'MOMOLU DUWALU BUKELE ~1833 AD',
         'ink': (40, 30, 20), 'paper': (225, 215, 195),
         'strokes': [
             [(30, 54), (30, 45), (20, 45), (20, 41), (30, 41), (30, 20), (16, 20), (16, 16), (48, 16), (48, 20), (34, 20), (34, 41), (44, 41), (44, 45), (34, 45), (34, 54), (30, 54)],
@@ -26550,7 +26558,7 @@ CHARACTERS = [
     },
     {
         'name': 'GBI', 'script': 'VAI', 'concept': 'GBI',
-        'origin': 'MƆMƆLU DUWALU BUKƐLƐ ~1833 AD',
+        'origin': 'MOMOLU DUWALU BUKELE ~1833 AD',
         'ink': (40, 30, 20), 'paper': (225, 215, 195),
         'strokes': [
             [(30, 54), (30, 36), (14, 36), (14, 32), (30, 32), (30, 16), (34, 16), (34, 32), (50, 32), (50, 36), (34, 36), (34, 54), (30, 54)],
@@ -26562,7 +26570,7 @@ CHARACTERS = [
     },
     {
         'name': 'FI', 'script': 'VAI', 'concept': 'FI',
-        'origin': 'MƆMƆLU DUWALU BUKƐLƐ ~1833 AD',
+        'origin': 'MOMOLU DUWALU BUKELE ~1833 AD',
         'ink': (40, 30, 20), 'paper': (225, 215, 195),
         'strokes': [
             [(25, 54), (19, 53), (17, 50), (16, 16), (20, 16), (20, 22), (24, 28), (30, 25), (30, 16), (34, 16), (34, 25), (38, 28), (43, 26), (44, 16), (48, 16), (47, 27), (43, 31), (36, 31), (32, 27), (28, 31), (20, 29), (20, 45), (22, 50), (29, 49), (30, 39), (34, 39), (36, 50), (42, 50), (44, 39), (48, 39), (45, 53), (37, 54), (32, 50), (25, 54)],
@@ -26570,7 +26578,7 @@ CHARACTERS = [
     },
     {
         'name': 'VI', 'script': 'VAI', 'concept': 'VI',
-        'origin': 'MƆMƆLU DUWALU BUKƐLƐ ~1833 AD',
+        'origin': 'MOMOLU DUWALU BUKELE ~1833 AD',
         'ink': (40, 30, 20), 'paper': (225, 215, 195),
         'strokes': [
             [(26, 54), (23, 54), (24, 50), (29, 50), (30, 45), (25, 48), (20, 47), (18, 44), (17, 23), (21, 23), (21, 29), (26, 32), (30, 28), (32, 18), (41, 16), (40, 20), (35, 20), (34, 28), (38, 32), (42, 31), (43, 23), (47, 23), (46, 32), (42, 35), (37, 35), (32, 31), (27, 35), (21, 33), (21, 41), (23, 44), (28, 44), (30, 36), (34, 36), (35, 43), (41, 44), (43, 36), (47, 36), (47, 42), (44, 47), (39, 48), (34, 45), (32, 52), (26, 54)],
@@ -26578,7 +26586,7 @@ CHARACTERS = [
     },
     {
         'name': 'TI', 'script': 'VAI', 'concept': 'TI',
-        'origin': 'MƆMƆLU DUWALU BUKƐLƐ ~1833 AD',
+        'origin': 'MOMOLU DUWALU BUKELE ~1833 AD',
         'ink': (40, 30, 20), 'paper': (225, 215, 195),
         'strokes': [
             [(39, 54), (30, 48), (29, 42), (33, 31), (29, 27), (25, 31), (18, 31), (14, 26), (14, 17), (18, 17), (20, 28), (26, 27), (27, 17), (31, 17), (31, 24), (34, 28), (43, 16), (46, 18), (38, 29), (33, 44), (37, 50), (44, 49), (47, 44), (50, 47), (45, 53), (39, 54)],
@@ -26588,7 +26596,7 @@ CHARACTERS = [
     },
     {
         'name': 'THI', 'script': 'VAI', 'concept': 'THI',
-        'origin': 'MƆMƆLU DUWALU BUKƐLƐ ~1833 AD',
+        'origin': 'MOMOLU DUWALU BUKELE ~1833 AD',
         'ink': (40, 30, 20), 'paper': (225, 215, 195),
         'strokes': [
             [(38, 54), (32, 52), (28, 46), (32, 31), (28, 27), (24, 31), (15, 30), (12, 17), (17, 17), (19, 28), (25, 26), (26, 17), (30, 17), (30, 25), (33, 28), (42, 16), (45, 18), (36, 31), (32, 45), (36, 50), (43, 49), (46, 44), (49, 47), (44, 53), (38, 54)],
@@ -26599,7 +26607,7 @@ CHARACTERS = [
     },
     {
         'name': 'DHI', 'script': 'VAI', 'concept': 'DHI',
-        'origin': 'MƆMƆLU DUWALU BUKƐLƐ ~1833 AD',
+        'origin': 'MOMOLU DUWALU BUKELE ~1833 AD',
         'ink': (40, 30, 20), 'paper': (225, 215, 195),
         'strokes': [
             [(18, 54), (18, 16), (22, 16), (22, 33), (29, 27), (41, 26), (44, 28), (46, 36), (43, 41), (38, 42), (35, 40), (34, 35), (36, 32), (41, 31), (38, 29), (30, 30), (22, 37), (22, 54), (18, 54)],
@@ -26608,7 +26616,7 @@ CHARACTERS = [
     },
     {
         'name': 'DHHI', 'script': 'VAI', 'concept': 'DHHI',
-        'origin': 'MƆMƆLU DUWALU BUKƐLƐ ~1833 AD',
+        'origin': 'MOMOLU DUWALU BUKELE ~1833 AD',
         'ink': (40, 30, 20), 'paper': (225, 215, 195),
         'strokes': [
             [(18, 54), (18, 16), (22, 16), (22, 33), (29, 27), (41, 26), (44, 28), (46, 36), (43, 41), (38, 42), (35, 40), (34, 35), (36, 32), (41, 31), (39, 29), (30, 30), (22, 37), (22, 54), (18, 54)],
@@ -26619,7 +26627,7 @@ CHARACTERS = [
     },
     {
         'name': 'LI', 'script': 'VAI', 'concept': 'LI',
-        'origin': 'MƆMƆLU DUWALU BUKƐLƐ ~1833 AD',
+        'origin': 'MOMOLU DUWALU BUKELE ~1833 AD',
         'ink': (40, 30, 20), 'paper': (225, 215, 195),
         'strokes': [
             [(32, 54), (24, 53), (18, 49), (13, 39), (14, 27), (18, 21), (28, 16), (40, 17), (46, 21), (51, 31), (50, 43), (46, 49), (40, 53), (32, 54)],
@@ -26627,7 +26635,7 @@ CHARACTERS = [
     },
     {
         'name': 'RI', 'script': 'VAI', 'concept': 'RI',
-        'origin': 'MƆMƆLU DUWALU BUKƐLƐ ~1833 AD',
+        'origin': 'MOMOLU DUWALU BUKELE ~1833 AD',
         'ink': (40, 30, 20), 'paper': (225, 215, 195),
         'strokes': [
             [(32, 32), (27, 31), (24, 26), (25, 19), (30, 16), (37, 17), (40, 22), (39, 29), (32, 32)],
@@ -26636,7 +26644,7 @@ CHARACTERS = [
     },
     {
         'name': 'DI', 'script': 'VAI', 'concept': 'DI',
-        'origin': 'MƆMƆLU DUWALU BUKƐLƐ ~1833 AD',
+        'origin': 'MOMOLU DUWALU BUKELE ~1833 AD',
         'ink': (40, 30, 20), 'paper': (225, 215, 195),
         'strokes': [
             [(32, 45), (24, 43), (22, 39), (22, 31), (28, 25), (38, 26), (42, 33), (41, 41), (36, 45), (32, 45)],
@@ -26646,7 +26654,7 @@ CHARACTERS = [
     },
     {
         'name': 'NDI', 'script': 'VAI', 'concept': 'NDI',
-        'origin': 'MƆMƆLU DUWALU BUKƐLƐ ~1833 AD',
+        'origin': 'MOMOLU DUWALU BUKELE ~1833 AD',
         'ink': (40, 30, 20), 'paper': (225, 215, 195),
         'strokes': [
             [(33, 53), (28, 49), (31, 44), (30, 37), (26, 33), (23, 37), (15, 37), (12, 31), (12, 28), (16, 28), (16, 32), (22, 34), (24, 28), (28, 28), (29, 34), (31, 30), (29, 20), (32, 17), (35, 19), (32, 22), (35, 25), (35, 30), (32, 34), (36, 32), (37, 28), (40, 28), (42, 34), (46, 34), (48, 28), (52, 28), (49, 37), (41, 37), (38, 33), (37, 36), (33, 37), (35, 39), (33, 48), (36, 50), (33, 53)],
@@ -26654,7 +26662,7 @@ CHARACTERS = [
     },
     {
         'name': 'SI', 'script': 'VAI', 'concept': 'SI',
-        'origin': 'MƆMƆLU DUWALU BUKƐLƐ ~1833 AD',
+        'origin': 'MOMOLU DUWALU BUKELE ~1833 AD',
         'ink': (40, 30, 20), 'paper': (225, 215, 195),
         'strokes': [
             [(24, 54), (18, 52), (15, 46), (17, 38), (21, 35), (16, 30), (16, 21), (22, 16), (29, 17), (32, 20), (33, 28), (29, 33), (38, 33), (38, 28), (42, 28), (42, 41), (38, 41), (38, 37), (29, 36), (33, 40), (33, 49), (31, 52), (24, 54)],
@@ -26665,7 +26673,7 @@ CHARACTERS = [
     },
     {
         'name': 'SHI', 'script': 'VAI', 'concept': 'SHI',
-        'origin': 'MƆMƆLU DUWALU BUKƐLƐ ~1833 AD',
+        'origin': 'MOMOLU DUWALU BUKELE ~1833 AD',
         'ink': (40, 30, 20), 'paper': (225, 215, 195),
         'strokes': [
             [(22, 54), (14, 49), (14, 40), (19, 35), (15, 32), (14, 23), (18, 17), (25, 16), (31, 21), (31, 29), (27, 33), (40, 33), (40, 28), (44, 28), (44, 41), (40, 41), (40, 37), (27, 36), (31, 40), (31, 49), (29, 52), (22, 54)],
@@ -26678,7 +26686,7 @@ CHARACTERS = [
     },
     {
         'name': 'ZI', 'script': 'VAI', 'concept': 'ZI',
-        'origin': 'MƆMƆLU DUWALU BUKƐLƐ ~1833 AD',
+        'origin': 'MOMOLU DUWALU BUKELE ~1833 AD',
         'ink': (40, 30, 20), 'paper': (225, 215, 195),
         'strokes': [
             [(46, 54), (24, 44), (39, 35), (24, 26), (46, 16), (47, 19), (33, 26), (46, 34), (32, 43), (47, 51), (46, 54)],
@@ -26688,7 +26696,7 @@ CHARACTERS = [
     },
     {
         'name': 'ZHI', 'script': 'VAI', 'concept': 'ZHI',
-        'origin': 'MƆMƆLU DUWALU BUKƐLƐ ~1833 AD',
+        'origin': 'MOMOLU DUWALU BUKELE ~1833 AD',
         'ink': (40, 30, 20), 'paper': (225, 215, 195),
         'strokes': [
             [(43, 54), (21, 44), (36, 35), (21, 26), (43, 16), (44, 19), (30, 26), (44, 34), (29, 43), (44, 51), (43, 54)],
@@ -26699,7 +26707,7 @@ CHARACTERS = [
     },
     {
         'name': 'CI', 'script': 'VAI', 'concept': 'CI',
-        'origin': 'MƆMƆLU DUWALU BUKƐLƐ ~1833 AD',
+        'origin': 'MOMOLU DUWALU BUKELE ~1833 AD',
         'ink': (40, 30, 20), 'paper': (225, 215, 195),
         'strokes': [
             [(28, 54), (23, 53), (19, 47), (21, 26), (27, 16), (45, 16), (45, 20), (28, 20), (27, 22), (41, 22), (41, 26), (25, 27), (23, 38), (27, 35), (32, 35), (38, 40), (37, 49), (33, 53), (28, 54)],
@@ -26708,7 +26716,7 @@ CHARACTERS = [
     },
     {
         'name': 'JI', 'script': 'VAI', 'concept': 'JI',
-        'origin': 'MƆMƆLU DUWALU BUKƐLƐ ~1833 AD',
+        'origin': 'MOMOLU DUWALU BUKELE ~1833 AD',
         'ink': (40, 30, 20), 'paper': (225, 215, 195),
         'strokes': [
             [(19, 40), (15, 39), (12, 34), (15, 33), (18, 37), (21, 37), (24, 30), (27, 30), (29, 37), (34, 37), (36, 30), (40, 30), (42, 37), (46, 37), (49, 33), (52, 34), (47, 40), (41, 40), (38, 36), (35, 40), (28, 40), (26, 36), (23, 40), (19, 40)],
@@ -26716,7 +26724,7 @@ CHARACTERS = [
     },
     {
         'name': 'NJI', 'script': 'VAI', 'concept': 'NJI',
-        'origin': 'MƆMƆLU DUWALU BUKƐLƐ ~1833 AD',
+        'origin': 'MOMOLU DUWALU BUKELE ~1833 AD',
         'ink': (40, 30, 20), 'paper': (225, 215, 195),
         'strokes': [
             [(25, 31), (23, 27), (26, 26), (28, 30), (25, 31)],
@@ -26726,7 +26734,7 @@ CHARACTERS = [
     },
     {
         'name': 'YI', 'script': 'VAI', 'concept': 'YI',
-        'origin': 'MƆMƆLU DUWALU BUKƐLƐ ~1833 AD',
+        'origin': 'MOMOLU DUWALU BUKELE ~1833 AD',
         'ink': (40, 30, 20), 'paper': (225, 215, 195),
         'strokes': [
             [(32, 27), (30, 27), (30, 23), (34, 24), (34, 27), (32, 27)],
@@ -26736,7 +26744,7 @@ CHARACTERS = [
     },
     {
         'name': 'KI', 'script': 'VAI', 'concept': 'KI',
-        'origin': 'MƆMƆLU DUWALU BUKƐLƐ ~1833 AD',
+        'origin': 'MOMOLU DUWALU BUKELE ~1833 AD',
         'ink': (40, 30, 20), 'paper': (225, 215, 195),
         'strokes': [
             [(31, 54), (23, 50), (21, 42), (25, 30), (35, 16), (38, 18), (31, 27), (27, 37), (30, 34), (39, 35), (43, 46), (38, 52), (31, 54)],
@@ -26745,7 +26753,7 @@ CHARACTERS = [
     },
     {
         'name': 'NGGI', 'script': 'VAI', 'concept': 'NGGI',
-        'origin': 'MƆMƆLU DUWALU BUKƐLƐ ~1833 AD',
+        'origin': 'MOMOLU DUWALU BUKELE ~1833 AD',
         'ink': (40, 30, 20), 'paper': (225, 215, 195),
         'strokes': [
             [(31, 54), (23, 50), (21, 42), (25, 30), (35, 16), (38, 18), (31, 27), (27, 37), (30, 34), (39, 35), (43, 46), (38, 52), (31, 54)],
@@ -26755,7 +26763,7 @@ CHARACTERS = [
     },
     {
         'name': 'GI', 'script': 'VAI', 'concept': 'GI',
-        'origin': 'MƆMƆLU DUWALU BUKƐLƐ ~1833 AD',
+        'origin': 'MOMOLU DUWALU BUKELE ~1833 AD',
         'ink': (40, 30, 20), 'paper': (225, 215, 195),
         'strokes': [
             [(33, 52), (28, 49), (27, 44), (29, 38), (36, 34), (36, 29), (30, 32), (26, 27), (23, 31), (15, 31), (12, 25), (12, 18), (16, 18), (16, 26), (20, 29), (24, 25), (24, 18), (28, 18), (28, 26), (32, 29), (36, 25), (36, 18), (40, 18), (40, 34), (48, 34), (48, 29), (52, 29), (52, 41), (48, 41), (48, 37), (40, 37), (39, 47), (33, 52)],
@@ -26766,7 +26774,7 @@ CHARACTERS = [
     },
     {
         'name': 'MI', 'script': 'VAI', 'concept': 'MI',
-        'origin': 'MƆMƆLU DUWALU BUKƐLƐ ~1833 AD',
+        'origin': 'MOMOLU DUWALU BUKELE ~1833 AD',
         'ink': (40, 30, 20), 'paper': (225, 215, 195),
         'strokes': [
             [(48, 54), (41, 53), (35, 49), (31, 41), (31, 30), (34, 23), (39, 18), (46, 16), (48, 16), (49, 20), (41, 21), (37, 25), (35, 38), (40, 48), (49, 50), (48, 54)],
@@ -26775,7 +26783,7 @@ CHARACTERS = [
     },
     {
         'name': 'NI', 'script': 'VAI', 'concept': 'NI',
-        'origin': 'MƆMƆLU DUWALU BUKƐLƐ ~1833 AD',
+        'origin': 'MOMOLU DUWALU BUKELE ~1833 AD',
         'ink': (40, 30, 20), 'paper': (225, 215, 195),
         'strokes': [
             [(33, 54), (21, 51), (20, 44), (27, 40), (40, 41), (40, 35), (20, 39), (20, 27), (23, 25), (26, 27), (37, 27), (40, 25), (40, 22), (38, 20), (22, 21), (20, 18), (26, 16), (37, 16), (44, 20), (44, 26), (41, 29), (23, 29), (23, 35), (44, 31), (44, 43), (41, 45), (38, 43), (27, 43), (24, 45), (26, 50), (43, 49), (44, 52), (33, 54)],
@@ -26783,7 +26791,7 @@ CHARACTERS = [
     },
     {
         'name': 'NYI', 'script': 'VAI', 'concept': 'NYI',
-        'origin': 'MƆMƆLU DUWALU BUKƐLƐ ~1833 AD',
+        'origin': 'MOMOLU DUWALU BUKELE ~1833 AD',
         'ink': (40, 30, 20), 'paper': (225, 215, 195),
         'strokes': [
             [(27, 54), (21, 53), (18, 50), (17, 41), (21, 35), (32, 32), (32, 16), (36, 16), (36, 32), (47, 32), (47, 53), (43, 53), (43, 36), (36, 36), (35, 50), (27, 54)],
@@ -26792,7 +26800,7 @@ CHARACTERS = [
     },
     {
         'name': 'A', 'script': 'VAI', 'concept': 'A',
-        'origin': 'MƆMƆLU DUWALU BUKƐLƐ ~1833 AD',
+        'origin': 'MOMOLU DUWALU BUKELE ~1833 AD',
         'ink': (40, 30, 20), 'paper': (225, 215, 195),
         'strokes': [
             [(30, 54), (30, 39), (22, 34), (21, 23), (26, 17), (35, 16), (43, 23), (43, 32), (38, 38), (34, 39), (34, 54), (30, 54)],
@@ -26805,7 +26813,7 @@ CHARACTERS = [
     },
     {
         'name': 'AN', 'script': 'VAI', 'concept': 'AN',
-        'origin': 'MƆMƆLU DUWALU BUKƐLƐ ~1833 AD',
+        'origin': 'MOMOLU DUWALU BUKELE ~1833 AD',
         'ink': (40, 30, 20), 'paper': (225, 215, 195),
         'strokes': [
             [(27, 50), (19, 49), (12, 39), (16, 37), (21, 45), (28, 46), (24, 40), (23, 28), (29, 20), (34, 20), (41, 27), (40, 40), (36, 46), (46, 43), (49, 37), (52, 39), (45, 49), (27, 50)],
@@ -26814,7 +26822,7 @@ CHARACTERS = [
     },
     {
         'name': 'NGAN', 'script': 'VAI', 'concept': 'NGAN',
-        'origin': 'MƆMƆLU DUWALU BUKƐLƐ ~1833 AD',
+        'origin': 'MOMOLU DUWALU BUKELE ~1833 AD',
         'ink': (40, 30, 20), 'paper': (225, 215, 195),
         'strokes': [
             [(27, 46), (18, 44), (12, 35), (16, 33), (19, 39), (28, 42), (24, 36), (23, 24), (29, 16), (34, 16), (41, 23), (40, 36), (36, 42), (43, 41), (48, 33), (52, 35), (44, 45), (27, 46)],
@@ -26825,7 +26833,7 @@ CHARACTERS = [
     },
     {
         'name': 'HA', 'script': 'VAI', 'concept': 'HA',
-        'origin': 'MƆMƆLU DUWALU BUKƐLƐ ~1833 AD',
+        'origin': 'MOMOLU DUWALU BUKELE ~1833 AD',
         'ink': (40, 30, 20), 'paper': (225, 215, 195),
         'strokes': [
             [(24, 52), (24, 29), (20, 32), (15, 31), (12, 26), (12, 18), (16, 18), (16, 26), (18, 28), (23, 27), (24, 18), (28, 18), (29, 28), (35, 28), (36, 18), (40, 18), (41, 27), (46, 28), (48, 26), (48, 18), (52, 18), (52, 26), (49, 31), (44, 32), (40, 29), (40, 52), (36, 52), (36, 29), (33, 32), (28, 29), (28, 52), (24, 52)],
@@ -26833,7 +26841,7 @@ CHARACTERS = [
     },
     {
         'name': 'HAN', 'script': 'VAI', 'concept': 'HAN',
-        'origin': 'MƆMƆLU DUWALU BUKƐLƐ ~1833 AD',
+        'origin': 'MOMOLU DUWALU BUKELE ~1833 AD',
         'ink': (40, 30, 20), 'paper': (225, 215, 195),
         'strokes': [
             [(32, 22), (29, 20), (31, 17), (34, 18), (34, 22), (32, 22)],
@@ -26843,7 +26851,7 @@ CHARACTERS = [
     },
     {
         'name': 'WA', 'script': 'VAI', 'concept': 'WA',
-        'origin': 'MƆMƆLU DUWALU BUKƐLƐ ~1833 AD',
+        'origin': 'MOMOLU DUWALU BUKELE ~1833 AD',
         'ink': (40, 30, 20), 'paper': (225, 215, 195),
         'strokes': [
             [(39, 54), (30, 48), (29, 42), (33, 31), (29, 27), (25, 31), (18, 31), (14, 26), (14, 17), (18, 17), (20, 28), (26, 27), (27, 17), (31, 17), (31, 24), (34, 28), (43, 16), (46, 18), (38, 29), (33, 44), (37, 50), (44, 49), (47, 44), (50, 47), (45, 53), (39, 54)],
@@ -26851,7 +26859,7 @@ CHARACTERS = [
     },
     {
         'name': 'WAN', 'script': 'VAI', 'concept': 'WAN',
-        'origin': 'MƆMƆLU DUWALU BUKƐLƐ ~1833 AD',
+        'origin': 'MOMOLU DUWALU BUKELE ~1833 AD',
         'ink': (40, 30, 20), 'paper': (225, 215, 195),
         'strokes': [
             [(37, 52), (37, 29), (31, 32), (26, 27), (23, 31), (18, 32), (13, 29), (12, 18), (16, 18), (16, 26), (20, 29), (24, 26), (24, 18), (28, 18), (29, 27), (33, 29), (36, 27), (37, 18), (41, 18), (41, 36), (49, 36), (52, 41), (52, 43), (48, 43), (48, 40), (43, 38), (41, 39), (41, 46), (48, 45), (52, 52), (48, 52), (46, 48), (42, 48), (41, 52), (37, 52)],
@@ -26859,7 +26867,7 @@ CHARACTERS = [
     },
     {
         'name': 'PA', 'script': 'VAI', 'concept': 'PA',
-        'origin': 'MƆMƆLU DUWALU BUKƐLƐ ~1833 AD',
+        'origin': 'MOMOLU DUWALU BUKELE ~1833 AD',
         'ink': (40, 30, 20), 'paper': (225, 215, 195),
         'strokes': [
             [(39, 54), (39, 28), (36, 31), (31, 31), (27, 27), (23, 31), (17, 31), (13, 27), (12, 16), (16, 16), (16, 24), (19, 28), (25, 26), (25, 16), (30, 16), (30, 26), (32, 28), (38, 26), (39, 16), (43, 16), (43, 54), (39, 54)],
@@ -26869,7 +26877,7 @@ CHARACTERS = [
     },
     {
         'name': 'BHA', 'script': 'VAI', 'concept': 'BHA',
-        'origin': 'MƆMƆLU DUWALU BUKƐLƐ ~1833 AD',
+        'origin': 'MOMOLU DUWALU BUKELE ~1833 AD',
         'ink': (40, 30, 20), 'paper': (225, 215, 195),
         'strokes': [
             [(19, 54), (16, 52), (26, 36), (15, 32), (14, 23), (18, 17), (25, 16), (30, 20), (32, 24), (31, 33), (35, 33), (45, 16), (48, 18), (39, 33), (49, 38), (50, 47), (46, 53), (39, 54), (34, 52), (32, 47), (33, 36), (30, 36), (19, 54)],
@@ -26879,7 +26887,7 @@ CHARACTERS = [
     },
     {
         'name': 'BA', 'script': 'VAI', 'concept': 'BA',
-        'origin': 'MƆMƆLU DUWALU BUKƐLƐ ~1833 AD',
+        'origin': 'MOMOLU DUWALU BUKELE ~1833 AD',
         'ink': (40, 30, 20), 'paper': (225, 215, 195),
         'strokes': [
             [(12, 54), (12, 16), (40, 16), (40, 27), (52, 27), (52, 43), (40, 43), (40, 54), (12, 54)],
@@ -26890,7 +26898,7 @@ CHARACTERS = [
     },
     {
         'name': 'MBA', 'script': 'VAI', 'concept': 'MBA',
-        'origin': 'MƆMƆLU DUWALU BUKƐLƐ ~1833 AD',
+        'origin': 'MOMOLU DUWALU BUKELE ~1833 AD',
         'ink': (40, 30, 20), 'paper': (225, 215, 195),
         'strokes': [
             [(43, 54), (43, 51), (47, 48), (44, 44), (13, 44), (13, 16), (45, 16), (50, 19), (51, 25), (45, 30), (43, 30), (43, 26), (47, 22), (45, 20), (37, 20), (37, 40), (47, 41), (51, 45), (50, 51), (43, 54)],
@@ -26900,7 +26908,7 @@ CHARACTERS = [
     },
     {
         'name': 'KPA', 'script': 'VAI', 'concept': 'KPA',
-        'origin': 'MƆMƆLU DUWALU BUKƐLƐ ~1833 AD',
+        'origin': 'MOMOLU DUWALU BUKELE ~1833 AD',
         'ink': (40, 30, 20), 'paper': (225, 215, 195),
         'strokes': [
             [(15, 54), (31, 16), (34, 16), (49, 54), (15, 54)],
@@ -26909,7 +26917,7 @@ CHARACTERS = [
     },
     {
         'name': 'KPAN', 'script': 'VAI', 'concept': 'KPAN',
-        'origin': 'MƆMƆLU DUWALU BUKƐLƐ ~1833 AD',
+        'origin': 'MOMOLU DUWALU BUKELE ~1833 AD',
         'ink': (40, 30, 20), 'paper': (225, 215, 195),
         'strokes': [
             [(32, 54), (24, 53), (18, 49), (14, 39), (14, 30), (17, 23), (29, 16), (41, 18), (47, 23), (50, 30), (50, 41), (47, 47), (42, 52), (32, 54)],
@@ -26921,7 +26929,7 @@ CHARACTERS = [
     },
     {
         'name': 'MGBA', 'script': 'VAI', 'concept': 'MGBA',
-        'origin': 'MƆMƆLU DUWALU BUKƐLƐ ~1833 AD',
+        'origin': 'MOMOLU DUWALU BUKELE ~1833 AD',
         'ink': (40, 30, 20), 'paper': (225, 215, 195),
         'strokes': [
             [(15, 54), (31, 16), (34, 16), (49, 54), (15, 54)],
@@ -26932,7 +26940,7 @@ CHARACTERS = [
     },
     {
         'name': 'GBA', 'script': 'VAI', 'concept': 'GBA',
-        'origin': 'MƆMƆLU DUWALU BUKƐLƐ ~1833 AD',
+        'origin': 'MOMOLU DUWALU BUKELE ~1833 AD',
         'ink': (40, 30, 20), 'paper': (225, 215, 195),
         'strokes': [
             [(21, 54), (21, 16), (38, 17), (43, 23), (42, 31), (37, 34), (43, 40), (42, 50), (35, 54), (21, 54)],
@@ -26942,7 +26950,7 @@ CHARACTERS = [
     },
     {
         'name': 'FA', 'script': 'VAI', 'concept': 'FA',
-        'origin': 'MƆMƆLU DUWALU BUKƐLƐ ~1833 AD',
+        'origin': 'MOMOLU DUWALU BUKELE ~1833 AD',
         'ink': (40, 30, 20), 'paper': (225, 215, 195),
         'strokes': [
             [(35, 54), (31, 54), (21, 47), (23, 44), (32, 50), (40, 48), (37, 45), (33, 45), (33, 25), (39, 24), (39, 20), (30, 20), (23, 25), (21, 23), (31, 16), (38, 16), (43, 19), (43, 25), (37, 28), (37, 42), (43, 45), (43, 51), (35, 54)],
@@ -26950,7 +26958,7 @@ CHARACTERS = [
     },
     {
         'name': 'VA', 'script': 'VAI', 'concept': 'VA',
-        'origin': 'MƆMƆLU DUWALU BUKƐLƐ ~1833 AD',
+        'origin': 'MOMOLU DUWALU BUKELE ~1833 AD',
         'ink': (40, 30, 20), 'paper': (225, 215, 195),
         'strokes': [
             [(39, 54), (35, 54), (25, 47), (27, 44), (33, 49), (42, 50), (44, 47), (37, 45), (37, 36), (21, 36), (21, 44), (17, 44), (17, 24), (21, 24), (21, 33), (37, 33), (37, 25), (44, 23), (42, 20), (34, 20), (27, 25), (25, 23), (35, 16), (42, 16), (47, 19), (47, 25), (41, 28), (41, 42), (47, 45), (47, 51), (39, 54)],
@@ -26958,7 +26966,7 @@ CHARACTERS = [
     },
     {
         'name': 'TA', 'script': 'VAI', 'concept': 'TA',
-        'origin': 'MƆMƆLU DUWALU BUKƐLƐ ~1833 AD',
+        'origin': 'MOMOLU DUWALU BUKELE ~1833 AD',
         'ink': (40, 30, 20), 'paper': (225, 215, 195),
         'strokes': [
             [(30, 54), (30, 28), (27, 31), (19, 30), (16, 24), (16, 16), (20, 16), (20, 22), (24, 28), (30, 24), (30, 16), (34, 16), (34, 24), (38, 28), (42, 27), (44, 16), (48, 16), (48, 24), (45, 30), (36, 31), (34, 28), (34, 54), (30, 54)],
@@ -26966,7 +26974,7 @@ CHARACTERS = [
     },
     {
         'name': 'THA', 'script': 'VAI', 'concept': 'THA',
-        'origin': 'MƆMƆLU DUWALU BUKƐLƐ ~1833 AD',
+        'origin': 'MOMOLU DUWALU BUKELE ~1833 AD',
         'ink': (40, 30, 20), 'paper': (225, 215, 195),
         'strokes': [
             [(22, 54), (22, 50), (30, 50), (30, 28), (27, 31), (19, 30), (16, 24), (16, 16), (20, 16), (20, 22), (24, 28), (28, 27), (30, 20), (23, 20), (23, 16), (41, 16), (41, 20), (34, 20), (34, 24), (38, 28), (42, 27), (44, 16), (48, 16), (48, 24), (45, 30), (36, 31), (34, 28), (34, 50), (42, 50), (42, 54), (22, 54)],
@@ -26974,7 +26982,7 @@ CHARACTERS = [
     },
     {
         'name': 'DHA', 'script': 'VAI', 'concept': 'DHA',
-        'origin': 'MƆMƆLU DUWALU BUKƐLƐ ~1833 AD',
+        'origin': 'MOMOLU DUWALU BUKELE ~1833 AD',
         'ink': (40, 30, 20), 'paper': (225, 215, 195),
         'strokes': [
             [(44, 54), (44, 37), (41, 40), (35, 40), (32, 36), (28, 40), (21, 40), (17, 36), (16, 25), (20, 25), (20, 31), (24, 37), (30, 33), (30, 25), (34, 25), (34, 33), (40, 37), (44, 31), (44, 16), (48, 16), (48, 54), (44, 54)],
@@ -26984,7 +26992,7 @@ CHARACTERS = [
     },
     {
         'name': 'DHHA', 'script': 'VAI', 'concept': 'DHHA',
-        'origin': 'MƆMƆLU DUWALU BUKƐLƐ ~1833 AD',
+        'origin': 'MOMOLU DUWALU BUKELE ~1833 AD',
         'ink': (40, 30, 20), 'paper': (225, 215, 195),
         'strokes': [
             [(38, 53), (38, 37), (35, 40), (31, 40), (27, 36), (22, 40), (18, 40), (13, 36), (12, 26), (16, 26), (17, 35), (20, 37), (25, 33), (25, 26), (29, 26), (30, 35), (35, 37), (38, 32), (38, 17), (42, 17), (42, 53), (38, 53)],
@@ -26995,7 +27003,7 @@ CHARACTERS = [
     },
     {
         'name': 'LA', 'script': 'VAI', 'concept': 'LA',
-        'origin': 'MƆMƆLU DUWALU BUKƐLƐ ~1833 AD',
+        'origin': 'MOMOLU DUWALU BUKELE ~1833 AD',
         'ink': (40, 30, 20), 'paper': (225, 215, 195),
         'strokes': [
             [(28, 54), (28, 16), (32, 16), (32, 28), (47, 28), (47, 31), (32, 31), (32, 38), (47, 38), (47, 42), (32, 42), (32, 54), (28, 54)],
@@ -27004,7 +27012,7 @@ CHARACTERS = [
     },
     {
         'name': 'RA', 'script': 'VAI', 'concept': 'RA',
-        'origin': 'MƆMƆLU DUWALU BUKƐLƐ ~1833 AD',
+        'origin': 'MOMOLU DUWALU BUKELE ~1833 AD',
         'ink': (40, 30, 20), 'paper': (225, 215, 195),
         'strokes': [
             [(29, 47), (29, 16), (32, 16), (32, 25), (44, 25), (44, 28), (32, 28), (32, 34), (44, 34), (44, 37), (32, 37), (32, 47), (29, 47)],
@@ -27014,7 +27022,7 @@ CHARACTERS = [
     },
     {
         'name': 'DA', 'script': 'VAI', 'concept': 'DA',
-        'origin': 'MƆMƆLU DUWALU BUKƐLƐ ~1833 AD',
+        'origin': 'MOMOLU DUWALU BUKELE ~1833 AD',
         'ink': (40, 30, 20), 'paper': (225, 215, 195),
         'strokes': [
             [(13, 54), (13, 27), (44, 27), (47, 25), (47, 22), (41, 19), (41, 16), (46, 16), (51, 20), (50, 28), (40, 31), (40, 54), (13, 54)],
@@ -27024,7 +27032,7 @@ CHARACTERS = [
     },
     {
         'name': 'NDA', 'script': 'VAI', 'concept': 'NDA',
-        'origin': 'MƆMƆLU DUWALU BUKƐLƐ ~1833 AD',
+        'origin': 'MOMOLU DUWALU BUKELE ~1833 AD',
         'ink': (40, 30, 20), 'paper': (225, 215, 195),
         'strokes': [
             [(13, 54), (13, 27), (44, 27), (47, 25), (47, 22), (41, 19), (41, 16), (46, 16), (51, 20), (50, 28), (40, 31), (40, 54), (13, 54)],
@@ -27036,7 +27044,7 @@ CHARACTERS = [
     },
     {
         'name': 'SA', 'script': 'VAI', 'concept': 'SA',
-        'origin': 'MƆMƆLU DUWALU BUKƐLƐ ~1833 AD',
+        'origin': 'MOMOLU DUWALU BUKELE ~1833 AD',
         'ink': (40, 30, 20), 'paper': (225, 215, 195),
         'strokes': [
             [(32, 54), (23, 50), (21, 46), (22, 38), (13, 33), (12, 24), (16, 18), (24, 16), (32, 21), (36, 17), (42, 16), (48, 18), (52, 24), (51, 33), (42, 38), (43, 46), (41, 50), (32, 54)],
@@ -27047,7 +27055,7 @@ CHARACTERS = [
     },
     {
         'name': 'SHA', 'script': 'VAI', 'concept': 'SHA',
-        'origin': 'MƆMƆLU DUWALU BUKƐLƐ ~1833 AD',
+        'origin': 'MOMOLU DUWALU BUKELE ~1833 AD',
         'ink': (40, 30, 20), 'paper': (225, 215, 195),
         'strokes': [
             [(32, 54), (23, 50), (21, 46), (22, 38), (13, 33), (12, 24), (16, 18), (24, 16), (32, 21), (36, 17), (42, 16), (48, 18), (52, 24), (51, 33), (42, 38), (43, 46), (41, 50), (32, 54)],
@@ -27060,7 +27068,7 @@ CHARACTERS = [
     },
     {
         'name': 'ZA', 'script': 'VAI', 'concept': 'ZA',
-        'origin': 'MƆMƆLU DUWALU BUKƐLƐ ~1833 AD',
+        'origin': 'MOMOLU DUWALU BUKELE ~1833 AD',
         'ink': (40, 30, 20), 'paper': (225, 215, 195),
         'strokes': [
             [(21, 54), (16, 53), (13, 49), (14, 41), (23, 35), (14, 29), (14, 19), (23, 16), (30, 20), (32, 25), (38, 17), (48, 17), (51, 21), (50, 29), (41, 35), (50, 41), (50, 51), (41, 54), (32, 45), (30, 50), (21, 54)],
@@ -27072,7 +27080,7 @@ CHARACTERS = [
     },
     {
         'name': 'ZHA', 'script': 'VAI', 'concept': 'ZHA',
-        'origin': 'MƆMƆLU DUWALU BUKƐLƐ ~1833 AD',
+        'origin': 'MOMOLU DUWALU BUKELE ~1833 AD',
         'ink': (40, 30, 20), 'paper': (225, 215, 195),
         'strokes': [
             [(32, 21), (30, 20), (31, 16), (34, 17), (32, 21)],
@@ -27088,7 +27096,7 @@ CHARACTERS = [
     },
     {
         'name': 'CA', 'script': 'VAI', 'concept': 'CA',
-        'origin': 'MƆMƆLU DUWALU BUKƐLƐ ~1833 AD',
+        'origin': 'MOMOLU DUWALU BUKELE ~1833 AD',
         'ink': (40, 30, 20), 'paper': (225, 215, 195),
         'strokes': [
             [(38, 54), (30, 50), (30, 32), (17, 37), (16, 34), (31, 28), (33, 21), (17, 27), (16, 24), (37, 16), (39, 19), (34, 29), (33, 38), (37, 35), (42, 35), (48, 41), (47, 49), (43, 53), (38, 54)],
@@ -27097,7 +27105,7 @@ CHARACTERS = [
     },
     {
         'name': 'JA', 'script': 'VAI', 'concept': 'JA',
-        'origin': 'MƆMƆLU DUWALU BUKƐLƐ ~1833 AD',
+        'origin': 'MOMOLU DUWALU BUKELE ~1833 AD',
         'ink': (40, 30, 20), 'paper': (225, 215, 195),
         'strokes': [
             [(13, 54), (28, 20), (19, 20), (19, 16), (46, 16), (46, 20), (37, 20), (51, 54), (46, 54), (34, 20), (34, 54), (30, 54), (30, 20), (18, 54), (13, 54)],
@@ -27105,7 +27113,7 @@ CHARACTERS = [
     },
     {
         'name': 'NJA', 'script': 'VAI', 'concept': 'NJA',
-        'origin': 'MƆMƆLU DUWALU BUKƐLƐ ~1833 AD',
+        'origin': 'MOMOLU DUWALU BUKELE ~1833 AD',
         'ink': (40, 30, 20), 'paper': (225, 215, 195),
         'strokes': [
             [(16, 54), (28, 26), (20, 26), (20, 20), (24, 16), (29, 16), (32, 19), (35, 16), (41, 16), (44, 19), (45, 26), (37, 26), (48, 54), (44, 54), (34, 26), (34, 54), (30, 54), (30, 26), (20, 54), (16, 54)],
@@ -27115,7 +27123,7 @@ CHARACTERS = [
     },
     {
         'name': 'YA', 'script': 'VAI', 'concept': 'YA',
-        'origin': 'MƆMƆLU DUWALU BUKƐLƐ ~1833 AD',
+        'origin': 'MOMOLU DUWALU BUKELE ~1833 AD',
         'ink': (40, 30, 20), 'paper': (225, 215, 195),
         'strokes': [
             [(40, 54), (34, 52), (30, 46), (32, 36), (27, 35), (26, 31), (24, 35), (17, 36), (13, 31), (13, 27), (17, 27), (17, 31), (21, 33), (24, 27), (28, 27), (28, 30), (33, 33), (37, 26), (33, 25), (31, 21), (27, 26), (21, 25), (18, 17), (22, 17), (26, 23), (29, 17), (33, 17), (37, 23), (44, 16), (47, 18), (38, 31), (34, 45), (38, 50), (45, 49), (48, 44), (51, 45), (45, 53), (40, 54)],
@@ -27123,7 +27131,7 @@ CHARACTERS = [
     },
     {
         'name': 'KA', 'script': 'VAI', 'concept': 'KA',
-        'origin': 'MƆMƆLU DUWALU BUKƐLƐ ~1833 AD',
+        'origin': 'MOMOLU DUWALU BUKELE ~1833 AD',
         'ink': (40, 30, 20), 'paper': (225, 215, 195),
         'strokes': [
             [(41, 54), (41, 30), (32, 34), (23, 33), (18, 25), (23, 16), (26, 18), (22, 25), (25, 30), (35, 30), (41, 25), (46, 25), (46, 54), (41, 54)],
@@ -27131,7 +27139,7 @@ CHARACTERS = [
     },
     {
         'name': 'KAN', 'script': 'VAI', 'concept': 'KAN',
-        'origin': 'MƆMƆLU DUWALU BUKƐLƐ ~1833 AD',
+        'origin': 'MOMOLU DUWALU BUKELE ~1833 AD',
         'ink': (40, 30, 20), 'paper': (225, 215, 195),
         'strokes': [
             [(42, 54), (36, 52), (33, 47), (12, 47), (12, 43), (21, 38), (27, 28), (27, 22), (22, 19), (19, 20), (18, 26), (14, 26), (18, 17), (26, 16), (31, 22), (30, 32), (19, 43), (33, 43), (39, 36), (46, 36), (50, 39), (52, 45), (50, 51), (42, 54)],
@@ -27140,7 +27148,7 @@ CHARACTERS = [
     },
     {
         'name': 'NGGA', 'script': 'VAI', 'concept': 'NGGA',
-        'origin': 'MƆMƆLU DUWALU BUKƐLƐ ~1833 AD',
+        'origin': 'MOMOLU DUWALU BUKELE ~1833 AD',
         'ink': (40, 30, 20), 'paper': (225, 215, 195),
         'strokes': [
             [(28, 54), (20, 52), (17, 48), (17, 39), (23, 35), (17, 30), (17, 22), (25, 16), (39, 16), (47, 22), (47, 30), (41, 35), (47, 39), (48, 45), (42, 53), (28, 54)],
@@ -27153,7 +27161,7 @@ CHARACTERS = [
     },
     {
         'name': 'GA', 'script': 'VAI', 'concept': 'GA',
-        'origin': 'MƆMƆLU DUWALU BUKƐLƐ ~1833 AD',
+        'origin': 'MOMOLU DUWALU BUKELE ~1833 AD',
         'ink': (40, 30, 20), 'paper': (225, 215, 195),
         'strokes': [
             [(19, 53), (13, 50), (12, 43), (16, 43), (18, 49), (23, 48), (24, 24), (20, 27), (15, 26), (12, 17), (16, 17), (17, 23), (22, 23), (24, 17), (28, 17), (29, 23), (35, 23), (37, 17), (40, 17), (42, 23), (47, 23), (48, 17), (52, 17), (49, 26), (44, 27), (40, 24), (40, 45), (42, 49), (47, 49), (48, 43), (52, 43), (50, 51), (44, 53), (38, 48), (36, 52), (31, 53), (25, 48), (23, 52), (19, 53)],
@@ -27162,7 +27170,7 @@ CHARACTERS = [
     },
     {
         'name': 'MA', 'script': 'VAI', 'concept': 'MA',
-        'origin': 'MƆMƆLU DUWALU BUKƐLƐ ~1833 AD',
+        'origin': 'MOMOLU DUWALU BUKELE ~1833 AD',
         'ink': (40, 30, 20), 'paper': (225, 215, 195),
         'strokes': [
             [(17, 54), (22, 42), (23, 31), (17, 27), (16, 18), (23, 16), (26, 19), (27, 28), (36, 29), (38, 19), (46, 16), (48, 18), (48, 25), (41, 31), (41, 35), (47, 54), (42, 54), (37, 32), (27, 32), (24, 49), (21, 54), (17, 54)],
@@ -27172,7 +27180,7 @@ CHARACTERS = [
     },
     {
         'name': 'NA', 'script': 'VAI', 'concept': 'NA',
-        'origin': 'MƆMƆLU DUWALU BUKƐLƐ ~1833 AD',
+        'origin': 'MOMOLU DUWALU BUKELE ~1833 AD',
         'ink': (40, 30, 20), 'paper': (225, 215, 195),
         'strokes': [
             [(19, 54), (19, 50), (30, 50), (30, 20), (19, 20), (19, 16), (45, 16), (45, 20), (34, 20), (34, 50), (45, 50), (45, 54), (19, 54)],
@@ -27180,7 +27188,7 @@ CHARACTERS = [
     },
     {
         'name': 'NYA', 'script': 'VAI', 'concept': 'NYA',
-        'origin': 'MƆMƆLU DUWALU BUKƐLƐ ~1833 AD',
+        'origin': 'MOMOLU DUWALU BUKELE ~1833 AD',
         'ink': (40, 30, 20), 'paper': (225, 215, 195),
         'strokes': [
             [(33, 52), (33, 24), (29, 27), (24, 22), (19, 27), (14, 25), (12, 18), (16, 18), (17, 23), (21, 23), (22, 18), (26, 18), (28, 23), (31, 23), (33, 18), (37, 18), (37, 30), (52, 30), (52, 52), (33, 52)],
@@ -27189,7 +27197,7 @@ CHARACTERS = [
     },
     {
         'name': 'OO', 'script': 'VAI', 'concept': 'OO',
-        'origin': 'MƆMƆLU DUWALU BUKƐLƐ ~1833 AD',
+        'origin': 'MOMOLU DUWALU BUKELE ~1833 AD',
         'ink': (40, 30, 20), 'paper': (225, 215, 195),
         'strokes': [
             [(23, 54), (23, 50), (31, 50), (31, 24), (20, 24), (20, 29), (16, 29), (16, 16), (20, 16), (20, 21), (36, 21), (36, 36), (44, 36), (44, 31), (48, 31), (48, 44), (44, 44), (44, 39), (36, 39), (36, 50), (44, 50), (44, 54), (23, 54)],
@@ -27197,7 +27205,7 @@ CHARACTERS = [
     },
     {
         'name': 'OON', 'script': 'VAI', 'concept': 'OON',
-        'origin': 'MƆMƆLU DUWALU BUKƐLƐ ~1833 AD',
+        'origin': 'MOMOLU DUWALU BUKELE ~1833 AD',
         'ink': (40, 30, 20), 'paper': (225, 215, 195),
         'strokes': [
             [(22, 54), (22, 50), (31, 50), (31, 24), (19, 24), (19, 29), (15, 29), (15, 16), (19, 16), (19, 21), (35, 21), (35, 36), (45, 36), (45, 31), (49, 31), (49, 44), (45, 44), (45, 39), (35, 39), (35, 50), (43, 50), (43, 54), (22, 54)],
@@ -27207,7 +27215,7 @@ CHARACTERS = [
     },
     {
         'name': 'HOO', 'script': 'VAI', 'concept': 'HOO',
-        'origin': 'MƆMƆLU DUWALU BUKƐLƐ ~1833 AD',
+        'origin': 'MOMOLU DUWALU BUKELE ~1833 AD',
         'ink': (40, 30, 20), 'paper': (225, 215, 195),
         'strokes': [
             [(24, 54), (24, 50), (32, 50), (32, 39), (26, 39), (26, 44), (22, 44), (22, 31), (26, 31), (26, 36), (32, 36), (32, 24), (21, 24), (21, 29), (17, 29), (17, 16), (21, 16), (21, 21), (37, 21), (37, 36), (43, 36), (43, 31), (47, 31), (47, 44), (43, 44), (43, 39), (37, 39), (37, 50), (45, 50), (45, 54), (24, 54)],
@@ -27215,7 +27223,7 @@ CHARACTERS = [
     },
     {
         'name': 'WOO', 'script': 'VAI', 'concept': 'WOO',
-        'origin': 'MƆMƆLU DUWALU BUKƐLƐ ~1833 AD',
+        'origin': 'MOMOLU DUWALU BUKELE ~1833 AD',
         'ink': (40, 30, 20), 'paper': (225, 215, 195),
         'strokes': [
             [(27, 54), (27, 50), (33, 50), (33, 37), (23, 37), (23, 20), (16, 20), (16, 16), (33, 16), (33, 20), (27, 20), (27, 34), (44, 34), (44, 29), (48, 29), (48, 42), (44, 42), (44, 37), (37, 37), (37, 50), (44, 50), (44, 54), (27, 54)],
@@ -27223,7 +27231,7 @@ CHARACTERS = [
     },
     {
         'name': 'WOON', 'script': 'VAI', 'concept': 'WOON',
-        'origin': 'MƆMƆLU DUWALU BUKƐLƐ ~1833 AD',
+        'origin': 'MOMOLU DUWALU BUKELE ~1833 AD',
         'ink': (40, 30, 20), 'paper': (225, 215, 195),
         'strokes': [
             [(25, 54), (25, 50), (31, 50), (31, 37), (21, 37), (21, 20), (14, 20), (14, 16), (31, 16), (31, 20), (25, 20), (25, 34), (46, 34), (46, 29), (50, 29), (50, 42), (46, 42), (46, 37), (36, 37), (36, 50), (42, 50), (42, 54), (25, 54)],
@@ -27233,7 +27241,7 @@ CHARACTERS = [
     },
     {
         'name': 'POO', 'script': 'VAI', 'concept': 'POO',
-        'origin': 'MƆMƆLU DUWALU BUKƐLƐ ~1833 AD',
+        'origin': 'MOMOLU DUWALU BUKELE ~1833 AD',
         'ink': (40, 30, 20), 'paper': (225, 215, 195),
         'strokes': [
             [(20, 54), (20, 41), (24, 41), (24, 49), (26, 50), (35, 50), (40, 45), (37, 39), (26, 35), (22, 31), (22, 20), (29, 16), (43, 16), (43, 29), (39, 29), (39, 21), (37, 20), (29, 20), (25, 23), (27, 30), (43, 39), (44, 46), (42, 50), (33, 54), (20, 54)],
@@ -27241,7 +27249,7 @@ CHARACTERS = [
     },
     {
         'name': 'BHOO', 'script': 'VAI', 'concept': 'BHOO',
-        'origin': 'MƆMƆLU DUWALU BUKƐLƐ ~1833 AD',
+        'origin': 'MOMOLU DUWALU BUKELE ~1833 AD',
         'ink': (40, 30, 20), 'paper': (225, 215, 195),
         'strokes': [
             [(20, 54), (20, 41), (24, 41), (24, 49), (26, 50), (36, 50), (40, 45), (37, 39), (22, 31), (22, 20), (29, 16), (43, 16), (43, 29), (39, 29), (39, 21), (37, 20), (28, 20), (25, 23), (25, 28), (28, 31), (37, 34), (43, 39), (44, 46), (42, 50), (33, 54), (20, 54)],
@@ -27251,7 +27259,7 @@ CHARACTERS = [
     },
     {
         'name': 'BOO', 'script': 'VAI', 'concept': 'BOO',
-        'origin': 'MƆMƆLU DUWALU BUKƐLƐ ~1833 AD',
+        'origin': 'MOMOLU DUWALU BUKELE ~1833 AD',
         'ink': (40, 30, 20), 'paper': (225, 215, 195),
         'strokes': [
             [(40, 54), (41, 46), (30, 47), (22, 54), (18, 54), (18, 27), (22, 22), (34, 16), (43, 17), (46, 20), (46, 25), (40, 28), (42, 24), (40, 20), (33, 20), (27, 23), (22, 28), (22, 49), (28, 44), (41, 42), (45, 44), (46, 50), (40, 54)],
@@ -27260,7 +27268,7 @@ CHARACTERS = [
     },
     {
         'name': 'MBOO', 'script': 'VAI', 'concept': 'MBOO',
-        'origin': 'MƆMƆLU DUWALU BUKƐLƐ ~1833 AD',
+        'origin': 'MOMOLU DUWALU BUKELE ~1833 AD',
         'ink': (40, 30, 20), 'paper': (225, 215, 195),
         'strokes': [
             [(18, 41), (12, 38), (12, 32), (16, 29), (22, 29), (25, 33), (39, 33), (42, 29), (48, 29), (52, 32), (52, 38), (48, 41), (42, 41), (39, 37), (25, 37), (22, 41), (18, 41)],
@@ -27268,7 +27276,7 @@ CHARACTERS = [
     },
     {
         'name': 'KPOO', 'script': 'VAI', 'concept': 'KPOO',
-        'origin': 'MƆMƆLU DUWALU BUKƐLƐ ~1833 AD',
+        'origin': 'MOMOLU DUWALU BUKELE ~1833 AD',
         'ink': (40, 30, 20), 'paper': (225, 215, 195),
         'strokes': [
             [(30, 54), (20, 35), (31, 16), (34, 16), (44, 35), (33, 54), (30, 54)],
@@ -27277,7 +27285,7 @@ CHARACTERS = [
     },
     {
         'name': 'MGBOO', 'script': 'VAI', 'concept': 'MGBOO',
-        'origin': 'MƆMƆLU DUWALU BUKƐLƐ ~1833 AD',
+        'origin': 'MOMOLU DUWALU BUKELE ~1833 AD',
         'ink': (40, 30, 20), 'paper': (225, 215, 195),
         'strokes': [
             [(30, 54), (20, 35), (31, 16), (34, 16), (45, 35), (34, 54), (30, 54)],
@@ -27288,7 +27296,7 @@ CHARACTERS = [
     },
     {
         'name': 'GBOO', 'script': 'VAI', 'concept': 'GBOO',
-        'origin': 'MƆMƆLU DUWALU BUKƐLƐ ~1833 AD',
+        'origin': 'MOMOLU DUWALU BUKELE ~1833 AD',
         'ink': (40, 30, 20), 'paper': (225, 215, 195),
         'strokes': [
             [(38, 54), (38, 45), (22, 45), (22, 23), (38, 23), (38, 16), (42, 16), (42, 54), (38, 54)],
@@ -27297,7 +27305,7 @@ CHARACTERS = [
     },
     {
         'name': 'FOO', 'script': 'VAI', 'concept': 'FOO',
-        'origin': 'MƆMƆLU DUWALU BUKƐLƐ ~1833 AD',
+        'origin': 'MOMOLU DUWALU BUKELE ~1833 AD',
         'ink': (40, 30, 20), 'paper': (225, 215, 195),
         'strokes': [
             [(30, 54), (30, 43), (22, 43), (22, 39), (30, 39), (30, 28), (27, 31), (19, 30), (16, 24), (16, 16), (20, 16), (20, 22), (24, 28), (30, 24), (30, 16), (34, 16), (34, 24), (38, 28), (42, 27), (44, 16), (48, 16), (48, 24), (45, 30), (36, 31), (34, 28), (34, 39), (42, 39), (42, 43), (34, 43), (34, 54), (30, 54)],
@@ -27305,7 +27313,7 @@ CHARACTERS = [
     },
     {
         'name': 'VOO', 'script': 'VAI', 'concept': 'VOO',
-        'origin': 'MƆMƆLU DUWALU BUKƐLƐ ~1833 AD',
+        'origin': 'MOMOLU DUWALU BUKELE ~1833 AD',
         'ink': (40, 30, 20), 'paper': (225, 215, 195),
         'strokes': [
             [(30, 54), (30, 49), (22, 49), (22, 46), (30, 46), (30, 43), (22, 43), (22, 39), (30, 39), (30, 28), (27, 31), (19, 30), (16, 24), (16, 16), (20, 16), (20, 22), (24, 28), (30, 24), (30, 16), (34, 16), (34, 24), (38, 28), (42, 27), (44, 16), (48, 16), (48, 24), (45, 30), (36, 31), (34, 28), (34, 39), (42, 39), (42, 43), (34, 43), (34, 46), (42, 46), (42, 49), (34, 49), (34, 54), (30, 54)],
@@ -27313,7 +27321,7 @@ CHARACTERS = [
     },
     {
         'name': 'TOO', 'script': 'VAI', 'concept': 'TOO',
-        'origin': 'MƆMƆLU DUWALU BUKƐLƐ ~1833 AD',
+        'origin': 'MOMOLU DUWALU BUKELE ~1833 AD',
         'ink': (40, 30, 20), 'paper': (225, 215, 195),
         'strokes': [
             [(45, 54), (38, 53), (32, 49), (28, 41), (28, 30), (31, 23), (36, 18), (43, 16), (45, 16), (46, 20), (38, 21), (32, 31), (32, 38), (37, 48), (46, 50), (45, 54)],
@@ -27324,7 +27332,7 @@ CHARACTERS = [
     },
     {
         'name': 'THOO', 'script': 'VAI', 'concept': 'THOO',
-        'origin': 'MƆMƆLU DUWALU BUKƐLƐ ~1833 AD',
+        'origin': 'MOMOLU DUWALU BUKELE ~1833 AD',
         'ink': (40, 30, 20), 'paper': (225, 215, 195),
         'strokes': [
             [(45, 54), (38, 53), (32, 49), (28, 41), (28, 30), (31, 23), (36, 18), (43, 16), (45, 16), (46, 20), (38, 21), (32, 31), (32, 38), (37, 48), (46, 50), (45, 54)],
@@ -27336,7 +27344,7 @@ CHARACTERS = [
     },
     {
         'name': 'DHOO', 'script': 'VAI', 'concept': 'DHOO',
-        'origin': 'MƆMƆLU DUWALU BUKƐLƐ ~1833 AD',
+        'origin': 'MOMOLU DUWALU BUKELE ~1833 AD',
         'ink': (40, 30, 20), 'paper': (225, 215, 195),
         'strokes': [
             [(20, 52), (20, 49), (24, 49), (24, 29), (20, 32), (15, 31), (12, 26), (12, 18), (16, 18), (16, 26), (18, 28), (23, 27), (24, 18), (28, 18), (29, 28), (35, 28), (36, 18), (40, 18), (41, 27), (46, 28), (48, 26), (48, 18), (52, 18), (52, 26), (49, 31), (44, 32), (40, 29), (40, 49), (44, 49), (44, 52), (33, 52), (33, 49), (36, 49), (36, 29), (33, 32), (28, 29), (28, 49), (31, 49), (31, 52), (20, 52)],
@@ -27344,7 +27352,7 @@ CHARACTERS = [
     },
     {
         'name': 'DHHOO', 'script': 'VAI', 'concept': 'DHHOO',
-        'origin': 'MƆMƆLU DUWALU BUKƐLƐ ~1833 AD',
+        'origin': 'MOMOLU DUWALU BUKELE ~1833 AD',
         'ink': (40, 30, 20), 'paper': (225, 215, 195),
         'strokes': [
             [(20, 52), (20, 49), (24, 49), (24, 29), (20, 32), (15, 31), (12, 26), (12, 18), (16, 18), (16, 26), (18, 28), (23, 27), (24, 18), (28, 18), (29, 28), (35, 28), (36, 18), (40, 18), (41, 27), (46, 28), (48, 26), (48, 18), (52, 18), (52, 26), (49, 31), (44, 32), (40, 29), (40, 49), (44, 49), (44, 52), (33, 52), (33, 49), (36, 49), (36, 29), (33, 32), (28, 29), (28, 49), (31, 49), (31, 52), (20, 52)],
@@ -27353,7 +27361,7 @@ CHARACTERS = [
     },
     {
         'name': 'LOO', 'script': 'VAI', 'concept': 'LOO',
-        'origin': 'MƆMƆLU DUWALU BUKƐLƐ ~1833 AD',
+        'origin': 'MOMOLU DUWALU BUKELE ~1833 AD',
         'ink': (40, 30, 20), 'paper': (225, 215, 195),
         'strokes': [
             [(36, 54), (31, 51), (30, 47), (35, 37), (39, 34), (39, 28), (36, 31), (31, 31), (28, 26), (23, 31), (17, 31), (13, 27), (12, 16), (16, 16), (16, 22), (20, 28), (24, 27), (26, 16), (30, 16), (30, 24), (34, 28), (39, 25), (39, 16), (43, 16), (43, 32), (52, 30), (52, 44), (48, 44), (48, 34), (44, 35), (42, 50), (36, 54)],
@@ -27362,7 +27370,7 @@ CHARACTERS = [
     },
     {
         'name': 'ROO', 'script': 'VAI', 'concept': 'ROO',
-        'origin': 'MƆMƆLU DUWALU BUKƐLƐ ~1833 AD',
+        'origin': 'MOMOLU DUWALU BUKELE ~1833 AD',
         'ink': (40, 30, 20), 'paper': (225, 215, 195),
         'strokes': [
             [(35, 47), (31, 45), (31, 39), (38, 31), (38, 26), (34, 29), (29, 27), (29, 25), (26, 28), (19, 28), (16, 25), (16, 16), (19, 16), (19, 22), (22, 26), (27, 23), (27, 16), (30, 16), (30, 23), (33, 26), (37, 24), (38, 16), (41, 16), (41, 29), (48, 27), (48, 39), (45, 39), (45, 31), (41, 32), (40, 44), (38, 47), (35, 47)],
@@ -27372,7 +27380,7 @@ CHARACTERS = [
     },
     {
         'name': 'DOO', 'script': 'VAI', 'concept': 'DOO',
-        'origin': 'MƆMƆLU DUWALU BUKƐLƐ ~1833 AD',
+        'origin': 'MOMOLU DUWALU BUKELE ~1833 AD',
         'ink': (40, 30, 20), 'paper': (225, 215, 195),
         'strokes': [
             [(21, 54), (21, 50), (30, 50), (30, 36), (17, 36), (17, 45), (13, 45), (13, 24), (17, 24), (17, 33), (30, 33), (30, 20), (21, 20), (21, 16), (42, 16), (42, 20), (34, 20), (34, 33), (47, 33), (47, 24), (51, 24), (51, 45), (47, 45), (47, 36), (34, 36), (34, 50), (42, 50), (42, 54), (21, 54)],
@@ -27380,7 +27388,7 @@ CHARACTERS = [
     },
     {
         'name': 'NDOO', 'script': 'VAI', 'concept': 'NDOO',
-        'origin': 'MƆMƆLU DUWALU BUKƐLƐ ~1833 AD',
+        'origin': 'MOMOLU DUWALU BUKELE ~1833 AD',
         'ink': (40, 30, 20), 'paper': (225, 215, 195),
         'strokes': [
             [(34, 52), (30, 51), (28, 46), (30, 40), (36, 35), (36, 29), (31, 32), (26, 27), (23, 31), (18, 32), (13, 28), (12, 18), (16, 18), (16, 26), (18, 28), (23, 27), (24, 18), (28, 18), (30, 28), (34, 28), (36, 26), (36, 18), (40, 18), (40, 34), (48, 33), (52, 36), (52, 40), (49, 43), (43, 42), (41, 36), (39, 49), (34, 52)],
@@ -27390,7 +27398,7 @@ CHARACTERS = [
     },
     {
         'name': 'SOO', 'script': 'VAI', 'concept': 'SOO',
-        'origin': 'MƆMƆLU DUWALU BUKƐLƐ ~1833 AD',
+        'origin': 'MOMOLU DUWALU BUKELE ~1833 AD',
         'ink': (40, 30, 20), 'paper': (225, 215, 195),
         'strokes': [
             [(29, 54), (29, 50), (38, 50), (38, 36), (14, 36), (14, 16), (18, 16), (18, 33), (26, 33), (26, 16), (30, 16), (30, 33), (38, 33), (38, 16), (42, 16), (42, 50), (50, 50), (50, 54), (29, 54)],
@@ -27398,7 +27406,7 @@ CHARACTERS = [
     },
     {
         'name': 'SHOO', 'script': 'VAI', 'concept': 'SHOO',
-        'origin': 'MƆMƆLU DUWALU BUKƐLƐ ~1833 AD',
+        'origin': 'MOMOLU DUWALU BUKELE ~1833 AD',
         'ink': (40, 30, 20), 'paper': (225, 215, 195),
         'strokes': [
             [(29, 54), (29, 50), (37, 50), (37, 36), (14, 36), (14, 16), (18, 16), (18, 33), (25, 33), (25, 16), (29, 16), (29, 33), (37, 33), (37, 16), (41, 16), (41, 50), (49, 50), (49, 54), (29, 54)],
@@ -27408,7 +27416,7 @@ CHARACTERS = [
     },
     {
         'name': 'ZOO', 'script': 'VAI', 'concept': 'ZOO',
-        'origin': 'MƆMƆLU DUWALU BUKƐLƐ ~1833 AD',
+        'origin': 'MOMOLU DUWALU BUKELE ~1833 AD',
         'ink': (40, 30, 20), 'paper': (225, 215, 195),
         'strokes': [
             [(32, 54), (26, 52), (23, 47), (24, 39), (29, 35), (24, 31), (23, 24), (25, 19), (30, 16), (38, 18), (41, 24), (39, 33), (36, 35), (41, 41), (41, 47), (38, 52), (32, 54)],
@@ -27418,7 +27426,7 @@ CHARACTERS = [
     },
     {
         'name': 'ZHOO', 'script': 'VAI', 'concept': 'ZHOO',
-        'origin': 'MƆMƆLU DUWALU BUKƐLƐ ~1833 AD',
+        'origin': 'MOMOLU DUWALU BUKELE ~1833 AD',
         'ink': (40, 30, 20), 'paper': (225, 215, 195),
         'strokes': [
             [(32, 54), (26, 52), (23, 47), (24, 39), (29, 35), (25, 32), (23, 24), (25, 19), (30, 16), (38, 18), (41, 24), (39, 33), (36, 35), (41, 41), (41, 47), (38, 52), (32, 54)],
@@ -27432,7 +27440,7 @@ CHARACTERS = [
     },
     {
         'name': 'COO', 'script': 'VAI', 'concept': 'COO',
-        'origin': 'MƆMƆLU DUWALU BUKƐLƐ ~1833 AD',
+        'origin': 'MOMOLU DUWALU BUKELE ~1833 AD',
         'ink': (40, 30, 20), 'paper': (225, 215, 195),
         'strokes': [
             [(30, 54), (30, 16), (34, 16), (34, 54), (30, 54)],
@@ -27444,7 +27452,7 @@ CHARACTERS = [
     },
     {
         'name': 'JOO', 'script': 'VAI', 'concept': 'JOO',
-        'origin': 'MƆMƆLU DUWALU BUKƐLƐ ~1833 AD',
+        'origin': 'MOMOLU DUWALU BUKELE ~1833 AD',
         'ink': (40, 30, 20), 'paper': (225, 215, 195),
         'strokes': [
             [(30, 54), (30, 16), (34, 16), (34, 54), (30, 54)],
@@ -27454,7 +27462,7 @@ CHARACTERS = [
     },
     {
         'name': 'NJOO', 'script': 'VAI', 'concept': 'NJOO',
-        'origin': 'MƆMƆLU DUWALU BUKƐLƐ ~1833 AD',
+        'origin': 'MOMOLU DUWALU BUKELE ~1833 AD',
         'ink': (40, 30, 20), 'paper': (225, 215, 195),
         'strokes': [
             [(34, 54), (34, 16), (38, 16), (38, 54), (34, 54)],
@@ -27465,7 +27473,7 @@ CHARACTERS = [
     },
     {
         'name': 'YOO', 'script': 'VAI', 'concept': 'YOO',
-        'origin': 'MƆMƆLU DUWALU BUKƐLƐ ~1833 AD',
+        'origin': 'MOMOLU DUWALU BUKELE ~1833 AD',
         'ink': (40, 30, 20), 'paper': (225, 215, 195),
         'strokes': [
             [(24, 54), (24, 16), (28, 16), (28, 54), (24, 54)],
@@ -27475,7 +27483,7 @@ CHARACTERS = [
     },
     {
         'name': 'KOO', 'script': 'VAI', 'concept': 'KOO',
-        'origin': 'MƆMƆLU DUWALU BUKƐLƐ ~1833 AD',
+        'origin': 'MOMOLU DUWALU BUKELE ~1833 AD',
         'ink': (40, 30, 20), 'paper': (225, 215, 195),
         'strokes': [
             [(17, 54), (22, 42), (23, 31), (17, 27), (16, 18), (23, 16), (26, 19), (27, 28), (36, 29), (38, 19), (46, 16), (48, 18), (48, 25), (41, 31), (41, 35), (47, 54), (17, 54)],
@@ -27486,7 +27494,7 @@ CHARACTERS = [
     },
     {
         'name': 'NGGOO', 'script': 'VAI', 'concept': 'NGGOO',
-        'origin': 'MƆMƆLU DUWALU BUKƐLƐ ~1833 AD',
+        'origin': 'MOMOLU DUWALU BUKELE ~1833 AD',
         'ink': (40, 30, 20), 'paper': (225, 215, 195),
         'strokes': [
             [(47, 54), (47, 50), (16, 50), (20, 38), (20, 31), (13, 23), (16, 16), (20, 16), (23, 19), (26, 29), (33, 29), (35, 21), (39, 16), (45, 18), (45, 26), (38, 31), (41, 46), (47, 46), (47, 41), (51, 41), (51, 54), (47, 54)],
@@ -27497,7 +27505,7 @@ CHARACTERS = [
     },
     {
         'name': 'GOO', 'script': 'VAI', 'concept': 'GOO',
-        'origin': 'MƆMƆLU DUWALU BUKƐLƐ ~1833 AD',
+        'origin': 'MOMOLU DUWALU BUKELE ~1833 AD',
         'ink': (40, 30, 20), 'paper': (225, 215, 195),
         'strokes': [
             [(43, 54), (43, 31), (35, 31), (35, 49), (31, 49), (31, 31), (24, 31), (24, 27), (31, 27), (31, 20), (17, 20), (17, 16), (35, 16), (35, 27), (47, 27), (47, 54), (43, 54)],
@@ -27505,7 +27513,7 @@ CHARACTERS = [
     },
     {
         'name': 'MOO', 'script': 'VAI', 'concept': 'MOO',
-        'origin': 'MƆMƆLU DUWALU BUKƐLƐ ~1833 AD',
+        'origin': 'MOMOLU DUWALU BUKELE ~1833 AD',
         'ink': (40, 30, 20), 'paper': (225, 215, 195),
         'strokes': [
             [(32, 28), (30, 28), (30, 24), (34, 24), (34, 28), (32, 28)],
@@ -27515,7 +27523,7 @@ CHARACTERS = [
     },
     {
         'name': 'NOO', 'script': 'VAI', 'concept': 'NOO',
-        'origin': 'MƆMƆLU DUWALU BUKƐLƐ ~1833 AD',
+        'origin': 'MOMOLU DUWALU BUKELE ~1833 AD',
         'ink': (40, 30, 20), 'paper': (225, 215, 195),
         'strokes': [
             [(32, 51), (29, 50), (27, 45), (29, 40), (35, 35), (35, 29), (29, 32), (25, 28), (21, 32), (17, 32), (12, 27), (12, 19), (15, 19), (16, 26), (19, 29), (23, 27), (23, 19), (27, 19), (29, 29), (34, 27), (35, 19), (38, 19), (38, 34), (45, 33), (52, 36), (52, 41), (46, 45), (48, 37), (38, 37), (38, 46), (32, 51)],
@@ -27526,7 +27534,7 @@ CHARACTERS = [
     },
     {
         'name': 'NYOO', 'script': 'VAI', 'concept': 'NYOO',
-        'origin': 'MƆMƆLU DUWALU BUKƐLƐ ~1833 AD',
+        'origin': 'MOMOLU DUWALU BUKELE ~1833 AD',
         'ink': (40, 30, 20), 'paper': (225, 215, 195),
         'strokes': [
             [(19, 54), (19, 50), (30, 50), (30, 20), (19, 20), (19, 16), (45, 16), (45, 20), (34, 20), (34, 50), (45, 50), (45, 54), (19, 54)],
@@ -27538,7 +27546,7 @@ CHARACTERS = [
     },
     {
         'name': 'U', 'script': 'VAI', 'concept': 'U',
-        'origin': 'MƆMƆLU DUWALU BUKƐLƐ ~1833 AD',
+        'origin': 'MOMOLU DUWALU BUKELE ~1833 AD',
         'ink': (40, 30, 20), 'paper': (225, 215, 195),
         'strokes': [
             [(38, 54), (38, 40), (27, 40), (27, 28), (24, 31), (18, 31), (14, 25), (14, 16), (18, 16), (18, 25), (21, 28), (27, 25), (27, 16), (31, 16), (32, 25), (35, 28), (40, 26), (41, 16), (45, 16), (45, 25), (42, 30), (34, 31), (31, 28), (31, 36), (42, 36), (42, 54), (38, 54)],
@@ -28274,7 +28282,7 @@ CHARACTERS = [
     # ── INUKTITUT ──────────────────────────────────────────────
     {
         'name': 'E', 'script': 'INUKTITUT', 'concept': 'E',
-        'origin': 'JAMES EVANS ~1840 AD',
+        'origin': 'ADAPTED FROM CREE SYLLABICS ~1855 AD',
         'ink': (80, 100, 160), 'paper': (225, 230, 240),
         'strokes': [
             [(31, 54), (50, 16), (14, 16), (31, 54)],
@@ -28283,7 +28291,7 @@ CHARACTERS = [
     },
     {
         'name': 'AAI', 'script': 'INUKTITUT', 'concept': 'AAI',
-        'origin': 'JAMES EVANS ~1840 AD',
+        'origin': 'ADAPTED FROM CREE SYLLABICS ~1855 AD',
         'ink': (80, 100, 160), 'paper': (225, 230, 240),
         'strokes': [
             [(32, 23), (36, 20), (33, 16), (29, 17), (28, 20), (32, 23)],
@@ -28294,7 +28302,7 @@ CHARACTERS = [
     },
     {
         'name': 'I', 'script': 'INUKTITUT', 'concept': 'I',
-        'origin': 'JAMES EVANS ~1840 AD',
+        'origin': 'ADAPTED FROM CREE SYLLABICS ~1855 AD',
         'ink': (80, 100, 160), 'paper': (225, 230, 240),
         'strokes': [
             [(14, 54), (50, 54), (32, 16), (14, 54)],
@@ -28303,7 +28311,7 @@ CHARACTERS = [
     },
     {
         'name': 'II', 'script': 'INUKTITUT', 'concept': 'II',
-        'origin': 'JAMES EVANS ~1840 AD',
+        'origin': 'ADAPTED FROM CREE SYLLABICS ~1855 AD',
         'ink': (80, 100, 160), 'paper': (225, 230, 240),
         'strokes': [
             [(32, 21), (34, 20), (33, 16), (30, 17), (32, 21)],
@@ -28313,7 +28321,7 @@ CHARACTERS = [
     },
     {
         'name': 'O', 'script': 'INUKTITUT', 'concept': 'O',
-        'origin': 'JAMES EVANS ~1840 AD',
+        'origin': 'ADAPTED FROM CREE SYLLABICS ~1855 AD',
         'ink': (80, 100, 160), 'paper': (225, 230, 240),
         'strokes': [
             [(16, 54), (48, 35), (16, 16), (16, 54)],
@@ -28322,7 +28330,7 @@ CHARACTERS = [
     },
     {
         'name': 'OO', 'script': 'INUKTITUT', 'concept': 'OO',
-        'origin': 'JAMES EVANS ~1840 AD',
+        'origin': 'ADAPTED FROM CREE SYLLABICS ~1855 AD',
         'ink': (80, 100, 160), 'paper': (225, 230, 240),
         'strokes': [
             [(22, 21), (24, 18), (20, 16), (19, 19), (22, 21)],
@@ -28332,7 +28340,7 @@ CHARACTERS = [
     },
     {
         'name': 'Y-CREE OO', 'script': 'INUKTITUT', 'concept': 'Y-CREE OO',
-        'origin': 'JAMES EVANS ~1840 AD',
+        'origin': 'ADAPTED FROM CREE SYLLABICS ~1855 AD',
         'ink': (80, 100, 160), 'paper': (225, 230, 240),
         'strokes': [
             [(25, 21), (28, 19), (27, 16), (23, 17), (25, 21)],
@@ -28343,7 +28351,7 @@ CHARACTERS = [
     },
     {
         'name': 'CARRIER EE', 'script': 'INUKTITUT', 'concept': 'CARRIER EE',
-        'origin': 'JAMES EVANS ~1840 AD',
+        'origin': 'ADAPTED FROM CREE SYLLABICS ~1855 AD',
         'ink': (80, 100, 160), 'paper': (225, 230, 240),
         'strokes': [
             [(16, 54), (48, 35), (16, 16), (16, 54)],
@@ -28353,7 +28361,7 @@ CHARACTERS = [
     },
     {
         'name': 'A', 'script': 'INUKTITUT', 'concept': 'A',
-        'origin': 'JAMES EVANS ~1840 AD',
+        'origin': 'ADAPTED FROM CREE SYLLABICS ~1855 AD',
         'ink': (80, 100, 160), 'paper': (225, 230, 240),
         'strokes': [
             [(48, 54), (48, 16), (16, 35), (48, 54)],
@@ -28362,7 +28370,7 @@ CHARACTERS = [
     },
     {
         'name': 'AA', 'script': 'INUKTITUT', 'concept': 'AA',
-        'origin': 'JAMES EVANS ~1840 AD',
+        'origin': 'ADAPTED FROM CREE SYLLABICS ~1855 AD',
         'ink': (80, 100, 160), 'paper': (225, 230, 240),
         'strokes': [
             [(42, 21), (45, 19), (44, 16), (40, 18), (42, 21)],
@@ -28372,7 +28380,7 @@ CHARACTERS = [
     },
     {
         'name': 'WE', 'script': 'INUKTITUT', 'concept': 'WE',
-        'origin': 'JAMES EVANS ~1840 AD',
+        'origin': 'ADAPTED FROM CREE SYLLABICS ~1855 AD',
         'ink': (80, 100, 160), 'paper': (225, 230, 240),
         'strokes': [
             [(33, 54), (51, 16), (16, 16), (33, 54)],
@@ -28382,7 +28390,7 @@ CHARACTERS = [
     },
     {
         'name': 'WEST-CREE WE', 'script': 'INUKTITUT', 'concept': 'WEST-CREE WE',
-        'origin': 'JAMES EVANS ~1840 AD',
+        'origin': 'ADAPTED FROM CREE SYLLABICS ~1855 AD',
         'ink': (80, 100, 160), 'paper': (225, 230, 240),
         'strokes': [
             [(30, 54), (48, 16), (13, 16), (30, 54)],
@@ -28392,7 +28400,7 @@ CHARACTERS = [
     },
     {
         'name': 'WI', 'script': 'INUKTITUT', 'concept': 'WI',
-        'origin': 'JAMES EVANS ~1840 AD',
+        'origin': 'ADAPTED FROM CREE SYLLABICS ~1855 AD',
         'ink': (80, 100, 160), 'paper': (225, 230, 240),
         'strokes': [
             [(16, 54), (51, 54), (34, 16), (16, 54)],
@@ -28402,7 +28410,7 @@ CHARACTERS = [
     },
     {
         'name': 'WEST-CREE WI', 'script': 'INUKTITUT', 'concept': 'WEST-CREE WI',
-        'origin': 'JAMES EVANS ~1840 AD',
+        'origin': 'ADAPTED FROM CREE SYLLABICS ~1855 AD',
         'ink': (80, 100, 160), 'paper': (225, 230, 240),
         'strokes': [
             [(13, 54), (48, 54), (31, 16), (13, 54)],
@@ -28412,7 +28420,7 @@ CHARACTERS = [
     },
     {
         'name': 'WII', 'script': 'INUKTITUT', 'concept': 'WII',
-        'origin': 'JAMES EVANS ~1840 AD',
+        'origin': 'ADAPTED FROM CREE SYLLABICS ~1855 AD',
         'ink': (80, 100, 160), 'paper': (225, 230, 240),
         'strokes': [
             [(33, 21), (35, 20), (34, 16), (31, 17), (33, 21)],
@@ -28423,7 +28431,7 @@ CHARACTERS = [
     },
     {
         'name': 'WEST-CREE WI', 'script': 'INUKTITUT', 'concept': 'WEST-CREE WI',
-        'origin': 'JAMES EVANS ~1840 AD',
+        'origin': 'ADAPTED FROM CREE SYLLABICS ~1855 AD',
         'ink': (80, 100, 160), 'paper': (225, 230, 240),
         'strokes': [
             [(31, 21), (33, 20), (32, 16), (29, 17), (31, 21)],
@@ -28434,7 +28442,7 @@ CHARACTERS = [
     },
     {
         'name': 'WO', 'script': 'INUKTITUT', 'concept': 'WO',
-        'origin': 'JAMES EVANS ~1840 AD',
+        'origin': 'ADAPTED FROM CREE SYLLABICS ~1855 AD',
         'ink': (80, 100, 160), 'paper': (225, 230, 240),
         'strokes': [
             [(21, 53), (52, 35), (22, 17), (21, 53)],
@@ -28444,7 +28452,7 @@ CHARACTERS = [
     },
     {
         'name': 'WEST-CREE WO', 'script': 'INUKTITUT', 'concept': 'WEST-CREE WO',
-        'origin': 'JAMES EVANS ~1840 AD',
+        'origin': 'ADAPTED FROM CREE SYLLABICS ~1855 AD',
         'ink': (80, 100, 160), 'paper': (225, 230, 240),
         'strokes': [
             [(12, 54), (43, 35), (13, 16), (12, 54)],
@@ -28454,7 +28462,7 @@ CHARACTERS = [
     },
     {
         'name': 'WOO', 'script': 'INUKTITUT', 'concept': 'WOO',
-        'origin': 'JAMES EVANS ~1840 AD',
+        'origin': 'ADAPTED FROM CREE SYLLABICS ~1855 AD',
         'ink': (80, 100, 160), 'paper': (225, 230, 240),
         'strokes': [
             [(25, 21), (28, 18), (27, 16), (23, 17), (25, 21)],
@@ -28465,7 +28473,7 @@ CHARACTERS = [
     },
     {
         'name': 'WEST-CREE WO', 'script': 'INUKTITUT', 'concept': 'WEST-CREE WO',
-        'origin': 'JAMES EVANS ~1840 AD',
+        'origin': 'ADAPTED FROM CREE SYLLABICS ~1855 AD',
         'ink': (80, 100, 160), 'paper': (225, 230, 240),
         'strokes': [
             [(18, 21), (21, 18), (20, 16), (16, 17), (18, 21)],
@@ -28476,7 +28484,7 @@ CHARACTERS = [
     },
     {
         'name': 'NASKAPI WOO', 'script': 'INUKTITUT', 'concept': 'NASKAPI WOO',
-        'origin': 'JAMES EVANS ~1840 AD',
+        'origin': 'ADAPTED FROM CREE SYLLABICS ~1855 AD',
         'ink': (80, 100, 160), 'paper': (225, 230, 240),
         'strokes': [
             [(26, 21), (28, 20), (27, 16), (23, 18), (26, 21)],
@@ -28487,7 +28495,7 @@ CHARACTERS = [
     },
     {
         'name': 'WA', 'script': 'INUKTITUT', 'concept': 'WA',
-        'origin': 'JAMES EVANS ~1840 AD',
+        'origin': 'ADAPTED FROM CREE SYLLABICS ~1855 AD',
         'ink': (80, 100, 160), 'paper': (225, 230, 240),
         'strokes': [
             [(51, 54), (52, 16), (21, 35), (51, 54)],
@@ -28497,7 +28505,7 @@ CHARACTERS = [
     },
     {
         'name': 'WEST-CREE WA', 'script': 'INUKTITUT', 'concept': 'WEST-CREE WA',
-        'origin': 'JAMES EVANS ~1840 AD',
+        'origin': 'ADAPTED FROM CREE SYLLABICS ~1855 AD',
         'ink': (80, 100, 160), 'paper': (225, 230, 240),
         'strokes': [
             [(42, 53), (43, 17), (12, 35), (42, 53)],
@@ -28507,7 +28515,7 @@ CHARACTERS = [
     },
     {
         'name': 'WAA', 'script': 'INUKTITUT', 'concept': 'WAA',
-        'origin': 'JAMES EVANS ~1840 AD',
+        'origin': 'ADAPTED FROM CREE SYLLABICS ~1855 AD',
         'ink': (80, 100, 160), 'paper': (225, 230, 240),
         'strokes': [
             [(46, 21), (48, 17), (44, 16), (43, 18), (46, 21)],
@@ -28518,7 +28526,7 @@ CHARACTERS = [
     },
     {
         'name': 'WEST-CREE WA', 'script': 'INUKTITUT', 'concept': 'WEST-CREE WA',
-        'origin': 'JAMES EVANS ~1840 AD',
+        'origin': 'ADAPTED FROM CREE SYLLABICS ~1855 AD',
         'ink': (80, 100, 160), 'paper': (225, 230, 240),
         'strokes': [
             [(39, 21), (41, 17), (37, 16), (36, 18), (39, 21)],
@@ -28529,7 +28537,7 @@ CHARACTERS = [
     },
     {
         'name': 'NASKAPI WAA', 'script': 'INUKTITUT', 'concept': 'NASKAPI WAA',
-        'origin': 'JAMES EVANS ~1840 AD',
+        'origin': 'ADAPTED FROM CREE SYLLABICS ~1855 AD',
         'ink': (80, 100, 160), 'paper': (225, 230, 240),
         'strokes': [
             [(39, 21), (41, 17), (38, 16), (36, 20), (39, 21)],
@@ -28540,7 +28548,7 @@ CHARACTERS = [
     },
     {
         'name': 'AI', 'script': 'INUKTITUT', 'concept': 'AI',
-        'origin': 'JAMES EVANS ~1840 AD',
+        'origin': 'ADAPTED FROM CREE SYLLABICS ~1855 AD',
         'ink': (80, 100, 160), 'paper': (225, 230, 240),
         'strokes': [
             [(23, 50), (29, 48), (32, 44), (39, 50), (48, 47), (52, 39), (52, 20), (46, 20), (46, 39), (41, 45), (38, 44), (35, 36), (35, 20), (29, 20), (28, 42), (24, 45), (20, 43), (18, 37), (18, 20), (12, 20), (12, 39), (16, 47), (23, 50)],
@@ -28548,7 +28556,7 @@ CHARACTERS = [
     },
     {
         'name': 'Y-CREE W', 'script': 'INUKTITUT', 'concept': 'Y-CREE W',
-        'origin': 'JAMES EVANS ~1840 AD',
+        'origin': 'ADAPTED FROM CREE SYLLABICS ~1855 AD',
         'ink': (80, 100, 160), 'paper': (225, 230, 240),
         'strokes': [
             [(43, 37), (52, 31), (50, 22), (43, 18), (37, 20), (34, 25), (35, 33), (43, 37)],
@@ -28559,7 +28567,7 @@ CHARACTERS = [
     },
     {
         'name': 'GLOTTAL STOP', 'script': 'INUKTITUT', 'concept': 'GLOTTAL STOP',
-        'origin': 'JAMES EVANS ~1840 AD',
+        'origin': 'ADAPTED FROM CREE SYLLABICS ~1855 AD',
         'ink': (80, 100, 160), 'paper': (225, 230, 240),
         'strokes': [
             [(12, 53), (52, 53), (33, 17), (31, 17), (12, 53)],
@@ -28568,7 +28576,7 @@ CHARACTERS = [
     },
     {
         'name': 'FINAL ACUTE', 'script': 'INUKTITUT', 'concept': 'FINAL ACUTE',
-        'origin': 'JAMES EVANS ~1840 AD',
+        'origin': 'ADAPTED FROM CREE SYLLABICS ~1855 AD',
         'ink': (80, 100, 160), 'paper': (225, 230, 240),
         'strokes': [
             [(19, 54), (27, 54), (45, 16), (37, 16), (19, 54)],
@@ -28576,7 +28584,7 @@ CHARACTERS = [
     },
     {
         'name': 'FINAL GRAVE', 'script': 'INUKTITUT', 'concept': 'FINAL GRAVE',
-        'origin': 'JAMES EVANS ~1840 AD',
+        'origin': 'ADAPTED FROM CREE SYLLABICS ~1855 AD',
         'ink': (80, 100, 160), 'paper': (225, 230, 240),
         'strokes': [
             [(37, 54), (45, 54), (27, 16), (19, 16), (37, 54)],
@@ -28584,7 +28592,7 @@ CHARACTERS = [
     },
     {
         'name': 'FINAL BOTTOM', 'script': 'INUKTITUT', 'concept': 'FINAL BOTTOM',
-        'origin': 'JAMES EVANS ~1840 AD',
+        'origin': 'ADAPTED FROM CREE SYLLABICS ~1855 AD',
         'ink': (80, 100, 160), 'paper': (225, 230, 240),
         'strokes': [
             [(32, 54), (44, 51), (48, 47), (51, 33), (51, 16), (42, 16), (42, 37), (36, 46), (25, 44), (22, 37), (22, 16), (13, 16), (13, 33), (16, 47), (20, 51), (32, 54)],
@@ -28592,7 +28600,7 @@ CHARACTERS = [
     },
     {
         'name': 'FINAL TOP HA', 'script': 'INUKTITUT', 'concept': 'FINAL TOP HA',
-        'origin': 'JAMES EVANS ~1840 AD',
+        'origin': 'ADAPTED FROM CREE SYLLABICS ~1855 AD',
         'ink': (80, 100, 160), 'paper': (225, 230, 240),
         'strokes': [
             [(13, 54), (22, 54), (22, 33), (28, 24), (36, 24), (41, 29), (42, 54), (51, 54), (51, 37), (48, 23), (44, 19), (32, 16), (20, 19), (14, 29), (13, 54)],
@@ -28600,7 +28608,7 @@ CHARACTERS = [
     },
     {
         'name': 'FINAL RIGHT ', 'script': 'INUKTITUT', 'concept': 'FINAL RIGHT ',
-        'origin': 'JAMES EVANS ~1840 AD',
+        'origin': 'ADAPTED FROM CREE SYLLABICS ~1855 AD',
         'ink': (80, 100, 160), 'paper': (225, 230, 240),
         'strokes': [
             [(17, 54), (32, 53), (43, 47), (47, 34), (43, 22), (32, 17), (17, 16), (17, 23), (30, 23), (37, 27), (39, 34), (37, 43), (29, 47), (17, 47), (17, 54)],
@@ -28608,7 +28616,7 @@ CHARACTERS = [
     },
     {
         'name': 'FINAL RING', 'script': 'INUKTITUT', 'concept': 'FINAL RING',
-        'origin': 'JAMES EVANS ~1840 AD',
+        'origin': 'ADAPTED FROM CREE SYLLABICS ~1855 AD',
         'ink': (80, 100, 160), 'paper': (225, 230, 240),
         'strokes': [
             [(32, 54), (38, 53), (48, 46), (51, 35), (48, 24), (38, 17), (32, 16), (21, 20), (14, 29), (13, 35), (16, 46), (26, 53), (32, 54)],
@@ -28617,7 +28625,7 @@ CHARACTERS = [
     },
     {
         'name': 'FINAL DOUBLE', 'script': 'INUKTITUT', 'concept': 'FINAL DOUBLE',
-        'origin': 'JAMES EVANS ~1840 AD',
+        'origin': 'ADAPTED FROM CREE SYLLABICS ~1855 AD',
         'ink': (80, 100, 160), 'paper': (225, 230, 240),
         'strokes': [
             [(27, 53), (35, 53), (52, 17), (44, 17), (27, 53)],
@@ -28626,7 +28634,7 @@ CHARACTERS = [
     },
     {
         'name': 'FINAL DOUBLE', 'script': 'INUKTITUT', 'concept': 'FINAL DOUBLE',
-        'origin': 'JAMES EVANS ~1840 AD',
+        'origin': 'ADAPTED FROM CREE SYLLABICS ~1855 AD',
         'ink': (80, 100, 160), 'paper': (225, 230, 240),
         'strokes': [
             [(36, 54), (44, 54), (44, 16), (36, 16), (36, 54)],
@@ -28635,7 +28643,7 @@ CHARACTERS = [
     },
     {
         'name': 'FINAL MIDDLE', 'script': 'INUKTITUT', 'concept': 'FINAL MIDDLE',
-        'origin': 'JAMES EVANS ~1840 AD',
+        'origin': 'ADAPTED FROM CREE SYLLABICS ~1855 AD',
         'ink': (80, 100, 160), 'paper': (225, 230, 240),
         'strokes': [
             [(32, 54), (43, 50), (50, 41), (51, 35), (47, 24), (38, 17), (32, 16), (21, 20), (14, 29), (13, 35), (17, 46), (26, 53), (32, 54)],
@@ -28643,7 +28651,7 @@ CHARACTERS = [
     },
     {
         'name': 'FINAL SHORT ', 'script': 'INUKTITUT', 'concept': 'FINAL SHORT ',
-        'origin': 'JAMES EVANS ~1840 AD',
+        'origin': 'ADAPTED FROM CREE SYLLABICS ~1855 AD',
         'ink': (80, 100, 160), 'paper': (225, 230, 240),
         'strokes': [
             [(12, 39), (52, 39), (52, 31), (12, 31), (12, 39)],
@@ -28651,7 +28659,7 @@ CHARACTERS = [
     },
     {
         'name': 'FINAL PLUS', 'script': 'INUKTITUT', 'concept': 'FINAL PLUS',
-        'origin': 'JAMES EVANS ~1840 AD',
+        'origin': 'ADAPTED FROM CREE SYLLABICS ~1855 AD',
         'ink': (80, 100, 160), 'paper': (225, 230, 240),
         'strokes': [
             [(28, 54), (36, 54), (36, 38), (51, 38), (51, 31), (36, 31), (36, 16), (28, 16), (28, 31), (13, 31), (13, 38), (28, 38), (28, 54)],
@@ -28659,7 +28667,7 @@ CHARACTERS = [
     },
     {
         'name': 'FINAL DOWN T', 'script': 'INUKTITUT', 'concept': 'FINAL DOWN T',
-        'origin': 'JAMES EVANS ~1840 AD',
+        'origin': 'ADAPTED FROM CREE SYLLABICS ~1855 AD',
         'ink': (80, 100, 160), 'paper': (225, 230, 240),
         'strokes': [
             [(28, 54), (36, 54), (36, 23), (50, 23), (50, 16), (14, 16), (14, 23), (28, 23), (28, 54)],
@@ -28667,7 +28675,7 @@ CHARACTERS = [
     },
     {
         'name': 'EN', 'script': 'INUKTITUT', 'concept': 'EN',
-        'origin': 'JAMES EVANS ~1840 AD',
+        'origin': 'ADAPTED FROM CREE SYLLABICS ~1855 AD',
         'ink': (80, 100, 160), 'paper': (225, 230, 240),
         'strokes': [
             [(26, 50), (40, 20), (12, 20), (26, 50)],
@@ -28677,7 +28685,7 @@ CHARACTERS = [
     },
     {
         'name': 'IN', 'script': 'INUKTITUT', 'concept': 'IN',
-        'origin': 'JAMES EVANS ~1840 AD',
+        'origin': 'ADAPTED FROM CREE SYLLABICS ~1855 AD',
         'ink': (80, 100, 160), 'paper': (225, 230, 240),
         'strokes': [
             [(13, 54), (49, 54), (31, 16), (13, 54)],
@@ -28687,7 +28695,7 @@ CHARACTERS = [
     },
     {
         'name': 'ON', 'script': 'INUKTITUT', 'concept': 'ON',
-        'origin': 'JAMES EVANS ~1840 AD',
+        'origin': 'ADAPTED FROM CREE SYLLABICS ~1855 AD',
         'ink': (80, 100, 160), 'paper': (225, 230, 240),
         'strokes': [
             [(12, 54), (44, 35), (13, 16), (12, 54)],
@@ -28697,7 +28705,7 @@ CHARACTERS = [
     },
     {
         'name': 'AN', 'script': 'INUKTITUT', 'concept': 'AN',
-        'origin': 'JAMES EVANS ~1840 AD',
+        'origin': 'ADAPTED FROM CREE SYLLABICS ~1855 AD',
         'ink': (80, 100, 160), 'paper': (225, 230, 240),
         'strokes': [
             [(39, 51), (39, 19), (12, 35), (39, 51)],
@@ -28707,7 +28715,7 @@ CHARACTERS = [
     },
     {
         'name': 'PE', 'script': 'INUKTITUT', 'concept': 'PE',
-        'origin': 'JAMES EVANS ~1840 AD',
+        'origin': 'ADAPTED FROM CREE SYLLABICS ~1855 AD',
         'ink': (80, 100, 160), 'paper': (225, 230, 240),
         'strokes': [
             [(31, 54), (50, 16), (45, 16), (32, 46), (19, 16), (14, 16), (31, 54)],
@@ -28715,7 +28723,7 @@ CHARACTERS = [
     },
     {
         'name': 'PAAI', 'script': 'INUKTITUT', 'concept': 'PAAI',
-        'origin': 'JAMES EVANS ~1840 AD',
+        'origin': 'ADAPTED FROM CREE SYLLABICS ~1855 AD',
         'ink': (80, 100, 160), 'paper': (225, 230, 240),
         'strokes': [
             [(32, 23), (36, 20), (33, 16), (29, 17), (28, 20), (32, 23)],
@@ -28725,7 +28733,7 @@ CHARACTERS = [
     },
     {
         'name': 'PI', 'script': 'INUKTITUT', 'concept': 'PI',
-        'origin': 'JAMES EVANS ~1840 AD',
+        'origin': 'ADAPTED FROM CREE SYLLABICS ~1855 AD',
         'ink': (80, 100, 160), 'paper': (225, 230, 240),
         'strokes': [
             [(14, 54), (19, 54), (32, 24), (45, 54), (50, 54), (32, 16), (14, 54)],
@@ -28733,7 +28741,7 @@ CHARACTERS = [
     },
     {
         'name': 'PII', 'script': 'INUKTITUT', 'concept': 'PII',
-        'origin': 'JAMES EVANS ~1840 AD',
+        'origin': 'ADAPTED FROM CREE SYLLABICS ~1855 AD',
         'ink': (80, 100, 160), 'paper': (225, 230, 240),
         'strokes': [
             [(33, 21), (35, 17), (31, 16), (30, 18), (33, 21)],
@@ -28742,7 +28750,7 @@ CHARACTERS = [
     },
     {
         'name': 'PO', 'script': 'INUKTITUT', 'concept': 'PO',
-        'origin': 'JAMES EVANS ~1840 AD',
+        'origin': 'ADAPTED FROM CREE SYLLABICS ~1855 AD',
         'ink': (80, 100, 160), 'paper': (225, 230, 240),
         'strokes': [
             [(16, 54), (48, 35), (16, 16), (16, 20), (42, 35), (16, 50), (16, 54)],
@@ -28750,7 +28758,7 @@ CHARACTERS = [
     },
     {
         'name': 'POO', 'script': 'INUKTITUT', 'concept': 'POO',
-        'origin': 'JAMES EVANS ~1840 AD',
+        'origin': 'ADAPTED FROM CREE SYLLABICS ~1855 AD',
         'ink': (80, 100, 160), 'paper': (225, 230, 240),
         'strokes': [
             [(22, 21), (24, 18), (20, 16), (19, 19), (22, 21)],
@@ -28759,7 +28767,7 @@ CHARACTERS = [
     },
     {
         'name': 'Y-CREE POO', 'script': 'INUKTITUT', 'concept': 'Y-CREE POO',
-        'origin': 'JAMES EVANS ~1840 AD',
+        'origin': 'ADAPTED FROM CREE SYLLABICS ~1855 AD',
         'ink': (80, 100, 160), 'paper': (225, 230, 240),
         'strokes': [
             [(26, 21), (29, 18), (28, 16), (24, 17), (26, 21)],
@@ -28769,7 +28777,7 @@ CHARACTERS = [
     },
     {
         'name': 'CARRIER HEE', 'script': 'INUKTITUT', 'concept': 'CARRIER HEE',
-        'origin': 'JAMES EVANS ~1840 AD',
+        'origin': 'ADAPTED FROM CREE SYLLABICS ~1855 AD',
         'ink': (80, 100, 160), 'paper': (225, 230, 240),
         'strokes': [
             [(16, 54), (48, 35), (16, 16), (16, 20), (42, 35), (16, 50), (16, 54)],
@@ -28778,7 +28786,7 @@ CHARACTERS = [
     },
     {
         'name': 'CARRIER HI', 'script': 'INUKTITUT', 'concept': 'CARRIER HI',
-        'origin': 'JAMES EVANS ~1840 AD',
+        'origin': 'ADAPTED FROM CREE SYLLABICS ~1855 AD',
         'ink': (80, 100, 160), 'paper': (225, 230, 240),
         'strokes': [
             [(16, 54), (48, 35), (16, 16), (16, 20), (42, 35), (16, 50), (16, 54)],
@@ -28787,7 +28795,7 @@ CHARACTERS = [
     },
     {
         'name': 'PA', 'script': 'INUKTITUT', 'concept': 'PA',
-        'origin': 'JAMES EVANS ~1840 AD',
+        'origin': 'ADAPTED FROM CREE SYLLABICS ~1855 AD',
         'ink': (80, 100, 160), 'paper': (225, 230, 240),
         'strokes': [
             [(48, 54), (48, 50), (22, 35), (48, 20), (48, 16), (16, 35), (48, 54)],
@@ -28795,7 +28803,7 @@ CHARACTERS = [
     },
     {
         'name': 'PAA', 'script': 'INUKTITUT', 'concept': 'PAA',
-        'origin': 'JAMES EVANS ~1840 AD',
+        'origin': 'ADAPTED FROM CREE SYLLABICS ~1855 AD',
         'ink': (80, 100, 160), 'paper': (225, 230, 240),
         'strokes': [
             [(42, 21), (45, 19), (44, 16), (40, 18), (42, 21)],
@@ -28804,7 +28812,7 @@ CHARACTERS = [
     },
     {
         'name': 'PWE', 'script': 'INUKTITUT', 'concept': 'PWE',
-        'origin': 'JAMES EVANS ~1840 AD',
+        'origin': 'ADAPTED FROM CREE SYLLABICS ~1855 AD',
         'ink': (80, 100, 160), 'paper': (225, 230, 240),
         'strokes': [
             [(33, 54), (51, 16), (47, 16), (33, 46), (20, 16), (16, 16), (33, 54)],
@@ -28813,7 +28821,7 @@ CHARACTERS = [
     },
     {
         'name': 'WEST-CREE PW', 'script': 'INUKTITUT', 'concept': 'WEST-CREE PW',
-        'origin': 'JAMES EVANS ~1840 AD',
+        'origin': 'ADAPTED FROM CREE SYLLABICS ~1855 AD',
         'ink': (80, 100, 160), 'paper': (225, 230, 240),
         'strokes': [
             [(30, 54), (48, 16), (44, 16), (31, 46), (17, 16), (13, 16), (30, 54)],
@@ -28822,7 +28830,7 @@ CHARACTERS = [
     },
     {
         'name': 'PWI', 'script': 'INUKTITUT', 'concept': 'PWI',
-        'origin': 'JAMES EVANS ~1840 AD',
+        'origin': 'ADAPTED FROM CREE SYLLABICS ~1855 AD',
         'ink': (80, 100, 160), 'paper': (225, 230, 240),
         'strokes': [
             [(16, 54), (20, 54), (33, 24), (47, 54), (51, 54), (34, 16), (16, 54)],
@@ -28831,7 +28839,7 @@ CHARACTERS = [
     },
     {
         'name': 'WEST-CREE PW', 'script': 'INUKTITUT', 'concept': 'WEST-CREE PW',
-        'origin': 'JAMES EVANS ~1840 AD',
+        'origin': 'ADAPTED FROM CREE SYLLABICS ~1855 AD',
         'ink': (80, 100, 160), 'paper': (225, 230, 240),
         'strokes': [
             [(13, 54), (17, 54), (31, 24), (44, 54), (48, 54), (31, 16), (13, 54)],
@@ -28840,7 +28848,7 @@ CHARACTERS = [
     },
     {
         'name': 'PWII', 'script': 'INUKTITUT', 'concept': 'PWII',
-        'origin': 'JAMES EVANS ~1840 AD',
+        'origin': 'ADAPTED FROM CREE SYLLABICS ~1855 AD',
         'ink': (80, 100, 160), 'paper': (225, 230, 240),
         'strokes': [
             [(33, 21), (35, 20), (34, 16), (31, 17), (33, 21)],
@@ -28850,7 +28858,7 @@ CHARACTERS = [
     },
     {
         'name': 'WEST-CREE PW', 'script': 'INUKTITUT', 'concept': 'WEST-CREE PW',
-        'origin': 'JAMES EVANS ~1840 AD',
+        'origin': 'ADAPTED FROM CREE SYLLABICS ~1855 AD',
         'ink': (80, 100, 160), 'paper': (225, 230, 240),
         'strokes': [
             [(31, 21), (33, 20), (32, 16), (29, 17), (31, 21)],
@@ -28860,7 +28868,7 @@ CHARACTERS = [
     },
     {
         'name': 'PWO', 'script': 'INUKTITUT', 'concept': 'PWO',
-        'origin': 'JAMES EVANS ~1840 AD',
+        'origin': 'ADAPTED FROM CREE SYLLABICS ~1855 AD',
         'ink': (80, 100, 160), 'paper': (225, 230, 240),
         'strokes': [
             [(19, 54), (51, 35), (19, 16), (19, 20), (44, 35), (19, 50), (19, 54)],
@@ -28869,7 +28877,7 @@ CHARACTERS = [
     },
     {
         'name': 'WEST-CREE PW', 'script': 'INUKTITUT', 'concept': 'WEST-CREE PW',
-        'origin': 'JAMES EVANS ~1840 AD',
+        'origin': 'ADAPTED FROM CREE SYLLABICS ~1855 AD',
         'ink': (80, 100, 160), 'paper': (225, 230, 240),
         'strokes': [
             [(12, 54), (43, 35), (13, 16), (12, 21), (37, 35), (12, 49), (12, 54)],
@@ -28878,7 +28886,7 @@ CHARACTERS = [
     },
     {
         'name': 'PWOO', 'script': 'INUKTITUT', 'concept': 'PWOO',
-        'origin': 'JAMES EVANS ~1840 AD',
+        'origin': 'ADAPTED FROM CREE SYLLABICS ~1855 AD',
         'ink': (80, 100, 160), 'paper': (225, 230, 240),
         'strokes': [
             [(24, 21), (26, 17), (22, 16), (21, 19), (24, 21)],
@@ -28888,7 +28896,7 @@ CHARACTERS = [
     },
     {
         'name': 'WEST-CREE PW', 'script': 'INUKTITUT', 'concept': 'WEST-CREE PW',
-        'origin': 'JAMES EVANS ~1840 AD',
+        'origin': 'ADAPTED FROM CREE SYLLABICS ~1855 AD',
         'ink': (80, 100, 160), 'paper': (225, 230, 240),
         'strokes': [
             [(18, 21), (21, 18), (20, 16), (16, 17), (18, 21)],
@@ -28898,7 +28906,7 @@ CHARACTERS = [
     },
     {
         'name': 'PWA', 'script': 'INUKTITUT', 'concept': 'PWA',
-        'origin': 'JAMES EVANS ~1840 AD',
+        'origin': 'ADAPTED FROM CREE SYLLABICS ~1855 AD',
         'ink': (80, 100, 160), 'paper': (225, 230, 240),
         'strokes': [
             [(51, 54), (52, 49), (27, 35), (52, 21), (52, 16), (21, 35), (51, 54)],
@@ -28907,7 +28915,7 @@ CHARACTERS = [
     },
     {
         'name': 'WEST-CREE PW', 'script': 'INUKTITUT', 'concept': 'WEST-CREE PW',
-        'origin': 'JAMES EVANS ~1840 AD',
+        'origin': 'ADAPTED FROM CREE SYLLABICS ~1855 AD',
         'ink': (80, 100, 160), 'paper': (225, 230, 240),
         'strokes': [
             [(45, 54), (45, 50), (20, 35), (45, 20), (45, 16), (13, 35), (45, 54)],
@@ -28916,7 +28924,7 @@ CHARACTERS = [
     },
     {
         'name': 'PWAA', 'script': 'INUKTITUT', 'concept': 'PWAA',
-        'origin': 'JAMES EVANS ~1840 AD',
+        'origin': 'ADAPTED FROM CREE SYLLABICS ~1855 AD',
         'ink': (80, 100, 160), 'paper': (225, 230, 240),
         'strokes': [
             [(46, 21), (48, 17), (44, 16), (43, 18), (46, 21)],
@@ -28926,7 +28934,7 @@ CHARACTERS = [
     },
     {
         'name': 'WEST-CREE PW', 'script': 'INUKTITUT', 'concept': 'WEST-CREE PW',
-        'origin': 'JAMES EVANS ~1840 AD',
+        'origin': 'ADAPTED FROM CREE SYLLABICS ~1855 AD',
         'ink': (80, 100, 160), 'paper': (225, 230, 240),
         'strokes': [
             [(40, 21), (43, 19), (42, 16), (38, 18), (40, 21)],
@@ -28936,7 +28944,7 @@ CHARACTERS = [
     },
     {
         'name': 'Y-CREE PWAA', 'script': 'INUKTITUT', 'concept': 'Y-CREE PWAA',
-        'origin': 'JAMES EVANS ~1840 AD',
+        'origin': 'ADAPTED FROM CREE SYLLABICS ~1855 AD',
         'ink': (80, 100, 160), 'paper': (225, 230, 240),
         'strokes': [
             [(39, 21), (41, 17), (38, 16), (36, 20), (39, 21)],
@@ -28946,7 +28954,7 @@ CHARACTERS = [
     },
     {
         'name': 'P', 'script': 'INUKTITUT', 'concept': 'P',
-        'origin': 'JAMES EVANS ~1840 AD',
+        'origin': 'ADAPTED FROM CREE SYLLABICS ~1855 AD',
         'ink': (80, 100, 160), 'paper': (225, 230, 240),
         'strokes': [
             [(47, 54), (47, 46), (29, 35), (47, 24), (47, 16), (17, 34), (17, 36), (47, 54)],
@@ -28954,7 +28962,7 @@ CHARACTERS = [
     },
     {
         'name': 'WEST-CREE P', 'script': 'INUKTITUT', 'concept': 'WEST-CREE P',
-        'origin': 'JAMES EVANS ~1840 AD',
+        'origin': 'ADAPTED FROM CREE SYLLABICS ~1855 AD',
         'ink': (80, 100, 160), 'paper': (225, 230, 240),
         'strokes': [
             [(28, 54), (36, 54), (36, 16), (28, 16), (28, 54)],
@@ -28962,7 +28970,7 @@ CHARACTERS = [
     },
     {
         'name': 'CARRIER H', 'script': 'INUKTITUT', 'concept': 'CARRIER H',
-        'origin': 'JAMES EVANS ~1840 AD',
+        'origin': 'ADAPTED FROM CREE SYLLABICS ~1855 AD',
         'ink': (80, 100, 160), 'paper': (225, 230, 240),
         'strokes': [
             [(26, 54), (26, 36), (29, 34), (35, 34), (38, 38), (38, 54), (46, 54), (45, 34), (39, 27), (26, 29), (26, 16), (18, 16), (18, 54), (26, 54)],
@@ -28970,7 +28978,7 @@ CHARACTERS = [
     },
     {
         'name': 'TE', 'script': 'INUKTITUT', 'concept': 'TE',
-        'origin': 'JAMES EVANS ~1840 AD',
+        'origin': 'ADAPTED FROM CREE SYLLABICS ~1855 AD',
         'ink': (80, 100, 160), 'paper': (225, 230, 240),
         'strokes': [
             [(32, 54), (39, 53), (46, 47), (48, 41), (48, 16), (44, 16), (43, 44), (37, 50), (27, 50), (21, 44), (20, 16), (16, 16), (16, 40), (18, 46), (21, 51), (32, 54)],
@@ -28978,7 +28986,7 @@ CHARACTERS = [
     },
     {
         'name': 'TAAI', 'script': 'INUKTITUT', 'concept': 'TAAI',
-        'origin': 'JAMES EVANS ~1840 AD',
+        'origin': 'ADAPTED FROM CREE SYLLABICS ~1855 AD',
         'ink': (80, 100, 160), 'paper': (225, 230, 240),
         'strokes': [
             [(32, 23), (36, 20), (33, 16), (29, 17), (28, 20), (32, 23)],
@@ -28988,7 +28996,7 @@ CHARACTERS = [
     },
     {
         'name': 'TI', 'script': 'INUKTITUT', 'concept': 'TI',
-        'origin': 'JAMES EVANS ~1840 AD',
+        'origin': 'ADAPTED FROM CREE SYLLABICS ~1855 AD',
         'ink': (80, 100, 160), 'paper': (225, 230, 240),
         'strokes': [
             [(16, 54), (20, 54), (21, 26), (27, 20), (37, 20), (43, 26), (44, 54), (48, 54), (48, 29), (43, 19), (32, 16), (21, 19), (16, 30), (16, 54)],
@@ -28996,7 +29004,7 @@ CHARACTERS = [
     },
     {
         'name': 'TII', 'script': 'INUKTITUT', 'concept': 'TII',
-        'origin': 'JAMES EVANS ~1840 AD',
+        'origin': 'ADAPTED FROM CREE SYLLABICS ~1855 AD',
         'ink': (80, 100, 160), 'paper': (225, 230, 240),
         'strokes': [
             [(32, 21), (34, 20), (33, 16), (30, 17), (32, 21)],
@@ -29005,7 +29013,7 @@ CHARACTERS = [
     },
     {
         'name': 'TO', 'script': 'INUKTITUT', 'concept': 'TO',
-        'origin': 'JAMES EVANS ~1840 AD',
+        'origin': 'ADAPTED FROM CREE SYLLABICS ~1855 AD',
         'ink': (80, 100, 160), 'paper': (225, 230, 240),
         'strokes': [
             [(17, 54), (32, 53), (43, 48), (47, 35), (46, 28), (39, 19), (17, 16), (17, 20), (37, 22), (42, 29), (43, 35), (42, 41), (37, 48), (17, 50), (17, 54)],
@@ -29013,7 +29021,7 @@ CHARACTERS = [
     },
     {
         'name': 'TOO', 'script': 'INUKTITUT', 'concept': 'TOO',
-        'origin': 'JAMES EVANS ~1840 AD',
+        'origin': 'ADAPTED FROM CREE SYLLABICS ~1855 AD',
         'ink': (80, 100, 160), 'paper': (225, 230, 240),
         'strokes': [
             [(28, 21), (31, 18), (30, 16), (26, 17), (28, 21)],
@@ -29022,7 +29030,7 @@ CHARACTERS = [
     },
     {
         'name': 'Y-CREE TOO', 'script': 'INUKTITUT', 'concept': 'Y-CREE TOO',
-        'origin': 'JAMES EVANS ~1840 AD',
+        'origin': 'ADAPTED FROM CREE SYLLABICS ~1855 AD',
         'ink': (80, 100, 160), 'paper': (225, 230, 240),
         'strokes': [
             [(24, 21), (27, 19), (26, 16), (22, 17), (24, 21)],
@@ -29032,7 +29040,7 @@ CHARACTERS = [
     },
     {
         'name': 'CARRIER DEE', 'script': 'INUKTITUT', 'concept': 'CARRIER DEE',
-        'origin': 'JAMES EVANS ~1840 AD',
+        'origin': 'ADAPTED FROM CREE SYLLABICS ~1855 AD',
         'ink': (80, 100, 160), 'paper': (225, 230, 240),
         'strokes': [
             [(17, 54), (32, 53), (43, 48), (47, 35), (46, 28), (39, 19), (17, 16), (17, 20), (37, 22), (42, 29), (43, 35), (42, 41), (37, 48), (17, 50), (17, 54)],
@@ -29041,7 +29049,7 @@ CHARACTERS = [
     },
     {
         'name': 'CARRIER DI', 'script': 'INUKTITUT', 'concept': 'CARRIER DI',
-        'origin': 'JAMES EVANS ~1840 AD',
+        'origin': 'ADAPTED FROM CREE SYLLABICS ~1855 AD',
         'ink': (80, 100, 160), 'paper': (225, 230, 240),
         'strokes': [
             [(17, 54), (32, 53), (43, 48), (47, 35), (46, 28), (39, 19), (17, 16), (17, 20), (37, 22), (42, 29), (43, 35), (42, 41), (37, 48), (17, 50), (17, 54)],
@@ -29050,7 +29058,7 @@ CHARACTERS = [
     },
     {
         'name': 'TA', 'script': 'INUKTITUT', 'concept': 'TA',
-        'origin': 'JAMES EVANS ~1840 AD',
+        'origin': 'ADAPTED FROM CREE SYLLABICS ~1855 AD',
         'ink': (80, 100, 160), 'paper': (225, 230, 240),
         'strokes': [
             [(40, 54), (47, 54), (47, 50), (27, 48), (22, 41), (22, 29), (27, 22), (47, 20), (47, 16), (25, 19), (18, 28), (18, 42), (21, 48), (25, 51), (40, 54)],
@@ -29058,7 +29066,7 @@ CHARACTERS = [
     },
     {
         'name': 'TAA', 'script': 'INUKTITUT', 'concept': 'TAA',
-        'origin': 'JAMES EVANS ~1840 AD',
+        'origin': 'ADAPTED FROM CREE SYLLABICS ~1855 AD',
         'ink': (80, 100, 160), 'paper': (225, 230, 240),
         'strokes': [
             [(36, 21), (39, 18), (38, 16), (34, 17), (36, 21)],
@@ -29067,7 +29075,7 @@ CHARACTERS = [
     },
     {
         'name': 'TWE', 'script': 'INUKTITUT', 'concept': 'TWE',
-        'origin': 'JAMES EVANS ~1840 AD',
+        'origin': 'ADAPTED FROM CREE SYLLABICS ~1855 AD',
         'ink': (80, 100, 160), 'paper': (225, 230, 240),
         'strokes': [
             [(36, 53), (43, 52), (50, 46), (52, 40), (52, 17), (48, 17), (48, 39), (45, 47), (42, 49), (28, 47), (25, 39), (25, 17), (21, 17), (23, 46), (26, 50), (36, 53)],
@@ -29076,7 +29084,7 @@ CHARACTERS = [
     },
     {
         'name': 'WEST-CREE TW', 'script': 'INUKTITUT', 'concept': 'WEST-CREE TW',
-        'origin': 'JAMES EVANS ~1840 AD',
+        'origin': 'ADAPTED FROM CREE SYLLABICS ~1855 AD',
         'ink': (80, 100, 160), 'paper': (225, 230, 240),
         'strokes': [
             [(27, 53), (34, 52), (41, 46), (43, 17), (39, 17), (39, 39), (36, 47), (32, 49), (22, 49), (19, 47), (16, 39), (16, 17), (12, 17), (12, 40), (14, 46), (17, 50), (27, 53)],
@@ -29085,7 +29093,7 @@ CHARACTERS = [
     },
     {
         'name': 'TWI', 'script': 'INUKTITUT', 'concept': 'TWI',
-        'origin': 'JAMES EVANS ~1840 AD',
+        'origin': 'ADAPTED FROM CREE SYLLABICS ~1855 AD',
         'ink': (80, 100, 160), 'paper': (225, 230, 240),
         'strokes': [
             [(21, 53), (25, 53), (25, 31), (28, 23), (32, 21), (42, 21), (45, 23), (48, 31), (48, 53), (52, 53), (52, 30), (47, 20), (36, 17), (26, 20), (22, 30), (21, 53)],
@@ -29094,7 +29102,7 @@ CHARACTERS = [
     },
     {
         'name': 'WEST-CREE TW', 'script': 'INUKTITUT', 'concept': 'WEST-CREE TW',
-        'origin': 'JAMES EVANS ~1840 AD',
+        'origin': 'ADAPTED FROM CREE SYLLABICS ~1855 AD',
         'ink': (80, 100, 160), 'paper': (225, 230, 240),
         'strokes': [
             [(12, 53), (16, 53), (16, 31), (19, 23), (22, 21), (36, 23), (39, 31), (39, 53), (43, 53), (42, 30), (38, 20), (27, 17), (17, 20), (12, 30), (12, 53)],
@@ -29103,7 +29111,7 @@ CHARACTERS = [
     },
     {
         'name': 'TWII', 'script': 'INUKTITUT', 'concept': 'TWII',
-        'origin': 'JAMES EVANS ~1840 AD',
+        'origin': 'ADAPTED FROM CREE SYLLABICS ~1855 AD',
         'ink': (80, 100, 160), 'paper': (225, 230, 240),
         'strokes': [
             [(36, 21), (38, 17), (34, 16), (33, 18), (36, 21)],
@@ -29113,7 +29121,7 @@ CHARACTERS = [
     },
     {
         'name': 'WEST-CREE TW', 'script': 'INUKTITUT', 'concept': 'WEST-CREE TW',
-        'origin': 'JAMES EVANS ~1840 AD',
+        'origin': 'ADAPTED FROM CREE SYLLABICS ~1855 AD',
         'ink': (80, 100, 160), 'paper': (225, 230, 240),
         'strokes': [
             [(28, 21), (31, 18), (30, 16), (26, 17), (28, 21)],
@@ -29123,7 +29131,7 @@ CHARACTERS = [
     },
     {
         'name': 'TWO', 'script': 'INUKTITUT', 'concept': 'TWO',
-        'origin': 'JAMES EVANS ~1840 AD',
+        'origin': 'ADAPTED FROM CREE SYLLABICS ~1855 AD',
         'ink': (80, 100, 160), 'paper': (225, 230, 240),
         'strokes': [
             [(20, 54), (35, 53), (46, 48), (50, 35), (49, 28), (42, 19), (20, 16), (20, 20), (40, 22), (45, 29), (46, 35), (45, 41), (40, 48), (20, 50), (20, 54)],
@@ -29132,7 +29140,7 @@ CHARACTERS = [
     },
     {
         'name': 'WEST-CREE TW', 'script': 'INUKTITUT', 'concept': 'WEST-CREE TW',
-        'origin': 'JAMES EVANS ~1840 AD',
+        'origin': 'ADAPTED FROM CREE SYLLABICS ~1855 AD',
         'ink': (80, 100, 160), 'paper': (225, 230, 240),
         'strokes': [
             [(12, 54), (27, 53), (38, 48), (42, 35), (41, 28), (34, 19), (12, 16), (12, 20), (32, 22), (37, 29), (38, 35), (37, 41), (32, 48), (12, 50), (12, 54)],
@@ -29141,7 +29149,7 @@ CHARACTERS = [
     },
     {
         'name': 'TWOO', 'script': 'INUKTITUT', 'concept': 'TWOO',
-        'origin': 'JAMES EVANS ~1840 AD',
+        'origin': 'ADAPTED FROM CREE SYLLABICS ~1855 AD',
         'ink': (80, 100, 160), 'paper': (225, 230, 240),
         'strokes': [
             [(30, 21), (33, 19), (32, 16), (28, 17), (30, 21)],
@@ -29151,7 +29159,7 @@ CHARACTERS = [
     },
     {
         'name': 'WEST-CREE TW', 'script': 'INUKTITUT', 'concept': 'WEST-CREE TW',
-        'origin': 'JAMES EVANS ~1840 AD',
+        'origin': 'ADAPTED FROM CREE SYLLABICS ~1855 AD',
         'ink': (80, 100, 160), 'paper': (225, 230, 240),
         'strokes': [
             [(24, 21), (27, 19), (26, 16), (22, 17), (24, 21)],
@@ -29161,7 +29169,7 @@ CHARACTERS = [
     },
     {
         'name': 'TWA', 'script': 'INUKTITUT', 'concept': 'TWA',
-        'origin': 'JAMES EVANS ~1840 AD',
+        'origin': 'ADAPTED FROM CREE SYLLABICS ~1855 AD',
         'ink': (80, 100, 160), 'paper': (225, 230, 240),
         'strokes': [
             [(45, 54), (52, 54), (52, 50), (32, 48), (27, 41), (27, 29), (32, 22), (52, 20), (52, 16), (30, 19), (23, 28), (23, 42), (26, 48), (30, 51), (45, 54)],
@@ -29170,7 +29178,7 @@ CHARACTERS = [
     },
     {
         'name': 'WEST-CREE TW', 'script': 'INUKTITUT', 'concept': 'WEST-CREE TW',
-        'origin': 'JAMES EVANS ~1840 AD',
+        'origin': 'ADAPTED FROM CREE SYLLABICS ~1855 AD',
         'ink': (80, 100, 160), 'paper': (225, 230, 240),
         'strokes': [
             [(37, 54), (44, 54), (44, 50), (24, 48), (19, 41), (19, 29), (24, 22), (44, 20), (44, 16), (22, 19), (15, 28), (15, 42), (18, 48), (22, 51), (37, 54)],
@@ -29179,7 +29187,7 @@ CHARACTERS = [
     },
     {
         'name': 'TWAA', 'script': 'INUKTITUT', 'concept': 'TWAA',
-        'origin': 'JAMES EVANS ~1840 AD',
+        'origin': 'ADAPTED FROM CREE SYLLABICS ~1855 AD',
         'ink': (80, 100, 160), 'paper': (225, 230, 240),
         'strokes': [
             [(40, 21), (42, 17), (38, 16), (37, 19), (40, 21)],
@@ -29189,7 +29197,7 @@ CHARACTERS = [
     },
     {
         'name': 'WEST-CREE TW', 'script': 'INUKTITUT', 'concept': 'WEST-CREE TW',
-        'origin': 'JAMES EVANS ~1840 AD',
+        'origin': 'ADAPTED FROM CREE SYLLABICS ~1855 AD',
         'ink': (80, 100, 160), 'paper': (225, 230, 240),
         'strokes': [
             [(34, 21), (36, 17), (32, 16), (31, 19), (34, 21)],
@@ -29199,7 +29207,7 @@ CHARACTERS = [
     },
     {
         'name': 'NASKAPI TWAA', 'script': 'INUKTITUT', 'concept': 'NASKAPI TWAA',
-        'origin': 'JAMES EVANS ~1840 AD',
+        'origin': 'ADAPTED FROM CREE SYLLABICS ~1855 AD',
         'ink': (80, 100, 160), 'paper': (225, 230, 240),
         'strokes': [
             [(45, 54), (52, 54), (52, 50), (32, 48), (27, 41), (27, 29), (32, 22), (52, 20), (52, 16), (30, 19), (23, 28), (23, 42), (26, 48), (30, 51), (45, 54)],
@@ -29209,7 +29217,7 @@ CHARACTERS = [
     },
     {
         'name': 'T', 'script': 'INUKTITUT', 'concept': 'T',
-        'origin': 'JAMES EVANS ~1840 AD',
+        'origin': 'ADAPTED FROM CREE SYLLABICS ~1855 AD',
         'ink': (80, 100, 160), 'paper': (225, 230, 240),
         'strokes': [
             [(44, 54), (44, 47), (37, 47), (30, 43), (28, 39), (30, 27), (38, 23), (44, 23), (44, 16), (35, 17), (24, 22), (21, 27), (21, 42), (28, 51), (44, 54)],
@@ -29217,7 +29225,7 @@ CHARACTERS = [
     },
     {
         'name': 'TTE', 'script': 'INUKTITUT', 'concept': 'TTE',
-        'origin': 'JAMES EVANS ~1840 AD',
+        'origin': 'ADAPTED FROM CREE SYLLABICS ~1855 AD',
         'ink': (80, 100, 160), 'paper': (225, 230, 240),
         'strokes': [
             [(28, 54), (35, 53), (42, 46), (45, 33), (45, 16), (40, 16), (39, 44), (37, 47), (28, 50), (23, 49), (17, 44), (16, 16), (12, 16), (12, 40), (14, 46), (22, 53), (28, 54)],
@@ -29226,7 +29234,7 @@ CHARACTERS = [
     },
     {
         'name': 'TTI', 'script': 'INUKTITUT', 'concept': 'TTI',
-        'origin': 'JAMES EVANS ~1840 AD',
+        'origin': 'ADAPTED FROM CREE SYLLABICS ~1855 AD',
         'ink': (80, 100, 160), 'paper': (225, 230, 240),
         'strokes': [
             [(12, 54), (16, 54), (17, 26), (23, 21), (28, 20), (37, 23), (39, 26), (40, 54), (45, 54), (44, 29), (35, 17), (22, 17), (14, 24), (12, 30), (12, 54)],
@@ -29235,7 +29243,7 @@ CHARACTERS = [
     },
     {
         'name': 'TTO', 'script': 'INUKTITUT', 'concept': 'TTO',
-        'origin': 'JAMES EVANS ~1840 AD',
+        'origin': 'ADAPTED FROM CREE SYLLABICS ~1855 AD',
         'ink': (80, 100, 160), 'paper': (225, 230, 240),
         'strokes': [
             [(13, 54), (29, 53), (40, 48), (43, 35), (40, 22), (29, 17), (13, 16), (13, 20), (33, 22), (39, 29), (37, 45), (28, 50), (13, 50), (13, 54)],
@@ -29244,7 +29252,7 @@ CHARACTERS = [
     },
     {
         'name': 'TTA', 'script': 'INUKTITUT', 'concept': 'TTA',
-        'origin': 'JAMES EVANS ~1840 AD',
+        'origin': 'ADAPTED FROM CREE SYLLABICS ~1855 AD',
         'ink': (80, 100, 160), 'paper': (225, 230, 240),
         'strokes': [
             [(36, 54), (43, 54), (43, 50), (29, 50), (20, 45), (18, 29), (20, 25), (29, 20), (43, 20), (43, 16), (22, 19), (17, 22), (14, 28), (14, 42), (17, 48), (36, 54)],
@@ -29253,7 +29261,7 @@ CHARACTERS = [
     },
     {
         'name': 'KE', 'script': 'INUKTITUT', 'concept': 'KE',
-        'origin': 'JAMES EVANS ~1840 AD',
+        'origin': 'ADAPTED FROM CREE SYLLABICS ~1855 AD',
         'ink': (80, 100, 160), 'paper': (225, 230, 240),
         'strokes': [
             [(40, 54), (44, 54), (44, 25), (40, 18), (32, 16), (24, 18), (20, 25), (20, 34), (28, 42), (34, 43), (40, 40), (40, 54)],
@@ -29262,7 +29270,7 @@ CHARACTERS = [
     },
     {
         'name': 'KAAI', 'script': 'INUKTITUT', 'concept': 'KAAI',
-        'origin': 'JAMES EVANS ~1840 AD',
+        'origin': 'ADAPTED FROM CREE SYLLABICS ~1855 AD',
         'ink': (80, 100, 160), 'paper': (225, 230, 240),
         'strokes': [
             [(32, 23), (36, 20), (33, 16), (29, 17), (28, 20), (32, 23)],
@@ -29273,7 +29281,7 @@ CHARACTERS = [
     },
     {
         'name': 'KI', 'script': 'INUKTITUT', 'concept': 'KI',
-        'origin': 'JAMES EVANS ~1840 AD',
+        'origin': 'ADAPTED FROM CREE SYLLABICS ~1855 AD',
         'ink': (80, 100, 160), 'paper': (225, 230, 240),
         'strokes': [
             [(20, 54), (24, 54), (24, 40), (32, 43), (42, 38), (44, 25), (40, 18), (32, 16), (24, 18), (22, 21), (20, 25), (20, 54)],
@@ -29282,7 +29290,7 @@ CHARACTERS = [
     },
     {
         'name': 'KII', 'script': 'INUKTITUT', 'concept': 'KII',
-        'origin': 'JAMES EVANS ~1840 AD',
+        'origin': 'ADAPTED FROM CREE SYLLABICS ~1855 AD',
         'ink': (80, 100, 160), 'paper': (225, 230, 240),
         'strokes': [
             [(32, 21), (34, 20), (33, 16), (30, 17), (32, 21)],
@@ -29292,7 +29300,7 @@ CHARACTERS = [
     },
     {
         'name': 'KO', 'script': 'INUKTITUT', 'concept': 'KO',
-        'origin': 'JAMES EVANS ~1840 AD',
+        'origin': 'ADAPTED FROM CREE SYLLABICS ~1855 AD',
         'ink': (80, 100, 160), 'paper': (225, 230, 240),
         'strokes': [
             [(32, 54), (40, 52), (44, 45), (44, 16), (40, 16), (40, 30), (34, 27), (28, 28), (20, 36), (22, 49), (24, 52), (32, 54)],
@@ -29301,7 +29309,7 @@ CHARACTERS = [
     },
     {
         'name': 'KOO', 'script': 'INUKTITUT', 'concept': 'KOO',
-        'origin': 'JAMES EVANS ~1840 AD',
+        'origin': 'ADAPTED FROM CREE SYLLABICS ~1855 AD',
         'ink': (80, 100, 160), 'paper': (225, 230, 240),
         'strokes': [
             [(39, 21), (42, 19), (41, 16), (37, 17), (39, 21)],
@@ -29311,7 +29319,7 @@ CHARACTERS = [
     },
     {
         'name': 'Y-CREE KOO', 'script': 'INUKTITUT', 'concept': 'Y-CREE KOO',
-        'origin': 'JAMES EVANS ~1840 AD',
+        'origin': 'ADAPTED FROM CREE SYLLABICS ~1855 AD',
         'ink': (80, 100, 160), 'paper': (225, 230, 240),
         'strokes': [
             [(32, 21), (35, 18), (34, 16), (30, 17), (32, 21)],
@@ -29322,7 +29330,7 @@ CHARACTERS = [
     },
     {
         'name': 'KA', 'script': 'INUKTITUT', 'concept': 'KA',
-        'origin': 'JAMES EVANS ~1840 AD',
+        'origin': 'ADAPTED FROM CREE SYLLABICS ~1855 AD',
         'ink': (80, 100, 160), 'paper': (225, 230, 240),
         'strokes': [
             [(32, 54), (40, 52), (44, 45), (44, 36), (36, 28), (30, 27), (24, 30), (24, 16), (20, 16), (20, 45), (24, 52), (32, 54)],
@@ -29331,7 +29339,7 @@ CHARACTERS = [
     },
     {
         'name': 'KAA', 'script': 'INUKTITUT', 'concept': 'KAA',
-        'origin': 'JAMES EVANS ~1840 AD',
+        'origin': 'ADAPTED FROM CREE SYLLABICS ~1855 AD',
         'ink': (80, 100, 160), 'paper': (225, 230, 240),
         'strokes': [
             [(25, 21), (27, 17), (23, 16), (22, 19), (25, 21)],
@@ -29341,7 +29349,7 @@ CHARACTERS = [
     },
     {
         'name': 'KWE', 'script': 'INUKTITUT', 'concept': 'KWE',
-        'origin': 'JAMES EVANS ~1840 AD',
+        'origin': 'ADAPTED FROM CREE SYLLABICS ~1855 AD',
         'ink': (80, 100, 160), 'paper': (225, 230, 240),
         'strokes': [
             [(44, 54), (49, 54), (47, 21), (36, 16), (29, 18), (24, 29), (26, 38), (36, 43), (44, 40), (44, 54)],
@@ -29351,7 +29359,7 @@ CHARACTERS = [
     },
     {
         'name': 'WEST-CREE KW', 'script': 'INUKTITUT', 'concept': 'WEST-CREE KW',
-        'origin': 'JAMES EVANS ~1840 AD',
+        'origin': 'ADAPTED FROM CREE SYLLABICS ~1855 AD',
         'ink': (80, 100, 160), 'paper': (225, 230, 240),
         'strokes': [
             [(35, 54), (39, 54), (39, 25), (35, 18), (27, 16), (19, 18), (15, 25), (15, 34), (23, 42), (29, 43), (35, 40), (35, 54)],
@@ -29361,7 +29369,7 @@ CHARACTERS = [
     },
     {
         'name': 'KWI', 'script': 'INUKTITUT', 'concept': 'KWI',
-        'origin': 'JAMES EVANS ~1840 AD',
+        'origin': 'ADAPTED FROM CREE SYLLABICS ~1855 AD',
         'ink': (80, 100, 160), 'paper': (225, 230, 240),
         'strokes': [
             [(25, 54), (29, 54), (29, 40), (37, 43), (47, 38), (49, 25), (45, 18), (37, 16), (29, 18), (27, 21), (25, 25), (25, 54)],
@@ -29371,7 +29379,7 @@ CHARACTERS = [
     },
     {
         'name': 'WEST-CREE KW', 'script': 'INUKTITUT', 'concept': 'WEST-CREE KW',
-        'origin': 'JAMES EVANS ~1840 AD',
+        'origin': 'ADAPTED FROM CREE SYLLABICS ~1855 AD',
         'ink': (80, 100, 160), 'paper': (225, 230, 240),
         'strokes': [
             [(15, 54), (19, 54), (19, 40), (27, 43), (38, 38), (40, 29), (35, 18), (28, 16), (17, 21), (15, 54)],
@@ -29381,7 +29389,7 @@ CHARACTERS = [
     },
     {
         'name': 'KWII', 'script': 'INUKTITUT', 'concept': 'KWII',
-        'origin': 'JAMES EVANS ~1840 AD',
+        'origin': 'ADAPTED FROM CREE SYLLABICS ~1855 AD',
         'ink': (80, 100, 160), 'paper': (225, 230, 240),
         'strokes': [
             [(36, 21), (38, 17), (34, 16), (33, 18), (36, 21)],
@@ -29392,7 +29400,7 @@ CHARACTERS = [
     },
     {
         'name': 'WEST-CREE KW', 'script': 'INUKTITUT', 'concept': 'WEST-CREE KW',
-        'origin': 'JAMES EVANS ~1840 AD',
+        'origin': 'ADAPTED FROM CREE SYLLABICS ~1855 AD',
         'ink': (80, 100, 160), 'paper': (225, 230, 240),
         'strokes': [
             [(29, 21), (31, 18), (27, 16), (26, 19), (29, 21)],
@@ -29403,7 +29411,7 @@ CHARACTERS = [
     },
     {
         'name': 'KWO', 'script': 'INUKTITUT', 'concept': 'KWO',
-        'origin': 'JAMES EVANS ~1840 AD',
+        'origin': 'ADAPTED FROM CREE SYLLABICS ~1855 AD',
         'ink': (80, 100, 160), 'paper': (225, 230, 240),
         'strokes': [
             [(36, 54), (47, 49), (49, 16), (44, 16), (44, 30), (36, 27), (26, 32), (24, 41), (26, 49), (36, 54)],
@@ -29413,7 +29421,7 @@ CHARACTERS = [
     },
     {
         'name': 'WEST-CREE KW', 'script': 'INUKTITUT', 'concept': 'WEST-CREE KW',
-        'origin': 'JAMES EVANS ~1840 AD',
+        'origin': 'ADAPTED FROM CREE SYLLABICS ~1855 AD',
         'ink': (80, 100, 160), 'paper': (225, 230, 240),
         'strokes': [
             [(27, 54), (35, 52), (39, 45), (39, 16), (35, 16), (35, 30), (27, 27), (17, 32), (15, 41), (17, 49), (27, 54)],
@@ -29423,7 +29431,7 @@ CHARACTERS = [
     },
     {
         'name': 'KWOO', 'script': 'INUKTITUT', 'concept': 'KWOO',
-        'origin': 'JAMES EVANS ~1840 AD',
+        'origin': 'ADAPTED FROM CREE SYLLABICS ~1855 AD',
         'ink': (80, 100, 160), 'paper': (225, 230, 240),
         'strokes': [
             [(43, 21), (45, 17), (41, 16), (40, 18), (43, 21)],
@@ -29434,7 +29442,7 @@ CHARACTERS = [
     },
     {
         'name': 'WEST-CREE KW', 'script': 'INUKTITUT', 'concept': 'WEST-CREE KW',
-        'origin': 'JAMES EVANS ~1840 AD',
+        'origin': 'ADAPTED FROM CREE SYLLABICS ~1855 AD',
         'ink': (80, 100, 160), 'paper': (225, 230, 240),
         'strokes': [
             [(36, 21), (39, 18), (38, 16), (34, 17), (36, 21)],
@@ -29445,7 +29453,7 @@ CHARACTERS = [
     },
     {
         'name': 'KWA', 'script': 'INUKTITUT', 'concept': 'KWA',
-        'origin': 'JAMES EVANS ~1840 AD',
+        'origin': 'ADAPTED FROM CREE SYLLABICS ~1855 AD',
         'ink': (80, 100, 160), 'paper': (225, 230, 240),
         'strokes': [
             [(37, 54), (47, 49), (49, 41), (47, 32), (37, 27), (29, 30), (29, 16), (25, 16), (25, 45), (29, 52), (37, 54)],
@@ -29455,7 +29463,7 @@ CHARACTERS = [
     },
     {
         'name': 'WEST-CREE KW', 'script': 'INUKTITUT', 'concept': 'WEST-CREE KW',
-        'origin': 'JAMES EVANS ~1840 AD',
+        'origin': 'ADAPTED FROM CREE SYLLABICS ~1855 AD',
         'ink': (80, 100, 160), 'paper': (225, 230, 240),
         'strokes': [
             [(28, 54), (38, 49), (40, 41), (38, 32), (27, 27), (19, 30), (19, 16), (15, 16), (17, 49), (28, 54)],
@@ -29465,7 +29473,7 @@ CHARACTERS = [
     },
     {
         'name': 'KWAA', 'script': 'INUKTITUT', 'concept': 'KWAA',
-        'origin': 'JAMES EVANS ~1840 AD',
+        'origin': 'ADAPTED FROM CREE SYLLABICS ~1855 AD',
         'ink': (80, 100, 160), 'paper': (225, 230, 240),
         'strokes': [
             [(28, 21), (30, 17), (26, 16), (25, 19), (28, 21)],
@@ -29476,7 +29484,7 @@ CHARACTERS = [
     },
     {
         'name': 'WEST-CREE KW', 'script': 'INUKTITUT', 'concept': 'WEST-CREE KW',
-        'origin': 'JAMES EVANS ~1840 AD',
+        'origin': 'ADAPTED FROM CREE SYLLABICS ~1855 AD',
         'ink': (80, 100, 160), 'paper': (225, 230, 240),
         'strokes': [
             [(21, 21), (24, 19), (23, 16), (19, 17), (21, 21)],
@@ -29487,7 +29495,7 @@ CHARACTERS = [
     },
     {
         'name': 'NASKAPI KWAA', 'script': 'INUKTITUT', 'concept': 'NASKAPI KWAA',
-        'origin': 'JAMES EVANS ~1840 AD',
+        'origin': 'ADAPTED FROM CREE SYLLABICS ~1855 AD',
         'ink': (80, 100, 160), 'paper': (225, 230, 240),
         'strokes': [
             [(37, 54), (47, 49), (49, 41), (47, 32), (37, 27), (29, 30), (29, 16), (25, 16), (25, 45), (29, 52), (37, 54)],
@@ -29498,7 +29506,7 @@ CHARACTERS = [
     },
     {
         'name': 'K', 'script': 'INUKTITUT', 'concept': 'K',
-        'origin': 'JAMES EVANS ~1840 AD',
+        'origin': 'ADAPTED FROM CREE SYLLABICS ~1855 AD',
         'ink': (80, 100, 160), 'paper': (225, 230, 240),
         'strokes': [
             [(32, 54), (44, 48), (47, 40), (46, 36), (37, 27), (25, 28), (25, 16), (17, 16), (18, 43), (23, 51), (32, 54)],
@@ -29507,7 +29515,7 @@ CHARACTERS = [
     },
     {
         'name': 'KW', 'script': 'INUKTITUT', 'concept': 'KW',
-        'origin': 'JAMES EVANS ~1840 AD',
+        'origin': 'ADAPTED FROM CREE SYLLABICS ~1855 AD',
         'ink': (80, 100, 160), 'paper': (225, 230, 240),
         'strokes': [
             [(32, 54), (41, 51), (46, 43), (47, 16), (39, 16), (39, 28), (27, 27), (18, 36), (17, 40), (20, 49), (32, 54)],
@@ -29516,7 +29524,7 @@ CHARACTERS = [
     },
     {
         'name': 'SOUTH-SLAVEY', 'script': 'INUKTITUT', 'concept': 'SOUTH-SLAVEY',
-        'origin': 'JAMES EVANS ~1840 AD',
+        'origin': 'ADAPTED FROM CREE SYLLABICS ~1855 AD',
         'ink': (80, 100, 160), 'paper': (225, 230, 240),
         'strokes': [
             [(36, 54), (40, 54), (40, 25), (36, 18), (28, 16), (21, 18), (16, 29), (18, 38), (28, 43), (36, 40), (36, 54)],
@@ -29526,7 +29534,7 @@ CHARACTERS = [
     },
     {
         'name': 'SOUTH-SLAVEY', 'script': 'INUKTITUT', 'concept': 'SOUTH-SLAVEY',
-        'origin': 'JAMES EVANS ~1840 AD',
+        'origin': 'ADAPTED FROM CREE SYLLABICS ~1855 AD',
         'ink': (80, 100, 160), 'paper': (225, 230, 240),
         'strokes': [
             [(17, 54), (21, 54), (21, 40), (29, 43), (39, 38), (41, 29), (36, 18), (29, 16), (21, 18), (19, 21), (17, 25), (17, 54)],
@@ -29536,7 +29544,7 @@ CHARACTERS = [
     },
     {
         'name': 'SOUTH-SLAVEY', 'script': 'INUKTITUT', 'concept': 'SOUTH-SLAVEY',
-        'origin': 'JAMES EVANS ~1840 AD',
+        'origin': 'ADAPTED FROM CREE SYLLABICS ~1855 AD',
         'ink': (80, 100, 160), 'paper': (225, 230, 240),
         'strokes': [
             [(28, 54), (36, 52), (40, 45), (40, 16), (36, 16), (36, 30), (28, 27), (18, 32), (16, 41), (18, 49), (28, 54)],
@@ -29546,7 +29554,7 @@ CHARACTERS = [
     },
     {
         'name': 'SOUTH-SLAVEY', 'script': 'INUKTITUT', 'concept': 'SOUTH-SLAVEY',
-        'origin': 'JAMES EVANS ~1840 AD',
+        'origin': 'ADAPTED FROM CREE SYLLABICS ~1855 AD',
         'ink': (80, 100, 160), 'paper': (225, 230, 240),
         'strokes': [
             [(29, 54), (39, 49), (41, 41), (39, 32), (29, 27), (21, 30), (21, 16), (17, 16), (17, 45), (21, 52), (29, 54)],
@@ -29556,7 +29564,7 @@ CHARACTERS = [
     },
     {
         'name': 'CE', 'script': 'INUKTITUT', 'concept': 'CE',
-        'origin': 'JAMES EVANS ~1840 AD',
+        'origin': 'ADAPTED FROM CREE SYLLABICS ~1855 AD',
         'ink': (80, 100, 160), 'paper': (225, 230, 240),
         'strokes': [
             [(41, 54), (45, 54), (44, 23), (38, 17), (23, 18), (19, 26), (19, 32), (23, 32), (26, 21), (36, 20), (40, 25), (41, 54)],
@@ -29564,7 +29572,7 @@ CHARACTERS = [
     },
     {
         'name': 'CAAI', 'script': 'INUKTITUT', 'concept': 'CAAI',
-        'origin': 'JAMES EVANS ~1840 AD',
+        'origin': 'ADAPTED FROM CREE SYLLABICS ~1855 AD',
         'ink': (80, 100, 160), 'paper': (225, 230, 240),
         'strokes': [
             [(32, 23), (36, 20), (33, 16), (29, 17), (28, 20), (32, 23)],
@@ -29574,7 +29582,7 @@ CHARACTERS = [
     },
     {
         'name': 'CI', 'script': 'INUKTITUT', 'concept': 'CI',
-        'origin': 'JAMES EVANS ~1840 AD',
+        'origin': 'ADAPTED FROM CREE SYLLABICS ~1855 AD',
         'ink': (80, 100, 160), 'paper': (225, 230, 240),
         'strokes': [
             [(19, 54), (23, 54), (24, 25), (28, 20), (35, 20), (40, 23), (41, 32), (45, 32), (45, 26), (41, 18), (26, 17), (20, 23), (19, 54)],
@@ -29582,7 +29590,7 @@ CHARACTERS = [
     },
     {
         'name': 'CII', 'script': 'INUKTITUT', 'concept': 'CII',
-        'origin': 'JAMES EVANS ~1840 AD',
+        'origin': 'ADAPTED FROM CREE SYLLABICS ~1855 AD',
         'ink': (80, 100, 160), 'paper': (225, 230, 240),
         'strokes': [
             [(32, 21), (34, 20), (33, 16), (30, 17), (32, 21)],
@@ -29591,7 +29599,7 @@ CHARACTERS = [
     },
     {
         'name': 'CO', 'script': 'INUKTITUT', 'concept': 'CO',
-        'origin': 'JAMES EVANS ~1840 AD',
+        'origin': 'ADAPTED FROM CREE SYLLABICS ~1855 AD',
         'ink': (80, 100, 160), 'paper': (225, 230, 240),
         'strokes': [
             [(32, 54), (38, 53), (44, 47), (45, 16), (41, 16), (41, 42), (36, 50), (26, 49), (23, 38), (19, 38), (19, 44), (23, 52), (32, 54)],
@@ -29599,7 +29607,7 @@ CHARACTERS = [
     },
     {
         'name': 'COO', 'script': 'INUKTITUT', 'concept': 'COO',
-        'origin': 'JAMES EVANS ~1840 AD',
+        'origin': 'ADAPTED FROM CREE SYLLABICS ~1855 AD',
         'ink': (80, 100, 160), 'paper': (225, 230, 240),
         'strokes': [
             [(40, 21), (43, 18), (42, 16), (38, 17), (40, 21)],
@@ -29608,7 +29616,7 @@ CHARACTERS = [
     },
     {
         'name': 'Y-CREE COO', 'script': 'INUKTITUT', 'concept': 'Y-CREE COO',
-        'origin': 'JAMES EVANS ~1840 AD',
+        'origin': 'ADAPTED FROM CREE SYLLABICS ~1855 AD',
         'ink': (80, 100, 160), 'paper': (225, 230, 240),
         'strokes': [
             [(33, 21), (35, 20), (34, 16), (31, 17), (33, 21)],
@@ -29618,7 +29626,7 @@ CHARACTERS = [
     },
     {
         'name': 'CA', 'script': 'INUKTITUT', 'concept': 'CA',
-        'origin': 'JAMES EVANS ~1840 AD',
+        'origin': 'ADAPTED FROM CREE SYLLABICS ~1855 AD',
         'ink': (80, 100, 160), 'paper': (225, 230, 240),
         'strokes': [
             [(32, 54), (41, 52), (45, 44), (45, 38), (41, 38), (38, 49), (28, 50), (23, 42), (23, 16), (19, 16), (20, 47), (26, 53), (32, 54)],
@@ -29626,7 +29634,7 @@ CHARACTERS = [
     },
     {
         'name': 'CAA', 'script': 'INUKTITUT', 'concept': 'CAA',
-        'origin': 'JAMES EVANS ~1840 AD',
+        'origin': 'ADAPTED FROM CREE SYLLABICS ~1855 AD',
         'ink': (80, 100, 160), 'paper': (225, 230, 240),
         'strokes': [
             [(24, 21), (26, 17), (22, 16), (21, 18), (24, 21)],
@@ -29635,7 +29643,7 @@ CHARACTERS = [
     },
     {
         'name': 'CWE', 'script': 'INUKTITUT', 'concept': 'CWE',
-        'origin': 'JAMES EVANS ~1840 AD',
+        'origin': 'ADAPTED FROM CREE SYLLABICS ~1855 AD',
         'ink': (80, 100, 160), 'paper': (225, 230, 240),
         'strokes': [
             [(46, 54), (50, 54), (50, 28), (48, 23), (42, 17), (28, 18), (23, 32), (28, 32), (29, 23), (33, 20), (41, 20), (45, 25), (46, 54)],
@@ -29644,7 +29652,7 @@ CHARACTERS = [
     },
     {
         'name': 'WEST-CREE CW', 'script': 'INUKTITUT', 'concept': 'WEST-CREE CW',
-        'origin': 'JAMES EVANS ~1840 AD',
+        'origin': 'ADAPTED FROM CREE SYLLABICS ~1855 AD',
         'ink': (80, 100, 160), 'paper': (225, 230, 240),
         'strokes': [
             [(36, 54), (40, 54), (39, 23), (33, 17), (18, 18), (14, 26), (14, 32), (18, 32), (21, 21), (31, 20), (34, 22), (36, 28), (36, 54)],
@@ -29653,7 +29661,7 @@ CHARACTERS = [
     },
     {
         'name': 'CWI', 'script': 'INUKTITUT', 'concept': 'CWI',
-        'origin': 'JAMES EVANS ~1840 AD',
+        'origin': 'ADAPTED FROM CREE SYLLABICS ~1855 AD',
         'ink': (80, 100, 160), 'paper': (225, 230, 240),
         'strokes': [
             [(24, 54), (28, 54), (28, 28), (30, 22), (33, 20), (43, 21), (46, 32), (50, 32), (50, 26), (46, 18), (31, 17), (25, 23), (24, 54)],
@@ -29662,7 +29670,7 @@ CHARACTERS = [
     },
     {
         'name': 'WEST-CREE CW', 'script': 'INUKTITUT', 'concept': 'WEST-CREE CW',
-        'origin': 'JAMES EVANS ~1840 AD',
+        'origin': 'ADAPTED FROM CREE SYLLABICS ~1855 AD',
         'ink': (80, 100, 160), 'paper': (225, 230, 240),
         'strokes': [
             [(14, 54), (18, 54), (18, 28), (23, 20), (33, 21), (36, 32), (41, 32), (36, 18), (27, 16), (18, 19), (14, 28), (14, 54)],
@@ -29671,7 +29679,7 @@ CHARACTERS = [
     },
     {
         'name': 'CWII', 'script': 'INUKTITUT', 'concept': 'CWII',
-        'origin': 'JAMES EVANS ~1840 AD',
+        'origin': 'ADAPTED FROM CREE SYLLABICS ~1855 AD',
         'ink': (80, 100, 160), 'paper': (225, 230, 240),
         'strokes': [
             [(35, 21), (38, 19), (37, 16), (33, 18), (35, 21)],
@@ -29681,7 +29689,7 @@ CHARACTERS = [
     },
     {
         'name': 'WEST-CREE CW', 'script': 'INUKTITUT', 'concept': 'WEST-CREE CW',
-        'origin': 'JAMES EVANS ~1840 AD',
+        'origin': 'ADAPTED FROM CREE SYLLABICS ~1855 AD',
         'ink': (80, 100, 160), 'paper': (225, 230, 240),
         'strokes': [
             [(28, 21), (31, 19), (30, 16), (26, 17), (28, 21)],
@@ -29691,7 +29699,7 @@ CHARACTERS = [
     },
     {
         'name': 'R', 'script': 'INUKTITUT', 'concept': 'R',
-        'origin': 'JAMES EVANS ~1840 AD',
+        'origin': 'ADAPTED FROM CREE SYLLABICS ~1855 AD',
         'ink': (80, 100, 160), 'paper': (225, 230, 240),
         'strokes': [
             [(37, 54), (45, 54), (45, 34), (29, 34), (27, 27), (32, 23), (45, 23), (45, 16), (25, 18), (20, 24), (19, 29), (22, 37), (29, 41), (37, 41), (37, 54)],
@@ -29699,7 +29707,7 @@ CHARACTERS = [
     },
     {
         'name': 'WEST-CREE R', 'script': 'INUKTITUT', 'concept': 'WEST-CREE R',
-        'origin': 'JAMES EVANS ~1840 AD',
+        'origin': 'ADAPTED FROM CREE SYLLABICS ~1855 AD',
         'ink': (80, 100, 160), 'paper': (225, 230, 240),
         'strokes': [
             [(19, 54), (45, 45), (45, 41), (29, 35), (45, 29), (45, 24), (19, 16), (19, 21), (37, 27), (19, 32), (19, 37), (37, 43), (19, 49), (19, 54)],
@@ -29707,7 +29715,7 @@ CHARACTERS = [
     },
     {
         'name': 'MEDIAL R', 'script': 'INUKTITUT', 'concept': 'MEDIAL R',
-        'origin': 'JAMES EVANS ~1840 AD',
+        'origin': 'ADAPTED FROM CREE SYLLABICS ~1855 AD',
         'ink': (80, 100, 160), 'paper': (225, 230, 240),
         'strokes': [
             [(19, 54), (45, 46), (45, 42), (26, 35), (45, 28), (45, 24), (19, 16), (19, 20), (40, 27), (19, 34), (19, 36), (40, 43), (19, 50), (19, 54)],
@@ -29715,7 +29723,7 @@ CHARACTERS = [
     },
     {
         'name': 'FE', 'script': 'INUKTITUT', 'concept': 'FE',
-        'origin': 'JAMES EVANS ~1840 AD',
+        'origin': 'ADAPTED FROM CREE SYLLABICS ~1855 AD',
         'ink': (80, 100, 160), 'paper': (225, 230, 240),
         'strokes': [
             [(29, 54), (50, 17), (46, 17), (29, 47), (22, 35), (29, 33), (33, 29), (33, 22), (27, 16), (20, 16), (16, 20), (14, 27), (29, 54)],
@@ -29724,7 +29732,7 @@ CHARACTERS = [
     },
     {
         'name': 'FAAI', 'script': 'INUKTITUT', 'concept': 'FAAI',
-        'origin': 'JAMES EVANS ~1840 AD',
+        'origin': 'ADAPTED FROM CREE SYLLABICS ~1855 AD',
         'ink': (80, 100, 160), 'paper': (225, 230, 240),
         'strokes': [
             [(30, 23), (34, 21), (34, 18), (31, 16), (27, 17), (27, 22), (30, 23)],
@@ -29735,7 +29743,7 @@ CHARACTERS = [
     },
     {
         'name': 'FI', 'script': 'INUKTITUT', 'concept': 'FI',
-        'origin': 'JAMES EVANS ~1840 AD',
+        'origin': 'ADAPTED FROM CREE SYLLABICS ~1855 AD',
         'ink': (80, 100, 160), 'paper': (225, 230, 240),
         'strokes': [
             [(24, 54), (27, 54), (33, 48), (33, 41), (29, 37), (22, 35), (29, 23), (46, 53), (50, 53), (30, 16), (14, 43), (16, 50), (20, 54), (24, 54)],
@@ -29744,7 +29752,7 @@ CHARACTERS = [
     },
     {
         'name': 'FII', 'script': 'INUKTITUT', 'concept': 'FII',
-        'origin': 'JAMES EVANS ~1840 AD',
+        'origin': 'ADAPTED FROM CREE SYLLABICS ~1855 AD',
         'ink': (80, 100, 160), 'paper': (225, 230, 240),
         'strokes': [
             [(30, 21), (32, 20), (31, 16), (28, 17), (30, 21)],
@@ -29754,7 +29762,7 @@ CHARACTERS = [
     },
     {
         'name': 'FO', 'script': 'INUKTITUT', 'concept': 'FO',
-        'origin': 'JAMES EVANS ~1840 AD',
+        'origin': 'ADAPTED FROM CREE SYLLABICS ~1855 AD',
         'ink': (80, 100, 160), 'paper': (225, 230, 240),
         'strokes': [
             [(15, 54), (50, 32), (31, 18), (20, 16), (14, 22), (14, 29), (17, 33), (23, 35), (29, 33), (33, 28), (33, 24), (44, 32), (15, 50), (15, 54)],
@@ -29763,7 +29771,7 @@ CHARACTERS = [
     },
     {
         'name': 'FOO', 'script': 'INUKTITUT', 'concept': 'FOO',
-        'origin': 'JAMES EVANS ~1840 AD',
+        'origin': 'ADAPTED FROM CREE SYLLABICS ~1855 AD',
         'ink': (80, 100, 160), 'paper': (225, 230, 240),
         'strokes': [
             [(27, 21), (29, 18), (25, 16), (24, 19), (27, 21)],
@@ -29773,7 +29781,7 @@ CHARACTERS = [
     },
     {
         'name': 'FA', 'script': 'INUKTITUT', 'concept': 'FA',
-        'origin': 'JAMES EVANS ~1840 AD',
+        'origin': 'ADAPTED FROM CREE SYLLABICS ~1855 AD',
         'ink': (80, 100, 160), 'paper': (225, 230, 240),
         'strokes': [
             [(49, 54), (49, 50), (20, 32), (31, 24), (31, 28), (35, 33), (41, 35), (47, 33), (50, 29), (50, 22), (44, 16), (33, 18), (14, 32), (49, 54)],
@@ -29782,7 +29790,7 @@ CHARACTERS = [
     },
     {
         'name': 'FAA', 'script': 'INUKTITUT', 'concept': 'FAA',
-        'origin': 'JAMES EVANS ~1840 AD',
+        'origin': 'ADAPTED FROM CREE SYLLABICS ~1855 AD',
         'ink': (80, 100, 160), 'paper': (225, 230, 240),
         'strokes': [
             [(38, 21), (40, 17), (36, 16), (35, 19), (38, 21)],
@@ -29792,7 +29800,7 @@ CHARACTERS = [
     },
     {
         'name': 'FWAA', 'script': 'INUKTITUT', 'concept': 'FWAA',
-        'origin': 'JAMES EVANS ~1840 AD',
+        'origin': 'ADAPTED FROM CREE SYLLABICS ~1855 AD',
         'ink': (80, 100, 160), 'paper': (225, 230, 240),
         'strokes': [
             [(42, 21), (45, 19), (44, 16), (40, 17), (42, 21)],
@@ -29803,7 +29811,7 @@ CHARACTERS = [
     },
     {
         'name': 'WEST-CREE FW', 'script': 'INUKTITUT', 'concept': 'WEST-CREE FW',
-        'origin': 'JAMES EVANS ~1840 AD',
+        'origin': 'ADAPTED FROM CREE SYLLABICS ~1855 AD',
         'ink': (80, 100, 160), 'paper': (225, 230, 240),
         'strokes': [
             [(35, 21), (38, 19), (37, 16), (33, 17), (35, 21)],
@@ -29814,7 +29822,7 @@ CHARACTERS = [
     },
     {
         'name': 'F', 'script': 'INUKTITUT', 'concept': 'F',
-        'origin': 'JAMES EVANS ~1840 AD',
+        'origin': 'ADAPTED FROM CREE SYLLABICS ~1855 AD',
         'ink': (80, 100, 160), 'paper': (225, 230, 240),
         'strokes': [
             [(47, 54), (49, 54), (49, 48), (22, 34), (31, 28), (38, 36), (48, 35), (52, 26), (48, 18), (41, 16), (33, 19), (12, 34), (47, 54)],
@@ -29823,7 +29831,7 @@ CHARACTERS = [
     },
     {
         'name': 'THE', 'script': 'INUKTITUT', 'concept': 'THE',
-        'origin': 'JAMES EVANS ~1840 AD',
+        'origin': 'ADAPTED FROM CREE SYLLABICS ~1855 AD',
         'ink': (80, 100, 160), 'paper': (225, 230, 240),
         'strokes': [
             [(32, 54), (39, 53), (46, 47), (48, 41), (48, 17), (44, 17), (43, 44), (37, 50), (27, 50), (20, 41), (20, 35), (30, 34), (34, 29), (33, 19), (25, 16), (17, 21), (16, 41), (18, 46), (21, 51), (32, 54)],
@@ -29832,7 +29840,7 @@ CHARACTERS = [
     },
     {
         'name': 'N-CREE THE', 'script': 'INUKTITUT', 'concept': 'N-CREE THE',
-        'origin': 'JAMES EVANS ~1840 AD',
+        'origin': 'ADAPTED FROM CREE SYLLABICS ~1855 AD',
         'ink': (80, 100, 160), 'paper': (225, 230, 240),
         'strokes': [
             [(32, 54), (43, 51), (46, 46), (48, 41), (47, 21), (39, 16), (31, 19), (30, 29), (34, 34), (44, 35), (44, 41), (37, 50), (27, 50), (21, 44), (20, 17), (16, 17), (16, 41), (18, 47), (21, 51), (32, 54)],
@@ -29841,7 +29849,7 @@ CHARACTERS = [
     },
     {
         'name': 'THI', 'script': 'INUKTITUT', 'concept': 'THI',
-        'origin': 'JAMES EVANS ~1840 AD',
+        'origin': 'ADAPTED FROM CREE SYLLABICS ~1855 AD',
         'ink': (80, 100, 160), 'paper': (225, 230, 240),
         'strokes': [
             [(25, 54), (33, 51), (34, 48), (34, 41), (30, 36), (20, 35), (20, 29), (27, 20), (41, 22), (44, 31), (44, 53), (48, 53), (48, 29), (43, 19), (39, 17), (32, 16), (21, 19), (16, 29), (17, 49), (25, 54)],
@@ -29850,7 +29858,7 @@ CHARACTERS = [
     },
     {
         'name': 'N-CREE THI', 'script': 'INUKTITUT', 'concept': 'N-CREE THI',
-        'origin': 'JAMES EVANS ~1840 AD',
+        'origin': 'ADAPTED FROM CREE SYLLABICS ~1855 AD',
         'ink': (80, 100, 160), 'paper': (225, 230, 240),
         'strokes': [
             [(39, 54), (47, 49), (48, 29), (43, 19), (32, 16), (25, 17), (21, 19), (16, 29), (16, 53), (20, 53), (20, 31), (23, 22), (37, 20), (44, 29), (44, 35), (34, 36), (30, 41), (30, 48), (31, 51), (39, 54)],
@@ -29859,7 +29867,7 @@ CHARACTERS = [
     },
     {
         'name': 'THII', 'script': 'INUKTITUT', 'concept': 'THII',
-        'origin': 'JAMES EVANS ~1840 AD',
+        'origin': 'ADAPTED FROM CREE SYLLABICS ~1855 AD',
         'ink': (80, 100, 160), 'paper': (225, 230, 240),
         'strokes': [
             [(32, 21), (34, 20), (33, 16), (30, 17), (32, 21)],
@@ -29869,7 +29877,7 @@ CHARACTERS = [
     },
     {
         'name': 'N-CREE THII', 'script': 'INUKTITUT', 'concept': 'N-CREE THII',
-        'origin': 'JAMES EVANS ~1840 AD',
+        'origin': 'ADAPTED FROM CREE SYLLABICS ~1855 AD',
         'ink': (80, 100, 160), 'paper': (225, 230, 240),
         'strokes': [
             [(32, 21), (34, 20), (33, 16), (30, 17), (32, 21)],
@@ -29879,7 +29887,7 @@ CHARACTERS = [
     },
     {
         'name': 'THO', 'script': 'INUKTITUT', 'concept': 'THO',
-        'origin': 'JAMES EVANS ~1840 AD',
+        'origin': 'ADAPTED FROM CREE SYLLABICS ~1855 AD',
         'ink': (80, 100, 160), 'paper': (225, 230, 240),
         'strokes': [
             [(17, 54), (33, 54), (45, 48), (49, 35), (46, 23), (42, 19), (24, 16), (17, 20), (15, 26), (19, 34), (29, 35), (32, 33), (36, 20), (42, 24), (45, 35), (41, 46), (32, 50), (17, 50), (17, 54)],
@@ -29888,7 +29896,7 @@ CHARACTERS = [
     },
     {
         'name': 'THOO', 'script': 'INUKTITUT', 'concept': 'THOO',
-        'origin': 'JAMES EVANS ~1840 AD',
+        'origin': 'ADAPTED FROM CREE SYLLABICS ~1855 AD',
         'ink': (80, 100, 160), 'paper': (225, 230, 240),
         'strokes': [
             [(32, 21), (34, 20), (33, 16), (30, 17), (32, 21)],
@@ -29898,7 +29906,7 @@ CHARACTERS = [
     },
     {
         'name': 'THA', 'script': 'INUKTITUT', 'concept': 'THA',
-        'origin': 'JAMES EVANS ~1840 AD',
+        'origin': 'ADAPTED FROM CREE SYLLABICS ~1855 AD',
         'ink': (80, 100, 160), 'paper': (225, 230, 240),
         'strokes': [
             [(40, 54), (47, 54), (47, 50), (32, 50), (23, 46), (20, 41), (20, 30), (22, 24), (28, 20), (32, 33), (35, 35), (45, 34), (49, 26), (47, 20), (40, 16), (22, 19), (16, 28), (16, 43), (24, 52), (40, 54)],
@@ -29907,7 +29915,7 @@ CHARACTERS = [
     },
     {
         'name': 'THAA', 'script': 'INUKTITUT', 'concept': 'THAA',
-        'origin': 'JAMES EVANS ~1840 AD',
+        'origin': 'ADAPTED FROM CREE SYLLABICS ~1855 AD',
         'ink': (80, 100, 160), 'paper': (225, 230, 240),
         'strokes': [
             [(32, 21), (35, 19), (34, 16), (30, 17), (32, 21)],
@@ -29917,7 +29925,7 @@ CHARACTERS = [
     },
     {
         'name': 'THWAA', 'script': 'INUKTITUT', 'concept': 'THWAA',
-        'origin': 'JAMES EVANS ~1840 AD',
+        'origin': 'ADAPTED FROM CREE SYLLABICS ~1855 AD',
         'ink': (80, 100, 160), 'paper': (225, 230, 240),
         'strokes': [
             [(36, 21), (38, 17), (34, 16), (33, 19), (36, 21)],
@@ -29928,7 +29936,7 @@ CHARACTERS = [
     },
     {
         'name': 'WEST-CREE TH', 'script': 'INUKTITUT', 'concept': 'WEST-CREE TH',
-        'origin': 'JAMES EVANS ~1840 AD',
+        'origin': 'ADAPTED FROM CREE SYLLABICS ~1855 AD',
         'ink': (80, 100, 160), 'paper': (225, 230, 240),
         'strokes': [
             [(29, 21), (32, 18), (31, 16), (27, 17), (29, 21)],
@@ -29939,7 +29947,7 @@ CHARACTERS = [
     },
     {
         'name': 'TH', 'script': 'INUKTITUT', 'concept': 'TH',
-        'origin': 'JAMES EVANS ~1840 AD',
+        'origin': 'ADAPTED FROM CREE SYLLABICS ~1855 AD',
         'ink': (80, 100, 160), 'paper': (225, 230, 240),
         'strokes': [
             [(40, 54), (50, 54), (50, 47), (33, 47), (24, 44), (21, 32), (27, 24), (27, 29), (31, 36), (43, 37), (49, 33), (50, 23), (41, 16), (22, 19), (14, 29), (14, 43), (22, 51), (40, 54)],
@@ -29948,7 +29956,7 @@ CHARACTERS = [
     },
     {
         'name': 'TTHE', 'script': 'INUKTITUT', 'concept': 'TTHE',
-        'origin': 'JAMES EVANS ~1840 AD',
+        'origin': 'ADAPTED FROM CREE SYLLABICS ~1855 AD',
         'ink': (80, 100, 160), 'paper': (225, 230, 240),
         'strokes': [
             [(32, 54), (43, 51), (46, 46), (48, 41), (48, 16), (44, 16), (43, 44), (37, 50), (27, 50), (21, 44), (20, 16), (16, 16), (16, 41), (18, 46), (21, 51), (32, 54)],
@@ -29957,7 +29965,7 @@ CHARACTERS = [
     },
     {
         'name': 'TTHI', 'script': 'INUKTITUT', 'concept': 'TTHI',
-        'origin': 'JAMES EVANS ~1840 AD',
+        'origin': 'ADAPTED FROM CREE SYLLABICS ~1855 AD',
         'ink': (80, 100, 160), 'paper': (225, 230, 240),
         'strokes': [
             [(16, 54), (20, 54), (21, 26), (27, 20), (37, 20), (43, 26), (44, 54), (48, 54), (48, 29), (43, 19), (32, 16), (21, 19), (16, 29), (16, 54)],
@@ -29966,7 +29974,7 @@ CHARACTERS = [
     },
     {
         'name': 'TTHO', 'script': 'INUKTITUT', 'concept': 'TTHO',
-        'origin': 'JAMES EVANS ~1840 AD',
+        'origin': 'ADAPTED FROM CREE SYLLABICS ~1855 AD',
         'ink': (80, 100, 160), 'paper': (225, 230, 240),
         'strokes': [
             [(17, 54), (33, 54), (40, 52), (44, 48), (47, 35), (46, 27), (40, 18), (17, 16), (17, 20), (37, 21), (42, 28), (43, 35), (41, 46), (37, 49), (17, 50), (17, 54)],
@@ -29975,7 +29983,7 @@ CHARACTERS = [
     },
     {
         'name': 'TTHA', 'script': 'INUKTITUT', 'concept': 'TTHA',
-        'origin': 'JAMES EVANS ~1840 AD',
+        'origin': 'ADAPTED FROM CREE SYLLABICS ~1855 AD',
         'ink': (80, 100, 160), 'paper': (225, 230, 240),
         'strokes': [
             [(39, 54), (47, 54), (47, 50), (27, 49), (22, 42), (22, 28), (27, 21), (47, 20), (47, 16), (24, 18), (18, 27), (17, 35), (20, 48), (24, 52), (39, 54)],
@@ -29984,7 +29992,7 @@ CHARACTERS = [
     },
     {
         'name': 'TTH', 'script': 'INUKTITUT', 'concept': 'TTH',
-        'origin': 'JAMES EVANS ~1840 AD',
+        'origin': 'ADAPTED FROM CREE SYLLABICS ~1855 AD',
         'ink': (80, 100, 160), 'paper': (225, 230, 240),
         'strokes': [
             [(38, 44), (43, 38), (47, 44), (50, 42), (46, 36), (52, 32), (50, 30), (45, 33), (45, 26), (41, 26), (41, 33), (35, 30), (33, 32), (39, 36), (35, 42), (38, 44)],
@@ -29993,7 +30001,7 @@ CHARACTERS = [
     },
     {
         'name': 'TYE', 'script': 'INUKTITUT', 'concept': 'TYE',
-        'origin': 'JAMES EVANS ~1840 AD',
+        'origin': 'ADAPTED FROM CREE SYLLABICS ~1855 AD',
         'ink': (80, 100, 160), 'paper': (225, 230, 240),
         'strokes': [
             [(32, 54), (39, 53), (47, 44), (48, 16), (44, 16), (44, 34), (41, 46), (38, 49), (32, 50), (26, 49), (23, 46), (20, 35), (20, 16), (16, 16), (17, 43), (25, 53), (32, 54)],
@@ -30002,7 +30010,7 @@ CHARACTERS = [
     },
     {
         'name': 'TYI', 'script': 'INUKTITUT', 'concept': 'TYI',
-        'origin': 'JAMES EVANS ~1840 AD',
+        'origin': 'ADAPTED FROM CREE SYLLABICS ~1855 AD',
         'ink': (80, 100, 160), 'paper': (225, 230, 240),
         'strokes': [
             [(16, 54), (20, 54), (20, 35), (23, 24), (26, 21), (32, 20), (38, 21), (41, 24), (44, 36), (44, 54), (48, 54), (47, 26), (39, 17), (25, 17), (20, 21), (16, 34), (16, 54)],
@@ -30011,7 +30019,7 @@ CHARACTERS = [
     },
     {
         'name': 'TYO', 'script': 'INUKTITUT', 'concept': 'TYO',
-        'origin': 'JAMES EVANS ~1840 AD',
+        'origin': 'ADAPTED FROM CREE SYLLABICS ~1855 AD',
         'ink': (80, 100, 160), 'paper': (225, 230, 240),
         'strokes': [
             [(17, 54), (33, 54), (40, 52), (44, 48), (47, 35), (46, 27), (40, 18), (17, 16), (17, 20), (37, 21), (42, 28), (43, 35), (41, 46), (37, 49), (17, 50), (17, 54)],
@@ -30020,7 +30028,7 @@ CHARACTERS = [
     },
     {
         'name': 'TYA', 'script': 'INUKTITUT', 'concept': 'TYA',
-        'origin': 'JAMES EVANS ~1840 AD',
+        'origin': 'ADAPTED FROM CREE SYLLABICS ~1855 AD',
         'ink': (80, 100, 160), 'paper': (225, 230, 240),
         'strokes': [
             [(39, 54), (47, 54), (47, 50), (27, 49), (22, 42), (22, 28), (27, 21), (47, 20), (47, 16), (24, 18), (18, 27), (17, 35), (20, 48), (24, 52), (39, 54)],

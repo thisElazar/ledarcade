@@ -1,9 +1,11 @@
 """
-KNITTING — World knitting traditions on 64x64 LED matrix.
+KNITTING — Invented motifs after world textile traditions.
 ==========================================================
 Stitch charts rendered as pixel grids, 4x4px per stitch = 16x16 stitches.
 Each pattern is a small grid of 0/1 values that tiles to fill 16x16,
-representing two-color stranded knitting. Rows animate in top to bottom
+drawn in two colors. The charts are made up for the panel: they are not
+traditional patterns, and some of the traditions they are named after are cables,
+lace, twisted stitches or (sashiko) embroidery. Rows animate in bottom to top
 with a needle indicator on the active row.
 
 Controls:
@@ -194,16 +196,9 @@ _SASHIKO_SEIGAIHA = [
 
 # -- Argyle (Scotland) --------------------------------------------
 
-_ARGYLE = [
-    [0, 0, 0, 1, 0, 0, 0, 0],
-    [0, 0, 1, 1, 1, 0, 0, 0],
-    [0, 1, 1, 1, 1, 1, 0, 0],
-    [1, 1, 1, 1, 1, 1, 1, 0],
-    [0, 1, 1, 1, 1, 1, 0, 0],
-    [0, 0, 1, 1, 1, 0, 0, 0],
-    [0, 0, 0, 1, 0, 0, 0, 0],
-    [0, 0, 0, 0, 0, 0, 0, 0],
-]
+# Diamonds touching at the points, crossed by thin diagonal lines
+_ARGYLE = [[int((abs(x - 8) + abs(y - 8) < 8) != ((x - y) % 16 == 0 or (x + y) % 16 == 0))
+            for x in range(16)] for y in range(16)]
 
 # -- Bavarian twisted stitch (Germany) ----------------------------
 
@@ -318,9 +313,6 @@ PATTERNS = [
     {'name': 'ESTONIAN LILY','origin': 'ESTONIA',           'chart': _ESTONIAN_LILY,   'pal': 9},
     # Pacific NW
     {'name': 'COWICHAN',     'origin': 'PACIFIC NW',        'chart': _COWICHAN,        'pal': 8},
-    # Additional Nordic
-    {'name': 'NORDIC BORDER','origin': 'SCANDINAVIA',       'chart': _LATVIAN_BRAID,   'pal': 5},
-    {'name': 'ICELANDIC YOKE','origin':'ICELAND',           'chart': _LOPAPEYSA,       'pal': 6},
 ]
 
 
@@ -399,11 +391,11 @@ PALETTES = [
 
 class Knitting(Visual):
     name = "KNITTING"
-    description = "World knitting traditions"
+    description = "Invented motifs after textile traditions"
     category = "culture"
     dev_only = True  # charts are invented; hidden until grounded in real patterns
     GUIDE = {
-        'desc': 'Stranded-knitting stitch charts rendered as pixel grids. Each two-color pattern tiles across the panel and animates row by row, a knitting needle tracking the active line.',
+        'desc': 'Two-color motifs invented for this panel, each named after the textile tradition that inspired it. They are not traditional charts, and some of those traditions are cables, lace or embroidery rather than colorwork. Rows build from the bottom up, a knitting needle tracking the active line.',
     }
 
     def reset(self):

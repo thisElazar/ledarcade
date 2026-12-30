@@ -18,7 +18,7 @@ class Clock(Visual):
     description = "Animated clock"
     category = "household"
     GUIDE = {
-        'desc': 'A working digital clock. Hours, minutes, and seconds on the LED matrix.',
+        'desc': 'A working clock showing hours, minutes and seconds. The button switches between digital and analog.',
     }
 
     def __init__(self, display: Display):

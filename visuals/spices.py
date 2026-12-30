@@ -1,16 +1,16 @@
-"""Spices - Famous spice blend recipes from around the world on 64x64 LED matrix.
+"""Spices - Famous spice blends from around the world on 64x64 LED matrix.
 
-Each blend shows: name, origin, meaning, component spices (the actual recipe),
-and what dishes to use it on. Complements Flavors (macro cuisine profiles) with
+Each blend shows: name, origin, meaning, component spices (typical, without
+quantities), and what dishes to use it on. Complements Flavors (macro cuisine profiles) with
 the micro view — what's actually *in* ras el hanout, garam masala, etc.
 """
 
 from . import Visual
 
 # ── Regions ────────────────────────────────────────────────────────
-REGIONS = ["N. AFRICA", "MIDDLE EAST", "SOUTH ASIA", "EAST ASIA", "AMERICAS", "EUROPE"]
+REGIONS = ["AFRICA", "MIDDLE EAST", "SOUTH ASIA", "EAST ASIA", "AMERICAS", "EUROPE"]
 REGION_COLORS = [
-    (200, 120, 50),    # N. AFRICA = burnt orange
+    (200, 120, 50),    # AFRICA = burnt orange
     (200, 160, 60),    # MIDDLE EAST = amber
     (240, 160, 40),    # SOUTH ASIA = saffron
     (220, 60, 60),     # EAST ASIA = red
@@ -25,7 +25,7 @@ PLUS_COLOR = (180, 180, 200)
 
 # ── Blend data ─────────────────────────────────────────────────────
 BLENDS = [
-    # ── N. AFRICA (region 0) ─────────────────────────────
+    # ── AFRICA (region 0) ────────────────────────────────
     {'name': 'RAS EL HANOUT', 'region': 0, 'num': 1,
      'origin': 'MOROCCO',
      'meaning': 'HEAD OF THE SHOP',
@@ -34,7 +34,7 @@ BLENDS = [
     {'name': 'HARISSA', 'region': 0, 'num': 2,
      'origin': 'TUNISIA',
      'meaning': 'TO CRUSH',
-     'components': 'DRIED CHILES + CARAWAY + CORIANDER + CUMIN + GARLIC + OLIVE OIL + SMOKED PAPRIKA',
+     'components': 'DRIED CHILES + CARAWAY + CORIANDER + CUMIN + GARLIC + OLIVE OIL',
      'use': 'COUSCOUS / MERGUEZ / SHAKSHUKA / EGGS'},
     {'name': 'DUKKAH', 'region': 0, 'num': 3,
      'origin': 'EGYPT',
@@ -43,7 +43,7 @@ BLENDS = [
      'use': 'BREAD + OLIVE OIL / SALADS / CRUSTED FISH'},
     {'name': 'BERBERE', 'region': 0, 'num': 4,
      'origin': 'ETHIOPIA',
-     'meaning': 'HOT',
+     'meaning': 'CHILI PEPPER',
      'components': 'CHILI + FENUGREEK + CORIANDER + CARDAMOM + BLACK PEPPER + ALLSPICE + CLOVE + GINGER + CINNAMON',
      'use': 'DORO WAT / STEWS / LENTILS / KITFO'},
 
@@ -84,7 +84,7 @@ BLENDS = [
      'origin': 'SOUTH INDIA',
      'meaning': 'CURRY BLEND',
      'components': 'CORIANDER + CUMIN + TURMERIC + CHILI + MUSTARD + FENUGREEK + BLACK PEPPER',
-     'use': 'CURRIES / VINDALOO / RICE / LENTILS'},
+     'use': 'CURRIES / RICE / LENTILS'},
 
     # ── EAST ASIA (region 3) ─────────────────────────────
     {'name': 'FIVE-SPICE', 'region': 3, 'num': 12,
@@ -111,7 +111,7 @@ BLENDS = [
      'use': 'CHILI CON CARNE / TACOS / BEANS'},
     {'name': 'JERK SEASONING', 'region': 4, 'num': 16,
      'origin': 'JAMAICA',
-     'meaning': 'JERKED MEAT',
+     'meaning': 'DRIED MEAT (CHARQUI)',
      'components': 'ALLSPICE + SCOTCH BONNET + THYME + GARLIC + GINGER + NUTMEG + CINNAMON + BLACK PEPPER',
      'use': 'CHICKEN / PORK / FISH / SHRIMP'},
     {'name': 'ADOBO', 'region': 4, 'num': 17,
@@ -150,10 +150,10 @@ def _dim(color, factor=0.4):
 
 class Spices(Visual):
     name = "SPICES"
-    description = "Spice blend recipes"
+    description = "What is in a spice blend"
     category = "cooking"
     GUIDE = {
-        'desc': "The recipes behind the world's great spice blends. Each shows its origin, meaning, component spices, and the dishes it belongs in — the micro view of what's actually inside ras el hanout, garam masala, and more.",
+        'desc': "What goes into the world's great spice blends. Each shows its origin, meaning, typical component spices and the dishes it belongs in. No quantities, and cooks vary them: a look inside ras el hanout, garam masala, and more.",
         'controls': {
             'Left/Right': 'Cycle through entries',
             'Up/Down': 'Jump between regions',

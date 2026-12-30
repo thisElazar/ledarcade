@@ -2,9 +2,9 @@
 """
 build_dance_steps.py — Generate footprint step data for visuals/dance.py
 ========================================================================
-Encodes standardized basic figures from published dance syllabi (ISTD/WDSF
-Bronze, Vaganova, CLRG, etc.) using compass-direction step descriptions,
-then converts to pixel coordinates for a 50×50 floor diagram.
+Simplified floor sketches of basic dance figures, typed in by hand as compass
+steps and converted to pixel coordinates for a 50×50 floor diagram. They follow
+no published syllabus and are not meant to be learned from.
 
 Input format per step:
   (foot, direction, distance, beat, action)
@@ -112,9 +112,9 @@ FIGURES = {
         {
             'name': 'Three Step',
             'steps': [
-                ('R', 'N', 8, 1.0, 'step'),
-                ('L', 'N', 8, 2.0, 'step'),
-                ('R', 'N', 8, 3.0, 'step'),
+                ('L', 'N', 8, 1.0, 'step'),
+                ('R', 'N', 8, 2.0, 'step'),
+                ('L', 'N', 8, 3.0, 'step'),
             ],
         },
     ],
@@ -281,19 +281,6 @@ FIGURES = {
                 ('R', 'W', 5, 6.0, 'step'),
                 ('L', 'W', 5, 7.0, 'step'),
                 ('R', 'C', 0, 8.0, 'close'),
-            ],
-        },
-        {
-            'name': 'Ami',
-            'steps': [
-                ('R', 'E',  4, 1.0, 'step'),
-                ('L', 'SE', 4, 2.0, 'step'),
-                ('R', 'S',  4, 3.0, 'step'),
-                ('L', 'SW', 4, 4.0, 'step'),
-                ('R', 'W',  4, 5.0, 'step'),
-                ('L', 'NW', 4, 6.0, 'step'),
-                ('R', 'N',  4, 7.0, 'step'),
-                ('L', 'NE', 4, 8.0, 'step'),
             ],
         },
     ],

@@ -67,7 +67,7 @@ FISH_COUNT = 20
 
 # Fish species: (name, base_color, secondary_color)
 FISH_SPECIES = [
-    ('clown',    (255, 100, 30),  (255, 255, 255)),  # clownfish
+    ('platy',    (255, 100, 30),  (255, 255, 255)),   # orange and white platy
     ('tetra',    (30, 120, 255),  (200, 220, 255)),   # neon tetra
     ('guppy',    (255, 220, 40),  (255, 160, 20)),    # guppy
     ('cardinal', (220, 40, 40),   (255, 100, 100)),   # cardinal tetra
@@ -242,7 +242,7 @@ class Aquarium(Visual):
     description = "Tropical fish aquarium"
     category = "household"
     GUIDE = {
-        'desc': 'A tropical fish tank. Eight species school through swaying plants with rising bubbles. Three color schemes: Tropical, Moonlight, and Sunset.',
+        'desc': 'An imagined tropical fish tank. Eight kinds of fish school through swaying plants with rising bubbles. Three color schemes: Tropical, Moonlight, and Sunset.',
     }
 
     def __init__(self, display: Display):

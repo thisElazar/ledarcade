@@ -19,7 +19,7 @@ class Polaroid(Visual):
     description = "Say cheese!"
     category = "household"
     GUIDE = {
-        'desc': 'An instant camera. Each shot develops slowly in the classic white frame — sunsets, gradients and abstract scenes fading in from black.',
+        'desc': 'An instant camera. Each shot develops slowly in the classic white frame — sunsets, gradients and abstract scenes coming up out of a pale gray-green.',
     }
 
     def __init__(self, display: Display):

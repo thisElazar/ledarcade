@@ -1,7 +1,7 @@
 """Flavors - Regional cuisine flavor profiles on 64x64 LED matrix.
 
-Each cuisine shows key ingredients and 5 flavor intensity bars
-(sweet, sour, salty, spicy, umami) on a 0-5 scale.
+Each cuisine shows typical ingredients, then sorts them by the five tastes:
+which ones bring sweet, sour, salty, spicy or umami. Nothing is measured.
 """
 
 from . import Visual
@@ -21,9 +21,9 @@ HEADER_BG = (20, 20, 30)
 TEXT_DIM = (100, 100, 120)
 SEP_COLOR = (50, 50, 70)
 
-# Bar label names and colors
-BAR_LABELS = ['SWT', 'SOR', 'SLT', 'SPC', 'UMA']
-BAR_COLORS = [
+# Taste row labels and colors
+TASTE_LABELS = ['SWT', 'SOR', 'SLT', 'SPC', 'UMA']
+TASTE_COLORS = [
     (255, 160, 40),    # SWEET = warm orange
     (100, 220, 60),    # SOUR = bright green
     (220, 220, 240),   # SALTY = white
@@ -31,59 +31,85 @@ BAR_COLORS = [
     (160, 80, 255),    # UMAMI = purple
 ]
 
+# What each ingredient plainly brings. Aromatics, fats and mild spices that are
+# none of the five are left out, so a taste nothing brings shows as '-'.
+INGREDIENT_TASTES = {
+    'SOY': ('SLT', 'UMA'),
+    'MISO': ('SLT', 'UMA'),
+    'MIRIN': ('SWT',),
+    'DASHI': ('UMA',),
+    'WASABI': ('SPC',),
+    'GINGER': ('SPC',),
+    'HOISIN': ('SWT', 'SLT'),
+    'CHILI OIL': ('SPC',),
+    'GOCHUJANG': ('SWT', 'SLT', 'SPC', 'UMA'),
+    'GOCHUGARU': ('SPC',),
+    'KIMCHI': ('SOR', 'SLT', 'SPC'),
+    'FISH SAUCE': ('SLT', 'UMA'),
+    'LIME': ('SOR',),
+    'COCONUT': ('SWT',),
+    'CHILI': ('SPC',),
+    'YOGURT': ('SOR',),
+    'SCOTCH BONNET': ('SPC',),
+    'WINE': ('SOR',),
+    'MUSHROOMS': ('UMA',),
+    'TOMATOES': ('SOR', 'UMA'),
+    'PARMESAN': ('SLT', 'UMA'),
+    'LEMON': ('SOR',),
+    'SHERRY VINEGAR': ('SOR',),
+    'SUMAC': ('SOR',),
+    'POMEGRANATE': ('SWT', 'SOR'),
+    'HARISSA': ('SPC',),
+    'PRESERVED LEMON': ('SOR', 'SLT'),
+    'HONEY': ('SWT',),
+}
+
+# Names too long for a taste row (12 characters)
+SHORT_NAMES = {
+    'SCOTCH BONNET': 'BONNET CHILI',
+    'SHERRY VINEGAR': 'SHERRY VIN.',
+    'PRESERVED LEMON': 'PRES. LEMON',
+}
+
 # ── Cuisine data ────────────────────────────────────────────────────
-#                                              SWT SOR SLT SPC UMA
 CUISINES = [
     # EAST ASIA (region 0)
     {'name': 'JAPANESE', 'region': 0, 'num': 1,
-     'ingredients': 'SOY + MISO + MIRIN + DASHI + SESAME + GINGER + WASABI',
-     'bars': [2, 2, 4, 1, 5]},
+     'ingredients': 'SOY + MISO + MIRIN + DASHI + SESAME + GINGER + WASABI'},
     {'name': 'CHINESE', 'region': 0, 'num': 2,
-     'ingredients': 'SOY + SESAME OIL + GINGER + GARLIC + FIVE-SPICE + HOISIN + CHILI OIL',
-     'bars': [2, 2, 4, 3, 4]},
+     'ingredients': 'SOY + SESAME OIL + GINGER + GARLIC + FIVE-SPICE + HOISIN + CHILI OIL'},
     {'name': 'KOREAN', 'region': 0, 'num': 3,
-     'ingredients': 'GOCHUJANG + GOCHUGARU + SESAME + SOY + GARLIC + GINGER + KIMCHI',
-     'bars': [2, 1, 4, 5, 4]},
+     'ingredients': 'GOCHUJANG + GOCHUGARU + SESAME + SOY + GARLIC + GINGER + KIMCHI'},
 
     # SE ASIA (region 1)
     {'name': 'THAI', 'region': 1, 'num': 4,
-     'ingredients': 'LEMONGRASS + FISH SAUCE + LIME + COCONUT + CHILI + BASIL',
-     'bars': [4, 4, 4, 4, 3]},
+     'ingredients': 'LEMONGRASS + FISH SAUCE + LIME + COCONUT + CHILI + BASIL'},
     {'name': 'VIETNAMESE', 'region': 1, 'num': 5,
-     'ingredients': 'FISH SAUCE + LIME + HERBS + CHILI + RICE NOODLES + LEMONGRASS',
-     'bars': [3, 4, 4, 2, 4]},
+     'ingredients': 'FISH SAUCE + LIME + HERBS + CHILI + RICE NOODLES + LEMONGRASS'},
 
     # SOUTH ASIA (region 2)
     {'name': 'INDIAN', 'region': 2, 'num': 6,
-     'ingredients': 'TURMERIC + CUMIN + CORIANDER + GARAM MASALA + GINGER + GARLIC + YOGURT',
-     'bars': [2, 2, 3, 4, 3]},
+     'ingredients': 'TURMERIC + CUMIN + CORIANDER + GARAM MASALA + GINGER + GARLIC + YOGURT'},
 
     # AMERICAS (region 3)
     {'name': 'MEXICAN', 'region': 3, 'num': 7,
-     'ingredients': 'CUMIN + CHILI + LIME + CILANTRO + GARLIC + OREGANO + AVOCADO',
-     'bars': [1, 3, 2, 4, 2]},
+     'ingredients': 'CUMIN + CHILI + LIME + CILANTRO + GARLIC + OREGANO + AVOCADO'},
     {'name': 'CARIBBEAN', 'region': 3, 'num': 8,
-     'ingredients': 'ALLSPICE + SCOTCH BONNET + NUTMEG + CINNAMON + RUM + COCONUT + LIME',
-     'bars': [3, 2, 2, 4, 1]},
+     'ingredients': 'ALLSPICE + SCOTCH BONNET + NUTMEG + CINNAMON + RUM + COCONUT + LIME'},
 
     # EUROPE (region 4)
     {'name': 'FRENCH', 'region': 4, 'num': 9,
-     'ingredients': 'BUTTER + SHALLOTS + THYME + TARRAGON + CREAM + WINE + MUSHROOMS',
-     'bars': [1, 2, 2, 0, 4]},
+     'ingredients': 'BUTTER + SHALLOTS + THYME + TARRAGON + CREAM + WINE + MUSHROOMS'},
     {'name': 'ITALIAN', 'region': 4, 'num': 10,
-     'ingredients': 'GARLIC + BASIL + OREGANO + EVOO + TOMATOES + PARMESAN + LEMON',
-     'bars': [1, 3, 3, 1, 4]},
+     'ingredients': 'GARLIC + BASIL + OREGANO + EVOO + TOMATOES + PARMESAN + LEMON'},
     {'name': 'SPANISH', 'region': 4, 'num': 11,
-     'ingredients': 'EVOO + SAFFRON + SMOKED PAPRIKA + GARLIC + SHERRY VINEGAR + ALMONDS',
-     'bars': [1, 2, 3, 2, 3]},
+     'ingredients': 'EVOO + SAFFRON + SMOKED PAPRIKA + GARLIC + SHERRY VINEGAR + ALMONDS'},
 
     # MIDEAST (region 5)
     {'name': 'MIDDLE EASTERN', 'region': 5, 'num': 12,
-     'ingredients': 'SUMAC + ZAATAR + CUMIN + TAHINI + POMEGRANATE + YOGURT + MINT',
-     'bars': [3, 3, 2, 2, 2]},
+     'ingredients': 'SUMAC + ZAATAR + CUMIN + TAHINI + POMEGRANATE + YOGURT + MINT'},
     {'name': 'MOROCCAN', 'region': 5, 'num': 13,
-     'ingredients': 'RAS EL HANOUT + HARISSA + PRESERVED LEMON + SAFFRON + HONEY + ALMONDS',
-     'bars': [3, 2, 2, 3, 1]},
+     'ingredients': 'RAS EL HANOUT + HARISSA + PRESERVED LEMON + SAFFRON + HONEY + ALMONDS'},
 ]
 
 # Build per-region index
@@ -92,27 +118,34 @@ for _i, _c in enumerate(CUISINES):
     _REGION_CUISINES[_c['region']].append(_i)
 
 
+def ingredients_by_taste(cuisine):
+    """Sort a cuisine's own ingredients under the five taste labels."""
+    names = cuisine['ingredients'].split(' + ')
+    return [[n for n in names if label in INGREDIENT_TASTES.get(n, ())]
+            for label in TASTE_LABELS]
+
+
 def _dim(color, factor=0.4):
     return (int(color[0] * factor), int(color[1] * factor), int(color[2] * factor))
 
 
 class Flavors(Visual):
     name = "FLAVORS"
-    description = "Regional flavor profiles"
+    description = "Which ingredients bring which taste"
     category = "cooking"
     GUIDE = {
-        'desc': 'Regional cuisine flavor profiles showing key ingredients and five intensity bars (sweet, sour, salty, spicy, umami). 13 cuisines across 6 regions from East Asia to the Middle East.',
+        'desc': 'Typical ingredients of 13 cuisines in 6 regions, sorted by the taste they bring: sweet, sour, salty, spicy or umami. A short, informal list for each cuisine, not a measurement; a dash means none of the ingredients listed.',
         'controls': {
             'Left/Right': 'Cycle through entries',
             'Up/Down': 'Jump between regions',
             'Button': 'Reset scrolling to start',
         },
         'legend': {
-            'SWT': 'Sweetness intensity.',
-            'SOR': 'Sourness intensity.',
-            'SLT': 'Saltiness intensity.',
-            'SPC': 'Spiciness intensity.',
-            'UMA': 'Umami intensity.',
+            'SWT': 'Listed ingredients that bring sweetness.',
+            'SOR': 'Listed ingredients that bring sourness.',
+            'SLT': 'Listed ingredients that bring saltiness.',
+            'SPC': 'Listed ingredients that bring heat.',
+            'UMA': 'Listed ingredients that bring umami.',
             '#/#': 'Right: position within region. Left: overall position (1-13).',
             'cuisine # in header': 'Cuisine\'s number in the overall 1-13 list.',
         },
@@ -127,18 +160,20 @@ class Flavors(Visual):
     SEP1_Y = 7
     INGR_Y = 9
     SEP2_Y = 15
-    BAR_START_Y = 17   # first bar row
-    BAR_SPACING = 6    # 5px text row + 1px gap
+    ROW_START_Y = 17   # first taste row
+    ROW_SPACING = 6    # 5px text row + 1px gap
     SEP3_Y = 47
     REGION_Y = 49
     FOOT_SEP_Y = 57
     FOOT_Y = 59
+    ROW_CYCLE = 1.8    # seconds per ingredient in a taste row
 
     def reset(self):
         self.time = 0.0
         self.idx = 0
         self._name_scroll_x = 0.0
         self._ingr_scroll_x = 0.0
+        self.row_time = 0.0
         self._scroll_dir = 0
         self._scroll_hold = 0.0
         self._scroll_accum = 0.0
@@ -150,6 +185,7 @@ class Flavors(Visual):
         self.idx = (self.idx + direction) % len(CUISINES)
         self._name_scroll_x = 0.0
         self._ingr_scroll_x = 0.0
+        self.row_time = 0.0
 
     def _jump_region(self, direction):
         cur = self._current()['region']
@@ -158,6 +194,7 @@ class Flavors(Visual):
             self.idx = _REGION_CUISINES[target][0]
         self._name_scroll_x = 0.0
         self._ingr_scroll_x = 0.0
+        self.row_time = 0.0
 
     def handle_input(self, input_state) -> bool:
         consumed = False
@@ -188,12 +225,14 @@ class Flavors(Visual):
         if input_state.action_l or input_state.action_r:
             self._name_scroll_x = 0.0
             self._ingr_scroll_x = 0.0
+            self.row_time = 0.0
             consumed = True
 
         return consumed
 
     def update(self, dt: float):
         self.time += dt
+        self.row_time += dt
 
         if self._scroll_dir != 0:
             self._scroll_hold += dt
@@ -248,39 +287,23 @@ class Flavors(Visual):
         # ── Sep 2 ──
         self._draw_sep(d, self.SEP2_Y)
 
-        # ── Flavor bars ──
-        bars = c['bars']
-        for i in range(5):
-            y = self.BAR_START_Y + i * self.BAR_SPACING
-            label = BAR_LABELS[i]
-            bar_color = BAR_COLORS[i]
-            level = bars[i]
-
-            # Label (3 chars at x=1)
-            d.draw_text_small(1, y, label, _dim(bar_color, 0.6))
-
-            # Bar area: x=15 to x=60, level 0-5, each unit = 9px
-            bar_x = 15
-            bar_y = y + 1  # center 3px bar in 5px text row
-            bar_h = 3
-
-            # Draw dim dots for empty positions
-            for dot in range(5):
-                dot_x = bar_x + dot * 9 + 4
-                d.set_pixel(dot_x, bar_y + 1, _dim(bar_color, 0.15))
-
-            # Draw filled bar
-            if level > 0:
-                fill_w = level * 9
-                for bx in range(bar_x, bar_x + fill_w):
-                    for by in range(bar_y, bar_y + bar_h):
-                        d.set_pixel(bx, by, bar_color)
+        # ── Taste rows ──
+        turn = int(self.row_time / self.ROW_CYCLE)
+        for i, names in enumerate(ingredients_by_taste(c)):
+            y = self.ROW_START_Y + i * self.ROW_SPACING
+            color = TASTE_COLORS[i]
+            d.draw_text_small(1, y, TASTE_LABELS[i], _dim(color, 0.6))
+            if names:
+                name = names[turn % len(names)]
+                d.draw_text_small(15, y, SHORT_NAMES.get(name, name), color)
+            else:
+                d.draw_text_small(15, y, '-', _dim(color, 0.4))
 
         # ── Sep 3 ──
         self._draw_sep(d, self.SEP3_Y)
 
-        # ── Region name (centered, dimmed) ──
-        region_name = REGIONS[region]
+        # ── Region name, taking turns with what the rows are (centered, dimmed) ──
+        region_name = REGIONS[region] if turn % 4 < 2 else 'BY INGREDIENT'
         region_name_px = len(region_name) * 4
         region_x = (64 - region_name_px) // 2
         d.draw_text_small(region_x, self.REGION_Y, region_name, _dim(region_color, 0.35))

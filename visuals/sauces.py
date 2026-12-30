@@ -126,7 +126,7 @@ SAUCES = [
     # ── TOMATO DAUGHTERS (family 5) ────────────────────────
     {'name': 'MARINARA', 'family': 5, 'num': 23,
      'parent': 'TOMATO',
-     'add': '+ GARLIC + OREGANO + BASIL',
+     'add': '+ OREGANO',
      'serve': 'PASTA  PIZZA  DIPPING'},
     {'name': 'BOLOGNESE', 'family': 5, 'num': 24,
      'parent': 'TOMATO',
@@ -208,7 +208,7 @@ class Sauces(Visual):
     description = "Culinary sauce reference"
     category = "cooking"
     GUIDE = {
-        'desc': 'Mother sauce reference guide. 38 sauces organized into 7 families, each showing its parent sauce and the ingredient you add to create it. From béchamel to hollandaise and beyond.',
+        'desc': 'Mother sauce reference guide. 38 sauces organized into 7 families, from béchamel to hollandaise and beyond. A daughter sauce shows its parent and what you add to it; the five mothers and the world sauces show what goes into them, the world sauces with the place they come from.',
         'controls': {
             'Left/Right': 'Cycle through entries',
             'Up/Down': 'Jump between families',

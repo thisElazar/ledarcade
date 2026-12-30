@@ -2,7 +2,8 @@
 YOGA - Yoga Flows
 ==================
 A stick figure flows through yoga poses with smooth interpolation.
-14-joint stick figure with Vitruvian proportions. Standard yoga asanas.
+14-joint stick figure, each pose placed by hand, so limb lengths vary a little.
+The pose names are standard asanas; the order of the flows is the cabinet's own.
 
 Controls:
   Action       - Cycle flow (Sun Salute, Moon Salute, Warrior, Balance, Inversion)
@@ -93,10 +94,11 @@ FLOWS = [
         ('Mountain', 2.0), ('Upward Salute', 2.0), ('Crescent', 2.5),
         ('Goddess', 2.5), ('Star', 2.5), ('Triangle', 2.5),
         ('Low Lunge', 2.0), ('Side Lunge', 2.5), ('Garland', 3.0),
+        ('Bound Angle', 3.0),
         ('Goddess', 2.5), ('Upward Salute', 2.0), ('Mountain', 2.0),
     ]),
     ('WARRIOR', [
-        ('Mountain', 2.0), ('Warrior', 3.0), ('Triangle', 3.0),
+        ('Mountain', 2.0), ('Chair', 2.5), ('Warrior', 3.0), ('Triangle', 3.0),
         ('Goddess', 3.0), ('Tree', 3.0),
         ('Upward Salute', 1.5), ('Mountain', 2.0),
     ]),
@@ -116,6 +118,7 @@ TRANSITION_TIME = 1.8
 SPEED_MIN = 0.3
 SPEED_MAX = 3.0
 SPEED_STEP = 0.1
+OVERLAY_TIME = 2.0   # seconds the flow name shows
 
 
 # ── Helpers ───────────────────────────────────────────────────────
@@ -141,7 +144,7 @@ class Yoga(Visual):
     description = "Yoga flows"
     category = "household"
     GUIDE = {
-        'desc': 'Yoga pose sequences. Animated figures flowing through asanas — sun and moon salutations, warrior poses, balances, and inversions.',
+        'desc': 'A stick figure flows through standard yoga poses, each named on screen: sun and moon salutes, a warrior flow, balances, and inversions. The figures are placed by hand and the order of each flow is the cabinet\'s own, so watch it rather than follow it as a class.',
     }
 
     def reset(self):
@@ -152,7 +155,7 @@ class Yoga(Visual):
         self._transitioning = False
         self._trans_time = 0.0
         self._speed = 1.0
-        self._overlay_timer = 0.0
+        self._overlay_timer = OVERLAY_TIME
         self._init_positions()
 
     def _init_positions(self):
@@ -175,16 +178,16 @@ class Yoga(Visual):
             self._transitioning = False
             self._trans_time = 0.0
             self._init_positions()
-            self._overlay_timer = 2.0
+            self._overlay_timer = OVERLAY_TIME
             consumed = True
 
         if input_state.left_pressed:
             self._speed = max(SPEED_MIN, self._speed - SPEED_STEP)
-            self._overlay_timer = 2.0
+            self._overlay_timer = OVERLAY_TIME
             consumed = True
         elif input_state.right_pressed:
             self._speed = min(SPEED_MAX, self._speed + SPEED_STEP)
-            self._overlay_timer = 2.0
+            self._overlay_timer = OVERLAY_TIME
             consumed = True
 
         return consumed
@@ -291,6 +294,8 @@ class Yoga(Visual):
             dname = flow[ni][0] if t > 0.5 else flow[self._pose_idx][0]
         else:
             dname = flow[self._pose_idx][0]
+        if self._overlay_timer > 0:
+            dname = 'OUR OWN ORDER'
         d.draw_text_small(2, 2, dname.upper(), (80, 72, 56))
 
         # Overlay (flow name + speed on button press)
