@@ -1,5 +1,5 @@
 """
-Predator-Prey - Lotka-Volterra Ecology
+Predator-Prey - Rabbits and Foxes on a Grid
 =========================================
 Spatial predator-prey dynamics on a 64x64 toroidal grid.
 Rabbits (green) reproduce by spreading. Foxes (orange) hunt,
@@ -27,10 +27,10 @@ NEIGHBORS = [(0, -1), (0, 1), (-1, 0), (1, 0)]
 
 class PredPrey(Visual):
     name = "PREDATOR-PREY"
-    description = "Lotka-Volterra ecology"
+    description = "Rabbits and foxes"
     category = "science_macro"
     GUIDE = {
-        'desc': 'Lotka-Volterra predator-prey dynamics. Two populations locked in oscillation — more prey means more predators, more predators means fewer prey, and the cycle repeats.',
+        'desc': 'Rabbits spread, foxes hunt, all by chance on a grid. More prey means more predators, more predators means fewer prey, and the cycle repeats: the boom and bust that Lotka and Volterra found in their equations.',
         'credit': 'Lotka 1920 · Volterra 1926',
         'legend': {
             'PREY #': 'Prey reproduction rate — probability a rabbit spreads each step.',

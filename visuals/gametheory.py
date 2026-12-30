@@ -59,7 +59,7 @@ class GameTheory(Visual):
         'legend': {
             'G:#': 'Number of simulation rounds since the last reset (generation counter).',
             'T=#': 'Payoff for defecting when opponent cooperates (higher means less cooperation survives).',
-            'TFT': 'Tit-for-Tat strategy preset — starts with half the grid cooperating, half defecting.',
+            'TFT': 'Tit-for-Tat: open by cooperating, then copy what each neighbor mostly did last round. TFT vs DEFECT starts half and half.',
         },
     }
 
@@ -162,7 +162,8 @@ class GameTheory(Visual):
         elif strategy == DEFECT:
             return D
         elif strategy == TIT_FOR_TAT:
-            # Copy what this specific neighbor did last round
+            # Copy what this neighbor mostly did last round: one action is
+            # remembered per cell, not one per pair
             return neighbor_last_action
         else:  # RANDOM
             return C if random.random() < 0.5 else D

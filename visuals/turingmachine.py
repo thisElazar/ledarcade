@@ -59,18 +59,20 @@ PROGRAMS = [
         "BINARY CTR",
         "Increments binary",
         {
-            # State A: scanning right over 1s
-            ('A', 0): (1, R, 'A'),   # write 1, keep going right
-            ('A', 1): (0, L, 'B'),   # flip 1->0, carry left
-            # State B: propagate carry
-            ('B', 0): (1, R, 'A'),   # write 1 (carry absorbed), go back right
-            ('B', 1): (0, L, 'B'),   # flip 1->0, keep carrying
+            # The number ends at a marker (2); its ones digit is just left of it.
+            # A: add one, carrying left through the 1s
+            ('A', 0): (1, R, 'B'),   # carry lands, head back
+            ('A', 1): (0, L, 'A'),   # 1 -> 0, keep carrying
+            # B: run right to the marker, then start the next count
+            ('B', 0): (0, R, 'B'),
+            ('B', 1): (1, R, 'B'),
+            ('B', 2): (2, L, 'A'),
         },
-        _blank_tape,
+        lambda: ({1: 2}, 0, 'A'),
     ),
     (
         "BB-3",
-        "Busy Beaver 3: 6 ones, 14 steps",
+        "Busy Beaver 3: 6 ones, 13 steps",
         {
             ('A', 0): (1, R, 'B'),
             ('A', 1): (1, L, 'C'),
@@ -142,9 +144,9 @@ PROGRAMS = [
 TAPE_WINDOW = GRID_SIZE  # 64 cells visible
 
 # History waterfall dimensions
-HISTORY_TOP = 18
+HISTORY_TOP = 24
 HISTORY_BOTTOM = 45
-HISTORY_ROWS = HISTORY_BOTTOM - HISTORY_TOP + 1  # 28 rows
+HISTORY_ROWS = HISTORY_BOTTOM - HISTORY_TOP + 1  # 22 rows
 
 # Close-up tape strip
 TAPE_STRIP_Y = 48
@@ -175,7 +177,7 @@ class TuringMachine(Visual):
             'rule rows (A,0>1,R,B)': 'In state A reading 0: write 1, move right, go to state B.',
             'Q:': 'Current machine state; Q is the automata-theory symbol for state.',
             'SPD #': 'Current simulation speed (steps executed per frame batch).',
-            'CTR': 'Counter program selected (increments a binary number on tape).',
+            'CTR': 'Binary counter program: adds one again and again to a number that ends at the yellow marker.',
             'BB-#': 'Busy Beaver problem with given state count (named computability theory problem).',
         },
     }
@@ -413,10 +415,10 @@ class TuringMachine(Visual):
             step_str = f"{self.step_count // 1000000}M"
         d.draw_text_small(2, 6, f"STEP {step_str}", (140, 140, 160))
 
-        # --- Row 8-15: State transition table ---
+        # --- Row 12-22: State transition table ---
         self._draw_transition_table(d)
 
-        # --- Row 18-45: History waterfall ---
+        # --- Row 24-45: History waterfall ---
         self._draw_waterfall(d)
 
         # --- Row 47-51: Current tape close-up ---
@@ -428,13 +430,13 @@ class TuringMachine(Visual):
         # --- Row 55-57: State indicator ---
         self._draw_state_indicator(d)
 
-        # --- Row 60-63: HUD ---
+        # --- Row 59-63: HUD ---
         state_color = STATE_COLORS.get(self.state, (180, 180, 180))
-        d.draw_text_small(2, 60, f"Q:{self.state}", state_color)
+        d.draw_text_small(2, 59, f"Q:{self.state}", state_color)
         if self.paused and not self.halted:
             # Blink "PAUSE" indicator
             if int(self.time * 3) % 2 == 0:
-                d.draw_text_small(34, 60, "PAUSE", (200, 200, 60))
+                d.draw_text_small(34, 59, "PAUSE", (200, 200, 60))
 
         # --- Halt flash ---
         if self.halted:
@@ -472,8 +474,8 @@ class TuringMachine(Visual):
         For machines with many rules, we show a scrolling window of rules
         centered on the currently active rule.
         """
-        table_y = 8
-        max_visible = 2  # rows of rules that fit (y=8..16, 5px each)
+        table_y = 12
+        max_visible = 2  # rows of rules that fit (y=12..22, 6px each)
 
         # Build ordered list of all rules
         all_rules = []
@@ -506,14 +508,14 @@ class TuringMachine(Visual):
                                                     len(all_rules)))):
             st, sym, write_sym, direction, new_state, is_active = all_rules[idx]
             dir_char = 'R' if direction == R else 'L'
-            y = table_y + row * 5
+            y = table_y + row * 6
 
             sc = STATE_COLORS.get(st, (180, 180, 180))
 
             if is_active:
                 # Highlight background
                 for hx in range(GRID_SIZE):
-                    for hy in range(y, min(y + 4, GRID_SIZE)):
+                    for hy in range(y, min(y + 5, GRID_SIZE)):
                         d.set_pixel(hx, hy, (30, 30, 50))
 
             rule_text = f"{st},{sym}>{write_sym},{dir_char},{new_state}"

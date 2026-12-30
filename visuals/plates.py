@@ -2,7 +2,7 @@
 Naturalist Plate Collections
 =============================
 Vertical-panning plate visuals for scientific illustration collections.
-Each collection (Haeckel, Audubon, Merian) is a single visual that cycles
+Each collection (Haeckel, Audubon, Merian, Redouté, Gould) is one visual that cycles
 through its plates with left/right, auto-panning vertically.
 
 Controls:
@@ -36,6 +36,7 @@ _AUDUBON_ATLAS = globals().get('_AUDUBON_PIXELS', {})
 _MERIAN_ATLAS = globals().get('_MERIAN_PIXELS', {})
 _REDOUTE_ATLAS = globals().get('_REDOUTE_PIXELS', {})
 _GOULD_ATLAS = globals().get('_GOULD_PIXELS', {})
+_PRELOADED_DATA = globals().get('_DATA_FILES', {})   # tools/*.json by file name
 
 try:
     _ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -108,9 +109,12 @@ class _PlatesBase(Visual):
                 with open(path) as f:
                     self._plates = json.load(f)
                 return
-        # Emulator mode: build list from atlas keys
+        # Emulator mode: the manifest is injected; the atlas keys are a last resort
         atlas = self._get_atlas()
-        if atlas:
+        listed = _PRELOADED_DATA.get(self._manifest_file)
+        if listed:
+            self._plates = [p for p in listed if p["id"] in atlas]
+        elif atlas:
             self._plates = [{"id": k, "title": k.replace("_", " ").title()}
                             for k in atlas]
 
@@ -354,7 +358,7 @@ class Redoute(_PlatesBase):
     name = "REDOUTE"
     description = "Les Roses"
     GUIDE = {
-        'desc': "Pierre-Joseph Redouté's botanical watercolors — the roses and lilies painted for Empress Joséphine's garden at Malmaison.",
+        'desc': "Rose plates from Les Roses: color stipple engravings after Pierre-Joseph Redouté's watercolors. Empress Joséphine's rose garden at Malmaison supplied some of his models.",
         'credit': 'Pierre-Joseph Redouté, Les Roses, 1817–24',
         'legend': {
             '#/#': 'Current plate out of the total in this collection.',
@@ -368,7 +372,7 @@ class Gould(_PlatesBase):
     name = "GOULD"
     description = "Hummingbirds"
     GUIDE = {
-        'desc': "Plates from John Gould's ornithological folios — hummingbirds, toucans, and the birds of Australia — auto-panning across the grid.",
+        'desc': "Hummingbird plates from John Gould's Monograph of the Trochilidae, auto-panning across the grid. Titles give the names Gould used, some since changed.",
         'credit': 'John Gould & H.C. Richter, 1849-61',
     }
     _collection = "gould"

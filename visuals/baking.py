@@ -1,7 +1,7 @@
 """Baking - Ratios and formulas reference on 64x64 LED matrix.
 
-Each entry shows baker's percentages or weight ratios with proportional
-ingredient bars scaled relative to the largest component.
+Bread and pizza show baker's percentages, pastry and quick breads parts by
+weight, with ingredient bars scaled relative to the largest component.
 """
 
 from . import Visual
@@ -59,7 +59,7 @@ RECIPES = [
      'bars': [('FLOUR', 100, (220, 180, 120)),
               ('WATER', 60, (80, 140, 255)),
               ('SALT', 3, (240, 240, 240)),
-              ('YEAST', 1, (200, 180, 80))],
+              ('YEAST', 0.2, (200, 180, 80))],
      'note': 'LONG FERMENT 24-72H  900F OVEN  90 SEC BAKE'},
     {'name': 'NEW YORK', 'family': 1, 'num': 6,
      'ratio': '100 FLOUR  65 WATER  3 SALT  1 YEAST  3 OIL  2 SUGAR',
@@ -122,8 +122,8 @@ RECIPES = [
               ('FAT', 25, (240, 220, 100))],
      'note': 'THIN BATTER  REST 5 MIN  BUBBLES = FLIP TIME'},
     {'name': 'CREPES', 'family': 3, 'num': 14,
-     'ratio': '1 FLOUR  1 EGG  1 MILK',
-     'bars': [('FLOUR', 100, (220, 180, 120)),
+     'ratio': '1 FLOUR  2 EGG  2 MILK',
+     'bars': [('FLOUR', 50, (220, 180, 120)),
               ('EGG', 100, (240, 200, 80)),
               ('MILK', 100, (80, 140, 255))],
      'note': 'VERY THIN BATTER  REST 1 HR  SWIRL PAN'},
@@ -144,7 +144,7 @@ class Baking(Visual):
     description = "Baking ratios and formulas"
     category = "cooking"
     GUIDE = {
-        'desc': 'Baking ratios and formulas displayed as baker’s percentages with proportional ingredient bars. 14 recipes across 4 families: bread, pizza, pastry, and quick breads.',
+        'desc': 'Baking ratios and formulas with proportional ingredient bars: baker’s percentages for bread and pizza, parts by weight for pastry and quick breads. 14 recipes across 4 families: bread, pizza, pastry, and quick breads.',
         'controls': {
             'Left/Right': 'Cycle through entries',
             'Up/Down': 'Jump between families',

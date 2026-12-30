@@ -359,69 +359,69 @@ CLOUDS = [
      'chart_y': 4,
      'sprite': _CUMULONIMBUS},
 
-    # ── HIGH (band 0) — 40,000 ft ─────────────────────
+    # ── HIGH (band 0) ─────────────────────
     {'name': 'CIRRUS', 'abbr': 'Ci', 'band': 0, 'num': 2,
-     'alt': '20000-40000 FT',
+     'alt': '16500-45000 FT',
      'desc': 'THIN WISPY STREAKS OF ICE CRYSTALS / MARES TAILS / FAIR WEATHER',
      'precip': 'NONE',
      'chart_y': 4,
      'sprite': _CIRRUS},
     {'name': 'CIRROCUMULUS', 'abbr': 'Cc', 'band': 0, 'num': 3,
-     'alt': '20000-40000 FT',
+     'alt': '16500-45000 FT',
      'desc': 'SMALL WHITE PATCHES AND RIPPLES / MACKEREL SKY / ICE CRYSTALS',
      'precip': 'NONE',
      'chart_y': 8,
      'sprite': _CIRROCUMULUS},
     {'name': 'CIRROSTRATUS', 'abbr': 'Cs', 'band': 0, 'num': 4,
-     'alt': '20000-40000 FT',
+     'alt': '16500-45000 FT',
      'desc': 'THIN SHEET / SUN AND MOON HALOS / APPROACHING WARM FRONT',
      'precip': 'NONE',
      'chart_y': 13,
      'sprite': _CIRROSTRATUS},
 
-    # ── 40,000 ft — mountain wave ─────────────────────
-    {'name': 'LENTICULAR', 'abbr': 'Lc', 'band': 3, 'num': 5,
-     'alt': '6500-40000 FT',
+    # ── Mountain wave ─────────────────────
+    {'name': 'LENTICULAR', 'abbr': 'len', 'band': 3, 'num': 5,
+     'alt': 'LOW TO HIGH',
      'desc': 'LENS OR UFO SHAPED / FORMS NEAR MOUNTAINS / STANDING WAVE CLOUD',
      'precip': 'NONE',
      'chart_y': 21,
      'sprite': _LENTICULAR},
 
-    # ── MID (band 1) — 20,000 ft ──────────────────────
+    # ── MID (band 1) ──────────────────────
     {'name': 'ALTOSTRATUS', 'abbr': 'As', 'band': 1, 'num': 6,
-     'alt': '6500-20000 FT',
+     'alt': '6500-23000 FT',
      'desc': 'GRAY-BLUE SHEET / SUN DIMLY VISIBLE / RAIN OR SNOW COMING',
      'precip': 'RAIN',
      'chart_y': 21,
      'sprite': _ALTOSTRATUS},
     {'name': 'ALTOCUMULUS', 'abbr': 'Ac', 'band': 1, 'num': 7,
-     'alt': '6500-20000 FT',
+     'alt': '6500-23000 FT',
      'desc': 'WHITE-GRAY PATCHES / ROUNDED MASSES / FAIR BUT MAY PRECEDE STORMS',
      'precip': 'NONE',
      'chart_y': 27,
      'sprite': _ALTOCUMULUS},
+    {'name': 'NIMBOSTRATUS', 'abbr': 'Ns', 'band': 1, 'num': 8,
+     'alt': '6500-23000 FT',
+     'desc': 'THICK DARK GRAY / CONTINUOUS RAIN OR SNOW / BASE OFTEN HANGS LOWER',
+     'precip': 'RAIN/SNOW',
+     'chart_y': 25,
+     'sprite': _NIMBOSTRATUS},
 
-    # ── 20,000 ft — vertical development ──────────────
-    {'name': 'CUMULUS', 'abbr': 'Cu', 'band': 3, 'num': 8,
+    # ── Vertical development ──────────────
+    {'name': 'CUMULUS', 'abbr': 'Cu', 'band': 3, 'num': 9,
      'alt': '2000-20000 FT',
      'desc': 'PUFFY WHITE FAIR WEATHER CLOUDS / FLAT BASES / COTTON BALLS',
      'precip': 'NONE',
      'chart_y': 36,
      'sprite': _CUMULUS},
-    {'name': 'MAMMATUS', 'abbr': 'Ma', 'band': 3, 'num': 9,
-     'alt': '6500-20000 FT',
-     'desc': 'POUCH-LIKE BULGES UNDERNEATH / SEVERE WEATHER INDICATOR',
+    {'name': 'MAMMATUS', 'abbr': 'mam', 'band': 3, 'num': 10,
+     'alt': 'LOW TO HIGH',
+     'desc': 'POUCH-LIKE BULGES UNDERNEATH / OFTEN UNDER STORM ANVILS',
      'precip': 'NONE',
      'chart_y': 27,
      'sprite': _MAMMATUS},
 
-    # ── LOW (band 2) — 10,000 ft and below ────────────
-    {'name': 'NIMBOSTRATUS', 'abbr': 'Ns', 'band': 2, 'num': 10,
-     'alt': 'SURFACE-10000 FT',
-     'desc': 'THICK DARK GRAY / CONTINUOUS RAIN OR SNOW / NO VISIBLE SUN',
-     'precip': 'RAIN/SNOW',
-     'chart_y': 48,
-     'sprite': _NIMBOSTRATUS},
+    # ── LOW (band 2) — 6,500 ft and below ────────────
     {'name': 'STRATOCUMULUS', 'abbr': 'Sc', 'band': 2, 'num': 11,
      'alt': 'SURFACE-6500 FT',
      'desc': 'LUMPY GRAY-WHITE LAYER / MOST COMMON CLOUD TYPE ON EARTH',
@@ -436,7 +436,7 @@ CLOUDS = [
      'sprite': _STRATUS},
 
     # ── Surface ───────────────────────────────────────
-    {'name': 'FOG', 'abbr': 'Fg', 'band': 3, 'num': 13,
+    {'name': 'FOG', 'abbr': 'FG', 'band': 2, 'num': 13,
      'alt': 'SURFACE',
      'desc': 'STRATUS AT GROUND LEVEL / VISIBILITY BELOW 1 KM / DEW POINT MET',
      'precip': 'MIST',
@@ -479,7 +479,7 @@ class Clouds(Visual):
     description = "Cloud type reference"
     category = "nature"
     GUIDE = {
-        'desc': 'A field guide to the ten WMO cloud genera plus fog, lenticular and mammatus — each drawn as a pixel sprite at its altitude band, with the standard abbreviation and what weather it brings.',
+        'desc': 'A field guide to the ten WMO cloud genera plus fog, lenticular and mammatus — each drawn as a pixel sprite at its altitude band, with its WMO abbreviation (fog gets FG, the aviation code) and what weather it brings. Heights are for temperate skies.',
         'controls': {
             'Button': 'Toggle sky / detail view',
             'Up/Down': 'Cycle cloud type',
@@ -511,7 +511,7 @@ class Clouds(Visual):
     FOOT_Y = 59
 
     # Wind speeds per altitude band (px/sec at 1x time)
-    # Realistic ratios: jet stream ~6x, mid ~3x, low ~1x, vert ~2x
+    # Faster with height, as wind usually is; the ratios are chosen for looks
     WIND_SPEEDS = [8.0, 4.0, 1.5, 2.5]  # HIGH, MID, LOW, VERT
 
     # Time speed presets
@@ -673,7 +673,7 @@ class Clouds(Visual):
         name = selected['name']
         abbr = selected['abbr']
 
-        label = f'{name} ({abbr})'
+        label = f'{name} {abbr}'
         label_px = len(label) * 4
         label_x = max(1, (64 - label_px) // 2)
         d.draw_text_small(label_x, 59, label, band_color)

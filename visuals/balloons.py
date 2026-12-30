@@ -65,7 +65,7 @@ class Balloons(Visual):
     description = "Colorful balloons floating as a bundle"
     category = "household"
     GUIDE = {
-        'desc': 'Colorful balloons rising and drifting. Pop them or watch them float away.',
+        'desc': 'A bundle of colorful balloons, tied together and swaying. Send a puff of wind through them.',
         'controls': {
             'Button': 'Puff of wind',
             'Left/Right': 'Remove / add a balloon',

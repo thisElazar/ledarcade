@@ -75,7 +75,7 @@ class Roundabout(Visual):
     description = "Roundabout gap acceptance"
     category = "road_rail"
     GUIDE = {
-        'desc': 'A traffic roundabout with entering and circulating vehicles. Yield-on-entry dynamics create a self-regulating flow. The European alternative to the four-way stop.',
+        'desc': 'A traffic roundabout with entering and circulating vehicles. Yield-on-entry dynamics create a self-regulating flow, with no signals and no fixed turns.',
     }
 
     ISLAND_COLOR = (30, 70, 30)

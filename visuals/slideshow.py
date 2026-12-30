@@ -109,7 +109,7 @@ class AllVisuals(Slideshow):
     name = "ALL VISUALS"
     description = "Every non-utility visual, shuffled"
     GUIDE = {
-        'desc': 'Every non-utility visual in the collection, auto-cycling in a shuffled stream. The catch-all screensaver.',
+        'desc': 'Every non-utility visual currently on the menu, auto-cycling in a shuffled stream. The catch-all screensaver.',
     }
 
     # Category weights: higher = more frequent in rotation
@@ -178,7 +178,7 @@ class ArtGallery(Slideshow):
     name = "ART GALLERY"
     description = "Famous paintings slideshow"
     GUIDE = {
-        'desc': 'A slideshow of the famous paintings, cycling through five centuries of art history.',
+        'desc': 'A slideshow of the famous paintings, cycling through more than three thousand years of art, from ancient Egypt to the 1940s.',
     }
 
     def reset(self):
@@ -351,15 +351,17 @@ class MusicMix(Slideshow):
     def _get_visual_classes(self):
         from visuals import (MusicBox, Metronome, HurdyGurdy,
                              Turntable, PianoRoll, DrumMachine,
-                             Theremin, Gramophone, Synthesizer, ChordChart)
+                             Theremin, Gramophone, Synthesizer, ChordChart,
+                             DrumRudiments, LatinDNA, LatinGrooves, Scales, CircleOfFifths)
         return [MusicBox, Metronome, HurdyGurdy,
                 Turntable, PianoRoll, DrumMachine,
-                Theremin, Gramophone, Synthesizer, ChordChart]
+                Theremin, Gramophone, Synthesizer, ChordChart,
+                DrumRudiments, LatinDNA, LatinGrooves, Scales, CircleOfFifths]
 
 
 class Demos(Slideshow):
     name = "ALL"
-    description = "AI plays all classic games"
+    description = "AI plays classic games"
     category = "demos"
     cycle_interval = 60.0  # Give each demo a full minute
 

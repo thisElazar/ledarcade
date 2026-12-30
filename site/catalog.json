@@ -1678,12 +1678,6 @@
           "is_game": false
         },
         {
-          "name": "RAIN, STEAM AND SPEED",
-          "cls": "PaintingTurnerRainSteam",
-          "module": "visuals/painting.py",
-          "is_game": false
-        },
-        {
           "name": "REPLY OF THE ZAPOROZHIAN COSSACKS",
           "cls": "PaintingCossacks",
           "module": "visuals/painting.py",
@@ -4365,7 +4359,8 @@
           "module": "visuals/lattice.py",
           "is_game": false,
           "deps": [
-            "visuals/molecule.py"
+            "visuals/molecule.py",
+            "visuals/lattice_data.py"
           ]
         },
         {
@@ -6441,7 +6436,8 @@
               "cls": "Lattice",
               "module": "visuals/lattice.py",
               "deps": [
-                "visuals/molecule.py"
+                "visuals/molecule.py",
+                "visuals/lattice_data.py"
               ]
             },
             {
@@ -8041,11 +8037,6 @@
               "module": "visuals/painting.py"
             },
             {
-              "name": "RAIN, STEAM AND SPEED",
-              "cls": "PaintingTurnerRainSteam",
-              "module": "visuals/painting.py"
-            },
-            {
               "name": "THE BURNING OF THE HOUSES OF PARLIAMENT",
               "cls": "PaintingTurnerParliament",
               "module": "visuals/painting.py"
@@ -9208,6 +9199,31 @@
               "name": "CHORD CHART",
               "cls": "ChordChart",
               "module": "visuals/chordchart.py"
+            },
+            {
+              "name": "RUDIMENTS",
+              "cls": "DrumRudiments",
+              "module": "visuals/rudiments.py"
+            },
+            {
+              "name": "LATIN DNA",
+              "cls": "LatinDNA",
+              "module": "visuals/latindna.py"
+            },
+            {
+              "name": "LATIN GROOVES",
+              "cls": "LatinGrooves",
+              "module": "visuals/latingrooves.py"
+            },
+            {
+              "name": "SCALES",
+              "cls": "Scales",
+              "module": "visuals/scales.py"
+            },
+            {
+              "name": "CIRCLE OF 5THS",
+              "cls": "CircleOfFifths",
+              "module": "visuals/circle5ths.py"
             }
           ]
         },

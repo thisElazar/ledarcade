@@ -8,7 +8,7 @@ foreshortened elliptical view. A tonearm connects the disc to the horn,
 and a crank handle rotates slowly at the side.
 
 Controls:
-  Left/Right - RPM (33 / 45 / 78)
+  Left/Right - RPM (70 / 78 / 82)
   Up/Down    - Horn finish (Brass / Copper / Silver / Painted)
 """
 
@@ -17,7 +17,8 @@ from . import Visual, Display, Colors, GRID_SIZE
 
 
 # --- RPM Settings ---
-RPM_OPTIONS = [33, 45, 78]
+# Early discs ran anywhere from about 70 to the low 80s before 78 became standard
+RPM_OPTIONS = [70, 78, 82]
 
 # --- Horn Finish Palettes ---
 # Each finish: (name, horn_bright, horn_mid, horn_dark, horn_interior, wave_color)
@@ -98,7 +99,7 @@ class Gramophone(Visual):
 
     def reset(self):
         self.time = 0.0
-        self.rpm_index = 1          # default 45 RPM
+        self.rpm_index = 1          # default 78 RPM
         self.finish_index = 0       # default Brass
         self.disc_angle = 0.0       # turntable rotation in radians
         self.crank_angle = 0.0      # crank handle angle

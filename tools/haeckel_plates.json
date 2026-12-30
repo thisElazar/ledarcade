@@ -2,7 +2,7 @@
     {"id": "phaeodaria_1", "title": "Phaeodaria", "file": "Haeckel Phaeodaria 1.jpg"},
     {"id": "thalamophora", "title": "Thalamophora", "file": "Haeckel Thalamphora.jpg"},
     {"id": "ciliata", "title": "Ciliata", "file": "Haeckel Ciliata.jpg"},
-    {"id": "diatomea", "title": "Diatomea", "file": "Haeckel Diatomea.jpg"},
+    {"id": "diatomea", "title": "Diatomea", "url": "https://bhl-open-data.s3.amazonaws.com/images/kunstformenderna00haec/kunstformenderna00haec_0029.jp2", "crop": [0.047, 0.0735, 0.951, 0.917], "contrast": 2.4},
     {"id": "calcispongiae", "title": "Calcispongiae", "file": "Haeckel Calcispongiae.jpg"},
     {"id": "tubulariae", "title": "Tubulariae", "file": "Haeckel Tubulariae.jpg"},
     {"id": "siphonophorae_7", "title": "Siphonophorae", "file": "Haeckel Siphonophorae 7.jpg"},

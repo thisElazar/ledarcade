@@ -5,7 +5,7 @@ Centipede plays itself using simple AI for idle screen demos.
 The AI shoots at centipede segments while avoiding the spider.
 
 AI Strategy:
-- Prioritize spider if close (within 15px) - it's dangerous and worth 600 points
+- Prioritize spider if close (within 15px) - it's dangerous and worth 300-900 points
 - Target nearest centipede head segment
 - If no heads, target nearest body segment
 - Move toward target's x position

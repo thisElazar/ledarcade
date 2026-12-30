@@ -6,9 +6,10 @@ Dense bronze gear train in a rectangular case encoding astronomical cycles:
 the Metonic cycle (19 years = 235 lunar months) and the Saros eclipse cycle
 (~223 synodic months ≈ 18 years). Discovered in 1901 in an Aegean shipwreck.
 
-The large central drive wheel dominates, with gear trains branching to
-calendar, lunar, and eclipse sub-mechanisms — all tightly packed as in
-the original device.
+The front dial is computed: the Sun pointer goes round the zodiac once a
+year and the Moon pointer 254 times in 19 years, the ratio of the surviving
+lunar gear train. The gears themselves are a simplified, decorative train:
+real wheels had up to 223 or so teeth, far too fine to draw here.
 
 Controls:
   Left/Right - Adjust rotation speed
@@ -45,41 +46,31 @@ MOON_POINTER = VERDIGRIS_LIGHT
 HUB_COLOR = (70, 65, 50)
 
 
-# Gear definitions: tooth counts encode astronomical periods
-# 19 = Metonic years, 12 ≈ months/year, 15 = lunar intermediate
+# Moon turns round the zodiac per year: 64/38 x 48/24 x 127/32, the tooth
+# counts of the device's lunar train. This is 254 sidereal months in 19 years.
+MOON_RATIO = 254.0 / 19.0
+
+# Drawn gears: tooth counts chosen to be legible at this size, not historical
 GEARS = [
-    # 0: Main drive (b1) — large central gear
+    # 0: Main drive wheel
     {"teeth": 19, "r": 11, "cx": 32, "cy": 30,
      "body": BRONZE, "dark": BRONZE_DARK, "tooth": BRONZE_TOOTH},
-    # 1: Sun transfer — 12 teeth (months/year)
     {"teeth": 12, "r": 6, "cx": 0, "cy": 0,
      "body": AGED_BRONZE, "dark": BRONZE_DARK, "tooth": BRONZE_LIGHT},
-    # 2: Moon intermediate — 15 teeth
     {"teeth": 15, "r": 5, "cx": 0, "cy": 0,
      "body": BRONZE, "dark": BRONZE_DARK, "tooth": BRONZE_TOOTH},
-    # 3: Eclipse gear — 8 teeth
     {"teeth": 8, "r": 4, "cx": 0, "cy": 0,
      "body": VERDIGRIS, "dark": VERDIGRIS_DARK, "tooth": VERDIGRIS_LIGHT},
-    # 4: Metonic calendar — 19 teeth
     {"teeth": 19, "r": 8, "cx": 0, "cy": 0,
      "body": PATINA, "dark": VERDIGRIS_DARK, "tooth": VERDIGRIS_LIGHT},
-    # 5: Saros train — 10 teeth
     {"teeth": 10, "r": 4, "cx": 0, "cy": 0,
      "body": COPPER_OLD, "dark": BRONZE_DARK, "tooth": BRONZE_LIGHT},
-    # 6: Planetary display — 7 teeth
     {"teeth": 7, "r": 3, "cx": 0, "cy": 0,
      "body": AGED_BRONZE, "dark": BRONZE_DARK, "tooth": BRONZE_TOOTH},
 ]
 
 # Mesh relationships (gear trains — tree structure)
-MESHES = [
-    (0, 1),  # Main → Sun
-    (1, 2),  # Sun → Moon
-    (2, 3),  # Moon → Eclipse
-    (0, 4),  # Main → Calendar
-    (4, 5),  # Calendar → Saros
-    (1, 6),  # Sun → Planetary
-]
+MESHES = [(0, 1), (1, 2), (2, 3), (0, 4), (4, 5), (1, 6)]
 
 # Mesh angles: direction from driver center to driven center (radians)
 MESH_ANGLES = [-1.1, 0.5, 1.3, 2.2, -2.5, -2.5]
@@ -123,8 +114,13 @@ class Antikythera(Visual):
     description = "Ancient Greek analog computer"
     category = "mechanics"
     GUIDE = {
-        'desc': 'Ancient Greek analog computer with interlocking bronze gears that predicted astronomical positions and eclipses. Nothing comparable was built for 1,500 years.',
+        'desc': 'Ancient Greek analog computer with interlocking bronze gears that predicted astronomical positions and eclipses. Nothing as complex is known again for more than a thousand years.',
         'credit': 'c. 100 BC',
+        'legend': {
+            'gold pointer': 'The Sun on the zodiac dial: one turn a year.',
+            'green pointer': 'The Moon on the zodiac dial: 254 turns in 19 years, the ratio of the original gears.',
+            'gears': 'A simplified train; the real wheels had far more teeth.',
+        },
     }
 
     def __init__(self, display: Display):
@@ -188,8 +184,8 @@ class Antikythera(Visual):
 
         # Zodiac pointer: tracks main gear (1 rev / year)
         self.zodiac_angle = self.rotations[0]
-        # Moon pointer: 235/19 revolutions per year (Metonic cycle)
-        self.moon_angle = self.rotations[0] * (235.0 / 19.0)
+        # Moon pointer: against the zodiac, so sidereal months
+        self.moon_angle = self.rotations[0] * MOON_RATIO
 
     def draw(self):
         d = self.display
@@ -328,7 +324,7 @@ class Antikythera(Visual):
             if 0 <= px < 64 and 0 <= py < 64:
                 d.set_pixel(px, py, POINTER_TIP if frac > 0.7 else POINTER_COLOR)
 
-        # Moon pointer (verdigris, faster — Metonic ratio 235:19)
+        # Moon pointer (verdigris, faster by MOON_RATIO)
         moon_len = pointer_len - 3
         angle = self.moon_angle
         for t in range(moon_len + 1):

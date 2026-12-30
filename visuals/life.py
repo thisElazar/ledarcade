@@ -15,14 +15,15 @@ import random
 from . import Visual, Display, Colors, GRID_SIZE
 import settings
 
+# Same order as LIFE LAB, which saves the index.
 _RULES = [
-    ((3,), (2, 3)),         # Conway
-    ((3, 6), (2, 3)),       # HighLife
-    ((3, 6, 7, 8), (3, 4, 6, 7, 8)),  # Day & Night
-    ((3, 6, 8), (2, 4, 5)), # Morley
-    ((3, 4), (3, 4)),       # 34 Life
-    ((3, 5, 6, 7, 8), (5, 6, 7, 8)),  # Diamoeba
-    ((2,), ()),             # Seeds
+    ("CONWAY", (3,), (2, 3)),
+    ("HIGHLIFE", (3, 6), (2, 3)),
+    ("DAY+NIGHT", (3, 6, 7, 8), (3, 4, 6, 7, 8)),
+    ("MORLEY", (3, 6, 8), (2, 4, 5)),
+    ("34 LIFE", (3, 4), (3, 4)),
+    ("DIAMOEBA", (3, 5, 6, 7, 8), (5, 6, 7, 8)),
+    ("SEEDS", (2,), ()),
 ]
 
 
@@ -31,7 +32,7 @@ class Life(Visual):
     description = "Conway's Game of Life"
     category = "automata"
     GUIDE = {
-        'desc': 'Four rules about birth, survival, and death produce gliders, oscillators, and self-replicating structures. Proven Turing-complete. The most famous cellular automaton.',
+        'desc': 'Four rules about birth, survival, and death produce gliders, oscillators, and self-replicating structures. Proven Turing-complete. The most famous cellular automaton. If another rule was saved in LIFE LAB it runs here too, and its name shows at the start.',
         'credit': 'John Conway, 1970',
     }
 
@@ -48,7 +49,9 @@ class Life(Visual):
         self.generation = 0
 
         rule_idx = settings.get('life_lab_rule', 0) % len(_RULES)
-        self.birth, self.survive = _RULES[rule_idx]
+        self.rule_name, self.birth, self.survive = _RULES[rule_idx]
+        # Name the rule on screen whenever it isn't Conway's
+        self.label_timer = 3.0 if rule_idx else 0.0
 
         self.grid = [[False] * GRID_SIZE for _ in range(GRID_SIZE)]
 
@@ -141,6 +144,7 @@ class Life(Visual):
 
     def update(self, dt: float):
         self.time += dt
+        self.label_timer = max(0.0, self.label_timer - dt)
 
         if not self.paused:
             self.step_timer += dt
@@ -179,6 +183,10 @@ class Life(Visual):
             for x in range(GRID_SIZE):
                 if self.grid[y][x]:
                     self.display.set_pixel(x, y, color)
+
+        if self.label_timer > 0:
+            self.display.draw_rect(0, 56, len(self.rule_name) * 4 + 3, 8, Colors.BLACK)
+            self.display.draw_text_small(2, 58, self.rule_name, Colors.WHITE)
 
         # Show pause indicator
         if self.paused:

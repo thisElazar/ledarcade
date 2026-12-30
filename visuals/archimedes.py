@@ -1,10 +1,9 @@
 """
 Archimedes' Screw
 =================
-One of the oldest machines still in use today (c. 250 BC). A helical screw
+An ancient machine still in use today, attributed to Archimedes. A helical screw
 inside a tube, when rotated, lifts water from a lower level to a higher level.
-Used for irrigation, draining mines, and moving grain. Elegantly simple
-demonstration of mechanical advantage.
+Used for irrigation, draining low-lying land and pumping sewage.
 
 Side-view cutaway showing:
 - Angled tube/cylinder from bottom-left to upper-right
@@ -50,7 +49,7 @@ class Archimedes(Visual):
     description = "Ancient water screw"
     category = "mechanics"
     GUIDE = {
-        'desc': 'A helical surface inside a cylinder, turned by hand to raise water. Still used today for irrigation and wastewater.',
+        'desc': 'A helical surface inside a cylinder, turned by hand to raise water. Still used today in wastewater plants and to drain low-lying land.',
         'credit': 'Attrib. Archimedes, 3rd c. BC',
     }
 

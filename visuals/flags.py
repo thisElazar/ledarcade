@@ -1,7 +1,8 @@
 """
 FLAGS OF THE WORLD - National Flag Display
 ============================================
-195+ country flags loaded from PNG files in assets/flags/.
+195 country flags loaded from PNG files in assets/flags/, all scaled to 3:2.
+China and the USA are redrawn in code so their stars stay readable.
 Flag images sourced from flagcdn.com, pre-rendered at 60x40 via tools/build_flags.py.
 """
 
@@ -284,7 +285,7 @@ class Flags(Visual):
     description = "Flags of the world"
     category = "culture"
     GUIDE = {
-        'desc': 'National flags of the world rendered on the LED matrix. 200+ flags loaded from PNG bitmaps. Joystick to browse; overlay shows country name. Data from flagcdn.com.',
+        'desc': '195 national flags on the LED matrix, all scaled to the same 3:2 shape whatever their true proportions. Joystick to browse; the country name is below. Images from flagcdn.com, except China and the USA, which are redrawn here so their stars stay readable.',
         'controls': {
             'Up/Down': 'Switch region',
             'Left/Right': 'Browse flags',

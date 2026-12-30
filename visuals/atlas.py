@@ -1,13 +1,13 @@
 """Atlas — interactive world atlas viewer for the 64×64 LED arcade cabinet.
 
-Renders terrain, satellite imagery, night lights, political maps,
-elevation, and historical empire overlays from pre-baked .npz atlas files.
+Renders terrain, satellite imagery, live day/night, night lights and
+elevation from pre-baked .npz atlas files.
 
 Controls:
     Joystick          Pan the map
     Action L          Cycle visual mode
     Action R + ↑/↓    Zoom in / out
-    Action R + ←/→    Step through historical eras (history mode)
+    Both buttons      Jump to the antipode
 """
 
 import os
@@ -36,7 +36,8 @@ _ATLAS_FILES = [
     ('world_atlas_pi.npz', True),    # (filename, required)
 ]
 
-# Political mode removed — history mode handles it better
+# The political and history render modes below are not in MODES: borders were
+# dropped, and the shipped atlas has no history layer
 
 # ── WorldCover colour LUTs ──────────────────────────────────────────
 _WC_DAY = {
@@ -730,7 +731,8 @@ class Atlas(Visual):
     description = "World atlas viewer"
     category = "road_rail"
     GUIDE = {
-        'desc': 'A browsable world atlas on the LED grid. Pan across terrain, satellite imagery, night lights, political borders, elevation, and historical empire overlays, all baked from real map data.',
+        'desc': 'A browsable world atlas on the LED grid. Pan across terrain, satellite imagery, live day and night, city lights and elevation, with roads and rails when zoomed in close. Map data is resampled to fit the cabinet.',
+        'credit': 'NASA Blue Marble and Black Marble; NOAA ETOPO 2022; ESA WorldCover 2021; Natural Earth',
     }
 
     def __init__(self, display: Display):

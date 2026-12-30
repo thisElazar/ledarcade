@@ -140,7 +140,7 @@ class Lenia(Visual):
     description = "Continuous cellular automaton"
     category = "automata"
     GUIDE = {
-        'desc': 'Continuous cellular automaton that produces lifelike self-organizing patterns. Smooth kernel functions replace discrete neighbor counts. Creatures emerge, move, interact, and die — artificial life from pure math.',
+        'desc': 'Continuous cellular automaton that produces lifelike self-organizing patterns. Smooth kernel functions replace discrete neighbor counts. Random soup condenses into soft blobs that would soon settle, so a fresh patch is dropped in every second to keep them merging and shifting.',
         'credit': 'Bert Chan, 2018',
         'controls': {
             'Up/Down': 'Cycle color palette',
@@ -207,7 +207,7 @@ class LeniaLab(Visual):
     description = "Explore Lenia parameter space"
     category = "automata"
     GUIDE = {
-        'desc': "Steer Lenia's continuous life forms directly. The joystick moves the growth center and width, morphing the smooth kernel so creatures grow, dissolve, or hold their shape.",
+        'desc': "Steer Lenia's continuous life forms directly. The joystick moves the center and width of the growth rule, so blobs grow, dissolve, or hold their shape.",
         'credit': 'Bert Chan, 2018',
         'controls': {
             'Left/Right': 'Adjust mu (growth center)',

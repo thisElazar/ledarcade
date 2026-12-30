@@ -18,7 +18,7 @@ class Fire(Visual):
     description = "Classic fire effect"
     category = "digital"
     GUIDE = {
-        'desc': 'Classic fire simulation with a heat source at the bottom, upward propagation, and cooling. The algorithm dates back to the demoscene of the early 1990s.',
+        'desc': 'Classic fire simulation with a heat source at the bottom, upward propagation, and cooling. A favourite of the 1990s demoscene.',
     }
 
     def __init__(self, display: Display):

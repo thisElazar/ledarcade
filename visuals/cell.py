@@ -405,7 +405,7 @@ PATHWAYS = [
         'notes': [
             ('UBIQUITIN-PROTEASOME SYSTEM',  (180, 100, 255)),
             ('E1 ACTIVATES UBIQUITIN',       (130, 60, 180)),
-            ('E2 CARRIES UB CHAIN',          (60, 80, 170)),
+            ('E2 CARRIES UBIQUITIN',         (60, 80, 170)),
             ('E3 TAGS SUBSTRATE PROTEIN',    (140, 100, 60)),
             ('TAGGED PROTEIN ENTERS BARREL', (220, 180, 60)),
             ('PROTEASOME DEGRADES TARGET',   (255, 200, 80)),
@@ -512,7 +512,7 @@ PATHWAYS = [
             ('NADH PRODUCED 3 TIMES',       (80, 160, 255)),
             ('FADH2 PRODUCED ONCE',         (160, 220, 80)),
             ('GTP MADE AT SUCCINYL-COA',    (255, 180, 50)),
-            ('8 ENZYMES  ONE TURN',         (140, 200, 100)),
+            ('8 ENZYMES  6 DRAWN',          (140, 200, 100)),
         ],
     },
     # ==================================================================
@@ -547,13 +547,13 @@ PATHWAYS = [
             # Helicase — unwinds dsDNA at the fork point
             {'id': 'helicase', 'x': 22, 'y': 28, 'w': 7,
              'color': (180, 200, 60), 'above': 3, 'below': 3},
-            # DNA Pol III (leading strand) — continuous synthesis
+            # DNA polymerase (leading strand) — continuous synthesis
             {'id': 'pol_lead', 'x': 46, 'y': 16, 'w': 7,
              'color': (60, 100, 200), 'above': 3, 'below': 3},
             # Primase — lays RNA primers on lagging strand
             {'id': 'primase', 'x': 50, 'y': 40, 'w': 5,
              'color': (200, 60, 60), 'above': 2, 'below': 2},
-            # DNA Pol III (lagging strand) — Okazaki fragments
+            # DNA polymerase (lagging strand) — Okazaki fragments
             {'id': 'pol_lag', 'x': 38, 'y': 40, 'w': 7,
              'color': (60, 100, 200), 'above': 3, 'below': 3},
             # Ligase — joins Okazaki fragments
@@ -591,7 +591,7 @@ PATHWAYS = [
             ('LEADING STRAND CONTINUOUS',    (50, 100, 180)),
             ('LAGGING STRAND IN FRAGMENTS',  (180, 100, 50)),
             ('PRIMASE LAYS RNA PRIMERS',     (255, 80, 80)),
-            ('DNA POL III EXTENDS',          (60, 100, 200)),
+            ('DNA POLYMERASE EXTENDS',          (60, 100, 200)),
             ('LIGASE JOINS OKAZAKI',         (60, 180, 80)),
             ('SEMI-CONSERVATIVE',            (100, 200, 255)),
         ],
@@ -805,7 +805,6 @@ PATHWAYS = [
             ('4 ATP RETURNED',                (255, 200, 50)),
             ('NET GAIN 2 ATP PER GLUCOSE',    (255, 200, 50)),
             ('2 NADH PRODUCED',               (80, 160, 255)),
-            ('OLDEST METABOLIC PATHWAY',      (200, 140, 60)),
         ],
     },
     # ==================================================================
@@ -1063,7 +1062,7 @@ PATHWAYS = [
             ('G PROTEIN ACTIVATED',            (200, 50, 255)),
             ('ADENYLYL CYCLASE MAKES CAMP',    (50, 255, 150)),
             ('PKA PHOSPHORYLATES TARGETS',     (255, 160, 60)),
-            ('MOST COMMON DRUG TARGET',        (180, 80, 220)),
+            ('MANY DRUGS ACT HERE',            (180, 80, 220)),
         ],
     },
     # ==================================================================
@@ -1224,7 +1223,7 @@ class Cell(Visual):
     category = "science_micro"
     dev_only = True  # hand-authored pathways, not data-pipeline grounded; hidden until reworked
     GUIDE = {
-        'desc': 'A data-driven cross-section of a living cell. 14 real biochemical pathways: ATP synthase spinning, ribosomes translating mRNA, protein complexes cycling through conformational states.',
+        'desc': 'Hand-drawn diagrams of a living cell at work. 14 biochemical pathways: ATP synthase spinning, ribosomes translating mRNA, protein complexes cycling through conformational states.',
         'controls': {
             'Up/Down': 'Switch pathway group',
             'Left/Right': 'Step through pathways',

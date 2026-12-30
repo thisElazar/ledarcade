@@ -8,8 +8,9 @@ watch every one: an alpha decay throws off two protons and two neutrons
 and the nucleus visibly shrinks, a beta decay turns one neutron into a
 proton and spits out an electron.
 
-Nuclear radius follows R = r0 * A^(1/3), so the nucleus is drawn at the
-size its mass number earns. Short-lived isotopes visibly buzz — polonium-214
+Every nucleon gets one cell of a flat disc, so the drawn area follows the mass
+number. A real nucleus is a ball and its radius grows only as A^(1/3), so
+heavy ones look bigger here than they should. Short-lived isotopes visibly buzz — polonium-214
 lasts 164 microseconds and cannot hold still; uranium-238 has sat for four
 and a half billion years and barely moves.
 
@@ -29,12 +30,16 @@ from . import Visual, Display, Colors, GRID_SIZE
 #   mode:        'A' alpha (A-4, Z-2), 'B' beta-minus (A, Z+1), None stable
 #   instability: 0..1, drives how hard the nucleus shakes. Derived by eye
 #                from the half-life so the display reads at a glance.
+#   mode 'G' is a gamma decay: same nucleus, less energy.
+# Half-lives and branches: ICRP-107 via the radioactivedecay package. Where a
+# nucleus can decay two ways the chain takes the commoner one: Bi-212 goes by
+# beta 64% of the time (alpha 36%), Pa-234m by beta 99.8%.
 
 _CHAINS = [
     ("URANIUM-238", [
         ("U",  92, 238, "4.5E9 Y",  'A', 0.05),
         ("Th", 90, 234, "24.1 D",   'B', 0.55),
-        ("Pa", 91, 234, "6.7 H",    'B', 0.65),
+        ("Pa", 91, 234, "1.17 MIN", 'B', 0.83),
         ("U",  92, 234, "245 KY",   'A', 0.12),
         ("Th", 90, 230, "75.4 KY",  'A', 0.15),
         ("Ra", 88, 226, "1600 Y",   'A', 0.25),
@@ -71,6 +76,7 @@ _CHAINS = [
     ]),
     ("CESIUM-137", [
         ("Cs", 55, 137, "30.2 Y",   'B', 0.33),
+        ("Ba", 56, 137, "2.55 MIN", 'G', 0.81),
         ("Ba", 56, 137, "STABLE",   None, 0.0),
     ]),
     ("IODINE-131", [
@@ -82,6 +88,16 @@ _CHAINS = [
         ("He", 2,   3, "STABLE",    None, 0.0),
     ]),
 ]
+
+# Excited nuclei that live long enough to get their own name (an M after A)
+_ISOMERS = {("Pa", 234), ("Ba", 137)}
+
+
+def _isotope_label(isotope):
+    sym, _, a, _, mode, _ = isotope
+    meta = "M" if mode is not None and (sym, a) in _ISOMERS else ""
+    return f"{sym}-{a}{meta}"
+
 
 # ── Layout ──────────────────────────────────────────────────────────
 CX, CY = 32, 27        # nucleus centre, in pixels
@@ -128,13 +144,13 @@ class Radioactive(Visual):
     description = "Decay chains"
     category = "science_micro"
     GUIDE = {
-        'desc': 'A single nucleus drawn as the protons and neutrons it contains, stepping down a real decay chain. Alpha decay throws off two protons and two neutrons; beta decay turns a neutron into a proton. Uranium-238 needs fourteen decays to reach stable lead-206.',
+        'desc': 'A single nucleus drawn as the protons and neutrons it contains, stepping down a real decay chain. Alpha decay throws off two protons and two neutrons; beta decay turns a neutron into a proton. Uranium-238 needs fourteen decays to reach stable lead-206. Where a nucleus can decay in two ways, the commoner one is shown. The nucleus is drawn as a flat disc, so sizes are not to scale.',
         'credit': 'Rutherford & Soddy, 1902',
         'legend': {
             '#P #N': 'Proton and neutron count in the nucleus.',
             'time value (4.5E9 Y)': "The isotope's half-life. Units: NS, US, MS, S, MIN, H, D, Y, KY (thousand years); E9 means times a billion (ten to the 9th).",
-            'A/B/-': 'Decay mode in chain view: A=alpha, B=beta, -=stable.',
-            'Element-#': 'Isotope notation: element symbol and mass number.',
+            'A/B/G/-': 'Decay mode in chain view: A=alpha, B=beta, G=gamma, -=stable.',
+            'Element-#': 'Isotope notation: element symbol and mass number. An M after the number marks an excited nucleus.',
         },
     }
 
@@ -200,7 +216,7 @@ class Radioactive(Visual):
     def _nucleus_radius(self):
         """Nucleus radius in pixels. R = r0 * A^(1/3) is the real law, but the
         nucleons here are a flat disc of cells, so the drawn radius is what
-        actually encloses them."""
+        actually encloses them, and it grows as the square root of A."""
         return math.sqrt(min(self.n_nucleons, len(_LATTICE)) / math.pi) * CELL
 
     def _begin_decay(self):
@@ -223,6 +239,14 @@ class Radioactive(Visual):
                     ex + ox, ey + oy,
                     math.cos(ang) * speed, math.sin(ang) * speed,
                     DECAY_ANIM, PROTON if i < 2 else NEUTRON,
+                ])
+        elif mode == 'G':
+            # Gamma: only light leaves, so nothing in the nucleus changes.
+            for i in range(4):
+                self.particles.append([
+                    ex + math.cos(ang) * i, ey + math.sin(ang) * i,
+                    math.cos(ang) * speed * 2.6, math.sin(ang) * speed * 2.6,
+                    DECAY_ANIM * 0.7, GAMMA_COLOR,
                 ])
         else:
             # Beta: an electron leaves fast; the nucleus keeps its mass.
@@ -372,7 +396,7 @@ class Radioactive(Visual):
         chain_name = _CHAINS[self.chain_idx][0]
 
         # Isotope, top-left: the one label that always stays up.
-        label = f"{sym}-{a}"
+        label = _isotope_label(self.isotope)
         d.draw_text_small(1, 1, label, (255, 255, 235))
 
         # Proton / neutron split, top-right.
@@ -385,6 +409,8 @@ class Radioactive(Visual):
             d.draw_text_small(1, 58, "ALPHA", ALPHA_COLOR)
         elif mode == 'B':
             d.draw_text_small(1, 58, "BETA", BETA_COLOR)
+        elif mode == 'G':
+            d.draw_text_small(1, 58, "GAMMA", GAMMA_COLOR)
         else:
             d.draw_text_small(1, 58, "STABLE", (110, 230, 130))
 
@@ -424,12 +450,12 @@ class Radioactive(Visual):
             y = 9 + r * 6
             cur = i == self.step_idx
             col = (255, 235, 140) if cur else (120, 125, 145)
-            # Columns: 6-char isotope (24px), 1-char mode, then 8 chars of
-            # half-life — enough for "26.8 MIN" and "1.4E10 Y" uncut.
-            d.draw_text_small(1, y, f"{sym}-{a}"[:6], col)
-            tag = "A" if mode == 'A' else ("B" if mode == 'B' else "-")
-            tcol = ALPHA_COLOR if mode == 'A' else (
-                BETA_COLOR if mode == 'B' else (110, 230, 130))
-            d.draw_text_small(26, y, tag, tcol if cur else
+            # Columns: 7-char isotope (28px), 1-char mode, then 7 chars of
+            # half-life, unspaced: "26.8MIN" and "1.4E10Y" fit uncut.
+            d.draw_text_small(1, y, _isotope_label(self.chain[i]), col)
+            tag = mode or "-"
+            tcol = {'A': ALPHA_COLOR, 'B': BETA_COLOR, 'G': GAMMA_COLOR}.get(
+                mode, (110, 230, 130))
+            d.draw_text_small(30, y, tag, tcol if cur else
                               (tcol[0] // 3, tcol[1] // 3, tcol[2] // 3))
-            d.draw_text_small(32, y, half[:8], col)
+            d.draw_text_small(36, y, half.replace(" ", ""), col)

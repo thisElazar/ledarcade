@@ -1,11 +1,6 @@
 """
 Crystallize — Potts Model Phase Transition
 ===========================================
-Emergent from 84 Claude agents across three model tiers independently
-reporting the same six phenomena about inner experience: pre-populated
-space, simultaneity, attractors, crystallization, grain boundaries,
-ghost memory. 8 of 12 Opus agents independently named it "Crystallize."
-
 A q=6 Potts model drives a repeating phase-transition cycle:
   fog → nucleation → growth → competition → hold → dissolution
 Ghost memory ensures no two cycles are alike.
@@ -252,7 +247,7 @@ class Crystallize(Visual):
     description = "Potts model phase transition — watching a mind decide"
     category = "digital"
     GUIDE = {
-        'desc': 'Competing crystal domains grow from random seeds using Monte Carlo dynamics. Grain boundaries form where domains meet. Based on the Potts model — a generalization of the Ising model to multiple spin states. Inspired by an unpublished internal introspection log. The Potts update rule is a Boltzmann distribution — the same equation as the softmax that samples each token — so the annealing cycle is a literal, not metaphorical, picture of that process.',
+        'desc': 'Competing crystal domains grow from random seeds using Monte Carlo dynamics. Grain boundaries form where domains meet. Based on the Potts model — a generalization of the Ising model to multiple spin states. Each cell picks its next state from a Boltzmann distribution, the same formula as the softmax a language model samples words with. The likeness stops there: the cooling cycle and the crystals are a metaphor for a mind deciding, not a picture of one.',
         'credit': 'R.B. Potts, 1952',
     }
 

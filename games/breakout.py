@@ -1,7 +1,7 @@
 """
 Breakout - Classic 1976 Atari arcade game
 =========================================
-Authentic recreation of the original Breakout mechanics.
+Follows the scoring, speed steps and shrinking paddle of the original.
 
 Original rules:
 - 8 rows of bricks (2 rows each: red, orange, green, yellow)

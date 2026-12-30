@@ -3,7 +3,9 @@
 Build pipeline: download coin images from Wikimedia Commons and the
 Metropolitan Museum of Art Open Access API, process for 64x64 LED display.
 
-All images are CC0, CC BY, or CC BY-SA (attribution preserved in manifest).
+Licenses are mixed (see each manifest row). Rows under CC BY, CC BY-SA or
+Attribution need an author credit, and the manifest does not record one yet:
+add an "author" to each before showing these photos.
 
 Usage:
     python tools/build_coins.py                # Build all

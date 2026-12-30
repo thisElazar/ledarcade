@@ -2,7 +2,7 @@
 SpaceCruise - MathBlasters Math Shooting Game
 ==============================================
 Pilot your rocket through space and shoot floating numbers and operators!
-Build math combos to maximize your score in 2 minutes!
+Build math combos to maximize your score in 60 seconds!
 
 Combo System:
   - Hit a number: Loads it as your first operand
@@ -131,7 +131,7 @@ class SpaceCruise(Game):
     description = "Math shooter!"
     category = "retro"
     GUIDE = {
-        'desc': 'Shoot floating numbers and operators to build a math equation: a number loads it, an operator sets the operation, and a following number computes the result and banks it as score. Rack up as many equations as you can before the two-minute clock runs out.',
+        'desc': 'Shoot floating numbers and operators to build a math equation: a number loads it, an operator sets the operation, and a following number computes the result and banks it as score. Rack up as many equations as you can before the 60-second clock runs out.',
         'how': "Completing an equation banks its result as points (subtraction never goes below zero); shooting a second number before setting an operator instead banks just that first number, and shooting a stray operator with no combo open scores a 1-point consolation.",
         'legend': {
             '#+': 'Your equation building up: a number loads it, an operator (+, -, or x) sets the operation, then a number banks the result.',

@@ -7,8 +7,8 @@ Ring lattice with rewiring probability p. At p~0.1: small-world regime
 (high clustering AND short paths). Signal propagation animated from a
 source node via BFS -- the "six degrees" moment.
 
-In a regular lattice (p=0), signal crawls around the ring (~30 hops).
-Add just a few shortcuts (p=0.1) and it arrives almost instantly (~3-5 hops).
+In a regular lattice (p=0), signal crawls around the ring (14 hops).
+Add just a few shortcuts (p=0.1) and it gets everywhere in about half that.
 
 Controls:
   Left/Right  - Adjust rewiring probability p
@@ -42,6 +42,10 @@ SIGNAL_HOP_TIME = 0.30   # seconds per BFS hop
 SIGNAL_FADE_TIME = 1.8   # seconds for activated nodes to fade back to idle
 IDLE_PULSE_SPEED = 1.5    # Hz for idle breathing
 
+# Past here clustering is within about 2x of a fully random graph's (measured:
+# 0.50 at p=0, 0.33 at 0.16, 0.11 at 0.5, 0.06 at 1)
+SMALL_WORLD_MAX_P = 0.50
+
 
 class Network(Visual):
     name = "NETWORK"
@@ -49,6 +53,7 @@ class Network(Visual):
     category = "math"
     GUIDE = {
         'desc': 'Graph theory and network dynamics. Nodes connect, signals propagate, and emergent structure forms from simple connection rules.',
+        'credit': 'Watts & Strogatz 1998; Barabasi & Albert 1999',
         'legend': {
             'p=#': 'Rewiring probability: fraction of edges rewired into shortcuts (0=regular ring, higher=more random).',
         },
@@ -542,11 +547,11 @@ class Network(Visual):
                 if self.rewire_p < 0.02:
                     desc = "REGULAR LATTICE"
                     desc_color = (180, 180, 180)
-                elif self.rewire_p <= 0.15:
+                elif self.rewire_p <= SMALL_WORLD_MAX_P:
                     desc = "SMALL WORLD"
                     desc_color = (100, 255, 140)
                 else:
-                    desc = "RANDOM GRAPH"
+                    desc = "RANDOM GRAPH" if self.rewire_p >= 1.0 else "NEARLY RANDOM"
                     desc_color = (255, 180, 100)
                 d.draw_text_small(2, 9, desc, fade(desc_color))
             else:

@@ -1,7 +1,7 @@
 """
-Equalizer - Stereo Spectrum Analyzer
-=====================================
-Bouncing stereo spectrum analyzer bars with peak-hold dots.
+Equalizer - Simulated Stereo Spectrum Bars
+===========================================
+Bouncing bars in the style of a stereo spectrum analyzer, with peak-hold dots.
 16 vertical bars (8 per channel, mirrored L/R) driven by layered
 sine waves simulating kick/snare/hat patterns.
 
@@ -16,7 +16,7 @@ from . import Visual, Display, Colors, GRID_SIZE
 
 class Equalizer(Visual):
     name = "EQUALIZER"
-    description = "Spectrum analyzer"
+    description = "Simulated spectrum bars"
     category = "music"
 
     NUM_BARS = 16

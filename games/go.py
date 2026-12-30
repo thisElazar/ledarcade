@@ -21,7 +21,7 @@ class Go(Game):
     category = "2_player"
     GUIDE = {
         'desc': 'Place black or white stones to surround territory. The player controlling more territory wins. Simple rules, deep strategy.',
-        'how': "Surround empty points and enemy stone groups to claim them; a group with no open liberties left is captured and removed. Passing twice in a row ends the game, and your final score is your captures plus surrounded territory, with White getting a 6.5-point bonus. Whoever has the higher score wins.",
+        'how': "Surround empty points and enemy stone groups to claim them; a group with no open liberties left is captured and removed. Passing twice in a row ends the game, and your final score is your captures plus your territory: every empty region that touches stones of only one color. White gets a 6.5-point bonus. Stones left on the board count as alive, so capture dead ones before you pass.",
         'legend': {
             'B': "It is Black's turn to place a stone.",
             'W': "It is White's turn to place a stone.",
@@ -208,27 +208,45 @@ class Go(Game):
         if self.consecutive_passes >= 2:
             self.end_game()
 
+    def get_empty_regions(self) -> list:
+        """Connected regions of empty points, each with the colors it borders."""
+        regions = []
+        seen = set()
+        for y in range(self.BOARD_SIZE):
+            for x in range(self.BOARD_SIZE):
+                if self.board[y][x] != 0 or (x, y) in seen:
+                    continue
+                region = set()
+                borders = set()
+                to_check = [(x, y)]
+                while to_check:
+                    cx, cy = to_check.pop()
+                    if not (0 <= cx < self.BOARD_SIZE and 0 <= cy < self.BOARD_SIZE):
+                        continue
+                    if self.board[cy][cx] != 0:
+                        borders.add(self.board[cy][cx])
+                        continue
+                    if (cx, cy) in region:
+                        continue
+                    region.add((cx, cy))
+                    to_check.extend([(cx+1, cy), (cx-1, cy), (cx, cy+1), (cx, cy-1)])
+                seen |= region
+                regions.append((region, borders))
+        return regions
+
     def end_game(self):
         """End the game and calculate scores."""
         # Simple scoring: captures + territory (empty points surrounded)
         black_score = self.black_captures
         white_score = self.white_captures + 6.5  # Komi for white
 
-        # Count territory (simplified - just count empty points with only one color adjacent)
-        for y in range(self.BOARD_SIZE):
-            for x in range(self.BOARD_SIZE):
-                if self.board[y][x] == 0:
-                    adjacent_colors = set()
-                    for dx, dy in [(1, 0), (-1, 0), (0, 1), (0, -1)]:
-                        nx, ny = x + dx, y + dy
-                        if 0 <= nx < self.BOARD_SIZE and 0 <= ny < self.BOARD_SIZE:
-                            if self.board[ny][nx] != 0:
-                                adjacent_colors.add(self.board[ny][nx])
-
-                    if adjacent_colors == {BLACK}:
-                        black_score += 1
-                    elif adjacent_colors == {WHITE}:
-                        white_score += 1
+        # A region of empty points is territory if it borders only one color.
+        # Stones still on the board count as alive.
+        for region, borders in self.get_empty_regions():
+            if borders == {BLACK}:
+                black_score += len(region)
+            elif borders == {WHITE}:
+                white_score += len(region)
 
         if black_score > white_score:
             self.winner = BLACK

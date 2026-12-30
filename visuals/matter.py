@@ -1,10 +1,12 @@
 """
-STATES OF MATTER - Particle Simulation with Emergent Phases
-============================================================
-~60 particles with soft pairwise attraction + repulsion.  Phases emerge:
-  Solid — lattice holds its shape mid-screen (bonds resist gravity)
+STATES OF MATTER - Particle Toy Model
+======================================
+60 particles with soft pairwise attraction + repulsion and random thermal kicks:
+  Solid — lattice holds its shape mid-screen
   Liquid — bonds break, particles fall and pool at the bottom
   Gas   — thermal energy overwhelms everything, particles fill the chamber
+The kicks and the bonds are simulated. Gravity is a hand-set ramp that acts only
+on the liquid (and part of the gas range), and the label follows the temperature.
 """
 
 import math
@@ -35,15 +37,16 @@ PALETTES = [
 # Pair potential parameters — soft repulsion + parabolic attractive well.
 # Much gentler than Lennard-Jones, stable at game-loop timestep (1/60s).
 R_EQ   = 4.0   # Equilibrium distance (pixels) — pair spacing
-R_CUT  = 9.0   # Attraction cutoff distance
-K_REP  = 2.5   # Repulsive spring constant (r < R_EQ)
-WELL   = 1.5   # Attractive well depth (R_EQ < r < R_CUT)
+R_CUT  = 6.0   # Attraction cutoff — under the second-neighbor distance
+               # (6.9), or the pulls add up and the lattice caves in
+K_REP  = 0.7   # Repulsive spring constant (r < R_EQ)
+WELL   = 0.15  # Attractive well depth (R_EQ < r < R_CUT)
 R_RANGE = R_CUT - R_EQ
 
-# Gravity — peaks in liquid phase, fades in gas phase.
+# Gravity — off in the solid, peaks in liquid phase, fades in gas phase.
 # In a 64px container, gas thermal energy >> gravitational PE,
 # so effectively zero gravity for gas is the right visual.
-GRAVITY = 0.80
+GRAVITY = 0.10
 
 
 def _temp_color(t):
@@ -65,7 +68,7 @@ class MatterPhases(Visual):
     description = "States of matter: solid, liquid, gas"
     category = "science_micro"
     GUIDE = {
-        'desc': 'The three phases of matter — solid, liquid, and gas — simulated with interacting particles. Temperature controls phase transitions: melting, boiling, condensation, and freezing made visible.',
+        'desc': 'The three phases of matter — solid, liquid, and gas — as a toy model of 60 particles that push and pull on each other. Raise the temperature and stronger random kicks break the lattice, let it pool, then scatter it. The SOLID, LIQUID and GAS labels follow the temperature setting, and gravity is switched on only while the particles pool.',
         'controls': {
             'Left/Right': 'Lower / raise temperature',
             'Up/Down': 'Cycle palette',
@@ -129,7 +132,7 @@ class MatterPhases(Visual):
         # Heavy damping at low T (lattice settles), lighter at high T
         damping = 0.88 + 0.10 * t
         # Gravity: 0 in solid, peaks in liquid, fades in gas
-        grav_rise = max(0.0, min(1.0, (t - 0.25) / 0.25))
+        grav_rise = max(0.0, min(1.0, (t - 0.33) / 0.17))
         grav_fade = max(0.0, min(1.0, (t - 0.60) / 0.30))
         gravity = GRAVITY * grav_rise * (1.0 - grav_fade)
         # Velocity cap scales with temperature

@@ -24,10 +24,10 @@ INSTRUMENTS = [
     ("CLAP",  (255, 100, 200)),   # Pink
     ("TOM",   (255, 140, 40)),    # Orange
     ("RIM",   (160, 80, 255)),    # Purple
-    ("RIDE",  (200, 200, 200)),   # White/gray
+    ("CYM",   (200, 200, 200)),   # White/gray
 ]
 
-# Core beats and styles, ordered from the basic building blocks to the styles
+# Core beats and styles as simplified one-bar grids, ordered from the basic building blocks to the styles
 # built on them. Each maps instrument index to 16 steps (1=on, 0=off);
 # instruments a groove doesn't use are left out.
 # Default BPM per pattern stored separately.
@@ -75,7 +75,7 @@ PATTERNS = {
     "Surf": {
         0: [1,0,0,0, 0,0,0,0, 1,0,0,0, 0,0,0,0],  # kick on 1 and 3
         1: [0,0,0,0, 1,0,1,0, 0,0,0,0, 1,0,0,0],  # snare: 2, and-of-2, 4
-        7: [1,0,1,0, 1,0,1,0, 1,0,1,0, 1,0,1,0],  # ride 8ths
+        7: [1,0,1,0, 1,0,1,0, 1,0,1,0, 1,0,1,0],  # cymbal 8ths
     },
     "Bo Diddley": {
         0: [1,0,0,0, 0,0,0,0, 1,0,0,0, 0,0,0,0],  # kick on 1 and 3
@@ -104,7 +104,7 @@ PATTERNS = {
         2: [1,0,1,0, 1,0,1,0, 1,0,1,0, 1,0,1,0],  # hat 8ths
     },
     "One Drop": {
-        0: [0,0,0,0, 1,0,0,0, 0,0,0,0, 1,0,0,0],  # kick with the rim, never on 1
+        0: [0,0,0,0, 1,0,0,0, 0,0,0,0, 1,0,0,0],  # kick with the rim, never on 1 (the drop on 3 when counted twice as fast)
         2: [1,0,1,0, 1,0,1,0, 1,0,1,0, 1,0,1,0],  # hat 8ths
         6: [0,0,0,0, 1,0,0,0, 0,0,0,0, 1,0,0,0],  # cross-stick on 2 and 4
     },
@@ -117,7 +117,7 @@ PATTERNS = {
     "Blast Beat": {
         0: [1,0,1,0, 1,0,1,0, 1,0,1,0, 1,0,1,0],  # kick 8ths
         1: [0,1,0,1, 0,1,0,1, 0,1,0,1, 0,1,0,1],  # snare in the gaps
-        7: [1,0,1,0, 1,0,1,0, 1,0,1,0, 1,0,1,0],  # ride with the kick
+        7: [1,0,1,0, 1,0,1,0, 1,0,1,0, 1,0,1,0],  # cymbal with the kick
     },
 }
 
@@ -148,7 +148,7 @@ class DrumMachine(Visual):
     description = "TR-808 sequencer"
     category = "music"
     GUIDE = {
-        'desc': 'A Roland TR-808-style step sequencer. 16 steps, one row each for kick, snare, hi-hat, and more. Step through the core beats that popular music is built on — backbeat, four on the floor, funk, one drop, blast beat — and watch what changes from one to the next.',
+        'desc': 'A Roland TR-808-style step sequencer. 16 steps, one row each for kick, snare, hi-hat, and more. Step through simplified one-bar versions of common beats — backbeat, four on the floor, funk, one drop, blast beat — and watch what changes from one to the next.',
         'legend': {
             'top-left name': 'The beat or style now playing.',
             'top-right number': 'Tempo in beats per minute.',

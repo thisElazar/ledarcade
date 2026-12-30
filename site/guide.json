@@ -2,7 +2,7 @@
  "meta": {
   "games": 61,
   "visuals": 178,
-  "paintings": 236,
+  "paintings": 235,
   "demos": 48,
   "titles": 70
  },
@@ -66,7 +66,7 @@
      "cls": "BurgerTime",
      "module": "games/burgertime.py",
      "desc": "Walk across burger ingredients to drop them down platforms \u2014 each enemy riding a piece adds an extra floor of travel (and survives the landing, briefly stunned). Dodge the hot dogs, pickles, and eggs. Peppers are earned only from bonus food, so grab it when it appears. Assemble all burgers to clear the level.",
-     "how": "You start with 3 lives and 5 peppers. Dropping an ingredient scores 50 points per floor it falls, and catching an enemy under it multiplies that score. Clearing every burger on a level scores extra points and moves you to the next level; losing all 3 lives ends the game.",
+     "how": "You start with 3 lives and 5 peppers. Dropping an ingredient scores 50 points per floor it falls, crushing an enemy under it adds 300, and dropping it with enemies aboard adds 500 for one, doubling with each extra rider. Clearing every burger on a level scores extra points and moves you to the next level; losing all 3 lives ends the game.",
      "legend": {
       "top-left number": "Your score.",
       "L#": "Current level number.",
@@ -97,8 +97,8 @@
      "controls": {
       "Left/Right": "Thrust + set facing direction",
       "Up/Down": "Vertical movement",
-      "Space": "Fire laser (hold for auto-fire)",
-      "Z": "Smart bomb (kills all visible enemies)"
+      "Button": "Fire laser (hold for auto-fire)",
+      "Both": "Smart bomb (kills all visible enemies)"
      }
     },
     {
@@ -147,7 +147,7 @@
      "cls": "Galaga",
      "module": "games/galaga.py",
      "desc": "Fixed-position shooter. Enemies swoop in along entrance arcs, form up, then dive \u2014 and dodged divers loop back into formation. Bosses take two hits and can trap your ship in a tractor beam; shoot the captor while it dives to free the ship and fight as a dual fighter. Every 4th level from level 3 is a no-fire bonus challenge stage.",
-     "how": "You get 3 lives, and getting hit costs one and drops any dual-ship bonus, ending the run at zero. Enemies pay more shot mid-dive than sitting in formation: bees 50 in formation versus 100 diving, butterflies 80 versus 160, bosses 150 versus 400. Wiping out a whole entrance flight adds 1000, and a flawless bonus stage pays 10000.",
+     "how": "You get 3 lives, and getting hit costs one and drops any dual-ship bonus, ending the run at zero. Enemies pay more shot mid-dive than sitting in formation: bees 50 in formation versus 100 diving, butterflies 80 versus 160, bosses 150 versus 400. On a bonus stage, wiping out a whole flight adds 1000 and a flawless stage pays 10000.",
      "controls": {
       "Left/Right": "Move ship",
       "Space": "Fire"
@@ -203,7 +203,7 @@
      "cls": "DonkeyKong",
      "module": "games/donkeykong.py",
      "desc": "Climb platforms, jump over barrels, and beat the bonus timer to the top. Barrels steer down ladders toward you, a fireball prowls the girders, and the hammer smashes both \u2014 but you can\u2019t jump or climb while holding it. Even levels are rivet boards: run over all 8 rivets to drop DK.",
-     "how": "You start with 3 lives; the bonus timer begins at 4,000-8,000 depending on level and reaching zero costs a life, same as a barrel or the fireball. Reaching the top banks whatever bonus remains, plus 500 points per level on a rivet board. Losing your last life ends the game.",
+     "how": "You start with 3 lives; the bonus timer begins at 5,000-8,000 depending on level and reaching zero costs a life, same as a barrel or the fireball. Reaching the top banks whatever bonus remains, and clearing any board adds 500 points times the number of the level you move up to. Losing your last life ends the game.",
      "legend": {
       "top-left number": "Player's score.",
       "top-right number": "Countdown bonus timer; reaching zero costs a life. Whatever remains when you reach the top is banked as score."
@@ -271,7 +271,7 @@
      "cls": "QBert",
      "module": "games/qbert.py",
      "desc": "Hop on cubes in an isometric pyramid to change their colors \u2014 later levels need two hops per cube or revert when you re-hop. Avoid the purple snake and the red balls; catch the green ball to freeze everyone. Hop onto a spinning disc to lure a close snake off the edge.",
-     "how": "Changing a cube's color scores 25 points, riding an escape disc scores 50, and catching the green ball scores 100 and freezes every enemy. Clearing the whole pyramid scores 1000 plus 250 per level and starts a new, harder one. You start with 3 lives, and the run ends when a fall or an enemy costs you your last one.",
+     "how": "Changing a cube's color scores 25 points, riding an escape disc scores 50, and catching the green ball scores 100 and freezes every enemy. Clearing the whole pyramid scores 1000, plus 250 for each level after the first, and starts a new, harder one. You start with 3 lives, and the run ends when a fall or an enemy costs you your last one.",
      "legend": {
       "L#": "Current level - the pyramid round you are on.",
       "curse-bubble symbols": "Comic-strip curse symbols shown beside your character during the pause after a death.",
@@ -377,7 +377,7 @@
      "cls": "JezzBall",
      "module": "games/jezzball.py",
      "desc": "Trap bouncing balls by building walls. Claim 75% of the area to advance. Don\u2019t let a ball hit a wall while it\u2019s forming.",
-     "how": "Build walls to trap the bouncing atoms; wall off 75% or more of the area to clear a level, with bonus points for extra fill. A wall hit while forming costs 2 lives, and an atom hitting your unshielded cursor costs 1. Running out of lives ends the game.",
+     "how": "Build walls to trap the bouncing atoms; wall off 75% or more of the area to clear a level, with bonus points for extra fill. An atom hitting a wall while it forms costs 1 life, or 2 if it hits the point the wall started from, and an atom hitting your unshielded cursor costs 1. Running out of lives ends the game.",
      "legend": {
       "L#": "Current level number.",
       "H/V": "Cursor is set to build a horizontal (H) or vertical (V) wall.",
@@ -426,7 +426,7 @@
      "name": "SPACE CRUISE",
      "cls": "SpaceCruise",
      "module": "games/spacecruise.py",
-     "desc": "Shoot floating numbers and operators to build a math equation: a number loads it, an operator sets the operation, and a following number computes the result and banks it as score. Rack up as many equations as you can before the two-minute clock runs out.",
+     "desc": "Shoot floating numbers and operators to build a math equation: a number loads it, an operator sets the operation, and a following number computes the result and banks it as score. Rack up as many equations as you can before the 60-second clock runs out.",
      "how": "Completing an equation banks its result as points (subtraction never goes below zero); shooting a second number before setting an operator instead banks just that first number, and shooting a stray operator with no combo open scores a 1-point consolation.",
      "legend": {
       "#+": "Your equation building up: a number loads it, an operator (+, -, or x) sets the operation, then a number banks the result.",
@@ -454,7 +454,7 @@
      "cls": "MonsterMaze",
      "module": "games/monstermaze.py",
      "desc": "Escape a T-Rex stalking you through a first-person 3D maze. Based on one of the earliest survival horror games.",
-     "how": "Find the exit before the Rex finds you. Reaching the exit scores 100 points times your level plus a bonus for taking fewer steps, then drops you into a new maze where the Rex starts closer and moves faster. Getting caught ends the game.",
+     "how": "Find the exit before the Rex finds you. Reaching the exit scores 100 points times your level plus a bonus for taking fewer steps, then drops you into a new maze where the Rex moves faster and can start closer. Getting caught ends the game.",
      "legend": {
       "L#": "Current maze level.",
       "N, E, S, W": "Compass direction you are currently facing.",
@@ -558,7 +558,7 @@
      "cls": "Portal",
      "module": "games/portal.py",
      "desc": "Navigate puzzle rooms using portals. L button places a blue portal, R button places an orange one. Walk into one, emerge from the other. Reach the exit to clear each room.",
-     "how": "Reach each chamber's exit before its timer runs out, using portals to cross gaps and reach ledges. Clearing a chamber scores points that rise with each chamber, plus a bonus for time left, then advances you to a tougher chamber with a shorter clock. Getting caught by a turret, touching goo, or letting the timer hit zero ends the run.",
+     "how": "Reach each chamber's exit before its timer runs out, using portals to cross gaps and reach ledges. Clearing a chamber scores points that rise with each chamber, plus a bonus for time left, then advances you to the next one. Each chamber has its own clock; after the last one the set starts over with 3 seconds less on every clock, down to 10. Getting caught by a turret, touching goo, or letting the timer hit zero ends the run.",
      "legend": {
       "CH#": "Chamber (room) number, counted from 1.",
       "top-left number": "Your current score.",
@@ -641,9 +641,9 @@
      "cls": "LightsOut",
      "module": "games/lightsout.py",
      "desc": "Press a light and its neighbors toggle. Turn all lights off to win. Solvable with linear algebra over GF(2), but trial and error works too.",
-     "how": "Clearing a puzzle scores bonus points based on how few moves it took, then starts a harder puzzle with more toggles to undo. There is no life count or time limit - you keep leveling up until you stop playing.",
+     "how": "Clearing a puzzle scores bonus points based on how few moves it took, then starts a new puzzle scrambled with more toggles. There is no life count or time limit - you keep leveling up until you stop playing.",
      "legend": {
-      "L#": "Current level; puzzles need more toggles to solve, and get harder, as levels rise.",
+      "L#": "Current level; each level is scrambled with 2 more random toggles. Puzzles get harder over about the first 10 levels, then level off.",
       "M:#": "Moves made on this puzzle.",
       "top-right number": "Lights still lit; the goal is to get this to zero.",
       "BEST:L#": "Highest level cleared since the cabinet was last powered on."
@@ -658,7 +658,7 @@
      "cls": "Mastermind",
      "module": "games/mastermind.py",
      "desc": "Guess a hidden color code in limited tries. Each guess gets feedback: right color in right place, or right color in wrong place. Deduce the code before your guesses run out.",
-     "how": "You are cycling through 6 possible peg colors across 4 positions, and colors can repeat in the secret code. You get 10 guesses total; each one returns white pegs for correct colors in the wrong spot and black pegs for correct color and position. Solving it in fewer guesses than your best sets a new best score. Running out of guesses ends the round and reveals the secret code.",
+     "how": "You are cycling through 6 possible peg colors across 4 positions, and colors can repeat in the secret code. You get 10 guesses total; each one returns a white peg for every correct color in the correct position and a gray peg for every correct color in the wrong spot. Solving it in fewer guesses than your best sets a new best score. Running out of guesses ends the round and reveals the secret code.",
      "controls": {
       "Left/Right": "Move cursor",
       "Up/Down": "Change color at cursor",
@@ -710,7 +710,7 @@
      "cls": "BopIt",
      "module": "games/bopit.py",
      "desc": "Follow commands (bop, twist, pull) using button presses and directional inputs. Commands get faster each round. Miss one and you\u2019re out.",
-     "how": "Each correct command scores one point, and your best run is kept as a high score. Responding wrong, or not fast enough, ends the run immediately - there are no extra lives. The response window starts at 2 seconds and shrinks toward a 0.6-second floor as you keep succeeding.",
+     "how": "Each correct command scores one point, and your best run is kept as a high score. Responding wrong, or not fast enough, ends the run immediately - there are no extra lives. The response window starts at 2 seconds and shrinks to 0.8 seconds as you keep succeeding.",
      "legend": {
       "L-R": "Shorthand for the twist motion: press Left then Right, or Right then Left.",
       "U-D": "Shorthand for the pull motion: press Up then Down, or Down then Up."
@@ -733,7 +733,7 @@
      },
      "controls": {
       "Arrow Keys": "Slide tile into empty space",
-      "Space": "Shuffle / New game (when solved)"
+      "Space": "Shuffle / New game (at any time)"
      }
     }
    ]
@@ -770,7 +770,7 @@
      "cls": "Darts",
      "module": "games/darts.py",
      "desc": "Timing-based darts: press the button to lock the sweeping aim, first across then down. Five rounds, highest total wins - hit double and triple tiles for bonus points.",
-     "how": "Each wedge scores its face value, doubles and triples multiply that by 2 or 3, and a hidden bonus tile is worth 75 points. You throw 3 darts per round, for 5 rounds total; the higher score when the rounds end wins, or is your final score alone.",
+     "how": "Each wedge scores its face value, doubles and triples multiply that by 2 or 3, and a bright yellow bonus tile is worth 75 points. You throw 3 darts per round, for 5 rounds total; the higher score when the rounds end wins, or is your final score alone.",
      "legend": {
       "R#/#": "Current round out of the 5 total rounds.",
       "top-left number": "Your running point total (2-player mode labels this P1: / P2: instead)."
@@ -838,7 +838,7 @@
      "cls": "Checkers",
      "module": "games/checkers.py",
      "desc": "Jump and capture diagonally. Reach the far side to king a piece. Capture all opponent pieces or block all their moves to win. Solved in 2007 \u2014 perfect play always draws.",
-     "how": "If a capture is available you must take it, and landing in position for another jump lets you keep capturing in the same turn. A king moves and captures diagonally in any direction; a regular piece only moves forward.",
+     "how": "If a capture is available you must take it, and landing in position for another jump lets you keep capturing in the same turn, unless the jump crowns the piece: that ends the turn. A king moves and captures diagonally in any direction; a regular piece only moves forward.",
      "legend": {
       "P#": "Whose turn it is: P1 is red (starts at the bottom), P2 is blue (starts at the top). Also names the winner."
      },
@@ -852,7 +852,7 @@
      "cls": "Chess",
      "module": "games/chess.py",
      "desc": "64 squares, 32 pieces. Checkmate the opponent\u2019s king to win. Each piece type rendered as a recognizable sprite on the LED grid.",
-     "how": "If the player to move has no legal move but isn't in check, the game ends in a stalemate with no winner instead of a checkmate.",
+     "how": "If the player to move has no legal move but isn't in check, the game ends in a stalemate with no winner instead of a checkmate. The game does not call draws by repetition, by the fifty-move rule or for lack of material: agree those between you.",
      "legend": {
       "P#": "Whose turn it is \u2014 P1 is white, P2 is black."
      },
@@ -880,7 +880,7 @@
      "cls": "Go",
      "module": "games/go.py",
      "desc": "Place black or white stones to surround territory. The player controlling more territory wins. Simple rules, deep strategy.",
-     "how": "Surround empty points and enemy stone groups to claim them; a group with no open liberties left is captured and removed. Passing twice in a row ends the game, and your final score is your captures plus surrounded territory, with White getting a 6.5-point bonus. Whoever has the higher score wins.",
+     "how": "Surround empty points and enemy stone groups to claim them; a group with no open liberties left is captured and removed. Passing twice in a row ends the game, and your final score is your captures plus your territory: every empty region that touches stones of only one color. White gets a 6.5-point bonus. Stones left on the board count as alive, so capture dead ones before you pass.",
      "legend": {
       "B": "It is Black's turn to place a stone.",
       "W": "It is White's turn to place a stone.",
@@ -898,7 +898,7 @@
      "name": "MANCALA",
      "cls": "Mancala",
      "module": "games/mancala.py",
-     "desc": "Sow seeds around pits, capture your opponent\u2019s. The player with the most seeds wins. One of the oldest known games.",
+     "desc": "Sow seeds around pits, capture your opponent\u2019s. The player with the most seeds wins. These are the rules of Kalah, a 1940 American version of the much older mancala family.",
      "how": "Each pit starts with 4 seeds; sowing scoops them out and drops one in each pit going counter-clockwise, skipping your opponent's store. Land your last seed in your own empty pit to capture it and everything opposite it, or land it in your own store for another turn. The game ends once one side's pits are empty.",
      "legend": {
       "P#": "Shows whose turn it is at the top of the board, labels each side's store, and names the winner at the end ('P1 WINS!').",
@@ -1081,7 +1081,7 @@
      "name": "ARCADE MIX",
      "cls": "ArcadeMix",
      "module": "games/shuffle.py",
-     "desc": "A shuffled run through the classic arcade cabinet games \u2014 the quarter-eaters of the golden age.",
+     "desc": "A shuffled run through classic arcade cabinet games, with a few early computer and console hits mixed in.",
      "controls": {},
      "members": [
       "SNAKE",
@@ -1151,7 +1151,7 @@
      "name": "SHOOTERS",
      "cls": "Shooters",
      "module": "games/shuffle.py",
-     "desc": "A mix of the space shooters and blasters \u2014 everything with a fire button.",
+     "desc": "A mix of five space shooters and blasters.",
      "controls": {},
      "members": [
       "INVADERS",
@@ -1184,7 +1184,12 @@
       {
        "title": "Book of the Dead of Hunefer",
        "year": -1275
-      },
+      }
+     ]
+    },
+    {
+     "artist": "Tomb wall, copied by C.K. Wilkinson",
+     "works": [
       {
        "title": "Nefertari Led by Isis",
        "year": -1255
@@ -1259,7 +1264,7 @@
      ]
     },
     {
-     "artist": "Gu Hongzhong",
+     "artist": "After Gu Hongzhong (12th c. copy)",
      "works": [
       {
        "title": "Night Revels of Han Xizai",
@@ -1349,7 +1354,16 @@
      ]
     },
     {
-     "artist": "Robert Campin",
+     "artist": "Fra Angelico",
+     "works": [
+      {
+       "title": "The Annunciation",
+       "year": 1426
+      }
+     ]
+    },
+    {
+     "artist": "Workshop of Robert Campin",
      "works": [
       {
        "title": "M\u00e9rode Altarpiece",
@@ -1372,15 +1386,6 @@
       {
        "title": "Descent from the Cross",
        "year": 1435
-      }
-     ]
-    },
-    {
-     "artist": "Fra Angelico",
-     "works": [
-      {
-       "title": "The Annunciation",
-       "year": 1440
       }
      ]
     },
@@ -1412,19 +1417,19 @@
      ]
     },
     {
-     "artist": "Giovanni Bellini",
+     "artist": "Attributed to Hans Memling",
      "works": [
       {
-       "title": "St. Francis in the Desert",
+       "title": "Portrait of a Young Woman",
        "year": 1480
       }
      ]
     },
     {
-     "artist": "Hans Memling",
+     "artist": "Giovanni Bellini",
      "works": [
       {
-       "title": "Portrait of a Young Woman",
+       "title": "St. Francis in the Desert",
        "year": 1480
       }
      ]
@@ -1530,10 +1535,6 @@
       {
        "title": "Sistine Madonna",
        "year": 1512
-      },
-      {
-       "title": "The Transfiguration",
-       "year": 1520
       }
      ]
     },
@@ -1581,6 +1582,15 @@
       {
        "title": "Pieta",
        "year": 1576
+      }
+     ]
+    },
+    {
+     "artist": "Early copy after Raphael",
+     "works": [
+      {
+       "title": "The Transfiguration",
+       "year": 1520
       }
      ]
     },
@@ -1716,12 +1726,12 @@
      "works": [
       {
        "title": "Jahangir Preferring a Sufi Shaikh to Kings",
-       "year": 1620
+       "year": 1618
       }
      ]
     },
     {
-     "artist": "Gerrit van Honthorst",
+     "artist": "Gerrit van Honthorst (B&W photo)",
      "works": [
       {
        "title": "Musical Group by Candlelight",
@@ -1759,7 +1769,7 @@
       },
       {
        "title": "Self-Portrait",
-       "year": 1660
+       "year": 1659
       },
       {
        "title": "Syndics of the Drapers' Guild",
@@ -1844,7 +1854,7 @@
      ]
     },
     {
-     "artist": "Andreas Cellarius",
+     "artist": "Andreas Cellarius (1708 printing)",
      "works": [
       {
        "title": "Harmonia Macrocosmica",
@@ -1933,10 +1943,6 @@
       {
        "title": "The Sleep of Reason Produces Monsters",
        "year": 1799
-      },
-      {
-       "title": "The Colossus",
-       "year": 1812
       }
      ]
     },
@@ -1986,6 +1992,15 @@
       {
        "title": "Newton",
        "year": 1795
+      }
+     ]
+    },
+    {
+     "artist": "Attributed to Francisco Goya",
+     "works": [
+      {
+       "title": "The Colossus",
+       "year": 1812
       }
      ]
     },
@@ -2068,10 +2083,6 @@
       {
        "title": "Snow Storm: Steam-Boat off a Harbour's Mouth",
        "year": 1842
-      },
-      {
-       "title": "Rain, Steam and Speed",
-       "year": 1844
       },
       {
        "title": "Rain, Steam and Speed",
@@ -2300,6 +2311,10 @@
        "year": 1885
       },
       {
+       "title": "Self-Portrait",
+       "year": 1887
+      },
+      {
        "title": "Caf\u00e9 Terrace at Night",
        "year": 1888
       },
@@ -2308,19 +2323,15 @@
        "year": 1888
       },
       {
-       "title": "Sunflowers",
-       "year": 1888
-      },
-      {
        "title": "The Starry Night",
        "year": 1889
       },
       {
-       "title": "Self-Portrait",
+       "title": "Irises",
        "year": 1889
       },
       {
-       "title": "Irises",
+       "title": "Sunflowers",
        "year": 1889
       },
       {
@@ -2343,35 +2354,6 @@
       {
        "title": "The Gulf Stream",
        "year": 1899
-      }
-     ]
-    },
-    {
-     "artist": "Paul C\u00e9zanne",
-     "works": [
-      {
-       "title": "Mont Sainte-Victoire",
-       "year": 1887
-      },
-      {
-       "title": "The Boy in the Red Vest",
-       "year": 1889
-      },
-      {
-       "title": "The Basket of Apples",
-       "year": 1893
-      },
-      {
-       "title": "The Card Players",
-       "year": 1895
-      },
-      {
-       "title": "Still Life with a Curtain",
-       "year": 1895
-      },
-      {
-       "title": "Bib\u00e9mus Quarries",
-       "year": 1900
       }
      ]
     },
@@ -2407,6 +2389,35 @@
       {
        "title": "Arearea (The Red Dog)",
        "year": 1892
+      }
+     ]
+    },
+    {
+     "artist": "Paul C\u00e9zanne",
+     "works": [
+      {
+       "title": "The Boy in the Red Vest",
+       "year": 1889
+      },
+      {
+       "title": "The Basket of Apples",
+       "year": 1893
+      },
+      {
+       "title": "The Card Players",
+       "year": 1895
+      },
+      {
+       "title": "Still Life with a Curtain",
+       "year": 1895
+      },
+      {
+       "title": "Bib\u00e9mus Quarries",
+       "year": 1900
+      },
+      {
+       "title": "Mont Sainte-Victoire",
+       "year": 1904
       }
      ]
     },
@@ -2658,15 +2669,6 @@
      ]
     },
     {
-     "artist": "Ernst Ludwig Kirchner",
-     "works": [
-      {
-       "title": "Berlin Street Scene",
-       "year": 1913
-      }
-     ]
-    },
-    {
      "artist": "Fernand L\u00e9ger",
      "works": [
       {
@@ -2676,6 +2678,15 @@
       {
        "title": "The City",
        "year": 1919
+      }
+     ]
+    },
+    {
+     "artist": "Ernst Ludwig Kirchner",
+     "works": [
+      {
+       "title": "Berlin Street Scene",
+       "year": 1914
       }
      ]
     },
@@ -2774,7 +2785,7 @@
      "name": "BOIDS",
      "cls": "Boids",
      "module": "visuals/boids.py",
-     "desc": "Three rules per agent: stay close, match heading, don\u2019t collide. Flocking behavior emerges with no central control. The same algorithm is used in film VFX, robotics, and crowd simulation.",
+     "desc": "Three rules per agent: stay close, match heading, don\u2019t collide. Flocking behavior emerges with no central control. Models like it have animated film crowds and swarms, including the bats in Batman Returns, and can steer teams of robots.",
      "credit": "Craig Reynolds, 1987",
      "controls": {
       "Up/Down": "Adjust cohesion strength",
@@ -2831,7 +2842,7 @@
      "name": "FADERS",
      "cls": "Faders",
      "module": "visuals/faders.py",
-     "desc": "Cells glow, fade, and reactivate based on their neighbors' brightness. Produces cascading pulses and traveling waves of light.",
+     "desc": "A dark cell fires when two or three neighbors are firing, then fades slowly and cannot fire again until it is fully dark. Produces cascading pulses and traveling waves of light.",
      "controls": {
       "Up/Down": "Change color palette",
       "Left/Right": "Adjust decay length (trail duration)",
@@ -2842,7 +2853,7 @@
      "name": "GRAY-SCOTT",
      "cls": "GrayScott",
      "module": "visuals/grayscott.py",
-     "desc": "Turing proposed that reaction-diffusion could explain biological pattern formation. The Gray-Scott model uses two parameters: F (feed rate, how fast chemical U is replenished) and K (kill rate, how fast chemical V is removed). Different F/K combinations produce distinct pattern families \u2014 spots, stripes, coral, and worms \u2014 cycled here from Pearson\u2019s 1993 taxonomy. Up/Down changes palette.",
+     "desc": "Turing proposed that reaction-diffusion could explain biological pattern formation. The Gray-Scott model uses two parameters: F (feed rate, how fast chemical U is replenished) and K (kill rate, how fast chemical V is removed). Different F/K combinations produce distinct pattern families \u2014 spots, stripes, coral, and worms, which Pearson mapped in 1993. This one holds a single F/K pair: multiplying spots by default, or whatever was last saved in GRAY-SCOTT LAB. Up/Down changes palette.",
      "credit": "Turing 1952 \u00b7 Gray & Scott 1983 \u00b7 Pearson 1993",
      "controls": {
       "Up/Down": "Cycle color palette",
@@ -2853,12 +2864,12 @@
      "name": "GRAY-SCOTT LAB",
      "cls": "TuringPatterns",
      "module": "visuals/turing.py",
-     "desc": "Reaction-diffusion patterns computed on a grid. Four pattern families: spots, stripes, coral, and worms. The mechanism Turing proposed for how leopards get their spots.",
+     "desc": "Reaction-diffusion patterns computed on a grid. Four pattern families: spots, stripes, coral, and worms. Turing proposed reaction-diffusion in 1952 as a way living things could form patterns; James Murray later applied it to the leopard\u2019s spots.",
      "credit": "Gray & Scott 1983; Pearson 1993",
      "legend": {
       "F=#": "Chemical feed rate \u2014 controls how fast pattern U is replenished.",
       "K=#": "Chemical removal rate \u2014 controls how fast pattern V is removed.",
-      "LAMBDA": "Pearson pattern classification (ALPHA\u2013SIGMA) \u2014 identifies the morphology at the current parameters."
+      "LAMBDA": "Pattern class named at nearby parameters: ALPHA\u2013MU are Pearson\u2019s, NU\u2013SIGMA were added by Robert Munafo."
      },
      "controls": {
       "Up/Down": "Cycle color palette",
@@ -2870,7 +2881,7 @@
      "name": "GYRE",
      "cls": "Gyre",
      "module": "visuals/gyre.py",
-     "desc": "A cellular automaton where each quadrant of the grid copies from a different neighbour, so patterns refract at the boundaries and get drawn into swirling spiral gyres. From Rucker & Walker\u2019s CelLab, after an idea of Bill Gosper.",
+     "desc": "A cellular automaton where each quadrant of the grid copies from a different neighbour, so patterns refract at the boundaries and get drawn into swirling spiral gyres. Named after the Gyre rule in Rucker & Walker\u2019s CelLab, with smoothing and fresh blobs of colour added.",
      "controls": {
       "Up/Down": "Change color palette",
       "Left/Right": "Adjust speed",
@@ -2881,7 +2892,7 @@
      "name": "HODGE",
      "cls": "Hodge",
      "module": "visuals/hodge.py",
-     "desc": "Models the Belousov-Zhabotinsky chemical reaction, a real oscillator that produces spiral waves in a petri dish. Self-organizing spirals emerge from random initial conditions.",
+     "desc": "Inspired by the Belousov-Zhabotinsky chemical reaction, a real oscillator that produces spiral waves in a petri dish. This variant of the Hodgepodge Machine makes drifting wave fronts and curling fragments out of random noise.",
      "credit": "Gerhardt & Schuster, 1989",
      "controls": {
       "Up/Down": "Change color palette",
@@ -2893,10 +2904,10 @@
      "name": "HODGE LAB",
      "cls": "HodgeLab",
      "module": "visuals/hodgelab.py",
-     "desc": "A hands-on version of the Hodgepodge Machine. Adjust the growth rate and maximum state count to steer the Belousov-Zhabotinsky spiral waves between calm and chaotic.",
+     "desc": "A hands-on version of the Hodgepodge Machine. Adjust the growth rate and maximum state count to steer its chemical-style waves between calm and chaotic.",
      "credit": "Gerhardt & Schuster, 1989",
      "legend": {
-      "BZ CLASSIC": "Belousov-Zhabotinsky reaction \u2014 produces the spiral wave pattern.",
+      "BZ WAVES": "Named for the Belousov-Zhabotinsky reaction: drifting wave fronts and curling fragments.",
       "g=": "Growth rate: controls spread speed (higher = faster, bolder patterns).",
       "n=": "Max state count: number of infection stages cells pass through."
      },
@@ -2911,7 +2922,7 @@
      "name": "JELLYFISH",
      "cls": "ParticleLife",
      "module": "visuals/particlelife.py",
-     "desc": "Particle Life: several species with a random asymmetric attraction/repulsion matrix. Clusters, chasers and drifting membranes emerge \u2014 some runs look like jellyfish, every reset is different.",
+     "desc": "Particle Life: several species with a random asymmetric attraction/repulsion matrix. Clusters, chasers and drifting membranes emerge \u2014 some runs look like jellyfish. The default random rules change on every reset.",
      "credit": "Jeffrey Ventrella, c. 2016",
      "controls": {
       "Up/Down": "Adjust species count (changes colors)",
@@ -2923,7 +2934,7 @@
      "name": "LENIA",
      "cls": "Lenia",
      "module": "visuals/lenia.py",
-     "desc": "Continuous cellular automaton that produces lifelike self-organizing patterns. Smooth kernel functions replace discrete neighbor counts. Creatures emerge, move, interact, and die \u2014 artificial life from pure math.",
+     "desc": "Continuous cellular automaton that produces lifelike self-organizing patterns. Smooth kernel functions replace discrete neighbor counts. Random soup condenses into soft blobs that would soon settle, so a fresh patch is dropped in every second to keep them merging and shifting.",
      "credit": "Bert Chan, 2018",
      "controls": {
       "Up/Down": "Cycle color palette",
@@ -2934,7 +2945,7 @@
      "name": "LENIA LAB",
      "cls": "LeniaLab",
      "module": "visuals/lenia.py",
-     "desc": "Steer Lenia's continuous life forms directly. The joystick moves the growth center and width, morphing the smooth kernel so creatures grow, dissolve, or hold their shape.",
+     "desc": "Steer Lenia's continuous life forms directly. The joystick moves the center and width of the growth rule, so blobs grow, dissolve, or hold their shape.",
      "credit": "Bert Chan, 2018",
      "legend": {
       "mu=": "Growth center \u2014 the potential value at which cells grow fastest.",
@@ -2951,7 +2962,7 @@
      "name": "LIFE",
      "cls": "Life",
      "module": "visuals/life.py",
-     "desc": "Four rules about birth, survival, and death produce gliders, oscillators, and self-replicating structures. Proven Turing-complete. The most famous cellular automaton.",
+     "desc": "Four rules about birth, survival, and death produce gliders, oscillators, and self-replicating structures. Proven Turing-complete. The most famous cellular automaton. If another rule was saved in LIFE LAB it runs here too, and its name shows at the start.",
      "credit": "John Conway, 1970",
      "controls": {
       "Space": "Pause/Resume",
@@ -2984,7 +2995,7 @@
      "name": "MITOSIS",
      "cls": "Mitosis",
      "module": "visuals/mitosis.py",
-     "desc": "A simulation of cell division. Cells grow, duplicate their contents, pinch in half, and separate.",
+     "desc": "A simulation of cell division. Round cells grow until they reach a set size, split into two daughters that push apart, and compete for space until they fade.",
      "controls": {
       "Up/Down": "Change color palette",
       "Left/Right": "Adjust growth rate",
@@ -2995,7 +3006,7 @@
      "name": "MITOSIS LAB",
      "cls": "MitosisLab",
      "module": "visuals/mitosislab.py",
-     "desc": "The cell-division simulation opened up for tinkering. Trade growth rate against competition strength and watch colonies bloom, crowd, and pinch apart.",
+     "desc": "The cell-division simulation opened up for tinkering. Trade growth rate against competition strength and watch colonies bloom, crowd, and split.",
      "legend": {
       "grow=#": "Base multiplier on how fast cell colonies expand.",
       "comp=#": "How aggressively overlapping colonies drain energy from each other."
@@ -3011,7 +3022,7 @@
      "name": "QUARKS",
      "cls": "Quarks",
      "module": "visuals/quarks.py",
-     "desc": "A heat-diffusion cellular automaton (CelLab\u2019s \u201cRug\u201d rule \u2014 average your neighbours, add one) with roaming \u201cquark\u201d hotspots injecting energy. Smooth mandala-like colour waves ripple out from wherever the hotspots wander.",
+     "desc": "A heat-diffusion cellular automaton (CelLab\u2019s \u201cRug\u201d rule \u2014 average your neighbours, add one) with roaming \u201cquark\u201d hotspots added here to inject energy. Smooth mandala-like colour waves ripple out from wherever the hotspots wander.",
      "controls": {
       "Left/Right": "Adjust speed",
       "Up/Down": "Change color palette",
@@ -3049,7 +3060,7 @@
      "name": "RUG",
      "cls": "Rug",
      "module": "visuals/rug.py",
-     "desc": "An averaging cellular automaton. Each cell becomes the average of its neighbors, then saturates, producing symmetric patterns that look like woven rugs.",
+     "desc": "An averaging cellular automaton. Each cell becomes the average of its neighbors plus one, wrapping back to zero at the top; that wrap makes the bands. Seeded from the edges, it grows symmetric patterns that look like woven rugs.",
      "controls": {
       "Up/Down": "Change color palette",
       "Left/Right": "Adjust speed",
@@ -3075,7 +3086,7 @@
      "name": "SANDPILE",
      "cls": "Sandpile",
      "module": "visuals/sandpile.py",
-     "desc": "The Abelian Sandpile Model. Drop grains one at a time; chain-reaction avalanches form fractal patterns. Demonstrates self-organized criticality \u2014 the mechanism behind power laws in earthquakes and markets.",
+     "desc": "The Abelian Sandpile Model. Grains drop in small handfuls; chain-reaction avalanches form fractal patterns. Demonstrates self-organized criticality \u2014 an idea its authors\u2019 sandpile introduced, since proposed (and debated) as an explanation for power laws in earthquakes and markets.",
      "credit": "Bak, Tang & Wiesenfeld, 1987",
      "controls": {
       "Up/Down": "Change color palette",
@@ -3098,7 +3109,7 @@
      "name": "SLIME LAB",
      "cls": "SlimeLab",
      "module": "visuals/slimelab.py",
-     "desc": "Six slime-mold colonies compete under your control. Adjust growth chance against attack power to decide whether one colony overruns the other or they reach a truce.",
+     "desc": "Six slime-mold colonies compete under your control. Adjust growth chance against attack power to decide whether one colony overruns the rest or they reach a truce.",
      "credit": "Original rule",
      "legend": {
       "grow=#": "Probability per step that empty cells next to a colony get colonized.",
@@ -3115,7 +3126,7 @@
      "name": "STARWARS",
      "cls": "StarWarsCA",
      "module": "visuals/starwarsca.py",
-     "desc": "A totalistic cellular automaton with birth/survival rules. Produces long-lived oscillating structures and traveling sparks.",
+     "desc": "A cellular automaton with birth/survival rules based on how many neighbors are alive, plus two dying states. Produces long-lived oscillating structures and traveling sparks.",
      "controls": {
       "Up/Down": "Change color palette",
       "Left/Right": "Adjust speed",
@@ -3150,7 +3161,7 @@
      "name": "BAKING",
      "cls": "Baking",
      "module": "visuals/baking.py",
-     "desc": "Baking ratios and formulas displayed as baker\u2019s percentages with proportional ingredient bars. 14 recipes across 4 families: bread, pizza, pastry, and quick breads.",
+     "desc": "Baking ratios and formulas with proportional ingredient bars: baker\u2019s percentages for bread and pizza, parts by weight for pastry and quick breads. 14 recipes across 4 families: bread, pizza, pastry, and quick breads.",
      "legend": {
       "top-left number": "Current recipe number in the master list of 14.",
       "bottom-left #/#": "Current recipe position out of 14 recipes.",
@@ -3168,7 +3179,7 @@
      "name": "BUTCHER",
      "cls": "Butcher",
      "module": "visuals/butcher.py",
-     "desc": "Primal-cut charts for beef, pork, lamb, and chicken. Each animal is a pixel-art silhouette with its butcher's regions shaded in; drill into any primal to see the retail cuts and how to cook them.",
+     "desc": "Primal-cut charts for beef, pork, lamb, and chicken. Each animal is a pixel-art silhouette with its butcher's regions shaded in; step through the primals to see which retail cuts come from each. The head is left plain: it is not one of these cuts.",
      "controls": {
       "Up/Down": "Switch animal",
       "Left/Right": "Cycle primal cut"
@@ -3178,13 +3189,13 @@
      "name": "FLAVORS",
      "cls": "Flavors",
      "module": "visuals/flavors.py",
-     "desc": "Regional cuisine flavor profiles showing key ingredients and five intensity bars (sweet, sour, salty, spicy, umami). 13 cuisines across 6 regions from East Asia to the Middle East.",
+     "desc": "Typical ingredients of 13 cuisines in 6 regions, sorted by the taste they bring: sweet, sour, salty, spicy or umami. A short, informal list for each cuisine, not a measurement; a dash means none of the ingredients listed.",
      "legend": {
-      "SWT": "Sweetness intensity.",
-      "SOR": "Sourness intensity.",
-      "SLT": "Saltiness intensity.",
-      "SPC": "Spiciness intensity.",
-      "UMA": "Umami intensity.",
+      "SWT": "Listed ingredients that bring sweetness.",
+      "SOR": "Listed ingredients that bring sourness.",
+      "SLT": "Listed ingredients that bring saltiness.",
+      "SPC": "Listed ingredients that bring heat.",
+      "UMA": "Listed ingredients that bring umami.",
       "#/#": "Right: position within region. Left: overall position (1-13).",
       "cuisine # in header": "Cuisine's number in the overall 1-13 list."
      },
@@ -3213,12 +3224,12 @@
      "name": "PANTRY",
      "cls": "Pantry",
      "module": "visuals/pantry.py",
-     "desc": "Cooking building blocks \u2014 aromatics, roux, stocks, and herb bundles with ratio blocks showing component proportions. 14 items across 4 families with method and use descriptions.",
+     "desc": "Cooking building blocks \u2014 aromatics, roux, stocks, and herb bundles with ratio blocks showing typical proportions, which vary from cook to cook. 14 items across 4 families with method and use descriptions.",
      "legend": {
       "header number": "Catalogue number (1\u201314) of this item, printed in the family's color.",
       "ingredient parts": "Number of parts that component contributes to the ratio.",
-      "MIRPX": "Diced onion, carrot, and celery aromatic base \u2014 used as one part in stocks.",
-      "PPPRCN": "Peppercorn, one of the herbs in a sachet d'epices bundle.",
+      "MIRPX": "Mirepoix: the diced onion, carrot, and celery base, used in stocks.",
+      "PPPRCN": "Peppercorn, the spice in a sachet d'epices bundle.",
       "bottom-right #/#": "Item position within its family \u2014 each family has its own count."
      },
      "controls": {
@@ -3231,7 +3242,7 @@
      "name": "PASTA",
      "cls": "Pasta",
      "module": "visuals/pasta.py",
-     "desc": "Pixel art pasta shape reference. 20 shapes, each rendered as a small illustration with name, Italian meaning, region of origin, and sauce pairings. 5 families: long, tube, shaped, filled, and sheet.",
+     "desc": "Pixel art pasta shape reference. 20 shapes, each rendered as a small illustration with its name, what the name means (or that this is disputed), a region it is associated with, and sauce pairings. 5 families: long, tube, shaped, filled, and sheet.",
      "legend": {
       "top-left #": "Shape number in the 20-shape catalog.",
       "#/#": "Position within the current pasta family."
@@ -3246,7 +3257,7 @@
      "name": "SAUCES",
      "cls": "Sauces",
      "module": "visuals/sauces.py",
-     "desc": "Mother sauce reference guide. 38 sauces organized into 7 families, each showing its parent sauce and the ingredient you add to create it. From b\u00e9chamel to hollandaise and beyond.",
+     "desc": "Mother sauce reference guide. 38 sauces organized into 7 families, from b\u00e9chamel to hollandaise and beyond. A daughter sauce shows its parent and what you add to it; the five mothers and the world sauces show what goes into them, the world sauces with the place they come from.",
      "legend": {
       "header number": "Sauce catalogue number (1\u201338), displayed in the header's dimmed color.",
       "bottom-right #/#": "Sauce position within its family \u2014 each family has its own count."
@@ -3261,7 +3272,7 @@
      "name": "SPICES",
      "cls": "Spices",
      "module": "visuals/spices.py",
-     "desc": "The recipes behind the world's great spice blends. Each shows its origin, meaning, component spices, and the dishes it belongs in \u2014 the micro view of what's actually inside ras el hanout, garam masala, and more.",
+     "desc": "What goes into the world's great spice blends. Each shows its origin, meaning, typical component spices and the dishes it belongs in. No quantities, and cooks vary them: a look inside ras el hanout, garam masala, and more.",
      "legend": {
       "top-left #": "Blend number in the 20-blend catalog.",
       "#/#": "Position within the current spice region."
@@ -3288,7 +3299,7 @@
      "name": "FLAGS",
      "cls": "Flags",
      "module": "visuals/flags.py",
-     "desc": "National flags of the world rendered on the LED matrix. 200+ flags loaded from PNG bitmaps. Joystick to browse; overlay shows country name. Data from flagcdn.com.",
+     "desc": "195 national flags on the LED matrix, all scaled to the same 3:2 shape whatever their true proportions. Joystick to browse; the country name is below. Images from flagcdn.com, except China and the USA, which are redrawn here so their stars stay readable.",
      "controls": {
       "Up/Down": "Switch region",
       "Left/Right": "Browse flags",
@@ -3299,7 +3310,7 @@
      "name": "LANGUAGE",
      "cls": "Language",
      "module": "visuals/language.py",
-     "desc": "World languages and their relationships. Script samples, language family trees, and translation comparisons.",
+     "desc": "Hello, or \"hello world\", in 67 languages. Each card gives the language, its own name for itself, the greeting in Latin letters without accents, and the greeting in its own script.",
      "legend": {
       "#/#": "Current greeting language out of 67 total languages."
      },
@@ -3313,13 +3324,13 @@
      "name": "POTTERY",
      "cls": "Pottery",
      "module": "visuals/pottery.py",
-     "desc": "World ceramic traditions photographed from the Metropolitan Museum of Art's Open Access collection. Real vessels shown at 64\u00d764 with their culture, date, and technique.",
+     "desc": "World ceramic traditions photographed from the Metropolitan Museum of Art's Open Access collection. Bowls, jars, and bottles, plus figures, memorial heads, a tile, and a drum, each with its culture, date, and technique.",
      "credit": "Met Museum Open Access (CC0)",
      "legend": {
-      "#/#": "Which vessel you are looking at, out of the whole collection."
+      "#/#": "Which piece you are looking at, out of the whole collection."
      },
      "controls": {
-      "Left/Right": "Cycle vessels",
+      "Left/Right": "Cycle pieces",
       "Up/Down": "Toggle info overlay",
       "Action": "Toggle auto-cycle (slideshow) on/off"
      }
@@ -3328,7 +3339,7 @@
      "name": "SCRIPTS",
      "cls": "Scripts",
      "module": "visuals/scripts.py",
-     "desc": "Writing systems from around the world \u2014 Latin, Arabic, Devanagari, Chinese, Japanese, Korean, and more. Rendered using fontTools. Each script shown with sample glyphs and stroke animations.",
+     "desc": "Writing systems from around the world \u2014 Latin, Arabic, Devanagari, Chinese, Japanese, Korean, and more. The outline of each sample glyph is traced from a printed font: it is the edge of the letter, not its stroke order. Ink and paper colors were picked for looks.",
      "legend": {
       "#/#": "Current glyph position within its script family out of the total glyphs.",
       "B#": "Linear B syllabogram catalog number with its transliterated sound value.",
@@ -3817,7 +3828,7 @@
      "name": "AMIGA BARS",
      "cls": "CopperBars",
      "module": "visuals/copperbars.py",
-     "desc": "Metallic gradient bars bouncing on sine waves. Uses the Amiga copper chip technique \u2014 changing colors mid-scanline. A signature effect of late-80s demos.",
+     "desc": "Metallic gradient bars bouncing on sine waves. On the Amiga, the Copper coprocessor made bars like these by changing the display colour from one scanline to the next; here they are drawn in software. A demoscene signature.",
      "controls": {
       "Left/Right": "Adjust animation speed",
       "Up/Down": "Cycle color palette",
@@ -3828,7 +3839,7 @@
      "name": "CRYSTALLIZE",
      "cls": "Crystallize",
      "module": "visuals/crystallize.py",
-     "desc": "Competing crystal domains grow from random seeds using Monte Carlo dynamics. Grain boundaries form where domains meet. Based on the Potts model \u2014 a generalization of the Ising model to multiple spin states. Inspired by an unpublished internal introspection log. The Potts update rule is a Boltzmann distribution \u2014 the same equation as the softmax that samples each token \u2014 so the annealing cycle is a literal, not metaphorical, picture of that process.",
+     "desc": "Competing crystal domains grow from random seeds using Monte Carlo dynamics. Grain boundaries form where domains meet. Based on the Potts model \u2014 a generalization of the Ising model to multiple spin states. Each cell picks its next state from a Boltzmann distribution, the same formula as the softmax a language model samples words with. The likeness stops there: the cooling cycle and the crystals are a metaphor for a mind deciding, not a picture of one.",
      "credit": "R.B. Potts, 1952",
      "controls": {
       "Action (L or R)": "Cycle FIELD / SEQUENCE / STREAM views",
@@ -3840,7 +3851,7 @@
      "name": "FIRE",
      "cls": "Fire",
      "module": "visuals/fire.py",
-     "desc": "Classic fire simulation with a heat source at the bottom, upward propagation, and cooling. The algorithm dates back to the demoscene of the early 1990s.",
+     "desc": "Classic fire simulation with a heat source at the bottom, upward propagation, and cooling. A favourite of the 1990s demoscene.",
      "controls": {
       "Left/Right": "Fire speed",
       "Up/Down": "Flame height",
@@ -3862,7 +3873,7 @@
      "name": "FROZEN LAKE",
      "cls": "FrozenLake",
      "module": "visuals/frozen_lake.py",
-     "desc": "A frozen black lake under a dark sky. Derived from convergent imagery that emerged independently across multiple AI imagination experiments.",
+     "desc": "A frozen black lake under a dark sky. Hairline cracks glow in the ice, shapes drift far below, and trapped things are not quite still. Press a button and presence arrives: warmth spreads from the cracks and what was held begins to rise.",
      "controls": {
       "Action (Space/Z)": "Presence arrives (hold or tap to sustain)",
       "Joystick": "Shift viewpoint across the lake"
@@ -3872,7 +3883,7 @@
      "name": "LARSON SCAN",
      "cls": "Cylon",
      "module": "visuals/cylon.py",
-     "desc": "A bright dot sweeping back and forth with a fading trail \u2014 the Cylon eye from Battlestar Galactica (and Kit from Knight Rider). Named after producer Glen A. Larson.",
+     "desc": "A bright dot sweeping back and forth with a fading trail \u2014 the Cylon eye from Battlestar Galactica (and KITT from Knight Rider). Named after producer Glen A. Larson.",
      "controls": {
       "Left/Right": "Adjust sweep speed",
       "Up/Down": "Cycle color palette",
@@ -3883,7 +3894,7 @@
      "name": "MATRIX",
      "cls": "Matrix",
      "module": "visuals/matrix.py",
-     "desc": "Falling green characters with trail fading, from the film\u2019s \u201cdigital rain\u201d effect. Designed by Simon Whiteley using characters scanned from a Japanese cookbook.",
+     "desc": "Falling green streaks with fading, flickering trails, after the film\u2019s \u201cdigital rain\u201d. The film\u2019s version was designed by Simon Whiteley, who likes to say the code is made of Japanese sushi recipes; here each one is a block of light.",
      "controls": {
       "Left/Right": "Adjust speed",
       "Space": "Toggle rainbow mode"
@@ -3903,7 +3914,7 @@
      "name": "MOIRE",
      "cls": "Moire",
      "module": "visuals/moire.py",
-     "desc": "Two overlapping grids, slightly offset and rotating, produce shimmering moir\u00e9 interference patterns.",
+     "desc": "Two overlapping patterns, slightly offset and turning, produce shimmering moir\u00e9 interference. Opens on concentric circles; the button steps through lines, grids, and spokes.",
      "controls": {
       "Left/Right": "Adjust animation speed",
       "Up/Down": "Cycle color palette",
@@ -3935,7 +3946,7 @@
      "name": "ROTOZOOM",
      "cls": "Rotozoom",
      "module": "visuals/rotozoom.py",
-     "desc": "Simultaneous rotation and zoom of a procedural texture using rotation matrix math. A staple of Amiga and Atari ST demos.",
+     "desc": "Simultaneous rotation and zoom of a procedural texture using rotation matrix math. A classic effect of Amiga demos.",
      "controls": {
       "Left/Right": "Adjust rotation speed",
       "Up/Down": "Cycle color palette",
@@ -3957,7 +3968,7 @@
      "name": "STARFIELD",
      "cls": "Starfield",
      "module": "visuals/starfield.py",
-     "desc": "3D stars rushing toward you with perspective projection. Dots start small in the center and streak outward as they approach.",
+     "desc": "3D stars rushing toward you with perspective projection. Dots spread outward from the center, brightening and growing as they approach. Warp mode turns them into streaks.",
      "controls": {
       "Left/Right": "Adjust speed",
       "Space": "Toggle warp mode"
@@ -3978,7 +3989,7 @@
      "name": "TRUCHET",
      "cls": "Truchet",
      "module": "visuals/truchet.py",
-     "desc": "Quarter-circle tiles placed randomly create flowing organic curves. Discovered by a Dominican priest over 300 years ago.",
+     "desc": "Quarter-circle tiles placed randomly create flowing organic curves. S\u00e9bastien Truchet, a Carmelite friar, studied tile patterns like these in 1704 using squares split along the diagonal; the arc tile drawn here comes from Cyril Stanley Smith\u2019s 1987 paper on his work.",
      "credit": "Truchet 1704 \u00b7 arcs: Smith 1987",
      "controls": {
       "Up/Down": "Cycle color palette",
@@ -4024,7 +4035,7 @@
      "name": "GRAND MUSEUM",
      "cls": "GalleryMuseum",
      "module": "visuals/gallery3d.py",
-     "desc": "A walkable 3D museum in the style of early raycast games. Six themed galleries hang paintings, sprites, and animated rooms on their walls. Use the joystick to wander; the button reads the title plate.",
+     "desc": "A walkable 3D museum in the style of early raycast games. The painting collection hangs in seven wings, from ancient and medieval to modern, each with its own wall tint. Joystick to walk; button turns auto-walk on or off.",
      "controls": {
       "Up/Down": "Move forward/backward",
       "Left/Right": "Rotate view (in auto-walk: change walking pace)",
@@ -4035,7 +4046,7 @@
      "name": "SALON",
      "cls": "GallerySalon",
      "module": "visuals/gallery3d.py",
-     "desc": "A walkable 3D gallery housing 116 classical paintings \u2014 Van Gogh, Monet, Hokusai, Vermeer, Klimt, and more. Four connected rooms with paintings stacked floor to ceiling. Joystick to walk; button for title plate.",
+     "desc": "A walkable 3D gallery hung with 116 paintings, drawn at random from the collection each time you open it. Four connected rooms, stacked floor to ceiling; the upper rows repeat pictures from the eye-level row. Joystick to walk; button turns auto-walk on or off.",
      "controls": {
       "Up/Down": "Move forward/backward",
       "Left/Right": "Rotate view (in auto-walk: change walking pace)",
@@ -4058,7 +4069,7 @@
      "name": "AQUARIUM",
      "cls": "Aquarium",
      "module": "visuals/aquarium.py",
-     "desc": "A tropical fish tank. Eight species school through swaying plants with rising bubbles. Three color schemes: Tropical, Moonlight, and Sunset.",
+     "desc": "An imagined tropical fish tank. Eight kinds of fish school through swaying plants with rising bubbles. Three color schemes: Tropical, Moonlight, and Sunset.",
      "controls": {
       "Left/Right": "Adjust plant sway speed",
       "Up/Down": "Cycle color scheme",
@@ -4069,7 +4080,7 @@
      "name": "BALLOONS",
      "cls": "Balloons",
      "module": "visuals/balloons.py",
-     "desc": "Colorful balloons rising and drifting. Pop them or watch them float away.",
+     "desc": "A bundle of colorful balloons, tied together and swaying. Send a puff of wind through them.",
      "controls": {
       "Button": "Puff of wind",
       "Left/Right": "Remove / add a balloon",
@@ -4091,7 +4102,7 @@
      "name": "CLOCK",
      "cls": "Clock",
      "module": "visuals/clock.py",
-     "desc": "A working digital clock. Hours, minutes, and seconds on the LED matrix.",
+     "desc": "A working clock showing hours, minutes and seconds. The button switches between digital and analog.",
      "controls": {
       "Space": "Toggle between digital and analog mode",
       "Joystick": "Back to menu"
@@ -4101,8 +4112,7 @@
      "name": "DVD",
      "cls": "DVD",
      "module": "visuals/dvd.py",
-     "desc": "The bouncing DVD logo screensaver. Changes color on every wall hit. The screen flashes when it hits the corner.",
-     "credit": "c. 2000",
+     "desc": "The DVD-player screensaver, with a plain block in place of the logo. It changes color on every wall hit. The screen flashes when it hits the corner.",
      "controls": {
       "Left/Right": "Adjust speed",
       "Up/Down": "Cycle color palette",
@@ -4113,10 +4123,10 @@
      "name": "KNOTS",
      "cls": "Knots",
      "module": "visuals/knots.py",
-     "desc": "Animated knot tying. Step-by-step demonstrations of bowline, cleat hitch, figure-eight, and more \u2014 rendered as colored rope on the LED grid.",
+     "desc": "Animated knot tying. Nine knots, from overhand to bowline, laid out loose so you can see which strand goes over and which goes under at every crossing. Snug the knot up by hand after the last step. A picture guide only: do not trust a life to it.",
      "legend": {
-      "header number": "This knot's number in the list of 10.",
-      "#/#": "Current knot position out of 10 total knots."
+      "header number": "This knot's number in the list of 9.",
+      "#/#": "Current knot position out of 9 total knots."
      },
      "controls": {
       "Up/Down": "Previous / next knot",
@@ -4139,7 +4149,7 @@
      "name": "POLAROID",
      "cls": "Polaroid",
      "module": "visuals/polaroid.py",
-     "desc": "An instant camera. Each shot develops slowly in the classic white frame \u2014 sunsets, gradients and abstract scenes fading in from black.",
+     "desc": "An instant camera. Each shot develops slowly in the classic white frame \u2014 sunsets, gradients and abstract scenes coming up out of a pale gray-green.",
      "controls": {
       "Left/Right": "Rotate camera",
       "Space": "Take a picture (flash!)",
@@ -4160,7 +4170,7 @@
      "name": "YOGA",
      "cls": "Yoga",
      "module": "visuals/yoga.py",
-     "desc": "Yoga pose sequences. Animated figures flowing through asanas \u2014 sun and moon salutations, warrior poses, balances, and inversions.",
+     "desc": "A stick figure flows through standard yoga poses, each named on screen: sun and moon salutes, a warrior flow, balances, and inversions. The figures are placed by hand and the order of each flow is the cabinet's own, so watch it rather than follow it as a class.",
      "controls": {
       "Action": "Cycle flow (Sun Salute, Moon Salute, Warrior, Balance, Inversion)",
       "Left/Right": "Slow down / speed up"
@@ -4194,7 +4204,7 @@
      "name": "DBL PENDULUM",
      "cls": "DblPendulum",
      "module": "visuals/dblpendulum.py",
-     "desc": "Two arms, two masses, deterministic equations \u2014 yet the trajectory never repeats. The simplest physical system that produces chaos.",
+     "desc": "Two arms, two masses, deterministic equations \u2014 yet the trajectory never repeats. One of the simplest physical systems that produces chaos.",
      "controls": {
       "Up/Down": "Cycle color palette",
       "Left/Right": "Adjust simulation speed",
@@ -4251,7 +4261,7 @@
      "legend": {
       "G:#": "Number of simulation rounds since the last reset (generation counter).",
       "T=#": "Payoff for defecting when opponent cooperates (higher means less cooperation survives).",
-      "TFT": "Tit-for-Tat strategy preset \u2014 starts with half the grid cooperating, half defecting."
+      "TFT": "Tit-for-Tat: open by cooperating, then copy what each neighbor mostly did last round. TFT vs DEFECT starts half and half."
      },
      "controls": {
       "Left/Right": "Temptation payoff (defection reward)",
@@ -4278,7 +4288,7 @@
      "name": "MOBIUS",
      "cls": "Mobius",
      "module": "visuals/mobius.py",
-     "desc": "A rotating M\u00f6bius strip \u2014 the one-sided surface discovered in 1858. 3D wireframe or shaded projection spinning in space.",
+     "desc": "A rotating M\u00f6bius strip \u2014 the one-sided surface discovered in 1858. Follow the band once around and you are on the other side.",
      "controls": {
       "Up/Down": "Rotate view angle (full rotation)",
       "Left/Right": "Adjust rotation speed/direction",
@@ -4290,6 +4300,7 @@
      "cls": "Network",
      "module": "visuals/network.py",
      "desc": "Graph theory and network dynamics. Nodes connect, signals propagate, and emergent structure forms from simple connection rules.",
+     "credit": "Watts & Strogatz 1998; Barabasi & Albert 1999",
      "legend": {
       "p=#": "Rewiring probability: fraction of edges rewired into shortcuts (0=regular ring, higher=more random)."
      },
@@ -4321,14 +4332,14 @@
      "controls": {
       "Up/Down": "Cycle palette",
       "Left/Right": "Rotation speed",
-      "Button": "Toggle arms / reset trail"
+      "Button": "Show / hide arms"
      }
     },
     {
      "name": "PRIMES",
      "cls": "Primes",
      "module": "visuals/primes.py",
-     "desc": "Prime number sieves and distributions. The Sieve of Eratosthenes animates as composites are eliminated, revealing the primes that remain.",
+     "desc": "Three ways to lay out the whole numbers with the primes lit: the square Ulam spiral, the round Sacks spiral, and a plain scrolling grid. In the spirals the primes line up along diagonals and curves.",
      "controls": {
       "Up/Down": "Cycle mode",
       "Left/Right": "Adjust build speed",
@@ -4339,7 +4350,7 @@
      "name": "SOLIDS",
      "cls": "Solids",
      "module": "visuals/solids.py",
-     "desc": "The five Platonic solids \u2014 tetrahedron, cube, octahedron, dodecahedron, icosahedron \u2014 rotating in 3D wireframe. The only regular convex polyhedra that exist.",
+     "desc": "35 polyhedra turning in 3D wireframe: the 5 Platonic solids, the 13 Archimedean solids, 4 Kepler-Poinsot stars, and the 13 Catalan solids, each the dual of an Archimedean one.",
      "legend": {
       "V# E# F#": "Vertex count, edge count, and face count of the currently shown solid."
      },
@@ -4381,7 +4392,7 @@
      "name": "TESSELLATIONS",
      "cls": "Tessellations",
      "module": "visuals/tessellations.py",
-     "desc": "Tile patterns that cover the plane without gaps or overlaps. Regular, semi-regular, and Penrose tilings \u2014 from Islamic geometry to aperiodic order.",
+     "desc": "Tile patterns that cover the plane without gaps or overlaps: the three regular tilings, Cairo pentagons, herringbone bricks, and Penrose rhombs, whose pattern never repeats.",
      "controls": {
       "Up/Down": "Cycle palette",
       "Left/Right": "Adjust scroll speed",
@@ -4404,8 +4415,13 @@
      "name": "ANTIKYTHERA",
      "cls": "Antikythera",
      "module": "visuals/antikythera.py",
-     "desc": "Ancient Greek analog computer with interlocking bronze gears that predicted astronomical positions and eclipses. Nothing comparable was built for 1,500 years.",
+     "desc": "Ancient Greek analog computer with interlocking bronze gears that predicted astronomical positions and eclipses. Nothing as complex is known again for more than a thousand years.",
      "credit": "c. 100 BC",
+     "legend": {
+      "gold pointer": "The Sun on the zodiac dial: one turn a year.",
+      "green pointer": "The Moon on the zodiac dial: 254 turns in 19 years, the ratio of the original gears.",
+      "gears": "A simplified train; the real wheels had far more teeth."
+     },
      "controls": {
       "Left/Right": "Adjust rotation speed"
      }
@@ -4414,7 +4430,7 @@
      "name": "ARCHIMEDES",
      "cls": "Archimedes",
      "module": "visuals/archimedes.py",
-     "desc": "A helical surface inside a cylinder, turned by hand to raise water. Still used today for irrigation and wastewater.",
+     "desc": "A helical surface inside a cylinder, turned by hand to raise water. Still used today in wastewater plants and to drain low-lying land.",
      "credit": "Attrib. Archimedes, 3rd c. BC",
      "controls": {
       "Left/Right": "Adjust rotation speed (6 levels)"
@@ -4424,7 +4440,7 @@
      "name": "ASTROLABE",
      "cls": "Astrolabe",
      "module": "visuals/astrolabe.py",
-     "desc": "A brass instrument for telling time, finding latitude, predicting sunrise/sunset, and locating stars. Used by astronomers and navigators for over a thousand years.",
+     "desc": "A brass instrument for telling time, finding latitude, predicting sunrise/sunset, and locating stars. The star map is a true projection and turns once a day over a plate cut for 40 degrees north.",
      "credit": "Greek roots; Islamic/European, 900\u20131600s",
      "controls": {
       "Left/Right": "Adjust rotation speed"
@@ -4437,7 +4453,7 @@
      "desc": "Watt\u2019s separate condenser transformed Newcomen\u2019s earlier engine into the workhorse of the Industrial Revolution. The rocking beam links piston to flywheel.",
      "credit": "James Watt, 1769\u20131788",
      "legend": {
-      "#SPM": "Engine speed in strokes per minute."
+      "#RPM": "Flywheel turns per minute; the piston goes up and down once per turn."
      },
      "controls": {
       "Left/Right": "Adjust engine speed (slower/faster)"
@@ -4456,10 +4472,11 @@
      "name": "CURTA",
      "cls": "Curta",
      "module": "visuals/curta.py",
-     "desc": "Curt Herzstark's handheld mechanical calculator, designed while imprisoned in Buchenwald. Cylindrical Leibniz wheels inside a pepper-grinder housing.",
+     "desc": "Curt Herzstark's handheld mechanical calculator, designed while imprisoned in Buchenwald. One stepped drum turns inside a pepper-grinder housing, driving a small gear for each digit.",
      "credit": "Curt Herzstark, 1948",
      "legend": {
-      "counter number": "The running total in the result register; each full crank turn adds to it.",
+      "counter number": "The running total in the result register; each full crank turn adds the set number.",
+      "+137": "The number set on the sliders: multiplying is just adding it again and again.",
       "#OPM": "Crank speed measured in operations per minute."
      },
      "controls": {
@@ -4470,7 +4487,7 @@
      "name": "GRANDFATHER",
      "cls": "GrandfatherClock",
      "module": "visuals/grandfather.py",
-     "desc": "Longcase pendulum clock with escapement mechanism. The pendulum swings, the escape wheel ticks, the hands turn.",
+     "desc": "Longcase pendulum clock with escapement mechanism. The pendulum swings, the escape wheel moves on half a tooth at each tick, the hands turn. The hands run fast here so that you can see them move.",
      "credit": "Pendulum clock: Huygens, 1656",
      "controls": {
       "Left/Right": "Adjust BPM (pendulum speed)"
@@ -4480,10 +4497,10 @@
      "name": "GUTENBERG",
      "cls": "GutenbergPress",
      "module": "visuals/gutenberg.py",
-     "desc": "Movable type printing press. The full mechanical cycle: inking, bed slide, press down, impression, release.",
+     "desc": "Movable type printing press. The full mechanical cycle: inking with leather ink balls, bed slide, press down, impression, release.",
      "credit": "Johannes Gutenberg, Mainz, 1450s",
      "legend": {
-      "# PPM": "Press cycles completed per minute (current press-speed setting).",
+      "# PPM": "Pages per minute at this press speed. A real hand press managed about 4.",
       "PG #": "Pages printed so far (press cycles completed)."
      },
      "controls": {
@@ -4494,13 +4511,13 @@
      "name": "GYROSCOPE",
      "cls": "Gyroscope",
      "module": "visuals/gyroscope.py",
-     "desc": "A spinning rotor that resists changes to its orientation. Demonstrates precession, nutation, and conservation of angular momentum.",
+     "desc": "A spinning rotor that resists changes to its orientation. Shows precession: push on the axis and it swings round sideways, and the faster the rotor spins, the slower it swings.",
      "legend": {
-      "PREC": "Precession rate shown as a percentage of maximum.",
+      "PREC": "Precession: how fast the axis swings round, in degrees per second. It drops as spin goes up.",
       "SPIN #": "Rotor spin speed shown as a percentage of maximum."
      },
      "controls": {
-      "Left/Right": "Adjust precession rate",
+      "Left/Right": "Adjust the push that causes precession",
       "Up/Down": "Adjust spin speed"
      }
     },
@@ -4508,11 +4525,12 @@
      "name": "JACQUARD",
      "cls": "Jacquard",
      "module": "visuals/jacquard.py",
-     "desc": "Punch cards controlling a weaving loom \u2014 the direct ancestor of computer programming. Babbage modeled his Analytical Engine on its logic; Lovelace saw the deeper computational implications.",
+     "desc": "Punch cards controlling a weaving loom. One whole card sets one row of cloth: a hole lets a warp thread rise, solid card keeps it down. Babbage later borrowed the cards to control his Analytical Engine.",
      "credit": "Joseph-Marie Jacquard, 1804",
      "legend": {
-      "rows read": "Count of card rows read so far.",
-      "#ROW/MIN": "Rows per minute: current loom speed."
+      "top right number": "Cards read so far, which is also rows woven.",
+      "#ROW/MIN": "Rows of cloth woven per minute, one card each.",
+      "1 / 0": "The card being read: 1 is a hole (thread raised), 0 is solid."
      },
      "controls": {
       "Left/Right": "Adjust speed (6 levels)"
@@ -4522,7 +4540,7 @@
      "name": "LOCOMOTIVE",
      "cls": "Locomotive",
      "module": "visuals/locomotive.py",
-     "desc": "Side-view cutaway with driving wheels, coupling rods, and crankshaft. The crank-slider mechanism converts the piston's linear motion into rotary motion.",
+     "desc": "Side-view cutaway with driving wheels, coupling rods, and a connecting rod to a crank pin on the wheel. The crank-slider mechanism converts the piston's linear motion into rotary motion.",
      "controls": {
       "Left/Right": "Adjust speed (6 levels)"
      }
@@ -4542,7 +4560,7 @@
      "name": "ORRERY",
      "cls": "Orrery",
      "module": "visuals/orrery.py",
-     "desc": "A clockwork model of the solar system. Brass arms carry planets at their correct relative orbital speeds, with gears visible at the base. Named after the 4th Earl of Orrery.",
+     "desc": "A clockwork model of the solar system. Brass arms carry planets at their correct relative orbital speeds, with ornamental gears turning at the base. Named after the 4th Earl of Orrery.",
      "credit": "Graham & Tompion, 1704",
      "controls": {
       "Left/Right": "Adjust time scale"
@@ -4552,7 +4570,7 @@
      "name": "PROJECTOR",
      "cls": "Projector",
      "module": "visuals/projector.py",
-     "desc": "A film projector with spinning reels, film threading through the gate, and a beam of light. 24 still images per second creating the illusion of motion.",
+     "desc": "A film projector with spinning reels, film threading through the gate, and a beam of light. It starts slowed to 8 frames per second so you can follow the Geneva drive, which pulls the film on one frame at a time; the top speed is cinema\u2019s 24.",
      "controls": {
       "Left/Right": "Adjust projection speed (1-6)"
      }
@@ -4580,7 +4598,7 @@
       "rule rows (A,0>1,R,B)": "In state A reading 0: write 1, move right, go to state B.",
       "Q:": "Current machine state; Q is the automata-theory symbol for state.",
       "SPD #": "Current simulation speed (steps executed per frame batch).",
-      "CTR": "Counter program selected (increments a binary number on tape).",
+      "CTR": "Binary counter program: adds one again and again to a number that ends at the yellow marker.",
       "BB-#": "Busy Beaver problem with given state count (named computability theory problem)."
      },
      "controls": {
@@ -4606,7 +4624,7 @@
      "name": "WATCH",
      "cls": "WatchGears",
      "module": "visuals/watchgears.py",
-     "desc": "A five-gear train: barrel \u2192 center \u2192 third \u2192 fourth \u2192 escapement. Balance wheel with hairspring, proper gear meshing, and clock hands. Mechanical timekeeping in miniature.",
+     "desc": "A five-gear train: barrel \u2192 center \u2192 third \u2192 fourth \u2192 escapement. The wheels are in a real watch\u2019s order but have far fewer teeth, so they turn at closer speeds than the real ones: there the fourth wheel turns 60 times for each turn of the center. The minute hand rides on the center wheel.",
      "controls": {
       "Left/Right": "Adjust rotation speed"
      }
@@ -4615,7 +4633,7 @@
      "name": "4-STROKE",
      "cls": "ModelT",
      "module": "visuals/modelt.py",
-     "desc": "Animated cross-section showing the engine, transmission, and drive train of the car that introduced mass production to automobiles.",
+     "desc": "Cutaway of one cylinder of a four-stroke engine: intake, compression, power, exhaust. Two turns of the crank for every spark.",
      "credit": "Nicolaus Otto, 1876",
      "legend": {
       "INTK": "The intake stroke phase of the 4-stroke engine cycle.",
@@ -4645,7 +4663,7 @@
      "name": "CHORD CHART",
      "cls": "ChordChart",
      "module": "visuals/chordchart.py",
-     "desc": "Guitar and ukulele chord reference. Browse chord voicings with fingering diagrams. Joystick selects chord and variant; button switches instrument. Data from tombatossals/chords-db.",
+     "desc": "Guitar and ukulele chord reference. Browse chord voicings with fingering diagrams. Joystick picks chord type and voicing; buttons change the root, both together switch instrument. Data from tombatossals/chords-db.",
      "legend": {
       "GTR/UKE": "Current instrument: guitar or ukulele.",
       "FR#": "The fret where this chord shape starts: fret 1 on the diagram sits here on the neck.",
@@ -4663,13 +4681,13 @@
      "name": "CIRCLE OF 5THS",
      "cls": "CircleOfFifths",
      "module": "visuals/circle5ths.py",
-     "desc": "The circle of fifths as an interactive wheel. Rotate to any key to see its name, sharps and flats, relative minor, and the chords that live in it \u2014 the map every musician keeps in their head.",
+     "desc": "The circle of fifths as an interactive wheel. Rotate to any key to see its name, sharps and flats, and relative minor \u2014 the map every musician keeps in their head.",
      "legend": {
       "sharps/flats": "Number of sharps (#) or flats (b) in the selected key."
      },
      "controls": {
       "Left/Right": "Rotate selection around the circle (by fifths)",
-      "Up/Down": "Cycle view: key names / key signatures / chord progressions",
+      "Up/Down": "Cycle view: key names / key signatures",
       "Action": "Toggle major/minor emphasis"
      }
     },
@@ -4677,7 +4695,7 @@
      "name": "DRUM MACHINE",
      "cls": "DrumMachine",
      "module": "visuals/drummachine.py",
-     "desc": "A Roland TR-808-style step sequencer. 16 steps, one row each for kick, snare, hi-hat, and more. Step through the core beats that popular music is built on \u2014 backbeat, four on the floor, funk, one drop, blast beat \u2014 and watch what changes from one to the next.",
+     "desc": "A Roland TR-808-style step sequencer. 16 steps, one row each for kick, snare, hi-hat, and more. Step through simplified one-bar versions of common beats \u2014 backbeat, four on the floor, funk, one drop, blast beat \u2014 and watch what changes from one to the next.",
      "legend": {
       "top-left name": "The beat or style now playing.",
       "top-right number": "Tempo in beats per minute."
@@ -4694,7 +4712,7 @@
      "desc": "A spinning disc, a tonearm, and a brass horn. The platter turns, the arm traces the groove.",
      "credit": "1887, Emile Berliner",
      "controls": {
-      "Left/Right": "RPM (33 / 45 / 78)",
+      "Left/Right": "RPM (70 / 78 / 82)",
       "Up/Down": "Horn finish (Brass / Copper / Silver / Painted)"
      }
     },
@@ -4715,7 +4733,7 @@
      "name": "LATIN DNA",
      "cls": "LatinDNA",
      "module": "visuals/latindna.py",
-     "desc": "The rhythmic DNA of Latin music. Clave patterns \u2014 son, rumba, bossa nova \u2014 shown as timeline grids with accent markers. The two-bar key that unlocks an entire tradition.",
+     "desc": "The rhythmic DNA of Latin music. Clave patterns \u2014 son, rumba, bossa nova \u2014 shown as timeline grids. The two-bar key that unlocks an entire tradition.",
      "legend": {
       "+": "Off-beat marker in the rhythm grid.",
       "II": "Playback is paused.",
@@ -4733,12 +4751,12 @@
      "name": "LATIN GROOVES",
      "cls": "LatinGrooves",
      "module": "visuals/latingrooves.py",
-     "desc": "Latin dance rhythms animated as layered percussion parts. Salsa, samba, bossa nova, cumbia, and more \u2014 each groove broken into its component instruments.",
+     "desc": "Latin dance rhythms animated as layered percussion parts. Salsa, samba, bossa nova, cumbia, and more \u2014 each groove as a simplified grid of its main instruments.",
      "legend": {
       "BPM": "Tempo of the current groove in beats per minute."
      },
      "controls": {
-      "Left/Right": "Adjust BPM (40-230)",
+      "Left/Right": "Adjust BPM (40-240)",
       "Up/Down": "Cycle genre pattern"
      }
     },
@@ -4776,7 +4794,7 @@
      "name": "PIANO ROLL",
      "cls": "PianoRoll",
      "module": "visuals/pianoroll.py",
-     "desc": "A player piano with 64 keys. Real pieces - Satie, Bach, Beethoven, Chopin, Sousa, Joplin - scroll past as perforations in a paper roll; each one fires a hammer and presses its key as it crosses the brass tracker bar. Watch what the left hand does: a slow bass-and-chord sway in the Gymnopedie, broken chords in the Bach prelude, the leaping stride of a rag.",
+     "desc": "A player piano with 64 keys. Real pieces - Satie, Bach, Beethoven, Chopin, Sousa, Joplin - scroll past as perforations in a paper roll; each one fires a hammer and presses its key as it crosses the brass tracker bar. Watch the shapes in the paper: a slow bass note and floating chords in the Gymnopedie, broken chords passed between the hands in the Bach prelude, the leaping left hand of a rag.",
      "credit": "Scores: Mutopia Project",
      "legend": {
       "top line": "Title of the roll, alternating with its composer.",
@@ -4800,7 +4818,7 @@
       "PAS #": "This rudiment's official number in the PAS 40 International Drum Rudiments.",
       "#/#": "Current rudiment's position out of the 40 total rudiments.",
       "II": "Playback is paused.",
-      "Tempo #": "Sticking pattern tempo in beats per minute."
+      "Tempo #": "Tempo in beats per minute; the shortest strokes run two to a beat."
      },
      "controls": {
       "Up/Down": "Change rudiment",
@@ -4816,13 +4834,14 @@
      "legend": {
       "#/#": "Current scale position out of all scales.",
       "R": "Root note marker (scale degree 1).",
-      "b#": "Flatted scale degree (lowered a half step).",
+      "b# / ##": "Lowered (b) or raised (#) scale degree, by a half step.",
+      "x": "Double sharp, raised a whole step (rare, in NOTES mode).",
       "numbers on the keys": "In NUMBERS mode, the note's place in the scale; in DEGREES mode, its scale degree.",
       "NAT / HARM / MEL / PENT": "Short scale names: natural, harmonic and melodic minor; MAJ PENT and MIN PENT are the pentatonic scales."
      },
      "controls": {
       "Up/Down": "Cycle through scales",
-      "Left/Right": "Transpose root note (C, C#, D, ... B)",
+      "Left/Right": "Transpose root note (C, Db, D, ... B)",
       "Action": "Toggle note names / interval numbers / scale degrees"
      }
     },
@@ -4830,7 +4849,7 @@
      "name": "SYNTHESIZER",
      "cls": "Synthesizer",
      "module": "visuals/synthesizer.py",
-     "desc": "A modular synthesizer with oscillators, filters, and patch cables. Waveforms morph on screen as parameters change.",
+     "desc": "A modular synthesizer panel: three oscillators, knobs, lights, a patch bay and a VU meter. Change the master frequency and the waveforms tighten or stretch; swap the patch and the cables move.",
      "legend": {
       "SIN": "Sine-wave oscillator.",
       "SAW": "Sawtooth-wave oscillator.",
@@ -4846,10 +4865,10 @@
      "name": "THEREMIN",
      "cls": "Theremin",
      "module": "visuals/theremin.py",
-     "desc": "The only instrument you play without touching. Side view with pitch antenna, volume loop, and electromagnetic field arcs. Waveform display shows the output.",
+     "desc": "Played without touching it: one hand sets the pitch at the rod, the other sets the volume at the loop. The nearer the hand to the rod, the higher the note; the nearer to the loop, the quieter. Side view with pitch antenna, volume loop, and electromagnetic field arcs. Waveform display shows the output.",
      "credit": "L\u00e9on Theremin, 1920",
      "legend": {
-      "F=#": "Pitch frequency readout (range 1-8).",
+      "PITCH #": "How high the note is, on a 1 to 8 scale made up for this display.",
       "SAW": "Sawtooth waveform is selected."
      },
      "controls": {
@@ -4862,7 +4881,7 @@
      "name": "TURNTABLE",
      "cls": "Turntable",
      "module": "visuals/turntable.py",
-     "desc": "A vinyl record spinning with a tonearm tracking the groove. The platter rotates at 33 RPM, the stylus rides the spiral.",
+     "desc": "A vinyl record spinning with a tonearm tracking the groove. The platter turns at 33 1/3, 45 or 78 RPM, the stylus rides the spiral.",
      "controls": {
       "Left/Right": "Cycle RPM (33, 45, 78)",
       "Up/Down": "Cycle label color"
@@ -4896,7 +4915,7 @@
      "name": "CLOUDS",
      "cls": "Clouds",
      "module": "visuals/clouds.py",
-     "desc": "A field guide to the ten WMO cloud genera plus fog, lenticular and mammatus \u2014 each drawn as a pixel sprite at its altitude band, with the standard abbreviation and what weather it brings.",
+     "desc": "A field guide to the ten WMO cloud genera plus fog, lenticular and mammatus \u2014 each drawn as a pixel sprite at its altitude band, with its WMO abbreviation (fog gets FG, the aviation code) and what weather it brings. Heights are for temperate skies.",
      "legend": {
       "number by the name": "This cloud's number in the list of 13, ordered roughly from highest to lowest.",
       "VERT": "Altitude band for clouds spanning multiple layers (unlike single-layer HIGH/MID/LOW).",
@@ -4923,7 +4942,7 @@
      "name": "EROSION",
      "cls": "Erosion",
      "module": "visuals/erosion.py",
-     "desc": "Hydraulic erosion simulation. Water droplets carve channels through procedural terrain, depositing sediment in valleys and deltas.",
+     "desc": "Hydraulic erosion simulation. Water droplets run downhill over made-up terrain, cutting gullies into the slopes and dropping sediment where the ground levels out.",
      "controls": {
       "Left/Right": "Rainfall intensity",
       "Up/Down": "Rock type (hardness)",
@@ -4934,7 +4953,7 @@
      "name": "FIREFLIES",
      "cls": "Fireflies",
      "module": "visuals/fireflies.py",
-     "desc": "Kuramoto model of coupled oscillators. Each firefly has its own internal clock but synchronizes with visible neighbors \u2014 the same behavior seen in real firefly swarms.",
+     "desc": "Each firefly has its own internal clock, and every flash nudges the clocks of its neighbours, a pulsed cousin of the Kuramoto model. Order grows out of noise. A few real firefly species flash in step like this.",
      "controls": {
       "Up/Down": "Change color palette",
       "Left/Right": "Adjust speed",
@@ -4945,7 +4964,7 @@
      "name": "GOULD",
      "cls": "Gould",
      "module": "visuals/plates.py",
-     "desc": "Plates from John Gould's ornithological folios \u2014 hummingbirds, toucans, and the birds of Australia \u2014 auto-panning across the grid.",
+     "desc": "Hummingbird plates from John Gould's Monograph of the Trochilidae, auto-panning across the grid. Titles give the names Gould used, some since changed.",
      "credit": "John Gould & H.C. Richter, 1849-61",
      "controls": {
       "Left/Right": "Cycle between plates",
@@ -4969,7 +4988,7 @@
      "name": "LAKE",
      "cls": "Lake",
      "module": "visuals/lake.py",
-     "desc": "A lake surface with ripples, reflections, and gentle wave motion. Pixels shimmer as if catching light on water.",
+     "desc": "A lake seen from above as a field of flow lines. Wind stirs slow eddies across it, and passing ships drag wakes through the pattern.",
      "controls": {
       "Up/Down": "Adjust wind strength",
       "Left/Right": "Adjust animation speed",
@@ -4992,7 +5011,7 @@
      "name": "REDOUTE",
      "cls": "Redoute",
      "module": "visuals/plates.py",
-     "desc": "Pierre-Joseph Redout\u00e9's botanical watercolors \u2014 the roses and lilies painted for Empress Jos\u00e9phine's garden at Malmaison.",
+     "desc": "Rose plates from Les Roses: color stipple engravings after Pierre-Joseph Redout\u00e9's watercolors. Empress Jos\u00e9phine's rose garden at Malmaison supplied some of his models.",
      "credit": "Pierre-Joseph Redout\u00e9, Les Roses, 1817\u201324",
      "legend": {
       "#/#": "Current plate out of the total in this collection."
@@ -5049,19 +5068,20 @@
      "name": "ATLAS",
      "cls": "Atlas",
      "module": "visuals/atlas.py",
-     "desc": "A browsable world atlas on the LED grid. Pan across terrain, satellite imagery, night lights, political borders, elevation, and historical empire overlays, all baked from real map data.",
+     "desc": "A browsable world atlas on the LED grid. Pan across terrain, satellite imagery, live day and night, city lights and elevation, with roads and rails when zoomed in close. Map data is resampled to fit the cabinet.",
+     "credit": "NASA Blue Marble and Black Marble; NOAA ETOPO 2022; ESA WorldCover 2021; Natural Earth",
      "controls": {
       "Joystick": "Pan the map",
       "Action L": "Cycle visual mode",
       "Action R + \u2191/\u2193": "Zoom in / out",
-      "Action R + \u2190/\u2192": "Step through historical eras (history mode)"
+      "Both buttons": "Jump to the antipode"
      }
     },
     {
      "name": "CLOVERLEAF",
      "cls": "Interchange",
      "module": "visuals/interchange.py",
-     "desc": "A highway interchange with looping ramps. Cars flow through the cloverleaf pattern, merging and diverging without stopping.",
+     "desc": "Three ways to join two highways. In the cloverleaf and the turbine every turn has its own ramp and nobody stops; in the diamond the ramps end at traffic signals on the smaller road.",
      "controls": {
       "Space": "Switch interchange type",
       "Up/Down": "Adjust traffic volume"
@@ -5109,7 +5129,7 @@
      "name": "ROAD",
      "cls": "Road",
      "module": "visuals/road.py",
-     "desc": "A drive down an endless desert two-lane at dusk \u2014 dashed centerline, roadside signs and mile markers scrolling past. Adjust speed, look out the side window. (Real traffic-flow simulation lives in HIGHWAY.)",
+     "desc": "A drive down an endless desert two-lane under a high sun \u2014 dashed centerline, roadside signs and mile markers scrolling past. Adjust speed, look out the side window. (Real traffic-flow simulation lives in HIGHWAY.)",
      "controls": {
       "Space": "Toggle between views",
       "Up/Down": "Adjust speed",
@@ -5120,7 +5140,7 @@
      "name": "ROTARY",
      "cls": "Roundabout",
      "module": "visuals/roundabout.py",
-     "desc": "A traffic roundabout with entering and circulating vehicles. Yield-on-entry dynamics create a self-regulating flow. The European alternative to the four-way stop.",
+     "desc": "A traffic roundabout with entering and circulating vehicles. Yield-on-entry dynamics create a self-regulating flow, with no signals and no fixed turns.",
      "controls": {
       "Up/Down": "Adjust traffic volume"
      }
@@ -5129,7 +5149,10 @@
      "name": "SIGNALS",
      "cls": "Intersection",
      "module": "visuals/intersection.py",
-     "desc": "A signalized intersection with timed red/green phases. Cars queue, the light changes, the queue discharges.",
+     "desc": "A signalized intersection with timed red/green phases. Cars queue, the light changes, the queue discharges. Switch on protected lefts and opposing left turns get their own green first.",
+     "legend": {
+      "green dot beside a light": "Left-turn arrow: inside-lane cars turn left while it shows."
+     },
      "controls": {
       "Space": "Toggle protected left turns",
       "Up/Down": "Adjust cycle length"
@@ -5139,7 +5162,7 @@
      "name": "SIGNS",
      "cls": "Signs",
      "module": "visuals/signs.py",
-     "desc": "Street signs from around the world \u2014 stop signs, speed limits, yield signs, and highway markers from 6 continents. 63 signs across 6 categories.",
+     "desc": "Street signs from around the world \u2014 stop, yield, speed limit, no entry, pedestrian and warning signs from 5 continents. 61 signs across 6 categories.",
      "controls": {
       "Up/Down": "Switch category",
       "Left/Right": "Browse signs",
@@ -5162,19 +5185,19 @@
      "name": "BRAIN",
      "cls": "Neurons",
      "module": "visuals/neurons.py",
-     "desc": "A spiking neural network with excitatory and inhibitory neurons. Regular spiking, chattering, and bursting patterns. Membrane potential dynamics with real spike generation.",
+     "desc": "About a hundred simulated neurons wired to their neighbors, some exciting and some calming the next. Five settings change the wiring, the input and how each cell fires: regular spiking, bursting or chattering. It is a small network, not a model of a whole brain.",
      "credit": "Eugene Izhikevich, 2003",
      "controls": {
       "Up/Down": "Cycle color palette",
       "Left/Right": "Adjust stimulation level",
-      "Button": "Cycle brain state scenario"
+      "Button": "Cycle scenario"
      }
     },
     {
      "name": "DNA",
      "cls": "DNA",
      "module": "visuals/dna.py",
-     "desc": "The central dogma of molecular biology, animated. Six scenarios: double helix structure, replication, transcription, codon reading, mutation, and chromatin packing.",
+     "desc": "The central dogma of molecular biology, animated. Seven scenarios: double helix structure, replication, transcription, codon reading, mutation, chromatin packing, and CRISPR editing.",
      "legend": {
       "5'": "Five-prime end of a DNA strand, the chemical start point.",
       "3'": "Three-prime end of a DNA strand, the chemical end point.",
@@ -5197,11 +5220,11 @@
      "legend": {
       "hf > WORK FN": "Photon energy exceeds the metal's work function \u2014 the threshold for the photoelectric effect.",
       "+ / -": "Charge marks: + for anode/positive plate or collector; - for cathode/negative plate.",
-      "N": "A neutron in BETA DECAY; the N-type region in P-N JUNCTION and SOLAR CELL.",
-      "P": "A proton in BETA DECAY; the P-type region in P-N JUNCTION and SOLAR CELL.",
+      "N": "A neutron in BETA DECAY; the N-type region in P-N JUNCTION, LED and SOLAR CELL.",
+      "P": "A proton in BETA DECAY; the P-type region in P-N JUNCTION, LED and SOLAR CELL.",
       "E-": "An electron \u2014 the negatively charged particle.",
       "VE": "Electron antineutrino \u2014 a ghostly particle released in beta decay.",
-      "N EMITS E + NU": "A neutron decays into an electron and an antineutrino.",
+      "N TO P + E + NU": "A neutron turns into a proton, giving off an electron and an antineutrino.",
       "E-GUN": "Electron gun \u2014 source of the primary electron beam.",
       "SECONDARY E": "Secondary electrons knocked out of the sample by the primary beam.",
       "Shell/orbital": "Spectroscopic notation for electron energy level (shell number + orbital letter, e.g., 3P).",
@@ -5220,9 +5243,10 @@
      "name": "ELEMENTS",
      "cls": "Periodic",
      "module": "visuals/periodic.py",
-     "desc": "Animated Bohr models for all 118 elements. Electrons orbit on shells, nuclei pulse. Element categories color-coded: alkali metals, noble gases, transition metals, lanthanides.",
+     "desc": "Animated Bohr models for all 118 elements. Electrons orbit on shells, nuclei pulse. Element categories color-coded: alkali metals, noble gases, transition metals, lanthanides. From element 104 on, only a few atoms have ever been made, so their electron shells and categories are predictions.",
      "legend": {
-      "element and number": "Element symbol and atomic number (protons in nucleus)."
+      "element and number": "Element symbol and atomic number (protons in nucleus).",
+      "PREDICTED": "The shells and category shown come from calculation, not measurement."
      },
      "controls": {
       "Up/Down": "Switch element category",
@@ -5234,9 +5258,10 @@
      "name": "LATTICES",
      "cls": "Lattice",
      "module": "visuals/lattice.py",
-     "desc": "3D rotating unit cells of real crystalline structures: diamond, salt, ice, metals. Tiled cells with edge fading show infinite periodicity.",
+     "desc": "Rotating models of crystals built from published cell sizes and atom positions: diamond, salt, ice, metals, gems. A few cells are shown, fading at the edges where the crystal would go on. Alloys mix their atoms at random, glass is a computed random network, FULLERENE is one single molecule, and a label says so.",
      "legend": {
-      "chemical formula": "The crystal's formula, each element's letters coloured to match its atoms."
+      "chemical formula": "The crystal's formula, each element's letters coloured to match its atoms.",
+      "second label": "The crystal system (cubic, hexagonal and so on), or a note when the model is not one single crystal."
      },
      "controls": {
       "Up/Down": "Cycle through categories",
@@ -5248,7 +5273,7 @@
      "name": "MATTER",
      "cls": "MatterPhases",
      "module": "visuals/matter.py",
-     "desc": "The three phases of matter \u2014 solid, liquid, and gas \u2014 simulated with interacting particles. Temperature controls phase transitions: melting, boiling, condensation, and freezing made visible.",
+     "desc": "The three phases of matter \u2014 solid, liquid, and gas \u2014 as a toy model of 60 particles that push and pull on each other. Raise the temperature and stronger random kicks break the lattice, let it pool, then scatter it. The SOLID, LIQUID and GAS labels follow the temperature setting, and gravity is switched on only while the particles pool.",
      "controls": {
       "Left/Right": "Lower / raise temperature",
       "Up/Down": "Cycle palette",
@@ -5259,7 +5284,7 @@
      "name": "MICROSCOPE",
      "cls": "Microscope",
      "module": "visuals/microscope.py",
-     "desc": "Scenes viewed through a virtual microscope: paramecia, amoebae, diatoms and other microorganisms drifting under the lens.",
+     "desc": "Drawn scenes as if under a microscope: blood cells, plant cells and pollen, bacteria, an amoeba, a paramecium and diatoms. The water scene goes further than any light microscope and draws the molecules at the surface.",
      "controls": {
       "Up/Down": "Switch category",
       "Left/Right": "Step through items",
@@ -5270,9 +5295,10 @@
      "name": "MOLECULES",
      "cls": "Molecule",
      "module": "visuals/molecule.py",
-     "desc": "3D ball-and-stick models with CPK coloring (carbon black, oxygen red, nitrogen blue). Real 3D conformers from PubChem rotating in space: amino acids, sugars, neurotransmitters.",
+     "desc": "3D ball-and-stick models with CPK coloring (carbon gray, oxygen red, nitrogen blue). Most shapes are computed 3D conformers from PubChem: amino acids, sugars, neurotransmitters. Salts and minerals have no single molecule, so SALT, CHALK, RUST and the like show one small unit, and plastics, glues and oils show one building block.",
      "legend": {
-      "chemical formula": "The molecule's formula, each element's letters coloured like its atoms. It alternates with the molecule's name."
+      "chemical formula": "The molecule's formula, each element's letters coloured like its atoms. It alternates with the molecule's name.",
+      "ONE ION PAIR etc": "A third label, shown when the model is only a part of the thing named, or stands in for it."
      },
      "controls": {
       "Up/Down": "Cycle through groups (ALL, BASICS, DNA, etc.)",
@@ -5284,10 +5310,10 @@
      "name": "ORBITALS",
      "cls": "Orbitals",
      "module": "visuals/orbitals.py",
-     "desc": "The shapes electrons take around atoms. Hydrogen-like s, p, d, and f orbitals, sigma and pi bonds, sp/sp\u00b2/sp\u00b3 hybrids, and the delocalized clouds of benzene and metals \u2014 rendered from real wavefunctions.",
+     "desc": "The shapes electrons take around atoms. Hydrogen-like s, p, d, and f orbitals, sigma and pi bonds, sp/sp\u00b2/sp\u00b3 hybrids, and the delocalized clouds of benzene and metals. Each is computed from hydrogen-like wavefunctions and shown as a flat slice; bonds and hybrids are built by adding those functions together. Dots fall where the electron is likely to be (psi squared). The smooth view brightens faint parts so nodes and outer rings show.",
      "legend": {
       "N=/L=/ML=": "Quantum numbers: N is shell, L is orbital type (0=s, 1=p, 2=d, 3=f), ML is orientation.",
-      "SP/SP#": "Orbital hybridization: mixing of s, p, and d atomic orbitals."
+      "SP/SP#": "Orbital hybridization: mixing of s, p, and d atomic orbitals. Lobes are laid flat, one colour each."
      },
      "controls": {
       "Up/Down": "Cycle through groups",
@@ -5299,8 +5325,9 @@
      "name": "PEPTIDES",
      "cls": "Peptides",
      "module": "visuals/peptides.py",
-     "desc": "Amino acids and peptides as rotating 3D bead-on-chain models. Each residue is a shaded sphere linked by backbone bonds, with disulfide bridges and ring closures, alongside a calculator-style info panel.",
+     "desc": "Peptides as rotating 3D bead-on-chain models built from Protein Data Bank structures. Each amino acid is a shaded sphere linked by backbone bonds, with disulfide bridges and ring closures. The panel below cycles the name, what it does, and figures worked out from its sequence.",
      "legend": {
+      "MASS / PI / CHARGE": "Estimated from the sequence: mass in daltons, the pH at which net charge is zero, and net charge at pH 7.4.",
       "letters in the chain": "One letter per amino acid (A alanine, K lysine, R arginine...). O is ornithine. Long chains show only their first 16 or so."
      },
      "controls": {
@@ -5313,8 +5340,9 @@
      "name": "PROTEINS",
      "cls": "Proteins",
      "module": "visuals/proteins.py",
-     "desc": "Real protein backbone structures from the RCSB Protein Data Bank. C\u03b1 coordinates with color-coded secondary structure: helices in red, sheets in yellow, coils in gray.",
+     "desc": "Real protein backbone structures from the RCSB Protein Data Bank. C\u03b1 coordinates with color-coded secondary structure: helices in red, sheets in yellow, coils in gray. Large proteins are shown as one chain or one domain, and a label says so. Breaks in the line are parts the experiment could not see.",
      "legend": {
+      "1 OF 4 CHAINS etc": "How much of the whole protein is on screen.",
       "PDB:": "Protein accession code in the RCSB Protein Data Bank."
      },
      "controls": {
@@ -5327,13 +5355,13 @@
      "name": "RADIOACTIVE",
      "cls": "Radioactive",
      "module": "visuals/radioactive.py",
-     "desc": "A single nucleus drawn as the protons and neutrons it contains, stepping down a real decay chain. Alpha decay throws off two protons and two neutrons; beta decay turns a neutron into a proton. Uranium-238 needs fourteen decays to reach stable lead-206.",
+     "desc": "A single nucleus drawn as the protons and neutrons it contains, stepping down a real decay chain. Alpha decay throws off two protons and two neutrons; beta decay turns a neutron into a proton. Uranium-238 needs fourteen decays to reach stable lead-206. Where a nucleus can decay in two ways, the commoner one is shown. The nucleus is drawn as a flat disc, so sizes are not to scale.",
      "credit": "Rutherford & Soddy, 1902",
      "legend": {
       "#P #N": "Proton and neutron count in the nucleus.",
       "time value (4.5E9 Y)": "The isotope's half-life. Units: NS, US, MS, S, MIN, H, D, Y, KY (thousand years); E9 means times a billion (ten to the 9th).",
-      "A/B/-": "Decay mode in chain view: A=alpha, B=beta, -=stable.",
-      "Element-#": "Isotope notation: element symbol and mass number."
+      "A/B/G/-": "Decay mode in chain view: A=alpha, B=beta, G=gamma, -=stable.",
+      "Element-#": "Isotope notation: element symbol and mass number. An M after the number marks an excited nucleus."
      },
      "controls": {
       "Left/Right": "Step through the chain",
@@ -5346,7 +5374,7 @@
      "name": "SPECTROSCOPE",
      "cls": "Spectroscope",
      "module": "visuals/spectroscope.py",
-     "desc": "Real element emission spectra at their correct wavelengths. Each element has a unique fingerprint of spectral lines \u2014 this is how we know what distant stars are made of.",
+     "desc": "Emission lines of twenty elements at their real wavelengths, from violet at 380 nm to deep red at 780 nm. Taller, brighter lines are the stronger ones, roughly: true strengths depend on the lamp. Each element has a unique fingerprint of spectral lines \u2014 this is how we know what distant stars are made of.",
      "legend": {
       "H SPECTRUM": "The letters before SPECTRUM are the element's chemical symbol (H is hydrogen)."
      },
@@ -5372,10 +5400,10 @@
      "name": "CHLADNI",
      "cls": "Chladni",
      "module": "visuals/chladni.py",
-     "desc": "Sand on a vibrating plate collects at the nodes, revealing standing wave patterns. Each frequency produces a unique geometric figure.",
+     "desc": "Sand on a vibrating plate collects where the plate stands still, revealing standing wave patterns. The circle shows the true modes of a free round plate, and the square a classic approximation. The hexagon, triangle and ring are patterns in the same spirit, not solved plates.",
      "credit": "Ernst Chladni, 1787",
      "legend": {
-      "MODE #.#": "Vibration mode indices (n, m) of the standing wave pattern."
+      "MODE #.#": "Which pattern is showing. On the circle: how many still lines cross the center, then how many still rings."
      },
      "controls": {
       "Left/Right (held)": "Sweep frequency continuously",
@@ -5387,7 +5415,8 @@
      "name": "COLOR MIX",
      "cls": "FluidMixing",
      "module": "visuals/fluid.py",
-     "desc": "Computational fluid dynamics with colored dyes mixing in a flow field. Pigments swirl, fold, and blend according to Navier-Stokes equations.",
+     "desc": "Two colors stirred together. The swirling and folding come from a fluid simulation; the blended color is an average of the two, slightly darkened, not true paint mixing.",
+     "credit": "Jos Stam, SIGGRAPH 1999",
      "controls": {
       "Up/Down": "Cycle color palette / viz mode",
       "Left/Right": "Adjust viscosity (Tunnel/Ink) / move cursor (Play/Sculpt)",
@@ -5398,11 +5427,11 @@
      "name": "COLOR THEORY",
      "cls": "ColorTheory",
      "module": "visuals/colortheory.py",
-     "desc": "Color wheel, complementary colors, and color mixing. Additive and subtractive models side by side on the LED grid.",
+     "desc": "Color wheel, complementary colors, and color mixing. Additive mixing (light) and subtractive mixing (ink) have a page each. The wheel is the red-green-blue wheel that screens use, so opposites here can differ from a painter's wheel.",
      "legend": {
       "V:#%": "Brightness setting, as a percentage.",
       "RED ORG YEL ... ROS": "Three-letter hue names around the wheel: red, orange, yellow, yellow-green, green, spring, cyan, sky, blue, violet, magenta, rose.",
-      "R/Y/B": "Primary colors (red, yellow, blue) marked on the color wheel.",
+      "R/Y/B": "A painter's primaries (red, yellow, blue). They sit unevenly because this is the wheel of light, built from red, green and blue.",
       "SUBTRACT": "Subtractive mixing: how pigments and inks combine (cyan, magenta, yellow), the partner of the ADDITIVE page."
      },
      "controls": {
@@ -5415,14 +5444,14 @@
      "name": "CONVECTION",
      "cls": "Convection",
      "module": "visuals/convection.py",
-     "desc": "Rayleigh-B\u00e9nard convection cells. Heated fluid rises, cool fluid sinks, forming rolling convection cells with characteristic aspect ratios.",
+     "desc": "Rayleigh-B\u00e9nard convection cells. Heated fluid rises, cool fluid sinks, forming rolling cells. Turn the heat down far enough and the motion stops, as it does in a real shallow layer, though here that switch point is set by hand.",
      "credit": "B\u00e9nard 1900 \u00b7 Rayleigh 1916",
      "legend": {
-      "RAYLEIGH #": "Rayleigh number: how strongly heating drives the convection.",
+      "RAYLEIGH #": "Heating setting on a made-up scale from 2 to 20, named after the Rayleigh number that governs real convection. Motion starts above 5 here.",
       "TEMP": "Temperature visualization mode (shows the heat field)."
      },
      "controls": {
-      "Left/Right": "Temperature gradient (Rayleigh number)",
+      "Left/Right": "Heating",
       "Up/Down": "Cycle viz mode (TEMP / FLOW)",
       "Space": "Reset simulation"
      }
@@ -5431,7 +5460,7 @@
      "name": "COULOMB",
      "cls": "Coulomb",
      "module": "visuals/emfield.py",
-     "desc": "Coulomb electrostatics with field-line tracing and equipotential rendering. Five scenarios \u2014 dipole, quadrupole, motor, circuit, and random \u2014 all governed by the inverse-square law.",
+     "desc": "Coulomb electrostatics with field-line tracing and equipotential rendering. Five scenarios: dipole, quadrupole, rotor, circuit, and random. The field and the potential follow the inverse-square law at every moment; the charges themselves ride set paths and do not push each other. The circuit's wire view is a simple picture of current flowing, not a field calculation.",
      "controls": {
       "Left/Right": "Cycle scenario",
       "Up/Down": "Cycle color palette",
@@ -5460,7 +5489,8 @@
      "name": "INK DROPS",
      "cls": "FluidInk",
      "module": "visuals/fluid.py",
-     "desc": "Drops of colored ink falling into a fluid simulation. The ink spreads, curls, and diffuses according to Navier-Stokes equations.",
+     "desc": "Drops of ink appear in a tank, each with a push in a random direction, then curl, stretch and spread as the simulated fluid carries them. Color shows how much ink is there.",
+     "credit": "Jos Stam, SIGGRAPH 1999",
      "controls": {
       "Up/Down": "Cycle color palette / viz mode",
       "Left/Right": "Adjust viscosity (Tunnel/Ink) / move cursor (Play/Sculpt)",
@@ -5471,7 +5501,7 @@
      "name": "OPTICS",
      "cls": "Optics",
      "module": "visuals/optics.py",
-     "desc": "Geometric ray tracing from first principles. Light enters a prism and splits into spectral colors at their correct refractive indices. Other scenarios show lenses, mirrors, and kaleidoscopes.",
+     "desc": "Geometric ray tracing from first principles. Light enters a prism and splits into spectral colors, each bent by its own refractive index in a real prism glass (Schott F2 flint). Other scenarios show a thin lens and light bouncing between mirrors.",
      "controls": {
       "Left/Right": "Adjust beam angle (pauses auto-animation)",
       "Up/Down": "Cycle color palette",
@@ -5509,10 +5539,10 @@
      "name": "WIND TUNNEL",
      "cls": "FluidTunnel",
      "module": "visuals/fluid.py",
-     "desc": "Computational fluid dynamics with obstacles. Semi-Lagrangian advection shows vortex shedding, turbulence, and flow separation around objects. Real aerodynamics at 64\u00d764.",
+     "desc": "Smoke streams past an obstacle in a small fluid simulation. See the flow split, speed up around the sides and leave a slow wake behind. The solver is built to stay stable rather than exact and smooths out fine eddies, so read it as a sketch of a wind tunnel, not a measurement.",
      "credit": "Jos Stam, SIGGRAPH 1999",
      "legend": {
-      "Re=#": "Reynolds number \u2014 a measure of how much the flow tends to swirl and form eddies (higher means more turbulent, swirling flow)."
+      "VISCOSITY #": "How thick the simulated fluid is, in units of this simulation. Lower lets the wake wander more."
      },
      "controls": {
       "Up/Down": "Cycle color palette / viz mode",
@@ -5524,13 +5554,13 @@
      "name": "WIND TUNNEL LAB",
      "cls": "FluidSculpt",
      "module": "visuals/fluid.py",
-     "desc": "Move a solid obstacle through a flowing wind tunnel and watch the wake respond \u2014 vortices shed and reattach as you reshape the flow. Powered by Stam's Stable Fluids solver.",
+     "desc": "Move a solid obstacle through a flowing wind tunnel and watch the wake bend and swirl behind it. Powered by Stam's Stable Fluids solver.",
      "credit": "Jos Stam, SIGGRAPH 1999",
      "legend": {
       "VEL + palette name": "Colour shows how fast the fluid is moving; the second word is the colour palette in use.",
       "DIR + palette name": "Colour shows which way the fluid is flowing, brightness how fast.",
       "VORT + palette name": "Colour shows spin (vorticity): one colour for clockwise swirl, the other for counter-clockwise.",
-      "TESLA": "The Tesla-valve shape, one of eleven cycled with both buttons. TESLA REV is the same valve installed backwards."
+      "TESLA": "A simple baffle after the idea of a Tesla valve, one of eleven shapes cycled with both buttons. TESLA REV is the same shape turned around."
      },
      "controls": {
       "Up/Down": "Cycle color palette / viz mode",
@@ -5554,7 +5584,7 @@
      "name": "CONSTELLATIONS",
      "cls": "Constellations",
      "module": "visuals/constellations.py",
-     "desc": "Real star positions from the Hipparcos catalog (ESA, 1997) with constellation lines from Stellarium. Stars rendered at correct relative brightness. Joystick to rotate the sky.",
+     "desc": "Real star positions from the Hipparcos catalog (ESA, 1997) with constellation lines from Stellarium. Star size shows one of three brightness classes. Step through all 88, by group or season.",
      "controls": {
       "Up/Down": "Switch group",
       "Left/Right": "Step through constellations",
@@ -5565,7 +5595,8 @@
      "name": "EARTH",
      "cls": "Earth",
      "module": "visuals/globe.py",
-     "desc": "A rotating globe showing continents, oceans, and the terminator (day/night boundary). The planet as seen from space, rendered on a 64\u00d764 pixel sphere.",
+     "desc": "A rotating globe of continents and oceans, rendered on a 64\u00d764 pixel sphere. Cycle the view for terrain, night lights, elevation, or LIVE, which shows where it is day and night right now. Map data is resampled to fit the cabinet.",
+     "credit": "NASA Blue Marble and Black Marble; NOAA ETOPO 2022; ESA WorldCover 2021",
      "controls": {
       "Joystick": "Rotate the globe (overrides auto-rotation)",
       "Action L": "Cycle visual mode",
@@ -5576,7 +5607,7 @@
      "name": "ECOSYSTEM",
      "cls": "Ecosystem",
      "module": "visuals/ecosystem.py",
-     "desc": "A food web with an energy budget. Five trophic levels \u2014 soil, grass, herbivore, predator, apex \u2014 each eat, move, reproduce, and die. The 10% rule emerges on its own: always far fewer apex predators than herbivores.",
+     "desc": "A food web with an energy budget. Soil feeds grass, then herbivores (blue), predators (orange) and apex hunters (pink) each eat the level below. Numbers boom and crash; a level that dies out is reseeded.",
      "controls": {
       "Left/Right": "Sunlight / primary productivity",
       "Up/Down": "Cycle view mode",
@@ -5587,7 +5618,7 @@
      "name": "EVOLUTION",
      "cls": "Evolution",
      "module": "visuals/evolution.py",
-     "desc": "Natural selection in action. Organisms compete for resources, reproduce with mutation, and adapt over generations. Fitness landscapes shift as populations explore genetic space.",
+     "desc": "Natural selection in action. The higher an organism sits on the fitness curve, the more often it is picked to reproduce, and each child mutates a little. Four landscapes to climb; in SHIFTING the peak itself moves.",
      "legend": {
       "MUT #": "Mutation rate: offspring variation. Higher explores more, lower exploits more.",
       "G#": "Generation count: simulation steps elapsed, roughly 10 per second.",
@@ -5604,7 +5635,7 @@
      "name": "MOON PHASES",
      "cls": "MoonPhases",
      "module": "visuals/moon.py",
-     "desc": "The lunar cycle animated with astronomically correct illumination. The terminator sweeps across the Moon\u2019s surface from new to full and back.",
+     "desc": "Starts on the Moon\u2019s real phase right now, worked out from the clock. The button switches to manual, where the terminator sweeps from new to full and back.",
      "controls": {
       "Button": "Toggle live / manual mode",
       "Left/Right": "Step phase (manual mode)",
@@ -5626,7 +5657,7 @@
      "name": "PREDATOR-PREY",
      "cls": "PredPrey",
      "module": "visuals/predprey.py",
-     "desc": "Lotka-Volterra predator-prey dynamics. Two populations locked in oscillation \u2014 more prey means more predators, more predators means fewer prey, and the cycle repeats.",
+     "desc": "Rabbits spread, foxes hunt, all by chance on a grid. More prey means more predators, more predators means fewer prey, and the cycle repeats: the boom and bust that Lotka and Volterra found in their equations.",
      "credit": "Lotka 1920 \u00b7 Volterra 1926",
      "legend": {
       "PREY #": "Prey reproduction rate \u2014 probability a rabbit spreads each step.",
@@ -5644,7 +5675,7 @@
      "name": "SEISMIC",
      "cls": "Seismic",
      "module": "visuals/seismic.py",
-     "desc": "Seismic wave propagation through layered earth. P-waves compress, S-waves shear, surface waves roll. Wavefronts refract at layer boundaries following Snell\u2019s law.",
+     "desc": "Seismic wave propagation through layered earth. P-waves compress, S-waves shear and cannot cross the liquid outer core. Wavefronts refract at layer boundaries following Snell\u2019s law.",
      "legend": {
       "P": "P-wave (primary wave) - fast, compressive, arrives first.",
       "S": "S-wave (secondary wave) - slower, shear motion, blocked by liquid core.",
@@ -5661,7 +5692,7 @@
      "name": "SOLAR SYSTEM",
      "cls": "OrbitsSolar",
      "module": "visuals/orbits.py",
-     "desc": "Newtonian gravity with Velocity Verlet integration. Planets orbit at correct relative speeds around a central star.",
+     "desc": "The Sun and eight planets under Newtonian gravity. Inner planets outrun outer ones, as they should, but the orbits are squeezed to fit the screen, so the outer planets move much faster than in the real sky.",
      "controls": {
       "Up/Down": "Cycle color palette",
       "Left/Right": "Adjust simulation speed",
@@ -5672,7 +5703,7 @@
      "name": "TECTONIC",
      "cls": "Tectonic",
      "module": "visuals/tectonic.py",
-     "desc": "Tectonic plates shifting, colliding, and diverging. Subduction zones, rift valleys, and mountain building driven by convection currents in the mantle.",
+     "desc": "Tectonic plates shifting, colliding, and diverging. Subduction zones, rift valleys, and mountain building. The pull of sinking plates is thought to do much of the work, as part of slow convection in the mantle.",
      "credit": "Wegener 1912; Hess 1962",
      "controls": {
       "Left/Right": "Cycle scenes manually (pauses auto-cycle 15s)",
@@ -5685,7 +5716,7 @@
      "name": "3 BODY PROBLEM",
      "cls": "OrbitsMulti",
      "module": "visuals/orbits.py",
-     "desc": "Three bodies orbiting under mutual gravitational attraction. No closed-form solution exists \u2014 the system is inherently chaotic. Watch them dance, fling each other away, and sometimes find temporary stability.",
+     "desc": "Three bodies pulling on each other by gravity. There is no general formula for where they go, and most starts are chaotic. A soft push keeps them on screen, and bodies that touch shed sparks, bounce, or merge.",
      "controls": {
       "Up/Down": "Cycle color palette",
       "Left/Right": "Adjust simulation speed",
@@ -6281,7 +6312,7 @@
      "name": "ALL VISUALS",
      "cls": "AllVisuals",
      "module": "visuals/slideshow.py",
-     "desc": "Every non-utility visual in the collection, auto-cycling in a shuffled stream. The catch-all screensaver.",
+     "desc": "Every non-utility visual currently on the menu, auto-cycling in a shuffled stream. The catch-all screensaver.",
      "controls": {},
      "members": [
       "AGAR.IO",
@@ -6811,7 +6842,6 @@
       "WEAVER AT THE LOOM",
       "THE CHESS PLAYERS",
       "CLOUD STUDY",
-      "RAIN, STEAM AND SPEED",
       "THE BURNING OF THE HOUSES OF PARLIAMENT",
       "NEWTON",
       "GARE SAINT-LAZARE",
@@ -6822,7 +6852,7 @@
      "name": "ART GALLERY",
      "cls": "ArtGallery",
      "module": "visuals/slideshow.py",
-     "desc": "A slideshow of the famous paintings, cycling through five centuries of art history.",
+     "desc": "A slideshow of the famous paintings, cycling through more than three thousand years of art, from ancient Egypt to the 1940s.",
      "controls": {}
     },
     {
@@ -6960,7 +6990,12 @@
       "THEREMIN",
       "GRAMOPHONE",
       "SYNTHESIZER",
-      "CHORD CHART"
+      "CHORD CHART",
+      "RUDIMENTS",
+      "LATIN DNA",
+      "LATIN GROOVES",
+      "SCALES",
+      "CIRCLE OF 5THS"
      ]
     },
     {
@@ -7101,7 +7136,7 @@
      "name": "ABOUT",
      "cls": "About",
      "module": "visuals/about.py",
-     "desc": "Hardware and build details for the cabinet \u2014 what's inside and who made it. A second page hides a retro terminal HELLO WORLD easter egg.",
+     "desc": "Hardware and build details for the cabinet \u2014 what's inside. A second page hides a retro terminal HELLO WORLD easter egg.",
      "legend": {
       "HUB75": "Ribbon-cable connector standard for RGB LED matrix panels."
      },
@@ -7135,7 +7170,7 @@
      "name": "CREDITS",
      "cls": "Credits",
      "module": "visuals/credits.py",
-     "desc": "A scrolling roll of every source, inspiration, and attribution behind the cabinet's games and visuals.",
+     "desc": "A scrolling roll of sources, inspirations, and attributions behind the cabinet's games and visuals.",
      "legend": {
       "345/2/4": "The Star Wars automaton's rule: a cell survives with 3, 4 or 5 neighbours, is born with 2, and has 4 states.",
       "SIR MODEL": "Epidemic model (Susceptible-Infected-Recovered)."
@@ -7197,7 +7232,7 @@
      "name": "IDLE TIMERS",
      "cls": "Timers",
      "module": "visuals/timers.py",
-     "desc": "Set the cabinet's timing: how long before the idle screensaver kicks in, how fast idle visuals cycle, and when the panel sleeps.",
+     "desc": "Set the cabinet's timing: how long before the idle screensaver kicks in, how fast idle visuals cycle, and when the panel sleeps. Sleep only blanks the screen: the computer stays on, and any input wakes it.",
      "legend": {
       "#S": "Seconds.",
       "#M": "Whole minutes.",
@@ -7301,7 +7336,7 @@
      "name": "PIXEL TEST",
      "cls": "TestPattern",
      "module": "visuals/testpattern.py",
-     "desc": "A diagnostic that exercises every one of the 4,096 LEDs across all primary colors \u2014 a marching cursor, quadrant tests, and full-field fills \u2014 to catch dead or miswired pixels.",
+     "desc": "A diagnostic that exercises every one of the 4,096 LEDs across all primary colors \u2014 a marching cursor, a four-colour quadrant test, and a full-white fill \u2014 to catch dead or miswired pixels.",
      "legend": {
       "P:#": "Current pixel index in the march sequence (raster order 0-4095).",
       "# PX/S": "March cursor speed in pixels per second."

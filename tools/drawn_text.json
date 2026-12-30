@@ -297,14 +297,14 @@
   ],
   "abc.py::PaintingCampinMerode": [
    "#",
+   "Attributed to Hans Memling",
    "Diego Velazquez",
-   "Hans Memling",
    "Hugo van der Goes",
    "Merode Altarpiece",
    "Portinari Altarpiece",
    "Portrait of Pope Innocent X",
    "Portrait of a Young Woman",
-   "Robert Campin"
+   "Workshop of Robert Campin"
   ],
   "abc.py::PaintingCanalettoVenice": [
    "#",
@@ -340,7 +340,7 @@
    "Caravaggio",
    "Christ in the Storm on the Sea of Galilee",
    "Georges de La Tour",
-   "Gerrit van Honthorst",
+   "Gerrit van Honthorst (B&W photo)",
    "Musical Group by Candlelight",
    "Rembrandt",
    "The Cheat with the Ace of Diamonds",
@@ -386,7 +386,7 @@
   "abc.py::PaintingCellariusStarAtlas": [
    "#",
    "A Philosopher Lecturing on the Orrery",
-   "Andreas Cellarius",
+   "Andreas Cellarius (# printing)",
    "Georges de La Tour",
    "Harmonia Macrocosmica",
    "Joseph Wright of Derby",
@@ -613,7 +613,7 @@
   ],
   "abc.py::PaintingEakinsChess": [
    "#",
-   "Andreas Cellarius",
+   "Andreas Cellarius (# printing)",
    "Cloud Study",
    "Harmonia Macrocosmica",
    "John Constable",
@@ -739,11 +739,11 @@
   ],
   "abc.py::PaintingGiottoLamentation": [
    "#",
+   "Early copy after Raphael",
    "Giotto",
    "Hans Holbein the Younger",
    "Lamentation",
    "Michelangelo",
-   "Raphael",
    "The Ambassadors",
    "The Last Judgment",
    "The Transfiguration"
@@ -786,6 +786,7 @@
   "abc.py::PaintingGoyaColossus": [
    "#",
    "Antoine Watteau",
+   "Attributed to Francisco Goya",
    "Canaletto",
    "Embarkation for Cythera",
    "Entrance to the Grand Canal",
@@ -807,6 +808,7 @@
   "abc.py::PaintingGoyaSleepOfReason": [
    "#",
    "Antoine Watteau",
+   "Attributed to Francisco Goya",
    "Embarkation for Cythera",
    "Francisco Goya",
    "Pieta",
@@ -940,10 +942,10 @@
   ],
   "abc.py::PaintingHolbeinAmbassadors": [
    "#",
+   "Early copy after Raphael",
    "Giotto",
    "Hans Holbein the Younger",
    "Lamentation",
-   "Raphael",
    "The Ambassadors",
    "The Last Supper",
    "The Transfiguration",
@@ -953,7 +955,7 @@
    "#",
    "Caravaggio",
    "Christ in the Storm on the Sea of Galilee",
-   "Gerrit van Honthorst",
+   "Gerrit van Honthorst (B&W photo)",
    "Musical Group by Candlelight",
    "Philosopher in Meditation",
    "Rembrandt",
@@ -972,12 +974,12 @@
   ],
   "abc.py::PaintingHuizongCranes": [
    "#",
+   "After Gu Hongzhong (#th c. copy)",
    "Anonymous (Ottoman)",
    "Anonymous (Rajput)",
    "Auspicious Cranes",
    "Battle of Mohacs",
    "Emperor Huizong",
-   "Gu Hongzhong",
    "Night Revels of Han Xizai",
    "Ragamala: Dhanasri Ragini"
   ],
@@ -988,6 +990,7 @@
    "Book of the Dead of Hunefer",
    "Nebamun Hunting in the Marshes",
    "Nefertari Led by Isis",
+   "Tomb wall, copied by C.K. Wilkinson",
    "Villa of the Mysteries"
   ],
   "abc.py::PaintingHuntersSnow": [
@@ -1075,8 +1078,8 @@
   ],
   "abc.py::PaintingKimHongdoBlacksmith": [
    "#",
+   "After Gu Hongzhong (#th c. copy)",
    "Blacksmith Shop",
-   "Gu Hongzhong",
    "Jeong Seon",
    "Kim Hong-do",
    "Night Revels of Han Xizai",
@@ -1170,7 +1173,7 @@
    "A Philosopher Lecturing on the Orrery",
    "Caravaggio",
    "Georges de La Tour",
-   "Gerrit van Honthorst",
+   "Gerrit van Honthorst (B&W photo)",
    "Joseph Wright of Derby",
    "Musical Group by Candlelight",
    "The Cheat with the Ace of Diamonds",
@@ -1240,9 +1243,9 @@
   "abc.py::PaintingLastJudgmentMichelangelo": [
    "#",
    "Bacchus and Ariadne",
+   "Early copy after Raphael",
    "Leonardo da Vinci",
    "Michelangelo",
-   "Raphael",
    "The Last Judgment",
    "The Transfiguration",
    "Titian",
@@ -1356,14 +1359,14 @@
   ],
   "abc.py::PaintingMemlingPortrait": [
    "#",
+   "Attributed to Hans Memling",
    "Descent from the Cross",
-   "Hans Memling",
    "Hugo van der Goes",
    "Merode Altarpiece",
    "Portinari Altarpiece",
    "Portrait of a Young Woman",
-   "Robert Campin",
-   "Rogier van der Weyden"
+   "Rogier van der Weyden",
+   "Workshop of Robert Campin"
   ],
   "abc.py::PaintingModiglianiPortrait": [
    "#",
@@ -1464,6 +1467,7 @@
    "Mummy Portrait of a Young Woman",
    "Nebamun Hunting in the Marshes",
    "Nefertari Led by Isis",
+   "Tomb wall, copied by C.K. Wilkinson",
    "Yusuf and Zulaikha"
   ],
   "abc.py::PaintingNefertariTomb": [
@@ -1474,7 +1478,8 @@
    "Book of the Dead of Hunefer",
    "Mummy Portrait of a Young Woman",
    "Nebamun Hunting in the Marshes",
-   "Nefertari Led by Isis"
+   "Nefertari Led by Isis",
+   "Tomb wall, copied by C.K. Wilkinson"
   ],
   "abc.py::PaintingNiagara": [
    "#",
@@ -1489,11 +1494,11 @@
   ],
   "abc.py::PaintingNightRevels": [
    "#",
+   "After Gu Hongzhong (#th c. copy)",
    "Anonymous (Ottoman)",
    "Auspicious Cranes",
    "Battle of Mohacs",
    "Emperor Huizong",
-   "Gu Hongzhong",
    "Night Revels of Han Xizai",
    "Sesshu Toyo",
    "Splashed-Ink Landscape"
@@ -1638,11 +1643,11 @@
   ],
   "abc.py::PaintingRaphaelTransfiguration": [
    "#",
+   "Early copy after Raphael",
    "Giotto",
    "Lamentation",
    "Leonardo da Vinci",
    "Michelangelo",
-   "Raphael",
    "The Last Judgment",
    "The Transfiguration",
    "Virgin of the Rocks"
@@ -1663,9 +1668,9 @@
    "Merode Altarpiece",
    "Portrait of Pope Innocent X",
    "Rembrandt",
-   "Robert Campin",
    "The Anatomy Lesson of Dr. Nicolaes Tulp",
-   "The Penitent Magdalene"
+   "The Penitent Magdalene",
+   "Workshop of Robert Campin"
   ],
   "abc.py::PaintingRembrandtJewishBride": [
    "#",
@@ -1698,7 +1703,7 @@
    "#",
    "Christ in the Storm on the Sea of Galilee",
    "Georges de La Tour",
-   "Gerrit van Honthorst",
+   "Gerrit van Honthorst (B&W photo)",
    "Musical Group by Candlelight",
    "Philosopher in Meditation",
    "Rembrandt",
@@ -1813,10 +1818,10 @@
   ],
   "abc.py::PaintingSesshuHaboku": [
    "#",
+   "After Gu Hongzhong (#th c. copy)",
    "Auspicious Cranes",
    "Blacksmith Shop",
    "Emperor Huizong",
-   "Gu Hongzhong",
    "Kim Hong-do",
    "Night Revels of Han Xizai",
    "Sesshu Toyo",
@@ -2008,6 +2013,7 @@
   "abc.py::PaintingTitianPieta": [
    "#",
    "Albrecht Durer",
+   "Attributed to Francisco Goya",
    "Francisco Goya",
    "Pieta",
    "Rhinoceros",
@@ -2066,16 +2072,6 @@
    "The Burning of the Houses of Parliament",
    "William Blake"
   ],
-  "abc.py::PaintingTurnerRainSteam": [
-   "#",
-   "Cloud Study",
-   "J.M.W. Turner",
-   "John Constable",
-   "Rain, Steam and Speed",
-   "The Burning of the Houses of Parliament",
-   "The Chess Players",
-   "Thomas Eakins"
-  ],
   "abc.py::PaintingTurnerSnowstorm": [
    "#",
    "J.M.W. Turner",
@@ -2098,8 +2094,8 @@
   "abc.py::PaintingVanDerGoesPortinari": [
    "#",
    "Andrei Rublev",
+   "Attributed to Hans Memling",
    "Descent from the Cross",
-   "Hans Memling",
    "Hugo van der Goes",
    "Portinari Altarpiece",
    "Portrait of a Young Woman",
@@ -2120,7 +2116,7 @@
   "abc.py::PaintingVanGoghWeaver": [
    "#",
    "A Philosopher Lecturing on the Orrery",
-   "Andreas Cellarius",
+   "Andreas Cellarius (# printing)",
    "Harmonia Macrocosmica",
    "Joseph Wright of Derby",
    "The Chess Players",
@@ -2138,14 +2134,14 @@
   ],
   "abc.py::PaintingVelazquezPope": [
    "#",
+   "Attributed to Hans Memling",
    "Diego Velazquez",
-   "Hans Memling",
    "Merode Altarpiece",
    "Portrait of Pope Innocent X",
    "Portrait of a Young Woman",
    "Rembrandt",
-   "Robert Campin",
-   "The Anatomy Lesson of Dr. Nicolaes Tulp"
+   "The Anatomy Lesson of Dr. Nicolaes Tulp",
+   "Workshop of Robert Campin"
   ],
   "abc.py::PaintingVermeerAstronomer": [
    "#",
@@ -2205,6 +2201,7 @@
    "Book of the Dead of Hunefer",
    "Nefertari Led by Isis",
    "Portrait of a Young Woman",
+   "Tomb wall, copied by C.K. Wilkinson",
    "Villa of the Mysteries"
   ],
   "abc.py::PaintingVirginOfRocks": [
@@ -2259,10 +2256,10 @@
   "abc.py::PaintingWatteauCythera": [
    "#",
    "Antoine Watteau",
+   "Attributed to Francisco Goya",
    "Canaletto",
    "Embarkation for Cythera",
    "Entrance to the Grand Canal",
-   "Francisco Goya",
    "Jeong Seon",
    "The Colossus",
    "View of Geumgangsan"
@@ -2319,7 +2316,7 @@
   "abc.py::PaintingWrightOrrery": [
    "#",
    "A Philosopher Lecturing on the Orrery",
-   "Andreas Cellarius",
+   "Andreas Cellarius (# printing)",
    "Caravaggio",
    "Georges de La Tour",
    "Harmonia Macrocosmica",
@@ -2443,6 +2440,7 @@
   "games/donkeykong.py::DonkeyKong": [
    "#"
   ],
+  "games/doom.py::Doom": [],
   "games/drift.py::Drift": [
    "LOWER",
    "RAISE",
@@ -2462,6 +2460,15 @@
   "games/flappy.py::Flappy": [
    "#",
    "BTN:FLAP"
+  ],
+  "games/fortress.py::Fortress": [
+   "#",
+   "BATTLE",
+   "C#",
+   "CHOOSE CASTLE",
+   "PLACE CANNONS",
+   "R#",
+   "S#"
   ],
   "games/frogger.py::Frogger": [
    "#"
@@ -2697,7 +2704,10 @@
   ],
   "games/windowwasher.py::WindowWasher": [
    "#",
-   "L#"
+   "L#",
+   "PRESS START",
+   "WASHER",
+   "WINDOW"
   ],
   "visuals/about.py::About": [
    "",
@@ -2707,7 +2717,7 @@
    "BTN:EXIT",
    "HUB#",
    "LED MATRIX",
-   "RASPBERRY PI #",
+   "RASPBERRY PI",
    "SYSTEM",
    "TERMINAL"
   ],
@@ -2795,7 +2805,7 @@
   ],
   "visuals/balloons.py::Balloons": [],
   "visuals/beamengine.py::BeamEngine": [
-   "#SPM"
+   "#RPM"
   ],
   "visuals/bloonsdemo.py::BloonsDemo": [
    "#/#",
@@ -2860,7 +2870,6 @@
    "#/#",
    "BEEF",
    "BONE-IN THIGH / BONELESS THIGH",
-   "BRAISED SHANK / OSSO BUCO",
    "BREAST",
    "CHICKEN",
    "CHUCK",
@@ -2868,6 +2877,7 @@
    "DRUMSTICK",
    "DRUMSTICK / LEG QUARTER",
    "LAMB",
+   "LAMB SHANK",
    "OSSO BUCO / SOUP BONES",
    "OYSTER",
    "OYSTER (HIDDEN GEM ON BACK)",
@@ -2924,7 +2934,6 @@
    "P#"
   ],
   "visuals/chladni.py::Chladni": [
-   "# HZ",
    "ANNULAR",
    "MODE #.#",
    "SQUARE",
@@ -2974,19 +2983,19 @@
    "#/#X",
    "#X",
    "(Cb)",
-   "(Fg)",
+   "(FG)",
    "(St)",
    "CUMULONIMBUS",
-   "CUMULONIMBUS (Cb)",
+   "CUMULONIMBUS Cb",
    "DRIZZLE",
    "FOG",
-   "FOG (Fg)",
+   "FOG FG",
    "LOW",
    "MIST",
    "STORM",
    "STRATUS",
-   "STRATUS (St)",
    "STRATUS AT GROUND LEVEL / VISIBILITY BELOW # KM / DEW POINT MET",
+   "STRATUS St",
    "SURFACE",
    "SURFACE-# FT",
    "TOWERING THUNDERSTORM CLOUD / ANVIL TOP / LIGHTNING HAIL TORNADOES",
@@ -2994,18 +3003,9 @@
    "VERT"
   ],
   "visuals/coins.py::Coins": [
-   "#/# ANCIENT",
-   "AMONG EARLIEST INDIAN COINS, STAMPED SYMBOLS",
-   "AUTO OFF",
-   "AUTO ON",
-   "INDIAN (MAURYA)  C. #RD C. BCE",
-   "MAURYA PUNCH-MARKED COIN",
-   "ROMAN  C. # CE",
-   "ROMAN  C. #-# CE",
-   "ROMAN AUREUS",
-   "ROMAN DENARIUS",
-   "ROMAN GOLD STANDARD COIN",
-   "STANDARD ROMAN SILVER, CARACALLA PORTRAIT"
+   "BUILD_COINS",
+   "NO IMAGES",
+   "RUN:"
   ],
   "visuals/colortheory.py::ColorTheory": [
    "COOL",
@@ -3069,8 +3069,10 @@
   ],
   "visuals/curta.py::Curta": [
    "#",
-   "#OPM"
+   "#OPM",
+   "+#"
   ],
+  "visuals/cyclic.py::Cyclic": [],
   "visuals/cycliclab.py::CyclicLab": [
    "DEFECTS",
    "DEMONS",
@@ -3094,7 +3096,6 @@
    "#",
    "DEMO"
   ],
-  "visuals/cyclic.py::Cyclic": [],
   "visuals/digdugdemo.py::DigDugDemo": [
    "#",
    "DEMO"
@@ -3133,6 +3134,7 @@
    "#",
    "DEMO"
   ],
+  "visuals/doomdemo.py::DoomDemo": [],
   "visuals/drift3d.py::Drift3D": [
    "#X",
    "DEFAULT",
@@ -3271,34 +3273,54 @@
   "visuals/flavors.py::Flavors": [
    "#",
    "#/#",
+   "-",
    "ALLSPICE + SCOTCH BONNET + NUTMEG + CINNAMON + RUM + COCONUT + LIME",
    "AMERICAS",
+   "BONNET CHILI",
    "BUTTER + SHALLOTS + THYME + TARRAGON + CREAM + WINE + MUSHROOMS",
    "CARIBBEAN",
+   "CHILI",
    "CHINESE",
+   "COCONUT",
    "CUMIN + CHILI + LIME + CILANTRO + GARLIC + OREGANO + AVOCADO",
    "EAST ASIA",
    "EUROPE",
    "EVOO + SAFFRON + SMOKED PAPRIKA + GARLIC + SHERRY VINEGAR + ALMONDS",
    "FRENCH",
+   "GINGER",
+   "HARISSA",
+   "HOISIN",
+   "HONEY",
    "INDIAN",
    "JAPANESE",
+   "LIME",
    "MEXICAN",
    "MIDDLE EASTERN",
    "MIDEAST",
+   "MIRIN",
+   "MISO",
    "MOROCCAN",
+   "MUSHROOMS",
+   "POMEGRANATE",
+   "PRES. LEMON",
    "RAS EL HANOUT + HARISSA + PRESERVED LEMON + SAFFRON + HONEY + ALMONDS",
+   "SHERRY VIN.",
    "SLT",
    "SOR",
    "SOUTH ASIA",
+   "SOY",
    "SOY + MISO + MIRIN + DASHI + SESAME + GINGER + WASABI",
    "SOY + SESAME OIL + GINGER + GARLIC + FIVE-SPICE + HOISIN + CHILI OIL",
    "SPANISH",
    "SPC",
+   "SUMAC",
    "SUMAC + ZAATAR + CUMIN + TAHINI + POMEGRANATE + YOGURT + MINT",
    "SWT",
    "TURMERIC + CUMIN + CORIANDER + GARAM MASALA + GINGER + GARLIC + YOGURT",
-   "UMA"
+   "UMA",
+   "WASABI",
+   "WINE",
+   "YOGURT"
   ],
   "visuals/fluid.py::FluidInk": [],
   "visuals/fluid.py::FluidMixing": [],
@@ -3334,10 +3356,11 @@
    "FIRE",
    "NEON",
    "PLATE",
-   "Re=#",
    "SQUARE",
    "TESLA",
+   "TESLA REV",
    "THERMAL",
+   "VISCOSITY #.#",
    "WEDGE"
   ],
   "visuals/flux.py::Flux": [],
@@ -3432,7 +3455,7 @@
   ],
   "visuals/hodge.py::Hodge": [],
   "visuals/hodgelab.py::HodgeLab": [
-   "BZ CLASSIC",
+   "BZ WAVES",
    "g=#.# n=#"
   ],
   "visuals/hurdygurdy.py::HurdyGurdy": [
@@ -3457,13 +3480,13 @@
    "CULTURE",
    "DEMOS",
    "DIGITAL",
-   "HEROES",
    "IDLE MIX",
    "LR:WT BTN:",
+   "OUTDOORS",
+   "ROAD+RAIL",
    "SCI BENCH",
    "SCI MACRO",
    "SCI MICRO",
-   "SPRITES",
    "TITLES",
    "WONDER AU",
    "WONDER BA",
@@ -3581,17 +3604,18 @@
    "#/#",
    "#X",
    ".#X",
+   "BEHIND",
    "BOWLINE",
-   "JOINING TWO ROPES / DIFFERENT SIZES / RELIABLE",
-   "KING OF KNOTS / RESCUE / SAILING / WILL NOT SLIP",
+   "FIXED LOOP / SAILING / CAN SHAKE LOOSE WHEN SLACK",
+   "JOINS TWO ROPES / THICK ONE MAKES THE U / SHORT ENDS ON THE SAME SIDE",
    "LOOP",
    "OVERHAND",
-   "PULL",
    "ROPE",
    "SHEET BEND",
    "SIMPLEST KNOT / STOPPER / BASE FOR OTHERS",
-   "TUCK",
-   "TWO ROPES"
+   "SMALL LOOP",
+   "TWO ROPES",
+   "UP THRU"
   ],
   "visuals/lake.py::Lake": [],
   "visuals/language.py::Language": [
@@ -3601,13 +3625,14 @@
    "BURMESE",
    "CIAO MONDO",
    "GIOI",
+   "HALO",
    "ITALIAN",
    "ITALIANO",
    "JAVANESE",
    "KHMER",
    "LAO",
    "MERHABA DUNYA",
-   "MINGALABA KABA",
+   "MINGALABA",
    "MONGOLIAN",
    "OLA MUNDO",
    "PASHTO",
@@ -3618,8 +3643,7 @@
    "SABAIDEE LOK",
    "SAIN BAINA UU",
    "SALAM NURAI",
-   "SUGENG RAWUH",
-   "SUOSTEI LOK",
+   "SUOSTEI",
    "TIENG VIET",
    "TURKCE",
    "TURKISH",
@@ -3635,7 +3659,7 @@
    "CASCARA",
    "CONGA TUMBAO",
    "II",
-   "OPEN TONES + SLAPS  SALSA CONGAS",
+   "SLAP ON #  OPEN TONES ON # AND #+  SALSA CONGAS",
    "TIMBALE SHELL  SALSA TIMEKEEPER",
    "TRESILLO"
   ],
@@ -3683,124 +3707,10 @@
   ],
   "visuals/lightsoutdemo.py::LightsOutDemo": [
    "#",
+   "CLEAR!",
    "DEMO",
    "L#",
    "M:#"
-  ],
-  "visuals/local/batman.py::Batman": [
-   "NO FRAMES"
-  ],
-  "visuals/local/galleries.py::GalleryAdventureTime": [
-   "ADVENTURE TIME",
-   "BABY PIG",
-   "BANANA GUARD",
-   "BUBBLEGUM",
-   "BUILDING MAP",
-   "CAKE",
-   "CHOOSE GOOSE",
-   "CINNAMON BUN",
-   "DEER",
-   "DEMON CAT",
-   "FINN",
-   "FIONNA",
-   "FLAME PRINCESS",
-   "GOLIAD",
-   "GOOP",
-   "GUNTER",
-   "GUNTER BOSS",
-   "HYOOMAN F",
-   "HYOOMAN M",
-   "ICE KING",
-   "JAKE",
-   "KEYPER",
-   "KING OF MARS",
-   "KITTEN",
-   "LADY RAINICORN",
-   "LAKE KNIGHT",
-   "LEMONGRAB",
-   "LSP",
-   "MARCELINE",
-   "MARCELINE FX",
-   "MR. CUPCAKE",
-   "MR. PIG",
-   "NEPTR",
-   "PEP BUTLER",
-   "PRINCESS MUSCLES",
-   "STARCHY",
-   "STORMO",
-   "SUSAN STRONG",
-   "TREE TRUNKS"
-  ],
-  "visuals/local/galleries.py::GalleryKidIcarus": [
-   "BUILDING MAP",
-   "ENEMIES",
-   "ICARUS MUSEUM",
-   "ITEMS",
-   "PIT"
-  ],
-  "visuals/local/galleries.py::GalleryKirby": [
-   "BUILDING MAP",
-   "ENEMIES",
-   "KING DEDEDE",
-   "KIRBY",
-   "KIRBY MUSEUM",
-   "SOLDIERS"
-  ],
-  "visuals/local/galleries.py::GallerySMB3": [
-   "BOSSES",
-   "BUILDING MAP",
-   "ENEMIES",
-   "HEROES",
-   "SMB# MUSEUM"
-  ],
-  "visuals/local/galleries.py::GalleryZelda": [
-   "BOSSES",
-   "BUILDING MAP",
-   "DUNGEON",
-   "ITEMS",
-   "LINK",
-   "NPCS",
-   "OVERWORLD",
-   "ZELDA MUSEUM"
-  ],
-  "visuals/local/greenlantern.py::GreenLantern": [
-   "NO FRAMES"
-  ],
-  "visuals/local/jakemusic.py::JakeMusic": [
-   "JAKE"
-  ],
-  "visuals/local/kirby.py::Kirby": [
-   "NO FRAMES"
-  ],
-  "visuals/local/link.py::Link": [
-   "NO FRAMES"
-  ],
-  "visuals/local/mario.py::Mario": [
-   "NO FRAMES"
-  ],
-  "visuals/local/megaman.py::MegaMan": [
-   "NO FRAMES"
-  ],
-  "visuals/local/metroid.py::MetroidChase": [],
-  "visuals/local/pit.py::Pit": [],
-  "visuals/local/playlists.py::SpriteGallery": [
-   "NO FRAMES"
-  ],
-  "visuals/local/playlists.py::SuperheroGallery": [
-   "NO FRAMES"
-  ],
-  "visuals/local/sonic.py::Sonic": [
-   "NO FRAMES"
-  ],
-  "visuals/local/spidey.py::Spidey": [
-   "NO FRAMES"
-  ],
-  "visuals/local/wonderjake.py::WonderJake": [
-   "CABINET",
-   "WONDER"
-  ],
-  "visuals/local/yoshi.py::Yoshi": [
-   "NO FRAMES"
   ],
   "visuals/locomotive.py::Locomotive": [
    "# RPM"
@@ -3869,7 +3779,8 @@
    "MIRROR",
    "OFF",
    "ON",
-   "PORT"
+   "PORT",
+   "WEB"
   ],
   "visuals/mitosis.py::Mitosis": [],
   "visuals/mitosislab.py::MitosisLab": [
@@ -3890,19 +3801,20 @@
   "visuals/moire.py::Moire": [],
   "visuals/molecule.py::Molecule": [
    "ADENINE",
-   "ADRENALINE",
    "ATP",
    "C#",
    "CAFFEINE",
    "CYTOSINE",
    "DOPAMINE",
+   "GLYCINE",
    "GUANINE",
    "H#",
+   "L-DOPA",
    "N",
+   "N#",
+   "O",
    "O#",
-   "S",
    "SEROTONIN",
-   "TAURINE",
    "THYMINE"
   ],
   "visuals/monstermazedemo.py::MonsterMazeDemo": [
@@ -3924,11 +3836,11 @@
    "BLOOD MOON",
    "BLUE MOON",
    "DAY # OF #",
-   "FIRST QUARTER",
-   "FULL MOON",
+   "LAST QUARTER",
    "LIVE",
    "SILVER",
-   "WAXING GIBBOUS"
+   "WANING CRESCENT    WANING CRESCENT",
+   "WANING GIBBOUS"
   ],
   "visuals/mspacmandemo.py::MsPacManDemo": [
    "#",
@@ -3942,7 +3854,7 @@
   "visuals/network.py::Network": [
    "BARABASI-ALBERT",
    "HOPS: #",
-   "RANDOM GRAPH",
+   "NEARLY RANDOM",
    "REGULAR LATTICE",
    "SCALE-FREE",
    "SMALL WORLD",
@@ -3950,11 +3862,11 @@
    "p=#.#"
   ],
   "visuals/neurons.py::Neurons": [
-   "ALERT",
-   "CALM",
-   "DREAM",
-   "FOCUS",
-   "SLEEP"
+   "BURSTING",
+   "CHATTERING",
+   "DENSE WIRING",
+   "REGULAR SPIKING",
+   "SLOW WAVE INPUT"
   ],
   "visuals/newtoncradle.py::NewtonCradle": [],
   "visuals/nightdriverdemo.py::NightDriverDemo": [
@@ -4087,23 +3999,21 @@
    "#",
    "#/#",
    "AGNOLOTTI",
-   "BLESSED DOUGH",
    "BOLOGNESE / BECHAMEL / RICOTTA / PESTO",
    "BROCCOLI RABE / SAUSAGE / TOMATO / ANCHOVY",
    "BROTH / CREAM / RAGU / SAGE BUTTER",
    "BUTTER / ROAST JUS / SAGE / PAN DRIPPINGS",
    "BUTTERFLIES",
-   "CAMPANIA  LONG",
    "CAMPANIA  SHAPED",
    "CAMPANIA  TUBE",
    "CARBONARA / AGLIO E OLIO / POMODORO / ALLE VONGOLE",
    "CHEESE SAUCE / BAKED / TOMATO / CREAM",
-   "COOKING POT",
    "EMILIA-ROMAGNA  FILLED",
    "EMILIA-ROMAGNA  SHAPED",
    "EMILIA-ROMAGNA  SHEET",
    "FARFALLE",
    "FUSILLI",
+   "ITALY  LONG",
    "LASAGNA",
    "LIGURIA  FILLED",
    "LIGURIA  LONG",
@@ -4113,13 +4023,14 @@
    "LITTLE SPINDLES",
    "LITTLE STRINGS",
    "LITTLE TONGUES",
-   "LITTLE TURNIPS",
    "MACARONI",
+   "NAME ORIGIN DISPUTED",
+   "NAME ORIGIN UNCERTAIN",
    "ORECCHIETTE",
    "PESTO / CLAM SAUCE / SEAFOOD / AGLIO E OLIO",
    "PESTO / RAGU / CREAM / PRIMAVERA",
    "PIEDMONT  FILLED",
-   "PRIESTS CAPS",
+   "POT OR FLATBREAD (DISPUTED)",
    "PUGLIA  SHAPED",
    "RAVIOLI",
    "SAGE BUTTER / MARINARA / CREAM / BROWN BUTTER",
@@ -4212,10 +4123,10 @@
   ],
   "visuals/plates.py::Gould": [
    "#/#",
-   "Eriocnemis Cupreiventris",
-   "Eriocnemis Vestitus",
-   "Lafresnaya Flavicaudata",
-   "Steganura Peruviana"
+   "Adelomyia inornata",
+   "Avocettula recurvirostris",
+   "Orthorhynchus cristatus",
+   "Ramphomicron heteropogon"
   ],
   "visuals/plates.py::Haeckel": [
    "#/#",
@@ -4226,10 +4137,10 @@
   ],
   "visuals/plates.py::Merian": [
    "#/#",
-   "Okra & Insects",
-   "Painted Lady Butterfly",
-   "Plant & Caterpillars",
-   "Tobacco & Butterfly"
+   "American Ricinus, Moth & Butterfly",
+   "Okra & Moth",
+   "White-flowered Plant & Butterfly",
+   "Wild Tree & Butterflies"
   ],
   "visuals/plates.py::Redoute": [
    "#/#",
@@ -4367,6 +4278,7 @@
    "NONE",
    "OFF",
    "ON",
+   "REFRESH",
    "SAFETY"
   ],
   "visuals/sandpile.py::Sandpile": [],
@@ -4375,9 +4287,9 @@
    "#/#",
    "+ BLOOD ORANGE JUICE + ZEST",
    "+ CAPERS + OLIVES + ANCHOVIES + CHILI",
-   "+ GARLIC + OREGANO + BASIL",
    "+ GROUND MEAT + ONION CARROT CELERY + WINE + MILK  SLOW SIMMER",
    "+ MADEIRA WINE",
+   "+ OREGANO",
    "+ TARRAGON + SHALLOT + WHITE WINE VINEGAR  REDUCE FIRST",
    "+ TOMATO PUREE",
    "ARGENTINA",
@@ -4419,8 +4331,10 @@
   ],
   "visuals/scales.py::Scales": [
    "#",
+   "##",
    "#/#",
    "A",
+   "A#",
    "Ab",
    "B",
    "B HUNGARIAN",
@@ -4434,14 +4348,19 @@
    "C JAPANESE",
    "C MAJOR",
    "C#",
-   "C# MAJOR",
+   "Cb",
    "D",
+   "D#",
    "DEGREES",
+   "Db",
+   "Db MAJOR",
    "E",
    "Eb",
    "F",
    "F#",
    "G",
+   "G#",
+   "Gb",
    "HUNGARIAN MINOR",
    "IN SCALE - KOTO",
    "IONIAN BRIGHT",
@@ -4494,8 +4413,7 @@
    "REFLECT",
    "S",
    "SHADOW",
-   "WAVES",
-   "WHERE ARE THE S?"
+   "WAVES"
   ],
   "visuals/settings.py::Settings": [
    "#",
@@ -4527,7 +4445,7 @@
    "JAPAN WARNING",
    "PEDESTRIAN",
    "RUSSIA CROSSING    RUSSIA CROSSING",
-   "USA CROSSING",
+   "USA PEDESTRIANS    USA PEDESTRIANS",
    "USA WARNING",
    "VIETNAM NO ENTRY    VIETNAM NO ENTRY",
    "WARNING"
@@ -4543,41 +4461,44 @@
    "S#"
   ],
   "visuals/slideshow.py::AllVisuals": [
-   "  --  ",
    "#",
-   "#%",
-   "#M",
-   "ALKALI",
-   "ALL",
-   "BOSSES",
-   "BUILDING MAP",
-   "Berlin Street Scene",
+   "#/#",
+   "ANALOGOUS",
+   "Ab",
+   "Albrecht Durer",
+   "Bb",
+   "C",
+   "C PHRYGIAN",
    "CABINET",
-   "Cestello Annunciation",
-   "Claude Monet",
    "DEMO",
-   "DUNGEON",
-   "Ernst Ludwig Kirchner",
-   "HELIUM",
-   "ITEMS",
-   "LIGHT REACTIONS",
-   "LINK",
-   "LITHIUM",
-   "LUMEN",
-   "MUSCLE CONTRACTION",
-   "NOBLE GASES",
-   "NPCS",
-   "OVERWORLD",
-   "PHOTOSYNTHESIS",
-   "Poppy Field",
-   "Raphael",
-   "Rouen Cathedral (Sunset)",
-   "SARCOMERE",
-   "STROMA",
-   "Sandro Botticelli",
-   "The School of Athens",
+   "Db",
+   "Eb",
+   "Eugene Delacroix",
+   "F",
+   "F=#.#",
+   "FLAMENCO",
+   "FREQ SWEEP",
+   "G",
+   "GROUP",
+   "L#",
+   "NOTES",
+   "Paul Cezanne",
+   "Pieta",
+   "REGULAR SPIKING",
+   "Rhinoceros",
+   "Rosa Bonheur",
+   "Still Life with a Curtain",
+   "THYMINE",
+   "The Basket of Apples",
+   "The Death of Sardanapalus",
+   "The Horse Fair",
+   "Titian",
+   "W",
+   "WO",
+   "WON",
    "WONDER",
-   "ZELDA MUSEUM"
+   "atk=#.#",
+   "grow=#.#"
   ],
   "visuals/slideshow.py::ArtGallery": [
    "#",
@@ -4585,6 +4506,7 @@
    "An Experiment on a Bird in the Air Pump",
    "Caravaggio",
    "Cloud Study",
+   "Early copy after Raphael",
    "Georges Seurat",
    "Giovanni Bellini",
    "Giuseppe Arcimboldo",
@@ -4595,7 +4517,6 @@
    "Joseph Wright of Derby",
    "Kamal ud-Din Behzad",
    "Paris Street; Rainy Day",
-   "Raphael",
    "St. Francis in the Desert",
    "Summer",
    "The Arnolfini Portrait",
@@ -4619,7 +4540,6 @@
    "#:#",
    "#M",
    "#X",
-   "<",
    ">",
    "BTN:FLAP",
    "DEMO",
@@ -4646,18 +4566,18 @@
    "DAY # OF #",
    "EVAPORATION",
    "EXTRA",
-   "GUANINE",
    "HELIUM",
    "HYDROGEN",
    "INTRA",
+   "LAST QUARTER",
    "LIVE",
    "NA+/K+ PUMP",
    "OCEAN ENERGY",
    "RED BLOOD CELLS    RED BLOOD CELLS",
    "SICKLE CELLS",
    "SPEED #.#X",
-   "TRANSPORT",
-   "WAXING GIBBOUS"
+   "THYMINE",
+   "TRANSPORT"
   ],
   "visuals/slideshow.py::Energy": [],
   "visuals/slideshow.py::MusicMix": [
@@ -4665,55 +4585,94 @@
    "# BPM",
    "# NPM",
    "# RPM",
+   "##",
+   "#/#",
    "#:#",
-   "#BPM",
-   "BILLIE JEAN",
-   "CLASSICAL",
-   "COPPER",
+   "#THS",
+   "#b",
+   "+",
+   "A",
+   "A#",
+   "Ab",
+   "Am",
+   "B",
+   "B MAJOR",
+   "BOSSA NOVA  FLOWING  EVEN",
+   "BOSSA NOVA CLAVE",
+   "Bb",
+   "Bm",
+   "C",
+   "C MAJOR",
+   "C#",
+   "Cm",
+   "D",
+   "D#",
+   "DRAG",
+   "Db",
+   "Dm",
+   "E",
+   "Eb",
+   "Em",
+   "F",
+   "F#",
+   "F#m",
+   "FR#",
+   "G",
+   "G#",
    "GTR",
+   "GYMNOPEDIE NO #",
+   "Gb",
+   "Gm",
    "Hz",
+   "IONIAN BRIGHT",
+   "L",
+   "MAMBO",
+   "MOTOWN",
    "NOTE:C",
+   "NOTE:E",
+   "NOTES",
    "PATCH",
-   "PUPPETS",
+   "R",
    "SAW",
    "SILVER",
    "SIN",
    "SQR",
+   "THE ENTERTAINER",
    "TRIANGLE",
    "VU"
   ],
   "visuals/slideshow.py::Naturalist": [
    "#/#",
+   "Adelomyia inornata",
+   "Annatto & Moths",
    "Arkansaw Flycatcher, Swallow-Tailed Flycatcher, Says Flycatcher",
+   "Balia, Moths & Wasp",
    "Brown-headed Nuthatch",
    "Discomedusae",
-   "Eriocnemis Vestitus",
-   "Flowers & Butterflies",
-   "Plant & Caterpillars",
-   "Ramphodon Naevius",
+   "Guava & Moth",
    "Rosa Damascena Celsiana",
    "Rosa Inermis",
    "Rose-breasted Grosbeak",
-   "Vine & Caterpillars"
+   "Threnetes leucurus"
   ],
   "visuals/slideshow.py::ScienceLab": [
-   "# HZ",
    "#.# D",
    "#.#X",
    "#P #N",
    "BETA",
-   "CALM",
    "DIPOLE",
-   "GUANINE",
    "I-#",
    "IODINE-#",
    "MERCURY",
+   "MODE #.#",
    "NEON",
    "NEON WAVES",
    "QUADRUPOLE",
-   "Re=#",
+   "REGULAR SPIKING",
+   "THYMINE",
    "TRANSITION",
-   "TRIANGLE"
+   "TRIANGLE",
+   "VISCOSITY #.#"
   ],
   "visuals/slideshow.py::Title": [
    "*",
@@ -4802,9 +4761,10 @@
    "CORIANDER + CUMIN + TURMERIC + CHILI + MUSTARD + FENUGREEK + BLACK PEPPER",
    "COUSCOUS / MERGUEZ / SHAKSHUKA / EGGS",
    "CUMIN + CORIANDER + CINNAMON + PAPRIKA + TURMERIC + GINGER + CARDAMOM + CLOVE + NUTMEG + BLACK PEPPER + ROSE PETALS",
-   "CURRIES / VINDALOO / RICE / LENTILS",
+   "CURRIES / RICE / LENTILS",
    "CURRY BLEND",
-   "DRIED CHILES + CARAWAY + CORIANDER + CUMIN + GARLIC + OLIVE OIL + SMOKED PAPRIKA",
+   "DRIED CHILES + CARAWAY + CORIANDER + CUMIN + GARLIC + OLIVE OIL",
+   "DRIED MEAT (CHARQUI)",
    "FIVE FRAGRANCE",
    "FIVE-SPICE",
    "FOUR SPICES",
@@ -4819,7 +4779,6 @@
    "JAMAICA",
    "JAPAN",
    "JERK SEASONING",
-   "JERKED MEAT",
    "MADRAS CURRY",
    "MEANS",
    "MEXICO",
@@ -4861,12 +4820,9 @@
    "- OVERVIEW -",
    "<",
    ">",
-   "AAA  # ENTRIES",
    "ARCADE STATS",
-   "BAA  # ENTRIES",
-   "EAA  # ENTRIES",
-   "EJA  # ENTRIES",
    "LEADERBOARD",
+   "NO DATA",
    "OVERVIEW",
    "TOTAL PLAYS #",
    "UNIQUE GAMES #"
@@ -4886,8 +4842,10 @@
    "VU"
   ],
   "visuals/sysinfo.py::SysInfo": [
+   "#%",
    "#.#.#",
    "#.#.#.#",
+   "#m",
    "IP:",
    "MEM:",
    "N/A",
@@ -4934,7 +4892,7 @@
   ],
   "visuals/theremin.py::Theremin": [
    "AUTO MODE",
-   "F=#.#",
+   "PITCH #.#",
    "SAW",
    "SINE",
    "USER",
@@ -4947,8 +4905,8 @@
    "BTN:ACCEPT",
    "CYCLE",
    "IDLE",
+   "IDLE DELAY",
    "OFF",
-   "SCREENSAVER DELAY",
    "SLEEP",
    "TIMERS",
    "TITLES"
@@ -4966,6 +4924,7 @@
   "visuals/turingmachine.py::TuringMachine": [
    "# ONES",
    "# STEPS",
+   "A,#>#,L,A",
    "A,#>#,L,B",
    "A,#>#,L,C",
    "A,#>#,R,A",
@@ -5031,12 +4990,30 @@
    "USB SHARE"
   ],
   "visuals/walk.py::Walk": [
-   "RUN #.#x",
+   "EXERCISE",
+   "GAIT",
+   "HIGH KNEES #.#x",
+   "JOG #.#x",
+   "JOG #x",
+   "JUMP JACKS #.#x",
+   "JUMP JACKS #x",
+   "LEAN #.#x",
+   "MARCH #.#x",
+   "PEEK #.#x",
+   "PEEK #x",
    "RUN #x",
-   "SNEAK #.#x",
-   "SNEAK #x",
+   "SHOVE #.#x",
+   "SIDLE #.#x",
+   "SIDLE #x",
+   "SPRINT #.#x",
+   "SPRINT #x",
    "WALK #.#x",
-   "WALK #x"
+   "WALK #x",
+   "WALL",
+   "WALL JUMP #.#x",
+   "WALL JUMP #x",
+   "WALL PUSH #.#x",
+   "WALL SIT #.#x"
   ],
   "visuals/watchgears.py::WatchGears": [],
   "visuals/watercycle.py::WaterCycle": [
@@ -5069,18 +5046,13 @@
   ],
   "visuals/weaving.py::Weaving": [
    "BASKET",
-   "DENIM",
    "DIAMOND TWILL",
-   "HERRINGBONE",
    "HOUNDSTOOTH",
    "PLAIN",
-   "POINT TWILL",
-   "SATEEN",
    "SATIN",
    "SPEED #.#X",
    "SPEED #X",
    "SPEED .#X",
-   "TWILL",
    "WARP RIB"
   ],
   "visuals/wifi_config.py::WiFiConfig": [
@@ -5534,11 +5506,14 @@
   "visuals/yoga.py::Yoga": [
    "BALANCE #.#x",
    "BALANCE #x",
+   "INVERSION #.#x",
+   "INVERSION #x",
+   "MOON SALUTE #.#x",
+   "MOON SALUTE #x",
    "MOUNTAIN",
+   "OUR OWN ORDER",
    "SUN SALUTE #.#x",
    "SUN SALUTE #x",
-   "UPWARD SALUTE",
-   "WARRIOR",
    "WARRIOR #.#x",
    "WARRIOR #x"
   ]

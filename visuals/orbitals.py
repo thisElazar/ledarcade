@@ -1,6 +1,6 @@
 """
-Orbitals - Quantum Probability Density Clouds
-==============================================
+Orbitals - Where Electrons Are Found
+====================================
 Hydrogen-like atomic orbital shapes (s/p/d/f), molecular bonding
 (sigma/pi), hybridization (sp/sp2/sp3), and delocalization (benzene,
 metallic).  Data-driven architecture: scene table + generic wavefunction
@@ -32,9 +32,10 @@ GROUPS = [
 # ── Scene data ──────────────────────────────────────────────────────
 # Each scene dict has:
 #   name, desc, groups, type
-#   For atomic: n, l, ml, plane (default 'xz')
-#   For bonding: left, right, separation, mode ('bonding'/'antibonding')
-#   For hybrid: mix ('sp','sp2','sp3')
+#   For atomic: n, l, ml, plane (default 'xz'; 'diag' is the x=y plane)
+#   For bonding: left, right, separation, mode ('bonding'/'antibonding',
+#     or 'he2' for both side by side)
+#   For hybrid: mix ('sp','sp2','sp3','sp3d','sp3d2')
 #   For delocal: system ('benzene','metallic')
 #   Optional: annotation (extra label), r_max override
 
@@ -72,15 +73,15 @@ SCENES = [
      'groups': ['d'], 'type': 'atomic', 'n': 3, 'l': 2, 'ml': -1, 'plane': 'yz'},
 
     # ── F orbitals ───────────────────────────────────────────────────
-    {'name': '4FZ3', 'desc': '3 NODAL CONES',
+    {'name': '4FZ3', 'desc': '2 CONES + PLANE',
      'groups': ['f'], 'type': 'atomic', 'n': 4, 'l': 3, 'ml': 0, 'plane': 'xz'},
     {'name': '4FXZ2', 'desc': 'XZ PLANE LOBES',
      'groups': ['f'], 'type': 'atomic', 'n': 4, 'l': 3, 'ml': 1, 'plane': 'xz'},
     {'name': '4FYZ2', 'desc': 'YZ PLANE LOBES',
      'groups': ['f'], 'type': 'atomic', 'n': 4, 'l': 3, 'ml': -1, 'plane': 'yz'},
-    {'name': '4FXYZ', 'desc': '8 CUBIC LOBES',
-     'groups': ['f'], 'type': 'atomic', 'n': 4, 'l': 3, 'ml': -2, 'plane': 'xz'},
-    {'name': '4FZ(X2-Y2)', 'desc': '6 LOBES',
+    {'name': '4FXYZ', 'desc': '8 LOBES, SEE 4',
+     'groups': ['f'], 'type': 'atomic', 'n': 4, 'l': 3, 'ml': -2, 'plane': 'diag'},
+    {'name': '4FZ(X2-Y2)', 'desc': '8 LOBES, SEE 4',
      'groups': ['f'], 'type': 'atomic', 'n': 4, 'l': 3, 'ml': 2, 'plane': 'xz'},
     {'name': '4FX(X2-3Y2)', 'desc': 'HEXAGONAL X',
      'groups': ['f'], 'type': 'atomic', 'n': 4, 'l': 3, 'ml': 3, 'plane': 'xy'},
@@ -98,9 +99,10 @@ SCENES = [
      'separation': 1.4, 'mode': 'antibonding'},
     {'name': 'SP3-SP3', 'desc': 'C-C SIGMA',
      'groups': ['sigma'], 'type': 'bonding',
-     'left': {'n': 2, 'l': 0, 'ml': 0}, 'right': {'n': 2, 'l': 0, 'ml': 0},
-     'separation': 2.6, 'mode': 'bonding'},
-    {'name': 'HE2', 'desc': 'BOND ORDER 0',
+     'left': {'n': 2, 'l': 'sp3', 'ml': 0}, 'right': {'n': 2, 'l': 'sp3', 'ml': 0},
+     # 1.54 A in units of a0 / 3.25, carbon's Slater charge
+     'separation': 9.5, 'mode': 'bonding'},
+    {'name': 'HE2', 'desc': 'BOTH MOS FILLED',
      'groups': ['sigma'], 'type': 'bonding',
      'left': {'n': 1, 'l': 0, 'ml': 0}, 'right': {'n': 1, 'l': 0, 'ml': 0},
      'separation': 1.4, 'mode': 'he2', 'annotation': 'BOND ORDER 0'},
@@ -114,10 +116,10 @@ SCENES = [
      'groups': ['pi'], 'type': 'bonding',
      'left': {'n': 2, 'l': 1, 'ml': 0}, 'right': {'n': 2, 'l': 1, 'ml': 0},
      'separation': 2.4, 'mode': 'antibonding', 'bond_axis': 'x'},
-    {'name': 'O2 PI', 'desc': 'PARAMAGNETIC!',
+    {'name': 'O2 PI STAR', 'desc': '2 UNPAIRED E-',
      'groups': ['pi'], 'type': 'bonding',
      'left': {'n': 2, 'l': 1, 'ml': 0}, 'right': {'n': 2, 'l': 1, 'ml': 0},
-     'separation': 2.2, 'mode': 'bonding', 'bond_axis': 'x',
+     'separation': 2.2, 'mode': 'antibonding', 'bond_axis': 'x',
      'annotation': 'PARAMAGNETIC!'},
 
     # ── Hybrid orbitals ──────────────────────────────────────────────
@@ -143,7 +145,7 @@ SCENES = [
     # ── Delocalized ──────────────────────────────────────────────────
     {'name': 'BENZENE PI', 'desc': 'AROMATIC RING',
      'groups': ['delocal'], 'type': 'delocal', 'system': 'benzene'},
-    {'name': 'METAL BAND', 'desc': 'ELECTRON SEA',
+    {'name': 'METAL BAND', 'desc': '8 ATOMS, 2S SUM',
      'groups': ['delocal'], 'type': 'delocal', 'system': 'metallic'},
 ]
 
@@ -243,6 +245,9 @@ def _psi_atomic(n, l, ml, px, py, plane='xz'):
         x, y, z = 0.0, px, -py
     elif plane == 'xy':
         x, y, z = px, -py, 0.0  # z=0 slice
+    elif plane == 'diag':
+        x = y = px * math.sqrt(0.5)  # x=y slice, where xyz is not zero
+        z = -py
     else:
         x, y, z = px, 0.0, -py
 
@@ -262,6 +267,28 @@ def _auto_rmax(n, l):
         (4, 0): 36.0, (4, 1): 32.0, (4, 2): 28.0, (4, 3): 22.0,
     }
     return base.get((n, l), n * n * 3.0)
+
+
+def _psi_hybrid(mix, r, cos_t):
+    """One hybrid orbital at distance r and angle t from its own axis.
+
+    s, p and d here carry their true relative normalization, so the
+    coefficients are the textbook ones and their squares add to 1. Signs are
+    taken so the outer parts agree and the big lobe points along the axis."""
+    if mix in ('sp', 'sp2', 'sp3'):
+        n = {'sp': 2, 'sp2': 3, 'sp3': 4}[mix]
+        s = -_radial(2, 0, r)
+        p = _radial(2, 1, r) * cos_t
+        return (s + math.sqrt(n - 1) * p) / math.sqrt(n)
+    # Third-shell hybrids: normalized 3s, 3p, 3d(z2) along the lobe axis
+    s = _radial(3, 0, r)
+    p = -_radial(3, 1, r) * math.sqrt(6.0) * cos_t
+    d = _radial(3, 2, r) * (3.0 * cos_t * cos_t - 1.0) / math.sqrt(2.0)
+    if mix == 'sp3d2':
+        return s / math.sqrt(6.0) + p / math.sqrt(2.0) + d / math.sqrt(3.0)
+    if mix == 'sp3d_axial':
+        return (p + d) / math.sqrt(2.0)
+    return (s + math.sqrt(2.0) * p) / math.sqrt(3.0)  # sp3d equatorial
 
 
 # ── Grid computation ────────────────────────────────────────────────
@@ -305,11 +332,16 @@ def _compute_bonding_grid(scene):
     n1, l1, ml1 = left['n'], left['l'], left['ml']
     n2, l2, ml2 = right['n'], right['l'], right['ml']
 
+    if l1 == 'sp3':
+        return _compute_sp3_bond_grid(sep)
+
     r_max1 = _auto_rmax(n1, l1)
     r_max2 = _auto_rmax(n2, l2)
     r_max = max(r_max1, r_max2) + sep
 
     sign = 1.0 if mode in ('bonding', 'he2') else -1.0
+
+    overlap = math.exp(-sep) * (1.0 + sep + sep * sep / 3.0)  # two 1s
 
     half = DISP_H / 2.0
     grid = []
@@ -319,6 +351,11 @@ def _compute_bonding_grid(scene):
         for px in range(DISP_W):
             cx = (px - DISP_W / 2.0 + 0.5) / half * r_max
 
+            if mode == 'he2':
+                # Bonding pair on the left, antibonding pair on the right
+                sign = 1.0 if cx < 0 else -1.0
+                cx -= -r_max / 2 if cx < 0 else r_max / 2
+
             if bond_axis == 'x':
                 psi1 = _psi_atomic(n1, l1, ml1, cx + sep / 2, cy, 'xz')
                 psi2 = _psi_atomic(n2, l2, ml2, cx - sep / 2, cy, 'xz')
@@ -326,11 +363,34 @@ def _compute_bonding_grid(scene):
                 psi1 = _psi_atomic(n1, l1, ml1, cx, cy + sep / 2, 'xz')
                 psi2 = _psi_atomic(n2, l2, ml2, cx, cy - sep / 2, 'xz')
 
-            row.append(psi1 + sign * psi2)
+            psi = psi1 + sign * psi2
+            if mode == 'he2':
+                # Same two electrons in each, so normalize by the 1s overlap
+                psi /= math.sqrt(2.0 + sign * 2.0 * overlap)
+            row.append(psi)
         grid.append(row)
 
     meta = {'r_max': r_max, 'bond_axis': bond_axis, 'sep': sep}
     return grid, meta
+
+
+def _compute_sp3_bond_grid(sep):
+    """Two sp3 hybrids pointing at each other along the z axis."""
+    r_max = 8.0 + sep
+    half = DISP_H / 2.0
+    grid = []
+    for py in range(DISP_H):
+        row = []
+        z = -(py - half + 0.5) / half * r_max
+        for px in range(DISP_W):
+            x = (px - DISP_W / 2.0 + 0.5) / half * r_max
+            psi = 0.0
+            for toward, dz in ((-1.0, z - sep / 2), (1.0, z + sep / 2)):
+                r = math.sqrt(x * x + dz * dz) + 1e-12
+                psi += _psi_hybrid('sp3', r, toward * dz / r)
+            row.append(psi)
+        grid.append(row)
+    return grid, {'r_max': r_max, 'bond_axis': 'z', 'sep': sep}
 
 
 def _compute_hybrid_grid(scene):
@@ -419,11 +479,15 @@ def _compute_hybrid_grid(scene):
             (1.0, -1.0, 1.0, (180, 90, 20)),
         ]
 
-    r_max = 12.0
+    base = mix.split('_')[0]
+    r_max = 26.0 if base in ('sp3d', 'sp3d2') else 12.0
     channels = []
 
     for s_coeff, px_dir, pz_dir, color in directions:
         # Normalize direction
+        kind = base
+        if base == 'sp3d' and px_dir == 0.0:
+            kind = 'sp3d_axial'
         mag = math.sqrt(px_dir * px_dir + pz_dir * pz_dir)
         if mag > 0:
             px_dir /= mag
@@ -438,16 +502,9 @@ def _compute_hybrid_grid(scene):
                 cx = (px_coord - DISP_W / 2.0 + 0.5) / half * r_max
 
                 r = math.sqrt(cx * cx + cy * cy)
-                # s component: R(2,0) × Y(0,0)
-                s_part = _radial(2, 0, r) * 1.0
-                # p component: R(2,1) × direction dot
-                # project (cx, -cy) onto direction (px_dir, pz_dir) for angular part
+                # project (cx, -cy) onto direction (px_dir, pz_dir)
                 proj = (cx * px_dir + (-cy) * pz_dir) / (r + 1e-12)
-                p_part = _radial(2, 1, r) * proj
-
-                # Mix: hybrid = (s + sqrt(N-1)*p) / sqrt(N)
-                n_hybrids = len(directions)
-                psi = (s_part + math.sqrt(n_hybrids - 1) * p_part) / math.sqrt(n_hybrids)
+                psi = _psi_hybrid(kind, r, proj)
                 row.append(psi)
             grid.append(row)
         channels.append((grid, color))
@@ -461,8 +518,12 @@ def _compute_delocal_grid(scene):
     system = scene['system']
 
     if system == 'benzene':
-        r_hex = 5.0
-        r_max = 14.0
+        # Lowest pi orbital: six carbon 2pz functions in phase, sliced 1 a0
+        # above the ring. Ring radius 1.39 A; Slater exponent 3.25 / 2.
+        r_hex = 2.63
+        r_max = 7.0
+        height = 1.0
+        zeta = 1.625
         centers = []
         for i in range(6):
             angle = i * math.pi / 3.0
@@ -479,8 +540,8 @@ def _compute_delocal_grid(scene):
                 for (ax, az) in centers:
                     dx = cx - ax
                     dz = (-cy) - az
-                    r = math.sqrt(dx * dx + dz * dz)
-                    total += _radial(2, 1, r) * math.exp(-r * 0.3)
+                    r = math.sqrt(dx * dx + dz * dz + height * height)
+                    total += height * math.exp(-zeta * r)
                 row.append(total)
             grid.append(row)
         return grid, {'centers': centers, 'r_max': r_max}
@@ -525,13 +586,13 @@ def _build_group_indices():
 
 class Orbitals(Visual):
     name = "ORBITALS"
-    description = "Quantum probability density clouds"
+    description = "Where electrons are found around atoms"
     category = "science_micro"
     GUIDE = {
-        'desc': 'The shapes electrons take around atoms. Hydrogen-like s, p, d, and f orbitals, sigma and pi bonds, sp/sp²/sp³ hybrids, and the delocalized clouds of benzene and metals — rendered from real wavefunctions.',
+        'desc': 'The shapes electrons take around atoms. Hydrogen-like s, p, d, and f orbitals, sigma and pi bonds, sp/sp²/sp³ hybrids, and the delocalized clouds of benzene and metals. Each is computed from hydrogen-like wavefunctions and shown as a flat slice; bonds and hybrids are built by adding those functions together. Dots fall where the electron is likely to be (psi squared). The smooth view brightens faint parts so nodes and outer rings show.',
         'legend': {
             'N=/L=/ML=': 'Quantum numbers: N is shell, L is orbital type (0=s, 1=p, 2=d, 3=f), ML is orientation.',
-            'SP/SP#': 'Orbital hybridization: mixing of s, p, and d atomic orbitals.',
+            'SP/SP#': 'Orbital hybridization: mixing of s, p, and d atomic orbitals. Lobes are laid flat, one colour each.',
         },
     }
 
@@ -650,7 +711,6 @@ class Orbitals(Visual):
     def _build_sampler_single(self, grid):
         """Build weighted sampling table from a single signed-psi grid.
         Each entry: (px, py, color)."""
-        gamma_s = 0.5  # sampling gamma — controls spread of dots
         table = []     # (px, py, color, weight)
         cum = []       # cumulative weights for binary search
 
@@ -672,9 +732,9 @@ class Orbitals(Visual):
             for px in range(DISP_W):
                 psi = row[px]
                 val = abs(psi) / gmax
-                if val < 0.01:
+                if val < 0.001:
                     continue
-                w = pow(val, gamma_s)
+                w = val * val  # Born rule: probability is psi squared
                 color = COLOR_POS if psi >= 0 else COLOR_NEG
                 table.append((px, py, color))
                 running += w
@@ -687,7 +747,6 @@ class Orbitals(Visual):
     def _build_sampler_hybrid(self, channels):
         """Build weighted sampling table from multiple hybrid channels.
         Dots get their channel's color."""
-        gamma_s = 0.5
         table = []
         cum = []
 
@@ -710,9 +769,9 @@ class Orbitals(Visual):
                 for px in range(DISP_W):
                     psi = row[px]
                     val = abs(psi) / ch_max
-                    if val < 0.01:
+                    if val < 0.001:
                         continue
-                    w = pow(val, gamma_s)
+                    w = val * val
                     table.append((px, py, color))
                     running += w
                     cum.append(running)
@@ -889,7 +948,7 @@ class Orbitals(Visual):
             self.display.set_pixel(px, py, c)
 
     def _draw_heatmap(self, dim=1.0):
-        """Draw smooth density heatmap from cached grid."""
+        """Draw smooth heatmap from cached grid, brightened to show faint parts."""
         gamma = 0.45
         if self._scene_type == 'hybrid' and self._hybrid_channels is not None:
             self._draw_heatmap_hybrid(gamma, dim)
@@ -918,6 +977,10 @@ class Orbitals(Visual):
 
     def _draw_heatmap_hybrid(self, gamma, dim):
         """Draw multi-colored hybrid heatmap additively."""
+        # Steeper curve and a lower ceiling as lobes pile up, or six of them
+        # add to plain white
+        gamma *= 2.0
+        dim *= min(1.0, 2.5 / len(self._hybrid_channels))
         buf = [[(0.0, 0.0, 0.0) for _ in range(DISP_W)] for _ in range(DISP_H)]
         for ch_idx, (grid, color) in enumerate(self._hybrid_channels):
             ch_max = self._channel_maxes[ch_idx]
@@ -980,9 +1043,10 @@ class Orbitals(Visual):
                 self.display.set_pixel(sx, sy - 1, nuc_color)
                 self.display.set_pixel(sx, sy + 1, nuc_color)
         else:
-            for sign in (-1, 1):
+            columns = ((DISP_W // 4, 3 * DISP_W // 4) if scene['mode'] == 'he2'
+                       else (DISP_W // 2,))
+            for sx, sign in ((c, s) for c in columns for s in (-1, 1)):
                 phys_z = sign * sep / 2.0
-                sx = DISP_W // 2
                 sy = int(half - phys_z / r_max * half)
                 self.display.set_pixel(sx, sy, nuc_color)
                 self.display.set_pixel(sx - 1, sy, nuc_color)

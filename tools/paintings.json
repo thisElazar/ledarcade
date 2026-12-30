@@ -58,7 +58,7 @@
     "fra_angelico_annunciation": {
         "title": "The Annunciation",
         "artist": "Fra Angelico",
-        "year": 1440,
+        "year": 1426,
         "movement": "Renaissance",
         "file": "La Anunciación, by Fra Angelico, from Prado in Google Earth.jpg",
         "crop": "center"
@@ -67,7 +67,7 @@
         "title": "The Garden of Earthly Delights",
         "artist": "Hieronymus Bosch",
         "year": 1500,
-        "movement": "Renaissance",
+        "movement": "Northern Renaissance",
         "file": "The_Garden_of_earthly_delights.jpg",
         "crop": "center"
     },
@@ -75,7 +75,7 @@
         "title": "The Last Judgment",
         "artist": "Hieronymus Bosch",
         "year": 1482,
-        "movement": "Renaissance",
+        "movement": "Northern Renaissance",
         "file": "Last judgement Bosch.jpg",
         "crop": "center"
     },
@@ -83,7 +83,7 @@
         "title": "The Tower of Babel",
         "artist": "Pieter Bruegel",
         "year": 1563,
-        "movement": "Renaissance",
+        "movement": "Northern Renaissance",
         "file": "Pieter_Bruegel_the_Elder_-_The_Tower_of_Babel_(Vienna)_-_Google_Art_Project_-_edited.jpg",
         "crop": "center"
     },
@@ -91,7 +91,7 @@
         "title": "Hunters in the Snow",
         "artist": "Pieter Bruegel",
         "year": 1565,
-        "movement": "Renaissance",
+        "movement": "Northern Renaissance",
         "file": "Pieter Bruegel the Elder - Hunters in the Snow (Winter) - Google Art Project.jpg",
         "crop": "center"
     },
@@ -107,7 +107,7 @@
         "title": "Self-Portrait at Twenty-Eight",
         "artist": "Albrecht Dürer",
         "year": 1500,
-        "movement": "Renaissance",
+        "movement": "Northern Renaissance",
         "file": "Albrecht Dürer - 1500 self-portrait (High resolution and detail).jpg",
         "crop": "top"
     },
@@ -115,7 +115,7 @@
         "title": "Young Hare",
         "artist": "Albrecht Dürer",
         "year": 1502,
-        "movement": "Renaissance",
+        "movement": "Northern Renaissance",
         "file": "Albrecht Dürer - Hare, 1502 - Google Art Project.jpg",
         "crop": "center"
     },
@@ -123,7 +123,7 @@
         "title": "The Arnolfini Portrait",
         "artist": "Jan van Eyck",
         "year": 1434,
-        "movement": "Renaissance",
+        "movement": "Northern Renaissance",
         "file": "Van_Eyck_-_Arnolfini_Portrait.jpg",
         "crop": "top"
     },
@@ -258,7 +258,7 @@
     "rembrandt_self_portrait": {
         "title": "Self-Portrait",
         "artist": "Rembrandt",
-        "year": 1660,
+        "year": 1659,
         "movement": "Baroque",
         "file": "Rembrandt van Rijn - Self-Portrait - Google Art Project.jpg",
         "crop": "top"
@@ -681,9 +681,10 @@
     },
     "nighthawks": {
         "title": "Nighthawks",
+        "rights": "Commons page read 2026-12-30: public domain in the US (published there 1931-1963, copyright not renewed). Hopper died in 1967, so it is still protected where the term is life plus 70 years.",
         "artist": "Edward Hopper",
         "year": 1942,
-        "movement": "Realism",
+        "movement": "American Realism",
         "file": "Nighthawks_by_Edward_Hopper_1942.jpg",
         "crop": [0.57, 0.5, 1.0]
     },
@@ -722,7 +723,7 @@
     "vangogh_self_portrait": {
         "title": "Self-Portrait",
         "artist": "Vincent van Gogh",
-        "year": 1889,
+        "year": 1887,
         "movement": "Post-Impressionism",
         "file": "Vincent_van_Gogh_-_Self-Portrait_-_Google_Art_Project_(454045).jpg",
         "crop": "top"
@@ -738,7 +739,7 @@
     "sunflowers": {
         "title": "Sunflowers",
         "artist": "Vincent van Gogh",
-        "year": 1888,
+        "year": 1889,
         "movement": "Post-Impressionism",
         "file": "Vincent van Gogh - Sunflowers - VGM F458.jpg",
         "crop": "center"
@@ -770,7 +771,7 @@
     "mont_sainte_victoire": {
         "title": "Mont Sainte-Victoire",
         "artist": "Paul Cézanne",
-        "year": 1887,
+        "year": 1904,
         "movement": "Post-Impressionism",
         "file": "1904, Cézanne, Mont Sainte-Victoire.jpg",
         "crop": "center"
@@ -978,7 +979,7 @@
     "berlin_street": {
         "title": "Berlin Street Scene",
         "artist": "Ernst Ludwig Kirchner",
-        "year": 1913,
+        "year": 1914,
         "movement": "Expressionism",
         "file": "Ernst Ludwig Kirchner - Berlin Street Scene - Google Art Project.jpg",
         "crop": "top"
@@ -992,7 +993,7 @@
         "crop": "top"
     },
     "schiele_edith": {
-        "title": "Portrait of Edith (the artist's wife)",
+        "title": "Portrait of Edith",
         "artist": "Egon Schiele",
         "year": 1915,
         "movement": "Expressionism",
@@ -1065,6 +1066,7 @@
     },
     "broadway_boogie": {
         "title": "Broadway Boogie Woogie",
+        "rights": "Commons page read 2026-12-30: public domain in the US (published there without a copyright notice) and where the term is life plus 80 years or less. Mondrian died in 1944.",
         "artist": "Piet Mondrian",
         "year": 1943,
         "movement": "Abstract",
@@ -1290,7 +1292,7 @@
     },
     "raphael_transfiguration": {
         "title": "The Transfiguration",
-        "artist": "Raphael",
+        "artist": "Early copy after Raphael",
         "year": 1520,
         "movement": "Renaissance",
         "file": "Raphael - The Transfiguration - Google Art Project.jpg",
@@ -1308,7 +1310,7 @@
         "title": "The Ambassadors",
         "artist": "Hans Holbein the Younger",
         "year": 1533,
-        "movement": "Renaissance",
+        "movement": "Northern Renaissance",
         "file": "Hans Holbein the Younger - The Ambassadors - Google Art Project.jpg",
         "crop": "center"
     },
@@ -1402,7 +1404,7 @@
     },
     "memling_portrait": {
         "title": "Portrait of a Young Woman",
-        "artist": "Hans Memling",
+        "artist": "Attributed to Hans Memling",
         "year": 1480,
         "movement": "Northern Renaissance",
         "file": "PORTRAIT OF A YOUNG WOMAN ATTRIBUTED TO HANS MEMLING.jpg",
@@ -1410,7 +1412,7 @@
     },
     "campin_merode": {
         "title": "Mérode Altarpiece",
-        "artist": "Robert Campin",
+        "artist": "Workshop of Robert Campin",
         "year": 1427,
         "movement": "Northern Renaissance",
         "file": "Robert Campin - Triptych with the Annunciation, known as the \"Merode Altarpiece\" - Google Art Project.jpg",
@@ -1534,7 +1536,7 @@
     },
     "nefertari_tomb": {
         "title": "Nefertari Led by Isis",
-        "artist": "Anonymous (Ancient Egypt)",
+        "artist": "Tomb wall, copied by C.K. Wilkinson",
         "year": -1255,
         "movement": "Ancient Egypt",
         "file": "Queen Nefertari being led by Isis MET DP167142.jpg",
@@ -1623,7 +1625,7 @@
     "jahangir_portrait": {
         "title": "Jahangir Preferring a Sufi Shaikh to Kings",
         "artist": "Bichitr",
-        "year": 1620,
+        "year": 1618,
         "movement": "Mughal",
         "file": "Bichitr - Jahangir Preferring a Sufi Shaikh to Kings, from the St. Petersburg album - Google Art Project.jpg",
         "crop": [0.5, 0.40, 0.65]
@@ -1670,7 +1672,7 @@
     },
     "night_revels": {
         "title": "Night Revels of Han Xizai",
-        "artist": "Gu Hongzhong",
+        "artist": "After Gu Hongzhong (12th c. copy)",
         "year": 970,
         "movement": "Chinese (Five Dynasties)",
         "file": "Gu Hongzhong's Night Revels 1.jpg",
@@ -1718,7 +1720,7 @@
     },
     "goya_colossus": {
         "title": "The Colossus",
-        "artist": "Francisco Goya",
+        "artist": "Attributed to Francisco Goya",
         "year": 1812,
         "movement": "Romanticism",
         "file": "The Colossus, Francisco de Goya.jpg",
@@ -1790,7 +1792,7 @@
     },
     "honthorst_candlelight": {
         "title": "Musical Group by Candlelight",
-        "artist": "Gerrit van Honthorst",
+        "artist": "Gerrit van Honthorst (B&W photo)",
         "year": 1623,
         "movement": "Baroque",
         "file": "Gerard van Honthorst - Musical Group by Candlelight - KMSsp378 - Statens Museum for Kunst.jpg",
@@ -1822,7 +1824,7 @@
     },
     "cellarius_star_atlas": {
         "title": "Harmonia Macrocosmica",
-        "artist": "Andreas Cellarius",
+        "artist": "Andreas Cellarius (1708 printing)",
         "year": 1660,
         "movement": "Scientific",
         "file": "Cellarius' Hæmisphærium Stellatum Boreale Antiqvum, 1708 (12115549595).jpg",
@@ -1850,14 +1852,6 @@
         "year": 1822,
         "movement": "Romanticism",
         "file": "John Constable - Cloud Study - Google Art Project (2442698).jpg",
-        "crop": "center"
-    },
-    "turner_rain_steam": {
-        "title": "Rain, Steam and Speed",
-        "artist": "J.M.W. Turner",
-        "year": 1844,
-        "movement": "Romanticism",
-        "file": "Turner - Rain, Steam and Speed - National Gallery file.jpg",
         "crop": "center"
     },
     "turner_parliament": {

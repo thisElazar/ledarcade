@@ -1,7 +1,7 @@
 """
 DVD Bounce - Classic screensaver
 ================================
-The iconic bouncing rectangle that changes color on edge hits.
+A plain bouncing block, standing in for the logo, that changes color on edge hits.
 Extra celebration when it hits a corner!
 
 Controls:
@@ -32,8 +32,7 @@ class DVD(Visual):
     description = "Bouncing logo"
     category = "household"
     GUIDE = {
-        'desc': 'The bouncing DVD logo screensaver. Changes color on every wall hit. The screen flashes when it hits the corner.',
-        'credit': 'c. 2000',
+        'desc': 'The DVD-player screensaver, with a plain block in place of the logo. It changes color on every wall hit. The screen flashes when it hits the corner.',
     }
 
     LOGO_W = 12

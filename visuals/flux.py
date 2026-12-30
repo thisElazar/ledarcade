@@ -4,12 +4,12 @@ Flux - Curl Noise Flow Field
 Three species of curves trace through a curl noise field, creating
 elegant, ever-evolving patterns like gases or fluids mixing.
 
-Uses curl noise (divergence-free) so flow lines never converge into
-sinks or diverge from sources - they flow smoothly around each other
-like streamlines in an ideal fluid.
+The base field is the curl of a potential, so it has no sinks or
+sources. The curves follow only its direction, with separation, wobble
+and random dispersal added on top.
 
-Based on Robert Bridson's "Curl-Noise for Procedural Fluid Flow"
-(SIGGRAPH 2007). A boundary potential creates natural circulation
+After Robert Bridson's "Curl-Noise for Procedural Fluid Flow"
+(SIGGRAPH 2007), with layered sines standing in for noise. A boundary potential creates natural circulation
 away from edges.
 
 Controls:

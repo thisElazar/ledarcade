@@ -5,7 +5,7 @@ Multiple colored particle species interact with asymmetric
 attraction/repulsion forces, creating self-organizing clusters,
 orbits, and molecular structures from simple rules.
 
-Based on Jeffrey Ventrella's "Clusters" (2007), popularized by
+Based on Jeffrey Ventrella's "Clusters" (c. 2016), popularized by
 Tom Mohr and Hunar Ahmad. Each species pair has a unique force
 value, producing emergent behaviors like chasing, orbiting,
 molecular bonding, and mitosis-like splitting.
@@ -41,7 +41,7 @@ class ParticleLife(Visual):
     description = "Emergent particles"
     category = "automata"
     GUIDE = {
-        'desc': 'Particle Life: several species with a random asymmetric attraction/repulsion matrix. Clusters, chasers and drifting membranes emerge — some runs look like jellyfish, every reset is different.',
+        'desc': 'Particle Life: several species with a random asymmetric attraction/repulsion matrix. Clusters, chasers and drifting membranes emerge — some runs look like jellyfish. The default random rules change on every reset.',
         'credit': 'Jeffrey Ventrella, c. 2016',
     }
 

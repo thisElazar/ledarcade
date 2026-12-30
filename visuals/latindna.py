@@ -38,7 +38,6 @@ DESC_Y = 37        # description text y
 # 12-step = 1 bar of 12/8  (4 dotted-quarter pulses, 3 subdivisions each)
 #
 # Traditional Afro-Latin timelines; sources in tools/sources_ledger.json.
-# Known issue: bossa clave 2-side is off by one (see the provenance audit).
 
 PATTERNS = [
     # ── FOUNDATIONS (cat 0) ─────────────────────────────────
@@ -49,7 +48,7 @@ PATTERNS = [
 
     {'name': 'HABANERA', 'cat': 0, 'num': 2,
      'steps': 8, 'beats': 4,
-     'grid': [1,0,0,1,0,1,1,0],
+     'grid': [1,0,0,1,1,0,1,0],
      'desc': 'TRESILLO + BEAT 3  TANGO  HAVANA TO BUENOS AIRES'},
 
     # ── CLAVES (cat 1) ─────────────────────────────────────
@@ -77,10 +76,10 @@ PATTERNS = [
      'grid': [0,0,1,0,1,0,0,0, 1,0,0,1,0,0,0,1],
      'desc': 'REVERSED RUMBA  FOLKLORIC'},
 
-    # Bossa Nova Clave: 3-side same as Son / 2-side = &1, 3
+    # Bossa Nova Clave: 3-side same as Son / 2-side = 2, &3
     {'name': 'BOSSA NOVA CLAVE', 'cat': 1, 'num': 7,
      'steps': 16, 'beats': 8,
-     'grid': [1,0,0,1,0,0,1,0, 0,1,0,0,1,0,0,0],
+     'grid': [1,0,0,1,0,0,1,0, 0,0,1,0,0,1,0,0],
      'desc': 'BOSSA NOVA  FLOWING  EVEN'},
 
     # ── BELLS (cat 2) ──────────────────────────────────────
@@ -88,19 +87,21 @@ PATTERNS = [
     # Spacing: 2-2-1-2-2-2-1
     {'name': 'BEMBE BELL', 'cat': 2, 'num': 8,
      'steps': 12, 'beats': 4,
-     'grid': [1,0,1,0,1,1,0,1,0,1,1,0],
+     'grid': [1,0,1,0,1,1,0,1,0,1,0,1],
      'desc': '7-STROKE BELL  6/8 FEEL  SUB-SAHARAN AFRICA'},
 
+    # Written to sit with a 3-2 clave
     {'name': 'CASCARA', 'cat': 2, 'num': 9,
      'steps': 16, 'beats': 8,
-     'grid': [1,0,1,1,0,1,1,0, 1,1,0,1,1,0,1,0],
+     'grid': [1,0,1,1,0,1,0,1, 1,0,1,0,1,1,0,1],
      'desc': 'TIMBALE SHELL  SALSA TIMEKEEPER'},
 
     # ── DRUMS (cat 3) ──────────────────────────────────────
+    # The strokes that sound out; the soft heel-toe strokes between are not shown
     {'name': 'CONGA TUMBAO', 'cat': 3, 'num': 10,
      'steps': 8, 'beats': 4,
-     'grid': [1,0,1,0,1,0,1,1],
-     'desc': 'OPEN TONES + SLAPS  SALSA CONGAS'},
+     'grid': [0,0,1,0,0,0,1,1],
+     'desc': 'SLAP ON 2  OPEN TONES ON 4 AND 4+  SALSA CONGAS'},
 ]
 
 # Build per-category index
@@ -114,7 +115,7 @@ class LatinDNA(Visual):
     description = "Latin rhythm patterns"
     category = "music"
     GUIDE = {
-        'desc': 'The rhythmic DNA of Latin music. Clave patterns — son, rumba, bossa nova — shown as timeline grids with accent markers. The two-bar key that unlocks an entire tradition.',
+        'desc': 'The rhythmic DNA of Latin music. Clave patterns — son, rumba, bossa nova — shown as timeline grids. The two-bar key that unlocks an entire tradition.',
         'legend': {
             '+': 'Off-beat marker in the rhythm grid.',
             'II': 'Playback is paused.',

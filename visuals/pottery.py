@@ -3,12 +3,12 @@ Pottery
 =======
 World ceramic traditions from the Metropolitan Museum of Art Open Access
 collection (CC0 public domain).  Displays 64×64 photographs of real
-vessels with metadata overlay (title, culture, date, medium/technique).
+pieces (vessels, figures, heads, a tile) with metadata overlay (title, culture, date, medium/technique).
 
 Images are pre-built by tools/build_pottery.py from the Met's API.
 
 Controls:
-  Left/Right - Cycle vessels
+  Left/Right - Cycle pieces
   Up/Down    - Toggle info overlay
   Action     - Toggle auto-cycle (slideshow) on/off
 """
@@ -65,10 +65,10 @@ class Pottery(Visual):
     description = "World ceramic traditions"
     category = "culture"
     GUIDE = {
-        'desc': "World ceramic traditions photographed from the Metropolitan Museum of Art's Open Access collection. Real vessels shown at 64×64 with their culture, date, and technique.",
+        'desc': "World ceramic traditions photographed from the Metropolitan Museum of Art's Open Access collection. Bowls, jars, and bottles, plus figures, memorial heads, a tile, and a drum, each with its culture, date, and technique.",
         'credit': 'Met Museum Open Access (CC0)',
         'legend': {
-            '#/#': 'Which vessel you are looking at, out of the whole collection.',
+            '#/#': 'Which piece you are looking at, out of the whole collection.',
         },
     }
 

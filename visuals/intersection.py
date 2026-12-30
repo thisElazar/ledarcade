@@ -1,8 +1,10 @@
 """
 Signals - NEMA Signal Phasing Intersection
 ============================================
-4-way intersection with real NEMA-style signal phases.
+4-way intersection with timed signal phases.
 NS green -> yellow -> all-red -> EW green -> yellow -> all-red.
+With protected lefts on, each axis starts with a phase of its own for the
+two opposing left turns, the lead-lead order of a NEMA dual-ring controller.
 Cars queue at red lights and stream through on green.
 
 Controls:
@@ -37,7 +39,10 @@ class Intersection(Visual):
     description = "NEMA signal phasing"
     category = "road_rail"
     GUIDE = {
-        'desc': 'A signalized intersection with timed red/green phases. Cars queue, the light changes, the queue discharges.',
+        'desc': 'A signalized intersection with timed red/green phases. Cars queue, the light changes, the queue discharges. Switch on protected lefts and opposing left turns get their own green first.',
+        'legend': {
+            'green dot beside a light': 'Left-turn arrow: inside-lane cars turn left while it shows.',
+        },
     }
 
     ROAD_COLOR = (50, 50, 55)
@@ -63,46 +68,35 @@ class Intersection(Visual):
 
     def _build_phases(self):
         """Build signal phase list based on cycle length."""
-        if self.protected_lefts:
-            # NS left -> NS thru -> EW left -> EW thru
-            g = self.cycle_length * 0.30
-            y = 0.6
-            ar = 0.3
-            self.phases = [
-                ('NS', SIG_GREEN, g),
-                ('NS', SIG_YELLOW, y),
-                ('ALL', SIG_RED, ar),
-                ('EW', SIG_GREEN, g),
-                ('EW', SIG_YELLOW, y),
-                ('ALL', SIG_RED, ar),
-            ]
-        else:
-            g = self.cycle_length * 0.40
-            y = 0.6
-            ar = 0.3
-            self.phases = [
-                ('NS', SIG_GREEN, g),
-                ('NS', SIG_YELLOW, y),
-                ('ALL', SIG_RED, ar),
-                ('EW', SIG_GREEN, g),
-                ('EW', SIG_YELLOW, y),
+        y = 0.6
+        ar = 0.3
+        g = self.cycle_length * (0.30 if self.protected_lefts else 0.40)
+        g_left = self.cycle_length * 0.15
+        self.phases = []
+        for axis in ('NS', 'EW'):
+            if self.protected_lefts:
+                self.phases += [
+                    (axis + '_LEFT', SIG_GREEN, g_left),
+                    (axis + '_LEFT', SIG_YELLOW, y),
+                    ('ALL', SIG_RED, ar),
+                ]
+            self.phases += [
+                (axis, SIG_GREEN, g),
+                (axis, SIG_YELLOW, y),
                 ('ALL', SIG_RED, ar),
             ]
         self.total_cycle = sum(p[2] for p in self.phases)
 
-    def _get_signal(self, direction):
-        """Get current signal state for a direction."""
+    def _get_signal(self, direction, left=False):
+        """Get current signal state for a direction (or its left-turn lane)."""
+        wanted = 'NS' if direction in (DIR_N, DIR_S) else 'EW'
+        if left and self.protected_lefts:
+            wanted += '_LEFT'
         t = self.phase_timer % self.total_cycle
         elapsed = 0
         for axis, state, dur in self.phases:
             if t < elapsed + dur:
-                if axis == 'ALL':
-                    return SIG_RED
-                is_ns = direction in (DIR_N, DIR_S)
-                if (axis == 'NS' and is_ns) or (axis == 'EW' and not is_ns):
-                    return state
-                else:
-                    return SIG_RED
+                return state if axis == wanted else SIG_RED
             elapsed += dur
         return SIG_RED
 
@@ -185,12 +179,14 @@ class Intersection(Visual):
                         return
 
         self.cars.append({'x': float(x), 'y': float(y), 'dir': direction,
-                          'speed': 20.0, 'color': color})
+                          'speed': 20.0, 'color': color,
+                          # The inside lane is for left turns when they have a phase
+                          'left': self.protected_lefts and lane_offset == 1})
 
     def _update_car(self, car, dt):
         """Update a car's position, braking at red lights."""
         d = car['dir']
-        sig = self._get_signal(d)
+        sig = self._get_signal(d, car['left'])
 
         # Stop line positions
         stop_lines = {
@@ -265,6 +261,22 @@ class Intersection(Visual):
             car['x'] += speed * dt
         elif d == DIR_W:
             car['x'] -= speed * dt
+
+        if car['left']:
+            self._turn_left(car)
+
+    def _turn_left(self, car):
+        """Swing into the inside lane of the road on the left once level with it."""
+        near, far = CENTER - 1, CENTER + 1
+        d = car['dir']
+        if d == DIR_N and car['y'] <= near:
+            car.update(y=float(near), dir=DIR_W, left=False)
+        elif d == DIR_S and car['y'] >= far:
+            car.update(y=float(far), dir=DIR_E, left=False)
+        elif d == DIR_E and car['x'] >= far:
+            car.update(x=float(far), dir=DIR_N, left=False)
+        elif d == DIR_W and car['x'] <= near:
+            car.update(x=float(near), dir=DIR_S, left=False)
 
     def _on_screen(self, car):
         return -5 < car['x'] < GRID_SIZE + 5 and -5 < car['y'] < GRID_SIZE + 5
@@ -355,3 +367,8 @@ class Intersection(Visual):
             self.display.set_pixel(x, y + 1, ye)
         if 0 <= x < GRID_SIZE and 0 <= y + 2 < GRID_SIZE:
             self.display.set_pixel(x, y + 2, g)
+        if self.protected_lefts and 0 <= x + 1 < GRID_SIZE and 0 <= y + 2 < GRID_SIZE:
+            # Left-turn arrow beside the head
+            arrow = {SIG_GREEN: (0, 255, 0), SIG_YELLOW: (255, 255, 0),
+                     SIG_RED: (60, 0, 0)}[self._get_signal(direction, left=True)]
+            self.display.set_pixel(x + 1, y + 2, arrow)

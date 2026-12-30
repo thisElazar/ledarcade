@@ -50,7 +50,7 @@ CONSTELLATIONS = [
               (3, 5), (5, 15)
      ]},
     {'name': 'CANCER', 'season': 'SPRING', 'zodiac': True,
-     'bright_star': 'HIP 40526',
+     'bright_star': 'BETA CANCRI',
      'stars': [
               (37, 48, 3), (21, 27, 3), (20, 2, 3), (13, 42, 3), (22, 19, 3)
      ],
@@ -134,7 +134,7 @@ CONSTELLATIONS = [
               (14, 2), (2, 10), (10, 5)
      ]},
     {'name': 'PISCES', 'season': 'AUTUMN', 'zodiac': True,
-     'bright_star': 'HIP 7097',
+     'bright_star': 'ETA PISCIUM',
      'stars': [
               (11, 25, 3), (48, 38, 3), (2, 39, 3), (36, 35, 3), (41, 36, 3),
               (7, 32, 3), (19, 34, 3), (45, 35, 3), (23, 34, 3), (8, 36, 3),
@@ -183,7 +183,7 @@ CONSTELLATIONS = [
      ],
      'lines': [(0, 5), (5, 3), (3, 4), (4, 6), (6, 2), (2, 1), (1, 4)]},
     {'name': 'CASSIOPEIA', 'season': 'AUTUMN', 'zodiac': False,
-     'bright_star': 'HIP 4427',
+     'bright_star': 'GAMMA CASSIOPEIAE',
      'stars': [
               (26, 24, 2), (34, 39, 2), (48, 28, 2), (12, 25, 2), (2, 11, 2)
      ],
@@ -227,7 +227,7 @@ CONSTELLATIONS = [
               (9, 8), (8, 7), (7, 9)
      ]},
     {'name': 'PEGASUS', 'season': 'AUTUMN', 'zodiac': False,
-     'bright_star': 'ALPHERATZ',
+     'bright_star': 'ENIF',
      'stars': [
               (6, 11, 2), (48, 37, 2), (24, 15, 2), (23, 30, 2), (2, 29, 2),
               (30, 12, 2), (30, 36, 2), (28, 19, 3), (40, 42, 3), (40, 18, 3),
@@ -323,7 +323,7 @@ CONSTELLATIONS = [
               (5, 0), (0, 8), (8, 2)
      ]},
     {'name': 'MONOCEROS', 'season': 'WINTER', 'zodiac': False,
-     'bright_star': 'HIP 30867',
+     'bright_star': 'BETA MONOCEROTIS',
      'stars': [
               (42, 36, 3), (14, 41, 3), (48, 35, 3), (25, 26, 3), (2, 30, 3),
               (44, 18, 3), (41, 13, 3), (35, 21, 3), (38, 9, 3)
@@ -351,7 +351,7 @@ CONSTELLATIONS = [
      ],
      'lines': [(0, 1), (3, 0), (4, 1), (1, 5), (5, 2)]},
     {'name': 'CAELUM', 'season': 'WINTER', 'zodiac': False,
-     'bright_star': 'HIP 21770',
+     'bright_star': 'ALPHA CAELI',
      'stars': [(33, 33, 3), (9, 2, 3), (31, 10, 3), (41, 48, 3)],
      'lines': [(1, 2), (2, 0), (0, 3)]},
     {'name': 'CARINA', 'season': 'WINTER', 'zodiac': False,
@@ -366,7 +366,7 @@ CONSTELLATIONS = [
               (6, 14), (14, 13), (13, 12), (12, 11), (5, 3), (3, 10), (10, 2)
      ]},
     {'name': 'PUPPIS', 'season': 'WINTER', 'zodiac': False,
-     'bright_star': 'CANOPUS',
+     'bright_star': 'NAOS',
      'stars': [
               (39, 48, 1), (13, 37, 2), (14, 26, 2), (27, 21, 2), (11, 2, 2),
               (38, 32, 2), (17, 3, 2), (21, 6, 3), (19, 9, 3), (18, 4, 3),
@@ -377,11 +377,11 @@ CONSTELLATIONS = [
               (10, 8), (8, 9), (9, 6)
      ]},
     {'name': 'PICTOR', 'season': 'WINTER', 'zodiac': False,
-     'bright_star': 'HIP 32607',
+     'bright_star': 'ALPHA PICTORIS',
      'stars': [(9, 48, 2), (41, 2, 3), (38, 23, 3)],
      'lines': [(0, 2), (2, 1)]},
     {'name': 'DORADO', 'season': 'WINTER', 'zodiac': False,
-     'bright_star': 'HIP 21281',
+     'bright_star': 'ALPHA DORADUS',
      'stars': [
               (36, 13, 2), (10, 37, 3), (47, 2, 3), (8, 48, 3), (3, 40, 3),
               (21, 20, 3)
@@ -405,42 +405,42 @@ CONSTELLATIONS = [
               (29, 19), (19, 6), (6, 0)
      ]},
     {'name': 'LYNX', 'season': 'WINTER', 'zodiac': False,
-     'bright_star': 'HIP 45860',
+     'bright_star': 'ALPHA LYNCIS',
      'stars': [
               (2, 48, 2), (3, 44, 3), (10, 36, 3), (22, 35, 3), (40, 7, 3),
               (48, 2, 3), (8, 42, 3), (37, 23, 3)
      ],
      'lines': [(0, 1), (1, 6), (6, 2), (2, 3), (3, 7), (7, 4), (4, 5)]},
     {'name': 'CAMELOPARDALIS', 'season': 'WINTER', 'zodiac': False,
-     'bright_star': 'HIP 23522',
+     'bright_star': 'BETA CAMELOPARDALIS',
      'stars': [
               (20, 36, 3), (41, 34, 3), (22, 25, 3), (34, 25, 3), (21, 48, 3),
               (10, 2, 3), (32, 15, 3), (9, 17, 3)
      ],
      'lines': [(4, 0), (0, 2), (2, 7), (7, 5), (2, 6), (6, 3), (3, 1)]},
     {'name': 'VOLANS', 'season': 'WINTER', 'zodiac': False,
-     'bright_star': 'HIP 41312',
+     'bright_star': 'BETA VOLANTIS',
      'stars': [
               (18, 15, 3), (48, 35, 3), (47, 24, 3), (2, 18, 3), (26, 25, 3)
      ],
      'lines': [(3, 0), (0, 4), (4, 2), (2, 1), (1, 4), (4, 3)]},
     {'name': 'MENSA', 'season': 'WINTER', 'zodiac': False,
-     'bright_star': 'HIP 29271',
+     'bright_star': 'ALPHA MENSAE',
      'stars': [(2, 41, 3), (48, 9, 3)],
      'lines': [(0, 1)]},
     {'name': 'RETICULUM', 'season': 'WINTER', 'zodiac': False,
-     'bright_star': 'HIP 19780',
+     'bright_star': 'ALPHA RETICULI',
      'stars': [(13, 28, 2), (40, 48, 3), (10, 2, 3), (28, 19, 3)],
      'lines': [(0, 1), (1, 3), (3, 2), (2, 0)]},
     {'name': 'HOROLOGIUM', 'season': 'WINTER', 'zodiac': False,
-     'bright_star': 'HIP 19747',
+     'bright_star': 'ALPHA HOROLOGII',
      'stars': [
               (6, 2, 3), (36, 48, 3), (35, 38, 3), (43, 27, 3), (44, 23, 3),
               (43, 19, 3)
      ],
      'lines': [(0, 5), (5, 4), (4, 3), (3, 2), (2, 1)]},
     {'name': 'PYXIS', 'season': 'WINTER', 'zodiac': False,
-     'bright_star': 'NAOS',
+     'bright_star': 'ALPHA PYXIDIS',
      'stars': [(42, 48, 2), (14, 22, 3), (16, 30, 3), (8, 2, 3)],
      'lines': [(0, 2), (2, 1), (1, 3)]},
     {'name': 'BOOTES', 'season': 'SPRING', 'zodiac': False,
@@ -473,17 +473,17 @@ CONSTELLATIONS = [
      'stars': [(2, 41, 2), (48, 9, 3)],
      'lines': [(0, 1)]},
     {'name': 'COMA BERENICES', 'season': 'SPRING', 'zodiac': False,
-     'bright_star': 'HIP 64394',
+     'bright_star': 'BETA COMAE BERENICES',
      'stars': [(4, 4, 3), (5, 48, 3), (46, 2, 3)],
      'lines': [(1, 0), (0, 2)]},
     {'name': 'LEO MINOR', 'season': 'SPRING', 'zodiac': False,
-     'bright_star': 'HIP 53229',
+     'bright_star': '46 LEONIS MINORIS',
      'stars': [
               (2, 27, 3), (17, 21, 3), (29, 25, 3), (48, 21, 3), (18, 29, 3)
      ],
      'lines': [(3, 2), (2, 1), (1, 0), (0, 4), (4, 2)]},
     {'name': 'CRATER', 'season': 'SPRING', 'zodiac': False,
-     'bright_star': 'HIP 55282',
+     'bright_star': 'DELTA CRATERIS',
      'stars': [
               (32, 20, 3), (28, 30, 3), (48, 32, 3), (38, 47, 3), (18, 3, 3),
               (11, 32, 3), (28, 6, 3), (2, 28, 3)
@@ -492,15 +492,15 @@ CONSTELLATIONS = [
               (2, 3), (3, 1), (1, 5), (5, 7), (1, 0), (0, 6), (6, 4), (0, 2)
      ]},
     {'name': 'SEXTANS', 'season': 'SPRING', 'zodiac': False,
-     'bright_star': 'HIP 49641',
+     'bright_star': 'ALPHA SEXTANTIS',
      'stars': [(29, 6, 3), (48, 44, 3), (2, 7, 3), (3, 18, 3)],
      'lines': [(1, 0), (0, 2), (2, 3)]},
     {'name': 'ANTLIA', 'season': 'SPRING', 'zodiac': False,
-     'bright_star': 'HIP 51172',
+     'bright_star': 'ALPHA ANTLIAE',
      'stars': [(17, 17, 3), (48, 31, 3), (2, 33, 3)],
      'lines': [(2, 0), (0, 1)]},
     {'name': 'VELA', 'season': 'SPRING', 'zodiac': False,
-     'bright_star': 'REGOR',
+     'bright_star': 'GAMMA VELORUM',
      'stars': [
               (48, 27, 2), (35, 38, 2), (31, 17, 2), (26, 38, 2), (2, 31, 2),
               (17, 37, 3), (24, 12, 3), (9, 16, 3)
@@ -509,14 +509,14 @@ CONSTELLATIONS = [
               (1, 0), (0, 2), (2, 6), (6, 7), (7, 4), (4, 5), (5, 3), (3, 1)
      ]},
     {'name': 'MUSCA', 'season': 'SPRING', 'zodiac': False,
-     'bright_star': 'HIP 61585',
+     'bright_star': 'ALPHA MUSCAE',
      'stars': [
               (15, 22, 2), (9, 15, 2), (2, 39, 3), (48, 8, 3), (18, 42, 3),
               (27, 14, 3)
      ],
      'lines': [(3, 5), (5, 0), (0, 1), (1, 2), (2, 4), (4, 0)]},
     {'name': 'CHAMAELEON', 'season': 'SPRING', 'zodiac': False,
-     'bright_star': 'HIP 40702',
+     'bright_star': 'ALPHA CHAMAELEONTIS',
      'stars': [
               (48, 24, 3), (20, 21, 3), (2, 27, 3), (18, 29, 3), (4, 22, 3)
      ],
@@ -550,7 +550,7 @@ CONSTELLATIONS = [
               (13, 11), (11, 14), (14, 15)
      ]},
     {'name': 'SERPENS', 'season': 'SUMMER', 'zodiac': False,
-     'bright_star': 'SABIK',
+     'bright_star': 'UNUKALHAI',
      'stars': [
               (28, 40, 2), (46, 21, 2), (40, 30, 2), (12, 29, 2), (17, 36, 2),
               (45, 30, 3), (22, 40, 3), (45, 13, 3), (45, 23, 3), (48, 18, 3),
@@ -561,15 +561,15 @@ CONSTELLATIONS = [
               (8, 5), (5, 2), (0, 6), (6, 4), (4, 3), (3, 13)
      ]},
     {'name': 'SCUTUM', 'season': 'SUMMER', 'zodiac': False,
-     'bright_star': 'HIP 91117',
+     'bright_star': 'ALPHA SCUTI',
      'stars': [(29, 18, 3), (15, 2, 3), (35, 48, 3), (20, 22, 3)],
      'lines': [(1, 0), (0, 2), (2, 3), (3, 1)]},
     {'name': 'SAGITTA', 'season': 'SUMMER', 'zodiac': False,
-     'bright_star': 'HIP 98337',
+     'bright_star': 'GAMMA SAGITTAE',
      'stars': [(2, 14, 3), (30, 25, 3), (46, 36, 3), (48, 30, 3)],
      'lines': [(0, 1), (1, 3), (1, 2)]},
     {'name': 'LUPUS', 'season': 'SUMMER', 'zodiac': False,
-     'bright_star': 'HIP 71860',
+     'bright_star': 'ALPHA LUPI',
      'stars': [
               (43, 37, 2), (37, 26, 2), (20, 21, 2), (26, 19, 2), (26, 29, 2),
               (29, 48, 2), (7, 14, 2), (26, 8, 3), (11, 2, 3)
@@ -579,17 +579,17 @@ CONSTELLATIONS = [
               (8, 6), (6, 5)
      ]},
     {'name': 'NORMA', 'season': 'SUMMER', 'zodiac': False,
-     'bright_star': 'HIP 80000',
+     'bright_star': 'GAMMA NORMAE',
      'stars': [(18, 48, 3), (7, 24, 3), (43, 40, 3), (39, 2, 3)],
      'lines': [(2, 0), (0, 1), (1, 3), (3, 2)]},
     {'name': 'CORONA AUSTRALIS', 'season': 'SUMMER', 'zodiac': False,
-     'bright_star': 'HIP 94160',
+     'bright_star': 'BETA CORONAE AUSTRALIS',
      'stars': [
               (2, 22, 3), (3, 12, 3), (7, 7, 3), (4, 30, 3), (48, 43, 3)
      ],
      'lines': [(2, 1), (1, 0), (0, 3), (3, 4)]},
     {'name': 'ARA', 'season': 'SUMMER', 'zodiac': False,
-     'bright_star': 'HIP 85792',
+     'bright_star': 'ALPHA ARAE',
      'stars': [
               (25, 3, 2), (29, 26, 2), (44, 28, 2), (29, 29, 2), (27, 47, 3),
               (2, 6, 3), (48, 41, 3), (45, 17, 3)
@@ -600,7 +600,7 @@ CONSTELLATIONS = [
      'stars': [(2, 43, 2), (29, 7, 2), (48, 39, 2), (40, 24, 3)],
      'lines': [(0, 1), (1, 3), (3, 2), (2, 0)]},
     {'name': 'CIRCINUS', 'season': 'SUMMER', 'zodiac': False,
-     'bright_star': 'HIP 71908',
+     'bright_star': 'ALPHA CIRCINI',
      'stars': [(42, 48, 2), (13, 2, 3), (8, 6, 3)],
      'lines': [(1, 0), (0, 2)]},
     {'name': 'CEPHEUS', 'season': 'SUMMER', 'zodiac': False,
@@ -624,11 +624,11 @@ CONSTELLATIONS = [
      'stars': [(19, 48, 3), (22, 3, 3), (31, 2, 3)],
      'lines': [(0, 1), (1, 2)]},
     {'name': 'VULPECULA', 'season': 'SUMMER', 'zodiac': False,
-     'bright_star': 'HIP 95771',
+     'bright_star': 'ALPHA VULPECULAE',
      'stars': [(48, 23, 3), (2, 27, 3)],
      'lines': [(0, 1)]},
     {'name': 'TELESCOPIUM', 'season': 'SUMMER', 'zodiac': False,
-     'bright_star': 'HIP 90422',
+     'bright_star': 'ALPHA TELESCOPII',
      'stars': [(7, 2, 2), (3, 48, 3), (47, 2, 3)],
      'lines': [(2, 0), (0, 1)]},
     {'name': 'PAVO', 'season': 'SUMMER', 'zodiac': False,
@@ -643,11 +643,11 @@ CONSTELLATIONS = [
               (8, 3), (8, 9), (9, 7), (7, 2)
      ]},
     {'name': 'APUS', 'season': 'SUMMER', 'zodiac': False,
-     'bright_star': 'HIP 72370',
+     'bright_star': 'ALPHA APODIS',
      'stars': [(48, 33, 3), (7, 27, 3), (2, 17, 3), (13, 25, 3)],
      'lines': [(0, 1), (3, 2), (2, 1)]},
     {'name': 'LACERTA', 'season': 'SUMMER', 'zodiac': False,
-     'bright_star': 'HIP 111169',
+     'bright_star': 'ALPHA LACERTAE',
      'stars': [
               (23, 8, 3), (32, 48, 3), (24, 16, 3), (27, 2, 3), (17, 27, 3),
               (33, 42, 3), (23, 31, 3), (28, 20, 3), (26, 11, 3)
@@ -668,15 +668,15 @@ CONSTELLATIONS = [
               (12, 7), (7, 4), (4, 0), (0, 5), (5, 2), (2, 6), (6, 7)
      ]},
     {'name': 'TRIANGULUM', 'season': 'AUTUMN', 'zodiac': False,
-     'bright_star': 'HIP 10064',
+     'bright_star': 'BETA TRIANGULI',
      'stars': [(17, 2, 2), (47, 48, 2), (3, 12, 3)],
      'lines': [(1, 0), (0, 2), (2, 1)]},
     {'name': 'FORNAX', 'season': 'AUTUMN', 'zodiac': False,
-     'bright_star': 'HIP 14879',
+     'bright_star': 'ALPHA FORNACIS',
      'stars': [(2, 20, 3), (18, 30, 3), (48, 21, 3)],
      'lines': [(0, 1), (1, 2)]},
     {'name': 'SCULPTOR', 'season': 'AUTUMN', 'zodiac': False,
-     'bright_star': 'HIP 4577',
+     'bright_star': 'ALPHA SCULPTORIS',
      'stars': [(2, 19, 3), (41, 35, 3), (48, 25, 3), (35, 15, 3)],
      'lines': [(0, 3), (3, 2), (2, 1)]},
     {'name': 'PISCIS AUSTRINUS', 'season': 'AUTUMN', 'zodiac': False,
@@ -704,28 +704,28 @@ CONSTELLATIONS = [
      ],
      'lines': [(0, 1), (1, 2), (0, 3), (3, 1), (1, 5), (5, 4), (4, 2)]},
     {'name': 'TUCANA', 'season': 'AUTUMN', 'zodiac': False,
-     'bright_star': 'HIP 110130',
+     'bright_star': 'ALPHA TUCANAE',
      'stars': [
               (48, 23, 2), (27, 14, 3), (7, 35, 3), (2, 30, 3), (13, 36, 3),
               (42, 36, 3)
      ],
      'lines': [(3, 2), (2, 4), (4, 5), (5, 0), (0, 1), (1, 3)]},
     {'name': 'INDUS', 'season': 'AUTUMN', 'zodiac': False,
-     'bright_star': 'HIP 101772',
+     'bright_star': 'ALPHA INDI',
      'stars': [
               (48, 4, 2), (35, 46, 3), (22, 27, 3), (2, 35, 3), (43, 21, 3)
      ],
      'lines': [(1, 4), (4, 0), (0, 2), (2, 3), (3, 1)]},
     {'name': 'MICROSCOPIUM', 'season': 'AUTUMN', 'zodiac': False,
-     'bright_star': 'HIP 102831',
+     'bright_star': 'ALPHA MICROSCOPII',
      'stars': [(41, 48, 3), (9, 2, 3)],
      'lines': [(0, 1)]},
     {'name': 'OCTANS', 'season': 'AUTUMN', 'zodiac': False,
-     'bright_star': 'HIP 107089',
+     'bright_star': 'NU OCTANTIS',
      'stars': [(13, 2, 3), (7, 18, 3), (43, 48, 3)],
      'lines': [(2, 0), (0, 1), (1, 2)]},
     {'name': 'HYDRUS', 'season': 'AUTUMN', 'zodiac': False,
-     'bright_star': 'HIP 2021',
+     'bright_star': 'BETA HYDRI',
      'stars': [(41, 48, 2), (30, 2, 2), (9, 40, 2), (23, 21, 3)],
      'lines': [(0, 2), (2, 3), (3, 1), (1, 0)]},
 ]
@@ -775,7 +775,7 @@ class Constellations(Visual):
     description = "Night sky star map"
     category = "science_macro"
     GUIDE = {
-        'desc': 'Real star positions from the Hipparcos catalog (ESA, 1997) with constellation lines from Stellarium. Stars rendered at correct relative brightness. Joystick to rotate the sky.',
+        'desc': 'Real star positions from the Hipparcos catalog (ESA, 1997) with constellation lines from Stellarium. Star size shows one of three brightness classes. Step through all 88, by group or season.',
         'controls': {
             'Up/Down': 'Switch group',
             'Left/Right': 'Step through constellations',

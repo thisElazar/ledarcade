@@ -2,9 +2,10 @@
 Cloverleaf - Highway Interchanges
 ===================================
 Pre-computed path geometry for three interchange types:
-cloverleaf (270-degree loop ramps), diamond (diagonal ramps),
-turbine (sweeping Bezier curves). Vehicles follow complete
-origin-to-destination paths. Auto-cycles between types.
+cloverleaf (270-degree loop ramps), diamond (straight ramps that end at
+signals on the cross road), turbine (left-turn ramps that sweep round the
+centre). Vehicles follow complete origin-to-destination paths.
+Auto-cycles between types.
 
 Controls:
   Space    - Switch interchange type
@@ -25,6 +26,13 @@ NB_X = 33
 SB_X = 31
 EB_Y = 33
 WB_Y = 31
+
+
+def _turned(pts, quarter_turns):
+    """Rotate points clockwise about the centre: NB becomes EB, then SB, then WB."""
+    for _ in range(quarter_turns):
+        pts = [(GRID_SIZE - y, x) for x, y in pts]
+    return pts
 
 
 def _densify(waypoints):
@@ -69,7 +77,7 @@ class Interchange(Visual):
     description = "Highway interchanges"
     category = "road_rail"
     GUIDE = {
-        'desc': 'A highway interchange with looping ramps. Cars flow through the cloverleaf pattern, merging and diverging without stopping.',
+        'desc': 'Three ways to join two highways. In the cloverleaf and the turbine every turn has its own ramp and nobody stops; in the diamond the ramps end at traffic signals on the smaller road.',
     }
 
     TYPES = ['cloverleaf', 'diamond', 'turbine']
@@ -105,6 +113,7 @@ class Interchange(Visual):
         """Build road geometry and vehicle paths for current type."""
         self.road_pixels = set()
         self.paths = {}
+        self.stops = {}      # path key -> (stop line progress, signal phase)
 
         # Main highways (6px wide: x/y 29-34)
         for y in range(GRID_SIZE):
@@ -177,61 +186,86 @@ class Interchange(Visual):
                  + [(29, 22), (30, 24), (SB_X, 26), (SB_X, 66)])
         self.paths['WB_SB'] = _densify(nw_wp)
 
+        self._add_right_turns((42, 58), (58, 42))
+
+    def _add_right_turns(self, c1, c2):
+        """Four outer ramps for right turns, given the NB one's Bezier controls."""
+        ramp = [(NB_X, 66)] + _bezier((NB_X, 63), c1, c2, (63, EB_Y)) + [(66, EB_Y)]
+        for turns, key in enumerate(('NB_EB', 'EB_SB', 'SB_WB', 'WB_NB')):
+            pts = _densify(_turned(ramp, turns))
+            self._paint_path(pts, 1)
+            self.paths[key] = pts
+
     # ------------------------------------------------------------------
-    # Diamond: four short diagonal ramps
+    # Diamond: straight ramps ending at two signals on the cross road
     # ------------------------------------------------------------------
+    JUNCTION = 13            # distance of each signal from the centre
+    SIGNAL_TIME = 2.5        # seconds of green per phase
+    SIGNAL_PHASES = ('EB', 'WB', 'RAMP')
+
     def _build_diamond(self):
-        # NE ramp (NB->WB via diagonal)
-        ne_wp = [(NB_X, 66), (NB_X, 27), (36, 25), (40, WB_Y), (-3, WB_Y)]
-        ne_pts = _densify(ne_wp)
-        self._paint_path(ne_pts, 1)
-        self.paths['NB_WB'] = ne_pts
+        east, west = CENTER + self.JUNCTION, CENTER - self.JUNCTION
+        # The north-south highway runs free; NB ramps are on the east side.
+        off_nb = [(NB_X, 66), (NB_X, 60), (east, 37)]
+        on_nb = [(east, 27), (NB_X, 4), (NB_X, -3)]
+        half = {
+            'NB_EB': off_nb + [(east + 2, EB_Y), (66, EB_Y)],
+            'NB_WB': off_nb + [(east, WB_Y), (-3, WB_Y)],
+            'EB_NB': [(-3, EB_Y), (east, EB_Y)] + on_nb,
+            'WB_NB': [(66, WB_Y), (east + 2, WB_Y)] + on_nb,
+        }
+        opposite = {'NB': 'SB', 'SB': 'NB', 'EB': 'WB', 'WB': 'EB'}
+        routes = dict(half)
+        for key, pts in half.items():
+            a, b = key.split('_')
+            routes[f'{opposite[a]}_{opposite[b]}'] = _turned(pts, 2)
+        for key, pts in routes.items():
+            self.paths[key] = _densify(pts)
+            self._paint_path(self.paths[key], 1)
 
-        # SE ramp (EB->NB via diagonal)
-        se_wp = [(-3, EB_Y), (37, EB_Y), (39, 36), (NB_X, 39), (NB_X, -3)]
-        se_pts = _densify(se_wp)
-        self._paint_path(se_pts, 1)
-        self.paths['EB_NB'] = se_pts
+        # Stop lines: ramps just short of the cross road, cross-road traffic
+        # just short of each junction it reaches.
+        for key, pts in self.paths.items():
+            origin = key.split('_')[0]
+            lines = []
+            for i, (x, y) in enumerate(pts):
+                if origin in ('NB', 'SB'):
+                    if not key.endswith('_thru') and not lines and abs(y - CENTER) <= 6:
+                        lines.append((i, 'RAMP'))
+                    continue
+                sign = 1 if origin == 'EB' else -1
+                for junction in (west, east):
+                    if (abs(y - CENTER) < 2 and x * sign <= (junction - 4 * sign) * sign
+                            and (junction - 4 * sign - x) * sign < 0.75
+                            and (not lines or i - lines[-1][0] > 5)):
+                        lines.append((i, origin))
+            self.stops[key] = lines
 
-        # SW ramp (SB->EB via diagonal)
-        sw_wp = [(SB_X, -3), (SB_X, 37), (28, 39), (24, EB_Y), (66, EB_Y)]
-        sw_pts = _densify(sw_wp)
-        self._paint_path(sw_pts, 1)
-        self.paths['SB_EB'] = sw_pts
+    def _signal_phase(self):
+        return self.SIGNAL_PHASES[int(self.time / self.SIGNAL_TIME) % 3]
 
-        # NW ramp (WB->SB via diagonal)
-        nw_wp = [(66, WB_Y), (27, WB_Y), (25, 28), (SB_X, 25), (SB_X, 66)]
-        nw_pts = _densify(nw_wp)
-        self._paint_path(nw_pts, 1)
-        self.paths['WB_SB'] = nw_pts
+    def _at_red(self, v):
+        phase = self._signal_phase()
+        return any(line <= v['progress'] < line + 2 and wants != phase
+                   for line, wants in self.stops.get(v['key'], ()))
 
     # ------------------------------------------------------------------
-    # Turbine: four sweeping Bezier curves
+    # Turbine: left-turn ramps leave on the right and sweep round the centre
     # ------------------------------------------------------------------
     def _build_turbine(self):
-        # NE curve (NB->WB): sweeps through upper-right
-        ne_pts = _bezier((NB_X, 22), (NB_X, 6), (56, WB_Y), (42, WB_Y), 40)
-        ne_full = _densify([(NB_X, 66), (NB_X, 22)]) + ne_pts + _densify([(42, WB_Y), (-3, WB_Y)])
-        self._paint_path(ne_pts, 1)
-        self.paths['NB_WB'] = ne_full
+        # NB->WB: out to the far side of the ring, over the cross highway,
+        # round the top on the inside, then down into the westbound lanes.
+        ramp = ([(NB_X, 66)]
+                + _bezier((NB_X, 60), (NB_X, 50), (49, 44), (49, 32))
+                + _bezier((49, 32), (49, 24), (41, 20), (32, 20))
+                + _bezier((32, 20), (26, 20), (25, WB_Y), (18, WB_Y))
+                + [(-3, WB_Y)])
+        for turns, key in enumerate(('NB_WB', 'EB_NB', 'SB_EB', 'WB_SB')):
+            pts = _densify(_turned(ramp, turns))
+            self._paint_path(pts, 1)
+            self.paths[key] = pts
 
-        # SE curve (EB->NB): sweeps through lower-right
-        se_pts = _bezier((42, EB_Y), (58, EB_Y), (NB_X, 58), (NB_X, 42), 40)
-        se_full = _densify([(-3, EB_Y), (42, EB_Y)]) + se_pts + _densify([(NB_X, 42), (NB_X, -3)])
-        self._paint_path(se_pts, 1)
-        self.paths['EB_NB'] = se_full
-
-        # SW curve (SB->EB): sweeps through lower-left
-        sw_pts = _bezier((SB_X, 42), (SB_X, 58), (8, EB_Y), (22, EB_Y), 40)
-        sw_full = _densify([(SB_X, -3), (SB_X, 42)]) + sw_pts + _densify([(22, EB_Y), (66, EB_Y)])
-        self._paint_path(sw_pts, 1)
-        self.paths['SB_EB'] = sw_full
-
-        # NW curve (WB->SB): sweeps through upper-left
-        nw_pts = _bezier((22, WB_Y), (6, WB_Y), (SB_X, 6), (SB_X, 22), 40)
-        nw_full = _densify([(66, WB_Y), (22, WB_Y)]) + nw_pts + _densify([(SB_X, 22), (SB_X, 66)])
-        self._paint_path(nw_pts, 1)
-        self.paths['WB_SB'] = nw_full
+        self._add_right_turns((46, 60), (60, 46))
 
     # ------------------------------------------------------------------
     # Input
@@ -271,18 +305,15 @@ class Interchange(Visual):
             self.spawn_timer = 0
             self._spawn()
 
-        # Update vehicles — same-path following distance only.
-        # Cross-path traffic doesn't interact (grade-separated interchange).
-        for v in self.vehicles:
+        # Update vehicles. Cars follow any car close ahead that is heading the
+        # same way; roads that cross do so on different levels.
+        for i, v in enumerate(self.vehicles):
+            if self._at_red(v):
+                continue
             blocked = False
-            vx, vy = self._vehicle_pos(v)
-            for other in self.vehicles:
-                if other is v or other['key'] != v['key']:
-                    continue
-                if other['progress'] <= v['progress']:
-                    continue
-                ox, oy = self._vehicle_pos(other)
-                if math.hypot(ox - vx, oy - vy) < 5:
+            for j, other in enumerate(self.vehicles):
+                if i != j and self._is_ahead(v, other) and not (
+                        i < j and self._is_ahead(other, v)):
                     blocked = True
                     break
             if not blocked:
@@ -291,6 +322,26 @@ class Interchange(Visual):
         # Remove finished vehicles
         self.vehicles = [v for v in self.vehicles
                          if v['progress'] < len(self.paths[v['key']]) - 1]
+
+    def _heading(self, v):
+        path = self.paths[v['key']]
+        i = min(int(v['progress']), len(path) - 2)
+        dx, dy = path[i + 1][0] - path[i][0], path[i + 1][1] - path[i][1]
+        n = math.hypot(dx, dy) or 1.0
+        return dx / n, dy / n
+
+    def _is_ahead(self, v, other):
+        """True if other is just in front of v, in its lane and direction."""
+        vx, vy = self._vehicle_pos(v)
+        ox, oy = self._vehicle_pos(other)
+        dx, dy = ox - vx, oy - vy
+        if abs(dx) > 4 or abs(dy) > 4:
+            return False
+        hx, hy = self._heading(v)
+        gx, gy = self._heading(other)
+        along = dx * hx + dy * hy
+        return (0 < along < 4 and abs(dx * hy - dy * hx) < 1.2
+                and hx * gx + hy * gy > 0.5)
 
     def _spawn(self):
         """Spawn a vehicle on a random path."""
@@ -313,7 +364,7 @@ class Interchange(Visual):
 
         # Check spacing: don't spawn if another vehicle is near the start of this path
         for other in self.vehicles:
-            if other['key'] == key and other['progress'] < 8:
+            if other['key'][:2] == key[:2] and other['progress'] < 8:
                 return
 
         self.vehicles.append({
@@ -358,7 +409,18 @@ class Interchange(Visual):
             if x % 4 < 2:
                 self.display.set_pixel(x, CENTER, self.LANE_DASH)
 
-        # Draw vehicles (2px each)
+        # Diamond signals: a light beside each stop line
+        if self.stops:
+            phase = self._signal_phase()
+            for key in ('NB_WB', 'SB_EB', 'EB_thru', 'WB_thru'):
+                path = self.paths[key]
+                for line, wants in self.stops[key]:
+                    x, y = path[line]
+                    side = 3 if key in ('NB_WB', 'EB_thru') else -3
+                    x, y = (x + side, y) if wants == 'RAMP' else (x, y + side)
+                    self.display.set_pixel(int(x), int(y), (0, 200, 60) if wants == phase else (200, 0, 0))
+
+        # Draw vehicles
         for v in self.vehicles:
             x, y = self._vehicle_pos(v)
             ix, iy = int(x), int(y)

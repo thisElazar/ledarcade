@@ -4,7 +4,8 @@ DNA - Molecular Biology Visualization
 Interactive exploration of DNA structure and the central dogma of
 molecular biology on a 64x64 LED matrix.
 
-Scenarios: DOUBLE HELIX, REPLICATION, TRANSCRIPTION, CODONS, MUTATION, CHROMATIN
+Scenarios: DOUBLE HELIX, REPLICATION, TRANSCRIPTION, CODONS, MUTATION, CHROMATIN,
+CRISPR
 
 Controls:
   Left/Right     - Adjust animation speed
@@ -128,7 +129,7 @@ class DNA(Visual):
     description = "Molecular biology explorer"
     category = "science_micro"
     GUIDE = {
-        'desc': 'The central dogma of molecular biology, animated. Six scenarios: double helix structure, replication, transcription, codon reading, mutation, and chromatin packing.',
+        'desc': 'The central dogma of molecular biology, animated. Seven scenarios: double helix structure, replication, transcription, codon reading, mutation, chromatin packing, and CRISPR editing.',
         'legend': {
             '5\'': 'Five-prime end of a DNA strand, the chemical start point.',
             '3\'': 'Three-prime end of a DNA strand, the chemical end point.',
@@ -174,7 +175,7 @@ class DNA(Visual):
             return [
                 ("THE GENETIC CODE", (255, 255, 255)),
                 ("EACH CODON IS THREE RNA BASES", mid),
-                ("64 CODONS ENCODE 20 AMINO ACIDS", mid),
+                ("61 CODONS SPELL 20 AMINO ACIDS  3 SAY STOP", mid),
                 ("AUG = START  UAA UAG UGA = STOP", mid),
                 ("AMINO ACIDS FOLD INTO PROTEINS", mid),
             ]
@@ -410,7 +411,7 @@ class DNA(Visual):
                     'original': original,
                     'mutated': mutated,
                     'timer': 0.0,
-                    'repaired': random.random() < 0.9,
+                    'repaired': random.random() < 0.9,  # pace of the show, not a real rate
                 }
                 self.sequence[idx] = mutated
 

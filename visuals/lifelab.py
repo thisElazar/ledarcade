@@ -4,8 +4,9 @@ Life Lab - Set up a pattern and run it
 A bench for Conway's Life. Pick a famous seed, pick a rule, and set it
 running. LIFE itself only ever shows a random soup; here you choose what
 goes on the grid and watch that specific thing unfold — a glider gun firing
-on schedule, the R-pentomino thrashing for a thousand generations, a
-diehard vanishing exactly when it should.
+(until its own gliders wrap round the 64x64 grid and hit it, a little
+over 200 generations in), the R-pentomino thrashing until it settles at generation
+795, a diehard vanishing.
 
 The rule is any life-like B/S rulestring, so the same seed can be run under
 Conway's B3/S23, HighLife's B36/S23 (which builds replicators), or Day &

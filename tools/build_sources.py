@@ -77,6 +77,11 @@ def main():
     if ledger.get("_coverage"):
         out += ["**Coverage.** " + ledger["_coverage"], ""]
 
+    if ledger.get("_map_data"):
+        out += ["## Map data notices", ""]
+        for text in ledger["_map_data"]:
+            out += [text, ""]
+
     if corrections:
         out += ["## Lines that should change", "",
                 "The claim on the left is what the cabinet and the Field Guide "

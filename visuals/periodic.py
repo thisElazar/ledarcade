@@ -40,6 +40,8 @@ CATEGORY_NAMES = {
 
 # ---------------------------------------------------------------------------
 # All 118 elements: (symbol, name, atomic_number, [shell_electrons], category)
+# From element 104 on, shells and categories are predictions: too few atoms have
+# been made to measure them, and calculations differ (Ds and Rg, for example).
 # ---------------------------------------------------------------------------
 ELEMENTS = [
     ('H',  'HYDROGEN',      1,  [1],                          'nonmetal'),
@@ -220,13 +222,16 @@ ELECTRON_COLOR = (220, 240, 255)
 # Center of atom
 CX, CY = 32, 28
 
+# First element whose shells are only predicted
+PREDICTED_FROM = 104
+
 
 class Periodic(Visual):
     name = "ELEMENTS"
     description = "Bohr model atomic orbitals"
     category = "science_micro"
     GUIDE = {
-        'desc': 'Animated Bohr models for all 118 elements. Electrons orbit on shells, nuclei pulse. Element categories color-coded: alkali metals, noble gases, transition metals, lanthanides.',
+        'desc': 'Animated Bohr models for all 118 elements. Electrons orbit on shells, nuclei pulse. Element categories color-coded: alkali metals, noble gases, transition metals, lanthanides. From element 104 on, only a few atoms have ever been made, so their electron shells and categories are predictions.',
         'controls': {
             'Up/Down': 'Switch element category',
             'Left/Right': 'Step through elements',
@@ -234,6 +239,7 @@ class Periodic(Visual):
         },
         'legend': {
             'element and number': 'Element symbol and atomic number (protons in nucleus).',
+            'PREDICTED': 'The shells and category shown come from calculation, not measurement.',
         },
     }
 
@@ -383,12 +389,15 @@ class Periodic(Visual):
                 ey = int(CY + r * math.sin(angle))
                 d.set_pixel(ex, ey, ELECTRON_COLOR)
 
-        # --- Bottom label (3 phases, 5s each) ---
-        phase = int(self.label_timer / 5) % 3
+        # --- Bottom label (3 phases, or 4 with PREDICTED, in one 8s visit) ---
+        predicted = self.cur_z >= PREDICTED_FROM
+        phase = int(self.label_timer / (2.0 if predicted else 5.0)) % (4 if predicted else 3)
         if phase == 0:
             label = self.cur_name
         elif phase == 1:
             label = f"{self.cur_symbol} - {self.cur_z}"
+        elif phase == 3:
+            label = 'PREDICTED'
         else:
             label = CATEGORY_NAMES.get(self.cur_cat, self.cur_cat.upper())
 

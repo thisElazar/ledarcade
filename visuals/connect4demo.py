@@ -5,15 +5,16 @@ Two AIs play Connect 4 using bitboard-based alpha-beta search.
 
 Historical context: Connect 4 was solved by Victor Allis in 1988 and
 independently by James D. Allen. First player wins with perfect play
-starting from the center column. This engine uses techniques from that
-era: bitboard position encoding for O(1) win detection (John Tromp's
+starting from the center column. This engine does not reproduce either
+solver. It uses standard search techniques: bitboard position encoding for O(1) win detection (John Tromp's
 shift-AND technique), negamax with alpha-beta pruning, a transposition
 table, and center-biased move ordering.
 
 AI Strategy:
 - Bitboard representation — each side is a 49-bit integer
 - O(1) win detection via shift-AND on four directions
-- Negamax with alpha-beta pruning, iterative deepening to depth 20+
+- Negamax with alpha-beta pruning, iterative deepening for 50 ms a
+  move: 6-8 plies early on (desktop PC), more as the board fills
 - Transposition table with exact / lower / upper bound entries
 - Move ordering: center columns first [3, 2, 4, 1, 5, 0, 6]
 - Evaluation: all 69 four-in-a-row windows scored by threat level,
@@ -72,7 +73,7 @@ for _r in range(3):
         _FOUR_MASKS.append(_m)
 _FOUR_MASKS = tuple(_FOUR_MASKS)                  # tuple for speed
 
-# Positional weight per column (center columns matter most — Allis 1988)
+# Positional weight per column (center columns are in more four-in-a-row lines)
 _COL_WEIGHT = (0, 1, 2, 3, 2, 1, 0)
 
 from time import monotonic as _clock
@@ -102,9 +103,9 @@ def _has_won(bb):
 class Connect4AI:
     """Bitboard negamax engine with iterative deepening and TT.
 
-    Uses the same algorithmic foundations as Victor Allis's 1988 solver:
-    bitboard encoding, alpha-beta pruning, transposition table, and
-    center-biased move ordering.  Iterative deepening with a wall-clock
+    Bitboard encoding, alpha-beta pruning, transposition table, and
+    center-biased move ordering. (Victor Allis's 1988 solver worked
+    differently: proven strategic rules plus search.) Iterative deepening with a wall-clock
     budget keeps the demo smooth on any hardware.
     """
 

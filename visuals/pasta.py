@@ -1,7 +1,7 @@
 """Pasta Shapes - Pixel art pasta reference on 64x64 LED matrix.
 
 Each of 20 pasta shapes gets a small pixel art illustration in the top half,
-with name, Italian meaning, region, and sauce pairings as reference text below.
+with name, what the name means, region, and sauce pairings as reference text below.
 """
 
 from . import Visual
@@ -314,7 +314,7 @@ PASTAS = [
     # ── LONG (family 0) ──────────────────────────────────
     {'name': 'SPAGHETTI', 'family': 0, 'num': 1,
      'meaning': 'LITTLE STRINGS',
-     'region': 'CAMPANIA',
+     'region': 'ITALY',
      'sauces': 'CARBONARA / AGLIO E OLIO / POMODORO / ALLE VONGOLE',
      'sprite': _SPAGHETTI},
     {'name': 'LINGUINE', 'family': 0, 'num': 2,
@@ -360,7 +360,7 @@ PASTAS = [
      'sauces': 'SEAFOOD / RAGU / STUFFED / SORRENTINA',
      'sprite': _PACCHERI},
     {'name': 'MACARONI', 'family': 1, 'num': 10,
-     'meaning': 'BLESSED DOUGH',
+     'meaning': 'NAME ORIGIN DISPUTED',
      'region': 'CAMPANIA',
      'sauces': 'CHEESE SAUCE / BAKED / TOMATO / CREAM',
      'sprite': _MACARONI},
@@ -388,7 +388,7 @@ PASTAS = [
      'sprite': _CONCHIGLIE},
     {'name': 'CAVATAPPI', 'family': 2, 'num': 15,
      'meaning': 'CORKSCREWS',
-     'region': 'SOUTHERN ITALY',
+     'region': 'ITALY, 1960S',
      'sauces': 'MAC & CHEESE / RAGU / PESTO / ARRABBIATA',
      'sprite': _CAVATAPPI},
     {'name': 'STROZZAPRETI', 'family': 2, 'num': 16,
@@ -399,7 +399,7 @@ PASTAS = [
 
     # ── FILLED (family 3) ────────────────────────────────
     {'name': 'RAVIOLI', 'family': 3, 'num': 17,
-     'meaning': 'LITTLE TURNIPS',
+     'meaning': 'NAME ORIGIN UNCERTAIN',
      'region': 'LIGURIA',
      'sauces': 'SAGE BUTTER / MARINARA / CREAM / BROWN BUTTER',
      'sprite': _RAVIOLI},
@@ -409,14 +409,14 @@ PASTAS = [
      'sauces': 'BROTH / CREAM / RAGU / SAGE BUTTER',
      'sprite': _TORTELLINI},
     {'name': 'AGNOLOTTI', 'family': 3, 'num': 19,
-     'meaning': 'PRIESTS CAPS',
+     'meaning': 'NAME ORIGIN DISPUTED',
      'region': 'PIEDMONT',
      'sauces': 'BUTTER / ROAST JUS / SAGE / PAN DRIPPINGS',
      'sprite': _AGNOLOTTI},
 
     # ── SHEET (family 4) ─────────────────────────────────
     {'name': 'LASAGNA', 'family': 4, 'num': 20,
-     'meaning': 'COOKING POT',
+     'meaning': 'POT OR FLATBREAD (DISPUTED)',
      'region': 'EMILIA-ROMAGNA',
      'sauces': 'BOLOGNESE / BECHAMEL / RICOTTA / PESTO',
      'sprite': _LASAGNA},
@@ -437,7 +437,7 @@ class Pasta(Visual):
     description = "Pasta shapes reference"
     category = "cooking"
     GUIDE = {
-        'desc': 'Pixel art pasta shape reference. 20 shapes, each rendered as a small illustration with name, Italian meaning, region of origin, and sauce pairings. 5 families: long, tube, shaped, filled, and sheet.',
+        'desc': 'Pixel art pasta shape reference. 20 shapes, each rendered as a small illustration with its name, what the name means (or that this is disputed), a region it is associated with, and sauce pairings. 5 families: long, tube, shaped, filled, and sheet.',
         'controls': {
             'Left/Right': 'Cycle through entries',
             'Up/Down': 'Jump between families',

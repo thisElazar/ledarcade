@@ -12,20 +12,23 @@ Controls:
 """
 
 import math
+from datetime import date
 from . import Visual, Colors
 
 # ---------------------------------------------------------------------------
 # Calendar data
 # ---------------------------------------------------------------------------
+# DAY 0 / YR 1 lines give the epoch a calendar counts from, reckoned back later;
+# they are not when or where it was invented.
 CALENDARS = [
-    {'name': 'MAYAN',       'origin': 'MESOAMERICA 3114 BCE', 'color': (160, 140, 60)},
-    {'name': 'ISLAMIC',     'origin': 'ARABIA 622 CE',        'color': (40, 160, 80)},
-    {'name': 'CHINESE',     'origin': 'CHINA 2637 BCE',       'color': (200, 50, 40)},
-    {'name': 'HEBREW',      'origin': 'MESOPOTAMIA 3761 BCE', 'color': (60, 100, 200)},
+    {'name': 'MAYAN',       'origin': 'DAY 0: 3114 BCE', 'color': (160, 140, 60)},
+    {'name': 'ISLAMIC',     'origin': 'YR 1: 622 CE',         'color': (40, 160, 80)},
+    {'name': 'CHINESE',     'origin': 'YR 1: 2637 BCE',      'color': (200, 50, 40)},
+    {'name': 'HEBREW',      'origin': 'YR 1: 3761 BCE', 'color': (60, 100, 200)},
     {'name': 'GREGORIAN',   'origin': 'EUROPE 1582 CE',       'color': (180, 180, 200)},
     {'name': 'EGYPTIAN',    'origin': 'EGYPT 3000 BCE',       'color': (200, 170, 80)},
     {'name': 'FRENCH REP.', 'origin': 'FRANCE 1793 CE',       'color': (50, 80, 200)},
-    {'name': 'ETHIOPIAN',   'origin': 'ETHIOPIA 8 CE',        'color': (60, 160, 60)},
+    {'name': 'ETHIOPIAN',   'origin': 'YR 1: 8 CE',           'color': (60, 160, 60)},
 ]
 
 NUM_CALENDARS = len(CALENDARS)
@@ -216,10 +219,10 @@ ZODIAC_SPRITES = {
     ],
 }
 
-# Hebrew months
+# Hebrew months; Adar I is only there in leap years
 HEBREW_MONTHS = [
     'TISHREI', 'CHESHVAN', 'KISLEV', 'TEVET',
-    'SHEVAT', 'ADAR', 'NISAN', 'IYYAR',
+    'SHEVAT', 'ADAR I (LEAP)', 'ADAR', 'NISAN', 'IYYAR',
     'SIVAN', 'TAMMUZ', 'AV', 'ELUL',
 ]
 
@@ -249,9 +252,26 @@ ETHIOPIAN_MONTHS = [
 # We'll animate 9.16.4.1.0 as a sample (interesting nonzero digits)
 MAYAN_LONG_COUNT = [0, 1, 4, 16, 9]  # kin, uinal, tun, katun, baktun (bottom to top)
 
+# Rat year that the zodiac display starts from
+CHINESE_CYCLE_START = 2020
+
 CYCLE_ANIM = 4.0   # seconds for animation phase
 CYCLE_HOLD = 2.0   # seconds to hold after animation
 CYCLE_TOTAL = CYCLE_ANIM + CYCLE_HOLD
+
+
+def chinese_year(ce_year):
+    """(running year number, animal) for the Chinese year starting in ce_year.
+
+    Year 1 is taken as 2637 BCE, one of two common conventions.
+    """
+    return ce_year + 2637, ZODIAC_ANIMALS[(ce_year - 4) % 12]
+
+
+def decimal_time(day_fraction):
+    """French Republican (hours, minutes): 10 hours a day, 100 minutes an hour."""
+    hours = (day_fraction % 1.0) * 10
+    return hours, (hours % 1.0) * 100
 
 
 class Calendars(Visual):
@@ -482,7 +502,7 @@ class Calendars(Visual):
         gold = (220, 190, 60)
 
         animal_idx = int(self.time * 0.12) % 12
-        animal_name = ZODIAC_ANIMALS[animal_idx]
+        animal_name = chinese_year(CHINESE_CYCLE_START + animal_idx)[1]
         sprite = ZODIAC_SPRITES[animal_name]
 
         # Fade in based on progress
@@ -505,8 +525,9 @@ class Calendars(Visual):
 
         # Animal name and year
         d.draw_text_small(2, 34, animal_name, red)
-        cycle_num = 4721 + animal_idx  # approximate Chinese year
-        d.draw_text_small(2, 40, "YEAR %d" % cycle_num, (160, 140, 50))
+        ce_year = CHINESE_CYCLE_START + animal_idx
+        d.draw_text_small(2, 40, "YEAR %d" % chinese_year(ce_year)[0], (160, 140, 50))
+        d.draw_text_small(2, 46, "FROM %d CE" % ce_year, (110, 96, 40))
 
         # Decorative corner dots
         if progress > 0.6:
@@ -541,7 +562,7 @@ class Calendars(Visual):
             self._draw_triangle(d, pts_down, c)
 
         # Month name
-        month_idx = int(self.time * 0.25) % 12
+        month_idx = int(self.time * 0.25) % len(HEBREW_MONTHS)
         d.draw_text_small(2, 46, HEBREW_MONTHS[month_idx], blue)
 
         # Lunar phase dots
@@ -583,10 +604,10 @@ class Calendars(Visual):
             dx = 5 + i * 8
             d.draw_text_small(dx, 15, ch, dim)
 
-        # Grid of days (show February as example, 28 days, starts on Saturday)
-        start_dow = 6  # Saturday
-        num_days = 28
-        today = 16  # "today"
+        # Grid of days (February 2026 as the example)
+        start_dow = (date(2026, 2, 1).weekday() + 1) % 7  # 0 = Sunday
+        num_days = (date(2026, 3, 1) - date(2026, 2, 1)).days
+        today = 16  # an example day
 
         days_shown = int(num_days * progress)
         for day in range(1, days_shown + 1):
@@ -708,7 +729,7 @@ class Calendars(Visual):
 
         # Hour hand (decimal time: 10 hours in a day)
         if progress > 0.5:
-            dec_hour = (self.time * 0.05) % 10
+            dec_hour, dec_min = decimal_time(self.time * 0.005)
             h_angle = dec_hour * math.pi * 2 / 10 - math.pi / 2
             hx = int(cx + 8 * math.cos(h_angle))
             hy = int(cy + 8 * math.sin(h_angle))
@@ -716,7 +737,6 @@ class Calendars(Visual):
 
         # Minute hand
         if progress > 0.6:
-            dec_min = (self.time * 0.5) % 100
             m_angle = dec_min * math.pi * 2 / 100 - math.pi / 2
             mx = int(cx + 11 * math.cos(m_angle))
             my = int(cy + 11 * math.sin(m_angle))
@@ -761,7 +781,6 @@ class Calendars(Visual):
             if is_pagume:
                 # Special highlight for 13th month
                 d.draw_rect(bx, by, 13, 8, gold, filled=False)
-                d.draw_text_small(bx + 1, by + 1, "P", gold)
                 d.draw_text_small(bx + 1, by + 1, "13", gold)
             else:
                 month_c = green if (i % 2 == 0) else dim
@@ -780,5 +799,5 @@ class Calendars(Visual):
 
         # Days note
         if progress > 0.8:
-            note = "5 EXTRA" if m_idx == 12 else "30 DAYS"
+            note = "5 OR 6" if m_idx == 12 else "30 DAYS"
             d.draw_text_small(36, 52, note, dim)

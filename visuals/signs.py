@@ -41,7 +41,6 @@ SIGN_MANIFEST = [
     ('SOUTH KOREA', 'stop', 'kr_stop'),
     ('ISRAEL', 'stop', 'il_stop'),
     ('THAILAND', 'stop', 'th_stop'),
-    ('ETHIOPIA', 'stop', 'et_stop'),
     ('INDIA', 'stop', 'in_stop'),
     ('CUBA', 'stop', 'cu_stop'),
     ('VIETNAM', 'stop', 'vn_stop'),
@@ -51,7 +50,6 @@ SIGN_MANIFEST = [
     ('GERMANY', 'yield', 'de_yield'),
     ('FRANCE', 'yield', 'fr_yield'),
     ('BRAZIL', 'yield', 'br_yield'),
-    ('SOUTH KOREA', 'yield', 'kr_yield'),
     ('SWEDEN', 'yield', 'se_yield'),
     ('IRELAND', 'yield', 'ie_yield'),
     ('VIETNAM', 'yield', 'vn_yield'),
@@ -184,13 +182,21 @@ _TYPE_LABELS = {
     'warning': 'WARNING',
 }
 
+# Pictures that show something other than their group's usual sign
+_STEM_LABELS = {
+    'us_pedestrian': 'PEDESTRIANS',
+    'de_pedestrian': 'PEDESTRIANS',
+    'br_pedestrian': 'PEDESTRIANS',
+    'fr_pedestrian': 'CHILDREN',
+}
+
 
 class Signs(Visual):
     name = "SIGNS"
     description = "Street signs of the world"
     category = "road_rail"
     GUIDE = {
-        'desc': 'Street signs from around the world — stop signs, speed limits, yield signs, and highway markers from 6 continents. 63 signs across 6 categories.',
+        'desc': 'Street signs from around the world — stop, yield, speed limit, no entry, pedestrian and warning signs from 5 continents. 61 signs across 6 categories.',
         'controls': {
             'Up/Down': 'Switch category',
             'Left/Right': 'Browse signs',
@@ -304,7 +310,7 @@ class Signs(Visual):
                     d.set_pixel(SX + x, SY + y, color)
 
         # Country name + sign type label at bottom
-        type_label = _TYPE_LABELS.get(sign_type, '')
+        type_label = _STEM_LABELS.get(stem) or _TYPE_LABELS.get(sign_type, '')
         label = f"{name} {type_label}"
         max_chars = 14
         if len(label) > max_chars:

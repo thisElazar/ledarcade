@@ -101,7 +101,7 @@ class Synthesizer(Visual):
     description = "Modular synth panel"
     category = "music"
     GUIDE = {
-        'desc': 'A modular synthesizer with oscillators, filters, and patch cables. Waveforms morph on screen as parameters change.',
+        'desc': 'A modular synthesizer panel: three oscillators, knobs, lights, a patch bay and a VU meter. Change the master frequency and the waveforms tighten or stretch; swap the patch and the cables move.',
         'legend': {
             'SIN': 'Sine-wave oscillator.',
             'SAW': 'Sawtooth-wave oscillator.',

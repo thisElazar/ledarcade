@@ -90,7 +90,7 @@ class ColorTheory(Visual):
     description = "Color theory reference"
     category = "science_bench"
     GUIDE = {
-        'desc': 'Color wheel, complementary colors, and color mixing. Additive and subtractive models side by side on the LED grid.',
+        'desc': 'Color wheel, complementary colors, and color mixing. Additive mixing (light) and subtractive mixing (ink) have a page each. The wheel is the red-green-blue wheel that screens use, so opposites here can differ from a painter\'s wheel.',
         'controls': {
             'Up/Down': 'Switch page',
             'Left/Right': 'Adjust the current page',
@@ -99,7 +99,7 @@ class ColorTheory(Visual):
         'legend': {
             'V:#%': 'Brightness setting, as a percentage.',
             'RED ORG YEL ... ROS': 'Three-letter hue names around the wheel: red, orange, yellow, yellow-green, green, spring, cyan, sky, blue, violet, magenta, rose.',
-            'R/Y/B': 'Primary colors (red, yellow, blue) marked on the color wheel.',
+            'R/Y/B': 'A painter\'s primaries (red, yellow, blue). They sit unevenly because this is the wheel of light, built from red, green and blue.',
             'SUBTRACT': 'Subtractive mixing: how pigments and inks combine (cyan, magenta, yellow), the partner of the ADDITIVE page.',
         },
     }

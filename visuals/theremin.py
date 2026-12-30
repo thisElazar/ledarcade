@@ -36,10 +36,10 @@ class Theremin(Visual):
     description = "Electronic theremin instrument"
     category = "music"
     GUIDE = {
-        'desc': 'The only instrument you play without touching. Side view with pitch antenna, volume loop, and electromagnetic field arcs. Waveform display shows the output.',
+        'desc': 'Played without touching it: one hand sets the pitch at the rod, the other sets the volume at the loop. The nearer the hand to the rod, the higher the note; the nearer to the loop, the quieter. Side view with pitch antenna, volume loop, and electromagnetic field arcs. Waveform display shows the output.',
         'credit': 'Léon Theremin, 1920',
         'legend': {
-            'F=#': 'Pitch frequency readout (range 1-8).',
+            'PITCH #': 'How high the note is, on a 1 to 8 scale made up for this display.',
             'SAW': 'Sawtooth waveform is selected.',
         },
     }
@@ -153,7 +153,7 @@ class Theremin(Visual):
         px, py = self._pitch_hand_pos()
         antenna_tip_x, antenna_tip_y = 56, 4
         dist = math.sqrt((px - antenna_tip_x) ** 2 + (py - antenna_tip_y) ** 2)
-        # Closer = higher frequency (range 1-8 Hz visual)
+        # Closer = higher (display scale 1-8, not hertz)
         freq = max(1.0, min(8.0, 30.0 / (dist + 2.0)))
         return freq
 
@@ -162,8 +162,8 @@ class Theremin(Visual):
         vx, vy = self._volume_hand_pos()
         loop_cx, loop_cy = 10, 30
         dist = math.sqrt((vx - loop_cx) ** 2 + (vy - loop_cy) ** 2)
-        # Closer = louder (range 0.1-1.0)
-        amp = max(0.1, min(1.0, 1.0 - dist / 25.0))
+        # Closer = quieter (range 0.1-1.0)
+        amp = max(0.1, min(1.0, dist / 16.0))
         return amp
 
     # -- Waveform generation --
@@ -371,7 +371,7 @@ class Theremin(Visual):
                 if phase == 0:
                     d.draw_text_small(2, 0, wtype, (60, 60, 80))
                 else:
-                    d.draw_text_small(2, 0, f"F={freq:.1f}", (60, 60, 80))
+                    d.draw_text_small(2, 0, f"PITCH {freq:.1f}", (60, 60, 80))
 
     def draw(self):
         d = self.display

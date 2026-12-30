@@ -10,7 +10,24 @@ Controls:
 """
 
 import math
+import re
 from . import Visual, Display, Colors, GRID_SIZE
+
+
+MODEL_FILE = "/proc/device-tree/model"
+
+
+def pi_model(path=MODEL_FILE):
+    """This board's model, shortened to fit the panel; "" when it isn't a Pi."""
+    try:
+        with open(path) as f:
+            text = f.read()
+    except (OSError, UnicodeDecodeError):
+        return ""
+    m = re.match(r"Raspberry (Pi .*?)(?: Rev\b.*)?$", text.strip("\0\n "))
+    if not m:
+        return ""
+    return m.group(1).upper().replace(" MODEL ", " ").replace(" PLUS", "+")[:15]
 
 
 class About(Visual):
@@ -18,7 +35,7 @@ class About(Visual):
     description = "System info"
     category = "utility"
     GUIDE = {
-        'desc': "Hardware and build details for the cabinet — what's inside and who made it. A second page hides a retro terminal HELLO WORLD easter egg.",
+        'desc': "Hardware and build details for the cabinet — what's inside. A second page hides a retro terminal HELLO WORLD easter egg.",
         'legend': {
             'HUB75': 'Ribbon-cable connector standard for RGB LED matrix panels.',
         },
@@ -30,6 +47,7 @@ class About(Visual):
     def reset(self):
         self.time = 0.0
         self.page = 0  # 0 = system info, 1 = hello world
+        self.board = pi_model() or "RASPBERRY PI"
 
     def handle_input(self, input_state) -> bool:
         # Buttons always exit
@@ -76,7 +94,7 @@ class About(Visual):
 
         # More info
         self.display.draw_text_small(2, 32, "HUB75", Colors.GRAY)
-        self.display.draw_text_small(2, 39, "RASPBERRY PI 3", Colors.WHITE)
+        self.display.draw_text_small(2, 39, self.board, Colors.WHITE)
 
         # Fun stats
         self.display.draw_text_small(2, 50, "4096 PIXELS", Colors.GRAY)

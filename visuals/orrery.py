@@ -3,7 +3,8 @@ Orrery - Clockwork Solar System
 ===============================
 A brass clockwork model of the solar system. Central sun with planets
 on arms orbiting at different speeds and distances. Inner planets zip
-around while outer planets crawl. Gears visible at the base driving the arms.
+around while outer planets crawl. A meshing gear train turns at
+the base for show; it is not the train that would drive the arms.
 
 Controls:
   Left/Right - Adjust time scale
@@ -42,7 +43,7 @@ PLANETS = [
     {"name": "Jupiter", "color": (255, 200, 150), "radius": 28, "period": 49.0,   "size": 3},
 ]
 
-# Gear definitions for the base mechanism
+# Gears at the base: ornamental, but each pair touches and meshes
 GEARS = [
     {"teeth": 8,  "r": 5, "cx": 10, "cy": 56, "color": BRASS},
     {"teeth": 12, "r": 7, "cx": 22, "cy": 56, "color": COPPER},
@@ -60,7 +61,7 @@ class Orrery(Visual):
     description = "Brass clockwork solar system"
     category = "mechanics"
     GUIDE = {
-        'desc': 'A clockwork model of the solar system. Brass arms carry planets at their correct relative orbital speeds, with gears visible at the base. Named after the 4th Earl of Orrery.',
+        'desc': 'A clockwork model of the solar system. Brass arms carry planets at their correct relative orbital speeds, with ornamental gears turning at the base. Named after the 4th Earl of Orrery.',
         'credit': 'Graham & Tompion, 1704',
     }
 
@@ -101,12 +102,12 @@ class Orrery(Visual):
             angular_velocity = self.base_speed / planet["period"]
             self.planet_angles[i] += angular_velocity * dt
 
-        # Update gear angles (purely decorative, linked to base speed)
-        for i in range(len(GEARS)):
-            # Alternate direction, varying speeds
-            direction = 1 if i % 2 == 0 else -1
-            speed_factor = 1.0 + (i * 0.3)
-            self.gear_angles[i] += direction * self.base_speed * speed_factor * dt
+        # Gear train: neighbours turn opposite ways, slowed by the tooth ratio,
+        # with a tooth of one facing a gap of the next where they touch
+        self.gear_angles[0] += self.base_speed * dt
+        for i in range(1, len(GEARS)):
+            ratio = GEARS[i - 1]["teeth"] / GEARS[i]["teeth"]
+            self.gear_angles[i] = math.pi - self.gear_angles[i - 1] * ratio
 
         # Sun pulse
         self.sun_pulse += dt * 3.0

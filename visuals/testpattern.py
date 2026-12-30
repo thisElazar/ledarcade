@@ -38,7 +38,7 @@ class TestPattern(Visual):
     description = "Test all pixels"
     category = "utility"
     GUIDE = {
-        'desc': 'A diagnostic that exercises every one of the 4,096 LEDs across all primary colors — a marching cursor, quadrant tests, and full-field fills — to catch dead or miswired pixels.',
+        'desc': 'A diagnostic that exercises every one of the 4,096 LEDs across all primary colors — a marching cursor, a four-colour quadrant test, and a full-white fill — to catch dead or miswired pixels.',
         'legend': {
             'P:#': 'Current pixel index in the march sequence (raster order 0-4095).',
             '# PX/S': 'March cursor speed in pixels per second.',

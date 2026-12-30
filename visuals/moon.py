@@ -45,11 +45,9 @@ PALETTES = [
 MOON_R = 22
 CX, CY = 32, 28
 
-# Synodic month for live-mode calculation
+# Mean synodic month, for the day count
 _SYNODIC_PERIOD = 29.53059  # days
-# Known new moon: Jan 6 2000 18:14 UTC
-_NEW_MOON_EPOCH = datetime.datetime(2000, 1, 6, 18, 14, 0,
-                                    tzinfo=datetime.timezone.utc)
+_J2000 = datetime.datetime(2000, 1, 1, 12, 0, 0, tzinfo=datetime.timezone.utc)
 
 # ---------------------------------------------------------------------------
 # Procedural craters (deterministic seed)
@@ -126,12 +124,25 @@ def _generate_horizon():
 HORIZON = _generate_horizon()
 
 
+def _phase_angle_at(when):
+    """Phase angle at a UTC time: 0 new, pi/2 first quarter, pi full.
+
+    Mean elongation plus the largest periodic terms, for the uneven speeds of
+    the Moon and Sun (Meeus, Astronomical Algorithms, ch. 48).
+    """
+    t = (when - _J2000).total_seconds() / 86400.0 / 36525.0
+    d = math.radians((297.8501921 + 445267.1114034 * t) % 360)     # elongation
+    sun = math.radians((357.5291092 + 35999.0502909 * t) % 360)    # anomalies
+    moon = math.radians((134.9633964 + 477198.8675055 * t) % 360)
+    corr = (6.289 * math.sin(moon) - 2.100 * math.sin(sun)
+            + 1.274 * math.sin(2 * d - moon) + 0.658 * math.sin(2 * d)
+            + 0.214 * math.sin(2 * moon) + 0.110 * math.sin(d))
+    return (d + math.radians(corr)) % (2 * math.pi)
+
+
 def _get_live_phase_angle():
     """Compute the current lunar phase angle from system UTC time."""
-    now = datetime.datetime.now(datetime.timezone.utc)
-    delta = (now - _NEW_MOON_EPOCH).total_seconds() / 86400.0
-    phase_frac = (delta % _SYNODIC_PERIOD) / _SYNODIC_PERIOD
-    return phase_frac * 2 * math.pi
+    return _phase_angle_at(datetime.datetime.now(datetime.timezone.utc))
 
 
 def _phase_name_from_angle(angle):
@@ -168,7 +179,7 @@ class MoonPhases(Visual):
     description = "Lunar phase cycle with realistic shadows"
     category = "science_macro"
     GUIDE = {
-        'desc': 'The lunar cycle animated with astronomically correct illumination. The terminator sweeps across the Moon’s surface from new to full and back.',
+        'desc': 'Starts on the Moon’s real phase right now, worked out from the clock. The button switches to manual, where the terminator sweeps from new to full and back.',
         'controls': {
             'Button': 'Toggle live / manual mode',
             'Left/Right': 'Step phase (manual mode)',

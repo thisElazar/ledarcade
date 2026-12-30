@@ -27,9 +27,9 @@ class AllGames(GamePlaylist):
 
 class ArcadeMix(GamePlaylist):
     name = "ARCADE MIX"
-    description = "Classic arcade cabinet games"
+    description = "Classic arcade-style games"
     GUIDE = {
-        'desc': 'A shuffled run through the classic arcade cabinet games — the quarter-eaters of the golden age.',
+        'desc': 'A shuffled run through classic arcade cabinet games, with a few early computer and console hits mixed in.',
     }
 
     @classmethod
@@ -61,7 +61,7 @@ class Shooters(GamePlaylist):
     name = "SHOOTERS"
     description = "Space shooters and blasters"
     GUIDE = {
-        'desc': 'A mix of the space shooters and blasters — everything with a fire button.',
+        'desc': 'A mix of five space shooters and blasters.',
     }
 
     @classmethod

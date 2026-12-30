@@ -30,7 +30,7 @@ class Solids(Visual):
     description = "Rotating polyhedra"
     category = "math"
     GUIDE = {
-        'desc': 'The five Platonic solids — tetrahedron, cube, octahedron, dodecahedron, icosahedron — rotating in 3D wireframe. The only regular convex polyhedra that exist.',
+        'desc': '35 polyhedra turning in 3D wireframe: the 5 Platonic solids, the 13 Archimedean solids, 4 Kepler-Poinsot stars, and the 13 Catalan solids, each the dual of an Archimedean one.',
         'legend': {
             'V# E# F#': 'Vertex count, edge count, and face count of the currently shown solid.',
         },
@@ -109,8 +109,8 @@ class Solids(Visual):
             # Rotate X (tilt)
             y2 = y * cos_rx - z2 * sin_rx
             z3 = y * sin_rx + z2 * cos_rx
-            # Perspective
-            persp = 80.0 / (80.0 + z3 * 0.3)
+            # Perspective (+z is toward the viewer, matching the depth shading)
+            persp = 80.0 / (80.0 - z3 * 0.3)
             sx = int(cx + x2 * persp)
             sy = int(cy - y2 * persp)
             projected.append((sx, sy))

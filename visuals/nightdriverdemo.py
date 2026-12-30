@@ -5,10 +5,8 @@ Night Driver plays itself with AI navigating the road at night.
 
 AI Strategy:
 - Stay on the road by tracking road edges/markers
-- Steer toward center of road
-- Adjust steering based on upcoming curves
-- Maintain appropriate speed for turns
-- Counter the curve push force to stay centered
+- Steer toward the road's center, which swings sideways in a turn
+- Ease off the gas in sharp turns
 """
 
 from . import Visual, Display, Colors, GRID_SIZE
@@ -88,15 +86,15 @@ class NightDriverDemo(Visual):
     def _decide_action(self):
         """AI decision-making for Night Driver.
 
-        Physics-based approach: calculate the curve push rate the game applies,
-        add a position correction term, and steer based on the net desired rate.
+        Hold a target spot on the road. The road itself swings in a turn, so
+        everything is measured from the game's road center.
         """
         game = self.game
 
         self.ai_steer_left = False
         self.ai_steer_right = False
 
-        player_x = game.player_x  # -1.0 to 1.0, 0 = center
+        player_x = game.player_x - game.road_center  # Offset from road center
         curve = game.curve
         speed = game.speed
         max_speed = game.max_speed
@@ -105,14 +103,6 @@ class NightDriverDemo(Visual):
         # Sharper curve + higher speed = more reason to coast
         curve_severity = abs(curve) * (speed / max_speed)
         self.ai_gas = curve_severity < 0.4
-
-        # Replicate the game's physics to know the exact push rate
-        speed_factor = speed / max_speed
-        steer_speed = 2.0 + speed_factor * 1.5
-        curve_push = curve * 0.5
-        curve_push = max(-steer_speed * 0.75, min(steer_speed * 0.75, curve_push))
-        # Positive curve_push → player_x decreases (pushed left)
-        # To counter, we need positive steer rate (steer right)
 
         # Check for oncoming traffic - emergency dodge if in danger zone
         oncoming_near = False
@@ -131,11 +121,8 @@ class NightDriverDemo(Visual):
         # Oncoming cars at x = -0.55 to -0.35, collision width ~0.35
         target_x = 0.2 if oncoming_near else 0.08
 
-        # Position correction: steer toward target with proportional gain
-        correction = (target_x - player_x) * 4.0
-
-        # Total desired steering rate = counter curve + correct position
-        desired_rate = curve_push + correction
+        # Steer toward the target spot
+        desired_rate = (target_x - player_x) * 4.0
 
         # Dead zone to prevent oscillation when nearly centered
         if desired_rate > 0.15:

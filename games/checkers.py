@@ -30,7 +30,7 @@ class Checkers(Game):
     category = "2_player"
     GUIDE = {
         'desc': 'Jump and capture diagonally. Reach the far side to king a piece. Capture all opponent pieces or block all their moves to win. Solved in 2007 — perfect play always draws.',
-        'how': "If a capture is available you must take it, and landing in position for another jump lets you keep capturing in the same turn. A king moves and captures diagonally in any direction; a regular piece only moves forward.",
+        'how': "If a capture is available you must take it, and landing in position for another jump lets you keep capturing in the same turn, unless the jump crowns the piece: that ends the turn. A king moves and captures diagonally in any direction; a regular piece only moves forward.",
         'legend': {
             'P#': "Whose turn it is: P1 is red (starts at the bottom), P2 is blue (starts at the top). Also names the winner.",
         },
@@ -210,13 +210,13 @@ class Checkers(Game):
         self.board[from_row][from_col] = None
 
         # Check for king promotion
-        if piece.player == PLAYER_1 and to_row == 0:
-            piece.is_king = True
-        elif piece.player == PLAYER_2 and to_row == 7:
+        far_row = 0 if piece.player == PLAYER_1 else 7
+        crowned = to_row == far_row and not piece.is_king
+        if crowned:
             piece.is_king = True
 
-        # Check for multi-jump
-        if is_jump:
+        # Check for multi-jump (a piece crowned by this jump must stop)
+        if is_jump and not crowned:
             more_jumps = self.can_continue_jumping(to_col, to_row)
             if more_jumps:
                 self.multi_jump_pos = (to_col, to_row)

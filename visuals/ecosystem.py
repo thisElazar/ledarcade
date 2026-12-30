@@ -1,11 +1,11 @@
 """
 Ecosystem - Multi-Trophic Food Web Simulation
 ===============================================
-Five trophic levels: Soil -> Grass -> Herbivore -> Predator -> Apex.
+Soil nutrients feed four trophic levels: Grass -> Herbivore -> Predator -> Apex.
 Each organism has an energy budget -- eat to gain, move to spend,
 reproduce when surplus, die when depleted. Dead organisms decompose
-back into soil nutrients. The 10% rule emerges naturally: far fewer
-apex predators than herbivores, always.
+back into soil nutrients. Populations boom and crash; a level that dies
+out is reseeded.
 
 Controls:
   Left/Right  - Sunlight / primary productivity
@@ -46,7 +46,7 @@ class Ecosystem(Visual):
     description = "Multi-trophic food web"
     category = "science_macro"
     GUIDE = {
-        'desc': 'A food web with an energy budget. Five trophic levels — soil, grass, herbivore, predator, apex — each eat, move, reproduce, and die. The 10% rule emerges on its own: always far fewer apex predators than herbivores.',
+        'desc': 'A food web with an energy budget. Soil feeds grass, then herbivores (blue), predators (orange) and apex hunters (pink) each eat the level below. Numbers boom and crash; a level that dies out is reseeded.',
     }
 
     def __init__(self, display: Display):

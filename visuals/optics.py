@@ -25,14 +25,16 @@ MAX_RAY_STEPS = 200
 
 # ── Spectral colors (ROYGBIV) ──────────────────────────────────
 
+# n: Schott F2 flint glass, from its Sellmeier formula (refractiveindex.info)
+
 SPECTRUM = [
-    {'name': 'RED',    'wavelength': 700, 'color': (255,   0,   0), 'n': 1.510},
-    {'name': 'ORANGE', 'wavelength': 620, 'color': (255, 127,   0), 'n': 1.516},
-    {'name': 'YELLOW', 'wavelength': 580, 'color': (255, 255,   0), 'n': 1.520},
-    {'name': 'GREEN',  'wavelength': 530, 'color': (  0, 255,   0), 'n': 1.525},
-    {'name': 'BLUE',   'wavelength': 470, 'color': (  0,   0, 255), 'n': 1.530},
-    {'name': 'INDIGO', 'wavelength': 440, 'color': ( 75,   0, 130), 'n': 1.535},
-    {'name': 'VIOLET', 'wavelength': 410, 'color': (148,   0, 211), 'n': 1.540},
+    {'name': 'RED',    'wavelength': 700, 'color': (255,   0,   0), 'n': 1.6126},
+    {'name': 'ORANGE', 'wavelength': 620, 'color': (255, 127,   0), 'n': 1.6175},
+    {'name': 'YELLOW', 'wavelength': 580, 'color': (255, 255,   0), 'n': 1.6207},
+    {'name': 'GREEN',  'wavelength': 530, 'color': (  0, 255,   0), 'n': 1.6259},
+    {'name': 'BLUE',   'wavelength': 470, 'color': (  0,   0, 255), 'n': 1.6349},
+    {'name': 'INDIGO', 'wavelength': 440, 'color': ( 75,   0, 130), 'n': 1.6410},
+    {'name': 'VIOLET', 'wavelength': 410, 'color': (148,   0, 211), 'n': 1.6490},
 ]
 
 # ── Palettes ────────────────────────────────────────────────────
@@ -157,7 +159,7 @@ class Optics(Visual):
     description = "Geometric ray tracing"
     category = "science_bench"
     GUIDE = {
-        'desc': 'Geometric ray tracing from first principles. Light enters a prism and splits into spectral colors at their correct refractive indices. Other scenarios show lenses, mirrors, and kaleidoscopes.',
+        'desc': 'Geometric ray tracing from first principles. Light enters a prism and splits into spectral colors, each bent by its own refractive index in a real prism glass (Schott F2 flint). Other scenarios show a thin lens and light bouncing between mirrors.',
     }
 
     def __init__(self, display: Display):
@@ -272,7 +274,7 @@ class Optics(Visual):
         v2 = (cx + size * 0.6, cy)
         self.prisms.append({
             'vertices': [v0, v1, v2],
-            'n_base': 1.52,
+            'n_base': 1.62,
         })
         # White beam: 7 rays (ROYGBIV), bundled together from left
         for s in SPECTRUM:

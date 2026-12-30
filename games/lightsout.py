@@ -19,9 +19,9 @@ class LightsOut(Game):
     category = "toys"
     GUIDE = {
         'desc': 'Press a light and its neighbors toggle. Turn all lights off to win. Solvable with linear algebra over GF(2), but trial and error works too.',
-        'how': 'Clearing a puzzle scores bonus points based on how few moves it took, then starts a harder puzzle with more toggles to undo. There is no life count or time limit - you keep leveling up until you stop playing.',
+        'how': 'Clearing a puzzle scores bonus points based on how few moves it took, then starts a new puzzle scrambled with more toggles. There is no life count or time limit - you keep leveling up until you stop playing.',
         'legend': {
-            'L#': 'Current level; puzzles need more toggles to solve, and get harder, as levels rise.',
+            'L#': 'Current level; each level is scrambled with 2 more random toggles. Puzzles get harder over about the first 10 levels, then level off.',
             'M:#': 'Moves made on this puzzle.',
             'top-right number': 'Lights still lit; the goal is to get this to zero.',
             'BEST:L#': 'Highest level cleared since the cabinet was last powered on.',
@@ -212,7 +212,8 @@ class LightsOut(Game):
     def draw_hud(self):
         """Draw level, moves, and lights remaining."""
         self.display.draw_text_small(1, 1, f"L{self.level}", Colors.YELLOW)
-        self.display.draw_text_small(20, 1, f"M:{self.moves}", Colors.WHITE)
+        if not self.solved:  # CLEAR! takes this spot
+            self.display.draw_text_small(20, 1, f"M:{self.moves}", Colors.WHITE)
 
         lights_on = self.count_lights_on()
         self.display.draw_text_small(44, 1, f"{lights_on}", self.LIGHT_ON if lights_on > 0 else Colors.GREEN)
@@ -284,6 +285,6 @@ class LightsOut(Game):
 
     def draw_win(self):
         """Draw win message."""
-        self.display.draw_text_small(12, 1, "CLEAR!", Colors.GREEN)
+        self.display.draw_text_small(18, 1, "CLEAR!", Colors.GREEN)
         if self.level >= self.best_level:
-            self.display.draw_text_small(30, 57, "NEW BEST!", Colors.YELLOW)
+            self.display.draw_text_small(26, 57, "NEW BEST!", Colors.YELLOW)

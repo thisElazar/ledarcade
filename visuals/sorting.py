@@ -1,8 +1,8 @@
 """
 Sorting - Algorithm Visualization
 ====================================
-64 bars sorted by classic algorithms. Watch bubble sort's O(n^2) struggle
-vs merge sort's elegant O(n log n) divide-and-conquer.
+64 bars sorted by classic algorithms. Merge sort needs far fewer comparisons
+than bubble sort, but it merges in place here, so it makes as many moves.
 
 Controls:
   Left/Right  - Adjust speed (steps per tick)
@@ -143,12 +143,15 @@ def _quick_sort_rec(arr, lo, hi):
     yield ('range', lo, hi)
     # Median-of-three pivot selection
     mid = (lo + hi) // 2
+    yield ('compare', lo, mid)
     if arr[lo] > arr[mid]:
         arr[lo], arr[mid] = arr[mid], arr[lo]
         yield ('swap', lo, mid)
+    yield ('compare', lo, hi)
     if arr[lo] > arr[hi]:
         arr[lo], arr[hi] = arr[hi], arr[lo]
         yield ('swap', lo, hi)
+    yield ('compare', mid, hi)
     if arr[mid] > arr[hi]:
         arr[mid], arr[hi] = arr[hi], arr[mid]
         yield ('swap', mid, hi)

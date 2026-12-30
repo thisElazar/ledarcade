@@ -2,7 +2,7 @@
 
 Controls:
   Up/Down    - Cycle through scales
-  Left/Right - Transpose root note (C, C#, D, ... B)
+  Left/Right - Transpose root note (C, Db, D, ... B)
   Action     - Toggle note names / interval numbers / scale degrees
 """
 
@@ -12,12 +12,56 @@ from . import Visual
 # ── Note names in chromatic order ─────────────────────────────────
 CHROMATIC = ['C', 'C#', 'D', 'Eb', 'E', 'F', 'F#', 'G', 'Ab', 'A', 'Bb', 'B']
 
+# Both spellings of the five black-key roots
+ROOT_SPELLINGS = {1: ('Db', 'C#'), 3: ('Eb', 'D#'), 6: ('F#', 'Gb'),
+                  8: ('Ab', 'G#'), 10: ('Bb', 'A#')}
+LETTERS = 'CDEFGAB'
+LETTER_SEMITONES = [0, 2, 4, 5, 7, 9, 11]
+
 # ── Scale degree labels (relative to major scale) ─────────────────
 # Indexed by semitone offset 0-11; None = not in any diatonic position
 DEGREE_LABELS = {
     0: 'R', 1: 'b2', 2: '2', 3: 'b3', 4: '3', 5: '4',
     6: 'b5', 7: '5', 8: 'b6', 9: '6', 10: 'b7', 11: '7',
 }
+
+# Scales whose extra note is a raised degree, not the lowered one above it
+DEGREE_OVERRIDES = {
+    'LYDIAN': {6: '#4'},
+    'HUNGARIAN': {6: '#4'},
+    'WHOLE TONE': {6: '#4', 8: '#5'},
+}
+
+
+def degree_label(scale, iv):
+    """Degree name ('R', 'b3', '#4'...) of a semitone offset in a scale."""
+    return DEGREE_OVERRIDES.get(scale['name'], {}).get(iv, DEGREE_LABELS[iv])
+
+
+def _spell_from(root_name, scale):
+    """Spell a scale from a named root: each degree keeps its own letter."""
+    letter = LETTERS.index(root_name[0])
+    root = LETTER_SEMITONES[letter] + root_name.count('#') - root_name.count('b')
+    names = []
+    for iv in scale['intervals']:
+        degree = degree_label(scale, iv)
+        step = 0 if degree == 'R' else int(degree[-1]) - 1
+        li = (letter + step) % 7
+        acc = (root + iv - LETTER_SEMITONES[li] + 6) % 12 - 6
+        # 'x' is the usual sign for a double sharp
+        mark = 'x' if acc == 2 else '#' * acc if acc > 0 else 'b' * -acc
+        names.append(LETTERS[li] + mark)
+    return names
+
+
+def spell_scale(root, scale):
+    """Note names for a scale on a chromatic root, using the root spelling
+    that needs the fewest accidentals."""
+    if scale['name'] == 'CHROMATIC':
+        return [CHROMATIC[(root + iv) % 12] for iv in scale['intervals']]
+    options = [_spell_from(name, scale)
+               for name in ROOT_SPELLINGS.get(root, (CHROMATIC[root],))]
+    return min(options, key=lambda names: (max(map(len, names)), sum(map(len, names))))
 
 # ── Scale data ────────────────────────────────────────────────────
 SCALES = [
@@ -233,7 +277,8 @@ class Scales(Visual):
         'legend': {
             '#/#': 'Current scale position out of all scales.',
             'R': 'Root note marker (scale degree 1).',
-            'b#': 'Flatted scale degree (lowered a half step).',
+            'b# / ##': 'Lowered (b) or raised (#) scale degree, by a half step.',
+            'x': 'Double sharp, raised a whole step (rare, in NOTES mode).',
             'numbers on the keys': "In NUMBERS mode, the note's place in the scale; in DEGREES mode, its scale degree.",
             'NAT / HARM / MEL / PENT': 'Short scale names: natural, harmonic and melodic minor; MAJ PENT and MIN PENT are the pentatonic scales.',
         },
@@ -301,7 +346,7 @@ class Scales(Visual):
         """Draw scale name and key at top."""
         d.draw_rect(0, 0, 64, 8, HEADER_BG)
 
-        root_name = CHROMATIC[root]
+        root_name = spell_scale(root, scale)[0]
         title = root_name + ' ' + scale['name']
 
         # Truncate if too long for display
@@ -373,23 +418,21 @@ class Scales(Visual):
         white_y = KB_BOTTOM + 2
         black_y = white_y + 7  # stagger black-key labels to avoid overlap
 
-        for iv in scale['intervals']:
+        names = spell_scale(root, scale)
+        for idx, iv in enumerate(scale['intervals']):
             semitone = (root + iv) % 12
             is_black, cx, kx, kw = KEY_MAP[semitone]
             is_root = (semitone == root)
 
             if self.display_mode == 0:
                 # Note names — use raw text for proper # and b glyphs
-                label = CHROMATIC[semitone]
+                label = names[idx]
             elif self.display_mode == 1:
                 # Interval numbers (1-based position in scale)
-                idx = scale['intervals'].index(iv)
                 label = str(idx + 1)
             else:
                 # Scale degrees
-                label = DEGREE_LABELS.get(iv, '?')
-                if len(label) > 2:
-                    label = label[:2]
+                label = degree_label(scale, iv)
 
             lc = _root_color(root, sat=1.0, val=1.0) if is_root else _dim(color, 0.9)
 

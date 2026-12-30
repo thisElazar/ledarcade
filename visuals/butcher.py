@@ -3,7 +3,7 @@
 Four animals (Beef, Pork, Lamb, Chicken) with primal cut regions shown as
 colored zones on pixel-art silhouettes.  Up/Down cycles animals, Left/Right
 cycles primal cuts (highlighting the region); the selected primal's retail
-cuts and cooking info are shown alongside.
+cuts are listed below.
 """
 
 from . import Visual
@@ -79,12 +79,6 @@ def _beef_regions():
     for y in range(7, 18):
         for x in range(24, 34):
             r.add((x, y))
-    # Add head/neck area
-    for y in range(0, 7):
-        for sp in _BEEF_SPANS:
-            if sp[0] == y:
-                for x in range(sp[1], sp[2] + 1):
-                    r.add((x, y))
     regions['CHUCK'] = r
 
     # Rib: x 18-24, y 10-17
@@ -139,7 +133,7 @@ def _beef_regions():
             r.add((x, y))
     regions['FLANK'] = r
 
-    # Shank: front and rear legs
+    # Shank: front leg (the rear leg stays with the round)
     r = set()
     for y in range(21, 26):
         for x in range(33, 39):
@@ -194,7 +188,7 @@ _PORK_SPANS = [
 
 def _pork_regions():
     regions = {}
-    # Shoulder/Butt: x 30-47, y 3-14 (front quarter including head)
+    # Shoulder/Butt: x 30-47, y 3-14 (front quarter)
     r = set()
     for y in range(0, 15):
         for sp in _PORK_SPANS:
@@ -234,7 +228,7 @@ def _pork_regions():
             r.add((x, y))
     regions['SPARE RIBS'] = r
 
-    # Hock: front and rear lower legs
+    # Hock: front lower leg (the rear leg stays with the ham)
     r = set()
     for y in range(20, 25):
         for x in range(32, 38):
@@ -320,7 +314,7 @@ def _lamb_regions():
             r.add((x, y))
     regions['BREAST'] = r
 
-    # Shank: front and rear lower legs
+    # Shank: front lower leg (the rear leg stays with the leg)
     r = set()
     for y in range(19, 25):
         for x in range(30, 36):
@@ -456,6 +450,7 @@ ANIMALS = [
         'color': ANIMAL_COLORS[0],
         'spans': _BEEF_SPANS,
         'regions': _BEEF_REGIONS,
+        'body_top': 7,     # rows above are head
         'silhouette_w': 48,
         'cuts': [
             {'name': 'CHUCK', 'retail': 'CHUCK ROAST / GROUND BEEF / FLAT IRON'},
@@ -474,6 +469,7 @@ ANIMALS = [
         'color': ANIMAL_COLORS[1],
         'spans': _PORK_SPANS,
         'regions': _PORK_REGIONS,
+        'body_top': 8,     # rows above are head
         'silhouette_w': 48,
         'cuts': [
             {'name': 'SHOULDER', 'retail': 'PULLED PORK / BOSTON BUTT / PICNIC'},
@@ -489,6 +485,7 @@ ANIMALS = [
         'color': ANIMAL_COLORS[2],
         'spans': _LAMB_SPANS,
         'regions': _LAMB_REGIONS,
+        'body_top': 7,     # rows above are head
         'silhouette_w': 46,
         'cuts': [
             {'name': 'SHOULDER', 'retail': 'SHOULDER ROAST / BLADE CHOP / STEW MEAT'},
@@ -496,7 +493,7 @@ ANIMALS = [
             {'name': 'LOIN', 'retail': 'LOIN CHOP / SADDLE / NOISETTE'},
             {'name': 'LEG', 'retail': 'LEG OF LAMB / BONELESS LEG / SHANK END'},
             {'name': 'BREAST', 'retail': 'BREAST / RIBLETS / DENVER RIBS'},
-            {'name': 'SHANK', 'retail': 'BRAISED SHANK / OSSO BUCO'},
+            {'name': 'SHANK', 'retail': 'LAMB SHANK'},
         ],
     },
     {
@@ -504,6 +501,8 @@ ANIMALS = [
         'color': ANIMAL_COLORS[3],
         'spans': _CHICKEN_SPANS,
         'regions': _CHICKEN_REGIONS,
+        'body_top': 7,     # rows above are head
+        'nested': ('TENDERLOIN', 'BACK', 'OYSTER'),
         'silhouette_w': 39,
         'cuts': [
             {'name': 'BREAST', 'retail': 'WHOLE BREAST / SPLIT BREAST / CUTLET'},
@@ -518,6 +517,31 @@ ANIMALS = [
 ]
 
 
+def _own_pixels(animal):
+    """Give every body pixel to exactly one cut: {pixel: cut index}.
+
+    Cuts nested inside a larger one claim first. Pixels no region covers go to
+    the nearest cut. Head pixels belong to none.
+    """
+    names = [c['name'] for c in animal['cuts']]
+    regions = animal['regions']
+    body = {p for p in _spans_to_pixels(animal['spans']) if p[1] >= animal['body_top']}
+    nested = animal.get('nested', ())
+    owner = {}
+    for name in sorted(names, key=lambda n: n not in nested):
+        for px in regions[name] & body:
+            owner.setdefault(px, names.index(name))
+    mapped = sorted(owner)
+    for x, y in sorted(body - set(owner)):
+        near = min(mapped, key=lambda p: (p[0] - x) ** 2 + (p[1] - y) ** 2)
+        owner[(x, y)] = owner[near]
+    return owner
+
+
+for _a in ANIMALS:
+    _a['owner'] = _own_pixels(_a)
+
+
 def _dim(color, factor=0.4):
     return (int(color[0] * factor), int(color[1] * factor), int(color[2] * factor))
 
@@ -527,7 +551,7 @@ class Butcher(Visual):
     description = "Butcher cut charts"
     category = "cooking"
     GUIDE = {
-        'desc': "Primal-cut charts for beef, pork, lamb, and chicken. Each animal is a pixel-art silhouette with its butcher's regions shaded in; drill into any primal to see the retail cuts and how to cook them.",
+        'desc': "Primal-cut charts for beef, pork, lamb, and chicken. Each animal is a pixel-art silhouette with its butcher's regions shaded in; step through the primals to see which retail cuts come from each. The head is left plain: it is not one of these cuts.",
         'controls': {
             'Up/Down': 'Switch animal',
             'Left/Right': 'Cycle primal cut',
@@ -664,7 +688,6 @@ class Butcher(Visual):
     def _draw_silhouette(self, d, animal, cut):
         """Draw the animal silhouette with colored cut regions."""
         spans = animal['spans']
-        regions = animal['regions']
         cuts = animal['cuts']
         current_cut_name = cut['name']
 
@@ -689,15 +712,7 @@ class Butcher(Visual):
         # Determine blink state for selected cut
         blink_on = (int(self._blink_timer * 4) % 2) == 0
 
-        # Build a mapping: for each pixel, which cut does it belong to?
-        # (first match wins for overlapping regions)
-        pixel_cut_map = {}
-        for ci, c in enumerate(cuts):
-            cname = c['name']
-            if cname in regions:
-                for px in regions[cname]:
-                    if px not in pixel_cut_map:
-                        pixel_cut_map[px] = ci
+        pixel_cut_map = animal['owner']
 
         # Base silhouette color (dim)
         base_color = _dim(animal['color'], 0.2)

@@ -2180,9 +2180,9 @@
   "visuals/beamengine.py::BeamEngine": {
    "found": "2026-09-20",
    "labels": {
-    "{n}SPM": {
-     "as_drawn": "8SPM",
-     "meaning": "engine speed in strokes (power cycles) per minute",
+    "{n}RPM": {
+     "as_drawn": "8RPM",
+     "meaning": "engine speed in turns of the flywheel per minute",
      "kind": "abbreviation",
      "where": "top-left, always",
      "evidence": "visuals/beamengine.py:464",
@@ -2198,7 +2198,7 @@
     "injection valve pixel color: gold = open (exhaust stroke), dark = closed — visuals/beamengine.py:300-304"
    ],
    "confidence": "medium",
-   "notes": "SPM ('strokes per minute', a steam-engine-specific term per the code comment) is judged non-universal unlike RPM/BPM, so it is recorded; this is a borderline call. guide_controls only says 'Adjust engine speed', never naming SPM, so on_site is false."
+   "notes": "Was SPM until 2026-12-30: the number is flywheel turns, not strokes."
   },
   "visuals/bml.py::BML": {
    "found": "2026-09-20",
@@ -2460,9 +2460,9 @@
      "in_recording": true,
      "checked": true
     },
-    "(XX)": {
-     "as_drawn": "(Cb)",
-     "meaning": "two-letter cloud-genus abbreviation for the selected type (e.g. Cb=Cumulonimbus, Ci=Cirrus, Cc=Cirrocumulus, Cs=Cirrostratus, Lc=Lenticular, As=Altostratus, Ac=Altocumulus, Cu=Cumulus, Ma=Mammatus, Ns=Nimbostratus, Sc=Stratocumulus, St=Stratus, Fg=Fog)",
+    "XX": {
+     "as_drawn": "Cb",
+     "meaning": "two-letter cloud-genus abbreviation for the selected type (e.g. Cb=Cumulonimbus, Ci=Cirrus, Cc=Cirrocumulus, Cs=Cirrostratus, len=Lenticular, As=Altostratus, Ac=Altocumulus, Cu=Cumulus, mam=Mammatus, Ns=Nimbostratus, Sc=Stratocumulus, St=Stratus, FG=Fog)",
      "kind": "abbreviation",
      "where": "detail view, directly under the cloud name (e.g. '(Cb)'); sky-view bottom info bar shows it paired with the full name (e.g. 'CUMULONIMBUS (Cb)')",
      "evidence": "visuals/clouds.py:355-444 ('abbr' field per cloud), 757 & 764 (detail view abbr draw), 668-674 (sky view combined label)",
@@ -2704,13 +2704,13 @@
    "labels": {
     "RAYLEIGH {n}": {
      "as_drawn": "RAYLEIGH 20.0",
-     "meaning": "effective Rayleigh number (temperature gradient x 10): how hard the heating drives convection. Shown for 2 s after Left/Right adjusts the gradient.",
+     "meaning": "how hard the heating drives convection, on a made-up scale (gradient x 10); not a computed Rayleigh number",
      "kind": "notation",
      "where": "transient overlay, 2s after Left/Right input",
      "evidence": "visuals/convection.py:127-128,133-134 (computed/labeled), :157-159 (_rayleigh def), :255 (drawn)",
      "explained_same_screen": false,
      "spelled_out_elsewhere": "",
-     "on_site": false,
+     "on_site": true,
      "in_recording": true,
      "checked": true
     }
@@ -3246,7 +3246,7 @@
    "labels": {
     "SWT": {
      "as_drawn": "SWT",
-     "meaning": "sweetness intensity bar (0-5 scale)",
+     "meaning": "sweet: the row names which of the cuisine's listed ingredients bring that taste ('-' for none)",
      "kind": "abbreviation",
      "where": "leftmost column of the 5 flavor-bar rows, always visible when a cuisine is shown",
      "evidence": "visuals/flavors.py:25,244-251",
@@ -3258,7 +3258,7 @@
     },
     "SOR": {
      "as_drawn": "SOR",
-     "meaning": "sourness intensity bar (0-5 scale)",
+     "meaning": "sour: the row names which of the cuisine's listed ingredients bring that taste ('-' for none)",
      "kind": "abbreviation",
      "where": "flavor-bar rows, always visible when a cuisine is shown",
      "evidence": "visuals/flavors.py:25,244-251",
@@ -3270,7 +3270,7 @@
     },
     "SLT": {
      "as_drawn": "SLT",
-     "meaning": "saltiness intensity bar (0-5 scale)",
+     "meaning": "salty: the row names which of the cuisine's listed ingredients bring that taste ('-' for none)",
      "kind": "abbreviation",
      "where": "flavor-bar rows, always visible when a cuisine is shown",
      "evidence": "visuals/flavors.py:25,244-251",
@@ -3282,7 +3282,7 @@
     },
     "SPC": {
      "as_drawn": "SPC",
-     "meaning": "spiciness intensity bar (0-5 scale)",
+     "meaning": "spicy: the row names which of the cuisine's listed ingredients bring that taste ('-' for none)",
      "kind": "abbreviation",
      "where": "flavor-bar rows, always visible when a cuisine is shown",
      "evidence": "visuals/flavors.py:25,244-251",
@@ -3294,7 +3294,7 @@
     },
     "UMA": {
      "as_drawn": "UMA",
-     "meaning": "umami intensity bar (0-5 scale)",
+     "meaning": "umami: the row names which of the cuisine's listed ingredients bring that taste ('-' for none)",
      "kind": "abbreviation",
      "where": "flavor-bar rows, always visible when a cuisine is shown",
      "evidence": "visuals/flavors.py:25,244-251",
@@ -3417,18 +3417,17 @@
   "visuals/fluid.py::FluidTunnel": {
    "found": "2026-09-20",
    "labels": {
-    "Re=": {
-     "as_drawn": "Re=12",
-     "meaning": "Reynolds number — a dimensionless ratio of inertial to viscous forces, computed as (inflow speed 3.0 x obstacle size 8/64) / viscosity; higher means more turbulent flow. Drawn values run from about Re=187 (thickest viscosity) to Re=7500 (thinnest), Re=1875 at the default viscosity.",
+    "VISCOSITY {n}": {
+     "as_drawn": "VISCOSITY 2.0",
+     "meaning": "how thick the simulated fluid is, in units of this simulation (viscosity x 10000)",
      "kind": "abbreviation",
      "where": "top-left overlay, shown briefly (~2s) after adjusting viscosity with left/right",
      "evidence": "visuals/fluid.py:417-424,438-447,499-502",
      "explained_same_screen": false,
      "spelled_out_elsewhere": "",
-     "on_site": false,
+     "on_site": true,
      "in_recording": true,
-     "checked": true,
-     "review": "imprecise: The ledger's as_drawn example 'Re=12' is two orders of magnitude off — with _RE_UL = 3.0*8/64 = 0.375 and viscosity clamped to 0.00005..0.002, the label can only ever read roughly 187 to 7500."
+     "checked": true
     }
    },
    "other_encodings": [
@@ -3608,7 +3607,7 @@
    "labels": {
     "PREC": {
      "as_drawn": "PREC {n}",
-     "meaning": "precession-rate control setting, shown as a percentage of its max (no % sign drawn)",
+     "meaning": "precession rate in degrees per second",
      "kind": "abbreviation",
      "where": "top-left, always",
      "evidence": "visuals/gyroscope.py:298",
@@ -3629,10 +3628,10 @@
    "found": "2026-09-20",
    "labels": {
     "BZ": {
-     "as_drawn": "BZ CLASSIC",
+     "as_drawn": "BZ WAVES",
      "meaning": "Belousov-Zhabotinsky - the chemical reaction whose spiral waves this Hodgepodge Machine automaton reproduces",
      "kind": "abbreviation",
-     "where": "top-left region-name overlay, shown ~2s after a param adjustment when g/n fall in the BZ CLASSIC region (g 4.0-7.0, n 48-80)",
+     "where": "top-left region-name overlay, shown ~2s after a param adjustment when g/n fall in the BZ WAVES region (g 4.0-7.0, n 48-80)",
      "evidence": "visuals/hodgelab.py:22,270",
      "explained_same_screen": false,
      "spelled_out_elsewhere": "",
@@ -3669,7 +3668,7 @@
     "cell colour = infection stage (dead/black through a growth gradient to fully ill) via the selected palette, 8 options"
    ],
    "confidence": "high",
-   "notes": "BZ is the only abbreviation among the six region names; the rest (SLOW PULSES, TIGHT SPIRALS, TURBULENCE, SUBTLE WAVES, BOLD BANDS) are plain English and skipped. guide_desc spells out 'Belousov-Zhabotinsky' in full, so BZ counts as on_site."
+   "notes": "BZ is the only abbreviation among the six region names; the rest (SLOW PULSES, PULSING CELLS, TURBULENCE, SUBTLE WAVES, BOLD BANDS) are plain English and skipped. guide_desc spells out 'Belousov-Zhabotinsky' in full, so BZ counts as on_site."
   },
   "visuals/hurdygurdy.py::HurdyGurdy": {
    "found": "2026-09-20",
@@ -3831,7 +3830,7 @@
    "labels": {
     "{n}": {
      "as_drawn": "9",
-     "meaning": "this knot's position (1-10) in the fixed reference list of all knots, spanning all 3 families (Essential, Hitches, Bends)",
+     "meaning": "this knot's position (1-9) in the fixed reference list of all knots, spanning all 3 families (Essential, Hitches, Loops & Bends)",
      "kind": "bare-number",
      "where": "top-left of the header, always, immediately before the knot name",
      "evidence": "visuals/knots.py:495-496",
@@ -3842,8 +3841,8 @@
      "checked": true
     },
     "{n}/{n}": {
-     "as_drawn": "9/10",
-     "meaning": "current knot's position out of the total 10 knots (same number as the header digit, just phrased as a fraction)",
+     "as_drawn": "9/9",
+     "meaning": "current knot's position out of the total 9 knots (same number as the header digit, just phrased as a fraction)",
      "kind": "bare-number",
      "where": "bottom-left of the footer, always",
      "evidence": "visuals/knots.py:515-516",
@@ -3860,7 +3859,7 @@
     "second rope drawn in a different color (brown) from the first (tan) to distinguish the two ropes in two-rope knots (Square Knot, Sheet Bend)"
    ],
    "confidence": "high",
-   "notes": "The header number and the footer position numerator are always identical (both = the knot's fixed position 1-10) — redundant but not contradictory. The footer speed readout ('.5X', '1X', etc., visuals/knots.py:517-519) omits the word SPEED that Knitting/Weaving show alongside their identical notation, but 'X' as a multiplier is on the rubric's universal skip list, so left out. Per-frame step labels (ROPE, WRAP 1, UP THRU, TUCK OUT, etc.) are plain/informal English describing the tying step and were judged self-explanatory, not abbreviations."
+   "notes": "The header number and the footer position numerator are always identical (both = the knot's fixed position 1-9) — redundant but not contradictory. The footer speed readout ('.5X', '1X', etc., visuals/knots.py:517-519) omits the word SPEED that Knitting/Weaving show alongside their identical notation, but 'X' as a multiplier is on the rubric's universal skip list, so left out. Per-frame step labels (ROPE, WRAP 1, UP THRU, TUCK OUT, etc.) are plain/informal English describing the tying step and were judged self-explanatory, not abbreviations."
   },
   "visuals/language.py::Language": {
    "found": "2026-09-20",
@@ -4768,7 +4767,7 @@
    "labels": {
     "{n}/{n}": {
      "as_drawn": "12/44",
-     "meaning": "current vessel's position out of the total number of vessels in the collection",
+     "meaning": "current piece's position out of the total number of pieces in the collection",
      "kind": "bare-number",
      "where": "bottom info overlay, only shown when the medium/technique text is a single line (else omitted)",
      "evidence": "visuals/pottery.py:360-367",
@@ -5609,7 +5608,7 @@
    "labels": {
     "{n}/{n} (footer, right)": {
      "as_drawn": "1/4",
-     "meaning": "position of the current spice blend within its region (N. AFRICA/MIDDLE EAST/SOUTH ASIA/EAST ASIA/AMERICAS/EUROPE) — a different, smaller count than the plain '{n}/{n}' at bottom-left, which counts across all 20 blends",
+     "meaning": "position of the current spice blend within its region (AFRICA/MIDDLE EAST/SOUTH ASIA/EAST ASIA/AMERICAS/EUROPE) — a different, smaller count than the plain '{n}/{n}' at bottom-left, which counts across all 20 blends",
      "kind": "bare-number",
      "where": "footer, right side, colored in the region's accent color; left side shows overall list position in the same '{n}/{n}' format",
      "evidence": "visuals/spices.py:337-345",
@@ -5819,8 +5818,8 @@
   "visuals/theremin.py::Theremin": {
    "found": "2026-09-20",
    "labels": {
-    "F={n}": {
-     "as_drawn": "F=3.2",
+    "PITCH {n}": {
+     "as_drawn": "PITCH 3.2",
      "meaning": "visual pitch-frequency readout (range 1-8), derived from the pitch hand's distance to the antenna tip; not a calibrated real-world Hz value",
      "kind": "abbreviation",
      "where": "top-left (2,0), auto mode only, alternating every ~3s with the waveform name when idle",
@@ -5969,7 +5968,7 @@
     },
     "BB-{n}": {
      "as_drawn": "BB-3",
-     "meaning": "'BB' abbreviates 'Busy Beaver', a named computability-theory problem; -3/-4/-5 is the state count. The full description (e.g. 'Busy Beaver 3: 6 ones, 14 steps') now scrolls under the code for 3 s whenever a program is selected.",
+     "meaning": "'BB' abbreviates 'Busy Beaver', a named computability-theory problem; -3/-4/-5 is the state count. The full description (e.g. 'Busy Beaver 3: 6 ones, 13 steps') now scrolls under the code for 3 s whenever a program is selected.",
      "kind": "abbreviation",
      "where": "always, whenever a BB-3/4/5 program is selected",
      "evidence": "visuals/turingmachine.py:72,84,100,378-382 (prog_desc set at line 379, unused afterward)",

@@ -12,13 +12,14 @@ Usage:
 """
 
 import math
+import os
 import sys
 import unicodedata
 from pathlib import Path
 
 from fontTools.ttLib import TTFont
 from fontTools.pens.recordingPen import DecomposingRecordingPen
-from PIL import Image, ImageFont, ImageDraw
+from PIL import Image, ImageFont, ImageDraw, features
 
 # ── Target drawing area (matches scripts.py PAPER constants) ────────
 PAPER_X0, PAPER_Y0 = 10, 14
@@ -76,6 +77,15 @@ FONTS = {
     'sf_armenian': f'{SYS}/SFArmenian.ttf',
     'oriya': f'{SUPP}/Oriya Sangam MN.ttc',
 }
+
+# Language bitmaps for scripts whose letters join, stack or reorder use the Noto
+# variable fonts (SIL OFL) from github.com/google/fonts: ofl/notosansdevanagari,
+# ofl/notoseriftibetan and so on, saved here under the short names below.
+NOTO_DIR = Path(os.environ.get('LED_NOTO_DIR', Path(__file__).parent / 'fonts' / 'noto'))
+
+
+def _noto(name):
+    return str(NOTO_DIR / f'{name}.ttf')
 
 
 # ═══════════════════════════════════════════════════════════════════
@@ -428,7 +438,7 @@ def _cjk_common():
         0x571F,  # 土 earth/soil
         0x77F3,  # 石 stone
         0x7389,  # 玉 jade
-        0x9244,  # 鉄 iron
+        0x9435,  # 鐵 iron
         # Actions
         0x98DF,  # 食 eat
         0x898B,  # 見 see
@@ -436,7 +446,7 @@ def _cjk_common():
         0x8A00,  # 言 say
         0x8ACB,  # 請 ask/please
         0x884C,  # 行 go/travel
-        0x6765,  # 来 come
+        0x4F86,  # 來 come
         0x7ACB,  # 立 stand
         0x5EA7,  # 座 sit
         0x751F,  # 生 life/birth
@@ -451,20 +461,20 @@ def _cjk_common():
         0x5F8C,  # 後 after
         0x5DE6,  # 左 left
         0x53F3,  # 右 right
-        0x5185,  # 内 inside
+        0x5167,  # 內 inside
         0x5916,  # 外 outside
         0x6B63,  # 正 correct
         0x7F8E,  # 美 beauty
         0x611B,  # 愛 love
         0x9053,  # 道 way/path
         0x529B,  # 力 power
-        0x6C17,  # 気 spirit/energy
+        0x6C23,  # 氣 spirit/energy
         # Places
         0x5BB6,  # 家 home
         0x7530,  # 田 field
         0x9580,  # 門 gate
         0x5E02,  # 市 city
-        0x56FD,  # 国 country
+        0x570B,  # 國 country
     ]
 
 def _ethiopic_codepoints():
@@ -772,10 +782,10 @@ def _braille_codepoints():
 SCRIPT_PRESETS = {
     'LATIN':      {'ink': (30, 30, 80),   'paper': (230, 228, 220), 'origin': 'PHOENICIAN ADAPTATION ~700 BC'},
     'PHOENICIAN': {'ink': (90, 50, 25),   'paper': (210, 190, 155), 'origin': 'BYBLOS ~1050 BC'},
-    'HEBREW':     {'ink': (30, 25, 20),   'paper': (225, 220, 200), 'origin': 'PALEO-HEBREW ~1000 BC'},
+    'HEBREW':     {'ink': (30, 25, 20),   'paper': (225, 220, 200), 'origin': 'FROM ARAMAIC SCRIPT ~300 BC'},
     'ARABIC':     {'ink': (30, 25, 20),   'paper': (225, 215, 190), 'origin': 'NABATAEAN SCRIPT ~400 AD'},
     'GREEK':      {'ink': (25, 40, 120),  'paper': (225, 220, 210), 'origin': 'ADAPTED FROM PHOENICIAN ~800 BC'},
-    'CYRILLIC':   {'ink': (20, 20, 20),   'paper': (225, 225, 230), 'origin': 'SAINTS CYRIL & METHODIUS ~900 AD'},
+    'CYRILLIC':   {'ink': (20, 20, 20),   'paper': (225, 225, 230), 'origin': 'PRESLAV SCHOOL, BULGARIA ~890 AD'},
     'RUNIC':      {'ink': (20, 20, 20),   'paper': (200, 190, 170), 'origin': 'ELDER FUTHARK ~150 AD'},
     'OGHAM':      {'ink': (30, 40, 25),   'paper': (190, 185, 165), 'origin': 'IRELAND ~400 AD'},
     'ARMENIAN':   {'ink': (60, 30, 20),   'paper': (225, 218, 200), 'origin': 'MESROP MASHTOTS ~405 AD'},
@@ -785,7 +795,7 @@ SCRIPT_PRESETS = {
     'GURMUKHI':   {'ink': (30, 40, 120),  'paper': (225, 225, 215), 'origin': 'GURU ANGAD ~1540 AD'},
     'BENGALI':    {'ink': (140, 40, 25),  'paper': (230, 225, 205), 'origin': 'EASTERN NAGARI ~1100 AD'},
     'TAMIL':      {'ink': (20, 60, 20),   'paper': (225, 220, 210), 'origin': 'TAMIL BRAHMI ~300 BC'},
-    'TELUGU':     {'ink': (30, 60, 130),  'paper': (230, 225, 210), 'origin': 'BHATTIPROLU ~400 AD'},
+    'TELUGU':     {'ink': (30, 60, 130),  'paper': (230, 225, 210), 'origin': 'BHATTIPROLU ~300-100 BC'},
     'KANNADA':    {'ink': (140, 40, 20),  'paper': (228, 222, 205), 'origin': 'KADAMBA ~500 AD'},
     'MALAYALAM':  {'ink': (20, 50, 20),   'paper': (225, 225, 210), 'origin': 'GRANTHA DESCENDANT ~830 AD'},
     'SINHALA':    {'ink': (120, 40, 30),  'paper': (228, 225, 210), 'origin': 'BRAHMI DESCENDANT ~300 BC'},
@@ -801,9 +811,9 @@ SCRIPT_PRESETS = {
     'ETHIOPIC':   {'ink': (40, 30, 20),   'paper': (220, 210, 185), 'origin': "GE'EZ SCRIPT ~500 BC"},
     'TIFINAGH':   {'ink': (50, 35, 100),  'paper': (215, 205, 180), 'origin': 'LIBYCO-BERBER ~200 BC'},
     'NKO':        {'ink': (50, 30, 20),   'paper': (225, 215, 185), 'origin': "SOLOMANA KANTE ~1949 AD"},
-    'VAI':        {'ink': (40, 30, 20),   'paper': (225, 215, 195), 'origin': 'MƆMƆLU DUWALU BUKƐLƐ ~1833 AD'},
+    'VAI':        {'ink': (40, 30, 20),   'paper': (225, 215, 195), 'origin': 'MOMOLU DUWALU BUKELE ~1833 AD'},
     'CHEROKEE':   {'ink': (120, 60, 30),  'paper': (220, 210, 185), 'origin': 'SEQUOYAH ~1821 AD'},
-    'INUKTITUT':  {'ink': (80, 100, 160), 'paper': (225, 230, 240), 'origin': 'JAMES EVANS ~1840 AD'},
+    'INUKTITUT':  {'ink': (80, 100, 160), 'paper': (225, 230, 240), 'origin': 'ADAPTED FROM CREE SYLLABICS ~1855 AD'},
     'MONGOLIAN':  {'ink': (30, 30, 30),   'paper': (220, 215, 200), 'origin': 'UYGHUR ADAPTATION ~1204 AD'},
     'BAYBAYIN':   {'ink': (80, 40, 20),   'paper': (220, 210, 185), 'origin': 'BRAHMI DESCENDANT ~1300 AD'},
     'HIEROGLYPH': {'ink': (40, 100, 60),  'paper': (210, 195, 160), 'origin': 'ANCIENT EGYPT ~3200 BC'},
@@ -855,6 +865,9 @@ SCRIPT_FONT_MAP = {
     'LINEAR_B':   ('linear_b', _linear_b_codepoints, None),
     'BRAILLE':    ('apple_braille', _braille_codepoints, None),
 }
+
+# Too many strokes for the 2px line; drawn 1px wide
+DENSE_CHARACTERS = {0x9435, 0x6C23, 0x570B}
 
 # Family ordering for FAMILIES list in scripts.py
 FAMILIES_ORDER = [
@@ -1175,19 +1188,19 @@ def _get_concept(codepoint):
                 0x725B: 'COW', 0x7F8A: 'SHEEP', 0x72AC: 'DOG',
                 0x8C9D: 'SHELL', 0x866B: 'INSECT', 0x9F8D: 'DRAGON',
                 0x91D1: 'GOLD / METAL', 0x571F: 'EARTH / SOIL',
-                0x77F3: 'STONE', 0x7389: 'JADE', 0x9244: 'IRON',
+                0x77F3: 'STONE', 0x7389: 'JADE', 0x9435: 'IRON',
                 0x98DF: 'EAT', 0x898B: 'SEE', 0x805E: 'HEAR',
                 0x8A00: 'SAY', 0x8ACB: 'ASK', 0x884C: 'GO / TRAVEL',
-                0x6765: 'COME', 0x7ACB: 'STAND', 0x5EA7: 'SIT',
+                0x4F86: 'COME', 0x7ACB: 'STAND', 0x5EA7: 'SIT',
                 0x751F: 'LIFE / BIRTH', 0x6B7B: 'DEATH',
                 0x5927: 'BIG', 0x5C0F: 'SMALL', 0x4E2D: 'MIDDLE',
                 0x4E0A: 'ABOVE', 0x4E0B: 'BELOW', 0x524D: 'BEFORE',
                 0x5F8C: 'AFTER', 0x5DE6: 'LEFT', 0x53F3: 'RIGHT',
-                0x5185: 'INSIDE', 0x5916: 'OUTSIDE', 0x6B63: 'CORRECT',
+                0x5167: 'INSIDE', 0x5916: 'OUTSIDE', 0x6B63: 'CORRECT',
                 0x7F8E: 'BEAUTY', 0x611B: 'LOVE', 0x9053: 'WAY / PATH',
-                0x529B: 'POWER', 0x6C17: 'SPIRIT / QI',
+                0x529B: 'POWER', 0x6C23: 'SPIRIT / QI',
                 0x5BB6: 'HOME', 0x7530: 'FIELD', 0x9580: 'GATE',
-                0x5E02: 'CITY', 0x56FD: 'COUNTRY',
+                0x5E02: 'CITY', 0x570B: 'COUNTRY',
             }
             return cjk_meanings.get(codepoint, 'IDEOGRAPH')
         # For scripts with phonetic names, use the phonetic value
@@ -1267,7 +1280,7 @@ def extract_all_scripts():
                 'paper': preset['paper'],
                 'strokes': strokes,
             }
-            if preset.get('thick'):
+            if preset.get('thick') and cp not in DENSE_CHARACTERS:
                 char_entry['thick'] = True
 
             characters.append(char_entry)
@@ -1325,84 +1338,105 @@ LANGUAGE_BITMAPS = [
     ('G_SALAM',    'سلام دنیا',     FONTS['sf_arabic'], None, 'salam donya'),
     ('G_UR_NAME',  'اردو',          FONTS['sf_arabic'], None, 'urdu'),
     ('G_PS_NAME',  'پښتو',          FONTS['sf_arabic'], None, 'pashto'),
-    ('G_PS_HELLO', 'سلام نړی',      FONTS['sf_arabic'], None, 'salam nurai'),
+    ('G_PS_HELLO', 'سلام نړۍ',      _noto('Arabic'), None, 'salam nurai'),
 
     # Hebrew — שלום עולם
     ('G_HE_NAME',  'עברית',         FONTS['sf_hebrew'], None, 'ivrit'),
     ('G_HE_HELLO', 'שלום עולם',     FONTS['sf_hebrew'], None, 'shalom olam'),
 
-    # Devanagari — hello world versions
-    ('G_HI_NAME',  'हिन्दी',          FONTS['devanagari'], 0, 'hindi'),
-    ('G_HI_HELLO', 'नमस्ते दुनिया',    FONTS['devanagari'], 0, 'namaste duniya'),
-    ('G_MR_NAME',  'मराठी',          FONTS['devanagari'], 0, 'marathi'),
-    ('G_MR_HELLO', 'नमस्कार जग',     FONTS['devanagari'], 0, 'namaskar jag'),
-    ('G_NE_NAME',  'नेपाली',         FONTS['devanagari'], 0, 'nepali'),
-    ('G_NE_HELLO', 'नमस्ते संसार',    FONTS['devanagari'], 0, 'namaste sansar'),
+    # Scripts below need shaping (vowel signs reorder, consonants stack), so they
+    # are drawn through HarfBuzz. A line break in the text makes two rows.
+    ('G_HI_NAME',  'हिन्दी',          _noto('Devanagari'), None, 'hindi'),
+    ('G_HI_HELLO', 'नमस्ते\nदुनिया',   _noto('Devanagari'), None, 'namaste duniya'),
+    ('G_MR_NAME',  'मराठी',          _noto('Devanagari'), None, 'marathi'),
+    ('G_MR_HELLO', 'नमस्कार\nजग',    _noto('Devanagari'), None, 'namaskar jag'),
+    ('G_NE_NAME',  'नेपाली',         _noto('Devanagari'), None, 'nepali'),
+    ('G_NE_HELLO', 'नमस्ते\nसंसार',   _noto('Devanagari'), None, 'namaste sansar'),
+    ('G_BN_NAME',  'বাংলা',         _noto('Bengali'), None, 'bangla'),
+    ('G_BN_HELLO', 'নমস্কার\nবিশ্ব', _noto('Bengali'), None, 'namaskar bishwa'),
+    ('G_PA_NAME',  'ਪੰਜਾਬੀ',        _noto('Gurmukhi'), None, 'punjabi'),
+    ('G_PA_HELLO', 'ਸਤ ਸ੍ਰੀ\nਅਕਾਲ', _noto('Gurmukhi'), None, 'sat sri akal'),
+    ('G_TA_NAME',  'தமிழ்',         _noto('Tamil'), None, 'tamizh'),
+    ('G_TA_HELLO', 'வணக்கம்\nஉலகே', _noto('Tamil'), None, 'vanakkam ulage (o world)'),
+    ('G_TE_NAME',  'తెలుగు',        _noto('Telugu'), None, 'telugu'),
+    ('G_TE_HELLO', 'నమస్కారం',      _noto('Telugu'), None, 'namaskaram'),
+    ('G_ML_NAME',  'മലയാളം',        _noto('Malayalam'), None, 'malayalam'),
+    ('G_ML_HELLO', 'നമസ്കാരം',      _noto('Malayalam'), None, 'namaskaram'),
+    ('G_OR_NAME',  'ଓଡ଼ିଆ',         _noto('Oriya'), None, 'odia'),
+    ('G_OR_HELLO', 'ନମସ୍କାର\nଦୁନିଆ', _noto('Oriya'), None, 'namaskar duniya'),
+    ('G_TH_NAME',  'ไทย',           _noto('Thai'), None, 'thai'),
+    ('G_TH_HELLO', 'สวัสดี\nโลก',    _noto('Thai'), None, 'sawasdee lok'),
+    ('G_BO_NAME',  'བོད་སྐད',         _noto('Tibetan'), None, 'bodskad'),
+    ('G_BO_HELLO', 'བཀྲ་ཤིས་\nབདེ་ལེགས', _noto('Tibetan'), None, 'tashi delek'),
+    ('G_KM_NAME',  'ខ្មែរ',          _noto('Khmer'), None, 'khmer'),
+    ('G_KM_HELLO', 'សួស្តី',         _noto('Khmer'), None, 'suostei'),
+    ('G_LO_NAME',  'ລາວ',           _noto('Lao'), None, 'lao'),
+    ('G_LO_HELLO', 'ສະບາຍດີ\nໂລກ',  _noto('Lao'), None, 'sabaidee lok'),
+    ('G_SI_NAME',  'සිංහල',         _noto('Sinhala'), None, 'sinhala'),
+    ('G_SI_HELLO', 'ආයුබෝවන්',      _noto('Sinhala'), None, 'ayubowan'),
+    ('G_MY_NAME',  'မြန်မာ',           _noto('Myanmar'), None, 'myanma'),
+    ('G_MY_HELLO', 'မင်္ဂလာပါ',         _noto('Myanmar'), None, 'mingalaba'),
+    ('G_JV_NAME',  'ꦗꦮ',             _noto('Javanese'), None, 'jawa'),
+    ('G_JV_HELLO', 'ꦲꦭꦺꦴ',            _noto('Javanese'), None, 'halo'),
 
-    # Bengali — নমস্কার পৃথিবী
-    ('G_BN_NAME',  'বাংলা',         FONTS['bengali'], 0, 'bangla'),
-    ('G_BN_HELLO', 'নমস্কার বিশ্ব',  FONTS['bengali'], 0, 'namaskar bishwa'),
-
-    # Gurmukhi / Punjabi — ਸਤ ਸ੍ਰੀ ਅਕਾਲ ਦੁਨੀਆ
-    ('G_PA_NAME',  'ਪੰਜਾਬੀ',        FONTS['gurmukhi'], 0, 'punjabi'),
-    ('G_PA_HELLO', 'ਸਤ ਸ੍ਰੀ ਅਕਾਲ ਦੁਨੀਆ', FONTS['gurmukhi'], 0, 'sat sri akal duniya'),
-
-    # Tamil — வணக்கம் உலகே (shorter "world" = ulake, vocative)
-    ('G_TA_NAME',  'தமிழ்',         FONTS['tamil'], 0, 'tamizh'),
-    ('G_TA_HELLO', 'வணக்கம் உலகே', FONTS['tamil'], 0, 'vanakkam ulake'),
-
-    # Telugu — నమస్కారం లోకం (lokam = world, shorter than prapancham)
-    ('G_TE_NAME',  'తెలుగు',        FONTS['telugu'], 0, 'telugu'),
-    ('G_TE_HELLO', 'నమస్కారం లోకం', FONTS['telugu'], 0, 'namaskaram lokam'),
-
-    # Malayalam — നമസ്കാരം ലോകം (hello world)
-    ('G_ML_NAME',  'മലയാളം',        FONTS['malayalam'], 0, 'malayalam'),
-    ('G_ML_HELLO', 'നമസ്കാരം',      FONTS['malayalam'], 0, 'namaskaram'),
-
-    # Odia — ନମସ୍କାର ଦୁନିଆ
-    ('G_OR_NAME',  'ଓଡ଼ିଆ',         FONTS['oriya'], 0, 'odia'),
-    ('G_OR_HELLO', 'ନମସ୍କାର ଦୁନିଆ', FONTS['oriya'], 0, 'namaskar duniya'),
-
-    # Thai — สวัสดีโลก
-    ('G_TH_NAME',  'ไทย',           FONTS['thai'], None, 'thai'),
-    ('G_TH_HELLO', 'สวัสดีโลก',     FONTS['thai'], None, 'sawasdee lok'),
-
-    # Tibetan — བཀྲ་ཤིས་བདེ་ལེགས (already full greeting — tashi delek)
-    ('G_BO_NAME',  'བོད་སྐད',         FONTS['tibetan'], 0, 'bodskad'),
-    ('G_BO_HELLO', 'བཀྲ་ཤིས་བདེ་ལེགས', FONTS['tibetan'], 0, 'tashi delek'),
-
-    # Khmer — សួស្តីពិភពលោក
-    ('G_KM_NAME',  'ខ្មែរ',          FONTS['khmer'], None, 'khmer'),
-    ('G_KM_HELLO', 'សួស្តីលោក',     FONTS['khmer'], None, 'suostei lok'),
-
-    # Lao — ສະບາຍດີໂລກ
-    ('G_LO_NAME',  'ລາວ',           FONTS['lao'], None, 'lao'),
-    ('G_LO_HELLO', 'ສະບາຍດີໂລກ',   FONTS['lao'], None, 'sabaidee lok'),
-
-    # Sinhala — ආයුබෝවන් ලෝකය
-    ('G_SI_NAME',  'සිංහල',         FONTS['sinhala'], 0, 'sinhala'),
-    ('G_SI_HELLO', 'ආයුබෝවන් ලෝකය', FONTS['sinhala'], 0, 'ayubowan lokaya'),
-
-    # Burmese — မင်္ဂလာပါ ကမ္ဘာ
-    ('G_MY_NAME',  'မြန်မာ',           FONTS['myanmar_mn'], 0, 'myanma'),
-    ('G_MY_HELLO', 'မင်္ဂလာပါ',         FONTS['myanmar_mn'], 0, 'mingalaba'),
+    ('G_KA_NAME',  'ქართული',       _noto('Georgian'), None, 'kartuli'),
+    ('G_KA_HELLO', 'გამარჯობა',     _noto('Georgian'), None, 'gamarjoba'),
+    ('G_ZH_NAME',  '中文',           _noto('CJKSC'), None, 'zhongwen'),
+    ('G_ZH_HELLO', '你好\n世界',     _noto('CJKSC'), None, 'ni hao shijie'),
+    ('G_YUE_NAME', '粵語',           _noto('CJKHK'), None, 'yut jyu'),
+    ('G_YUE_HELLO', '你好',          _noto('CJKHK'), None, 'nei hou'),
+    ('G_JP_NAME',  '日本語',         _noto('CJKJP'), None, 'nihongo'),
+    ('G_JP_HELLO', 'こんにちは',     _noto('CJKJP'), None, 'konnichiwa'),
+    ('G_KR_NAME',  '한국어',         _noto('CJKKR'), None, 'hangugeo'),
+    ('G_KR_HELLO', '안녕\n세계',     _noto('CJKKR'), None, 'annyeong segye'),
 
     # Armenian — Բարև Աշխարh
     ('G_HY_NAME',  '\u0540\u0561\u0575\u0565\u0580\u0565\u0576',   FONTS['sf_armenian'], None, 'hayeren'),
     ('G_HY_HELLO', '\u0532\u0561\u0580\u0587 \u0531\u0577\u056d\u0561\u0580\u0570', FONTS['sf_armenian'], None, 'barev ashkharh'),
 
-    # Georgian — გამარჯობა მსოფლიო (gamarjoba msoplio = hello world)
-    ('G_KA_NAME',  'ქართული',       FONTS['sf_georgian'], None, 'kartuli'),
-    ('G_KA_HELLO', 'გამარჯობა სამყარო', FONTS['sf_georgian'], None, 'gamarjoba samqaro'),
-
     # Amharic / Ethiopic — ሰላም ዓለም
     ('G_AM_NAME',  'አማርኛ',          FONTS['kefa'], 0, 'amarnya'),
     ('G_AM_HELLO', 'ሰላም ዓለም',      FONTS['kefa'], 0, 'selam alem'),
-
-    # Javanese
-    ('G_JV_NAME',  'ꦗꦮ',             FONTS['javanese'], None, 'jawa'),
-    ('G_JV_HELLO', 'ꦱꦸꦒꦼꦁ',          FONTS['javanese'], None, 'sugeng'),
 ]
+
+
+def _shaped_line(text, font_path, size, threshold=100):
+    """One line drawn through HarfBuzz at a pixel size, cropped to its ink."""
+    font = ImageFont.truetype(font_path, size, layout_engine=ImageFont.Layout.RAQM)
+    try:
+        font.set_variation_by_axes([
+            400 if b'eight' in (a['name'] or b'') else a['default']
+            for a in font.get_variation_axes()])
+    except OSError:
+        pass  # not a variable font
+    img = Image.new('L', (400, 120), 0)
+    ImageDraw.Draw(img).text((60, 60), text, font=font, fill=255, anchor='ls')
+    img = img.point(lambda p: 255 if p > threshold else 0)
+    return img.crop(img.getbbox())
+
+
+def render_shaped_bitmap(text, font_path, is_name):
+    """Shaped text as _bmp() rows. Names fit 60x12; greetings 60x25."""
+    if not features.check('raqm'):
+        raise SystemExit('Pillow needs raqm (HarfBuzz) to shape these scripts')
+    lines = text.split('\n')
+    height = 12 if is_name or len(lines) > 1 else 18
+    for size in range(30, 5, -1):
+        images = [_shaped_line(t, font_path, size) for t in lines]
+        if all(im.width <= 60 and im.height <= height for im in images):
+            break
+    else:
+        return None
+    width = max(im.width for im in images)
+    rows = []
+    for im in images:
+        if rows:
+            rows.append('.' * width)
+        left = (width - im.width) // 2
+        for y in range(im.height):
+            row = ''.join('#' if im.getpixel((x, y)) else '.' for x in range(im.width))
+            rows.append(('.' * left + row).ljust(width, '.'))
+    return rows
 
 
 def render_text_bitmap(text, font_path, font_number=None, max_width=60, max_height=12):
@@ -1486,7 +1520,10 @@ def extract_all_bitmaps():
     results = []
     for var_name, text, font_path, font_num, comment in LANGUAGE_BITMAPS:
         print(f'  {var_name}: "{text}" ({comment})')
-        rows = render_text_bitmap(text, font_path, font_num)
+        if str(font_path).startswith(str(NOTO_DIR)):
+            rows = render_shaped_bitmap(text, font_path, var_name.endswith('_NAME'))
+        else:
+            rows = render_text_bitmap(text, font_path, font_num)
         if rows:
             results.append((var_name, rows, comment))
             h = len(rows)

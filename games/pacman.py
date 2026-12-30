@@ -581,13 +581,14 @@ class PacMan(Game):
     def _get_frightened_duration(self):
         """Get frightened (blue ghost) duration based on level.
 
-        Based on original 1980 Pac-Man:
+        Whole seconds per level, as in the original 1980 Pac-Man:
         - Level 1: 6 seconds
         - Level 2: 5 seconds
         - Level 3: 4 seconds
         - Level 4: 3 seconds
         - Level 5: 2 seconds
-        - Level 6-8: 5 seconds
+        - Level 6: 5 seconds
+        - Level 7-8: 2 seconds
         - Level 9: 1 second
         - Level 10: 5 seconds
         - Level 11: 2 seconds
@@ -597,10 +598,7 @@ class PacMan(Game):
         - Level 17: 0 seconds (no blue time!)
         - Level 18: 1 second
         - Level 19+: 0 seconds (no blue time!)
-
-        Simplified approximation that captures the key progression:
         """
-        # Simplified table inspired by original (duration in seconds)
         frightened_table = {
             1: 6.0,
             2: 5.0,
@@ -608,8 +606,8 @@ class PacMan(Game):
             4: 3.0,
             5: 2.0,
             6: 5.0,
-            7: 4.0,
-            8: 3.0,
+            7: 2.0,
+            8: 2.0,
             9: 1.0,
             10: 5.0,
             11: 2.0,

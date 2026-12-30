@@ -33,7 +33,7 @@ class OthelloAI:
     Othello AI using the standard 1980s positional heuristics.
 
     Key insight: Position matters more than piece count until endgame.
-    Corners are worth ~25 pieces. X-squares (diagonal to corner) are
+    Corners carry by far the largest weights. X-squares (diagonal to corner) are
     dangerous because they give opponent access to corners.
     """
 

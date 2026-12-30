@@ -430,9 +430,10 @@ class Weather(Visual):
             self.display.draw_line(0, y, GRID_SIZE - 1, y, (30, green, 30))
 
         cx, cy = 32, GRID_SIZE + 8
+        # Inside to outside: violet in, red out, as in a primary bow
         rainbow_colors = [
-            (255, 0, 0), (255, 127, 0), (255, 255, 0),
-            (0, 200, 0), (0, 0, 255), (75, 0, 130), (148, 0, 211),
+            (148, 0, 211), (75, 0, 130), (0, 0, 255), (0, 200, 0),
+            (255, 255, 0), (255, 127, 0), (255, 0, 0),
         ]
         base_r = 42
         for i, color in enumerate(rainbow_colors):

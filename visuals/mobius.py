@@ -19,7 +19,7 @@ class Mobius(Visual):
     description = "Rotating Mobius strip"
     category = "math"
     GUIDE = {
-        'desc': 'A rotating Möbius strip — the one-sided surface discovered in 1858. 3D wireframe or shaded projection spinning in space.',
+        'desc': 'A rotating Möbius strip — the one-sided surface discovered in 1858. Follow the band once around and you are on the other side.',
     }
 
     def __init__(self, display: Display):

@@ -831,7 +831,7 @@ class Doom(Game):
     mature = True                          # listed only while the AFTER HOURS lever is on
     menu_visible = staticmethod(_available)  # ...and the engine is installed
     GUIDE = {
-        'desc': 'The original 1993 first-person shooter, rendered on a 64x64 LED grid via Freedoom.',
+        'desc': 'Freedoom - free levels, monsters and art for the Doom engine - rendered on a 64x64 LED grid.',
     }
 
     def __init__(self, display: Display):

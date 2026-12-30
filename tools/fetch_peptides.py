@@ -18,7 +18,10 @@ import math
 # =============================================================================
 # Each entry: (name, pdb_id, chain, sequence, cyclic, disulfide_pairs, description)
 #   - chain: which PDB chain to extract (usually 'A')
-#   - disulfide_pairs: list of (i,j) 0-indexed residue pairs
+#   - sequence: the residues in that file, in file order, one letter per bead
+#   - cyclic: True only for a head-to-tail backbone ring
+#   - disulfide_pairs: list of (i,j) 0-indexed residue pairs; main() stops if
+#     they disagree with the file's SSBOND records
 #
 # Organized by biological function for breadth.
 
@@ -26,13 +29,13 @@ PEPTIDE_SOURCES = [
     # -------------------------------------------------------------------------
     # HORMONES
     # -------------------------------------------------------------------------
-    ('OXYTOCIN',        '1XY2', 'A', 'CYIQNCPLG',    True,  [(0,5)],  'Love hormone - bonding & trust'),
-    ('VASOPRESSIN',     None,   'A', 'CYFQNCPRG',    True,  [(0,5)],  'Antidiuretic hormone'),
+    ('OXYTOCIN',        '1XY2', 'A', 'CYIQNCPLG',    False, [(0,5)],  'Love hormone - bonding & trust'),
+    ('VASOPRESSIN',     '1YF4', 'B', 'CYFQNCPRG',    False, [(0,5)],  'Antidiuretic hormone'),
     ('GLUCAGON',        '1GCN', 'A', 'HSQGTFTSDYSKYLDSRRAQDFVQWLMNT', False, [], 'Blood sugar mobilizer'),
-    ('SOMATOSTATIN',    '2MI1', 'A', 'AGCKNFFWKTFTSC', True, [(2,13)], 'Growth hormone inhibitor'),
-    ('CALCITONIN',      '2GLH', 'A', 'CGNLSTCMLGTYTQDFNKFHTFPQTAIGVGAP', False, [(0,6)], 'Calcium regulation hormone'),
+    ('SOMATOSTATIN',    '2MI1', 'A', 'AGCKNFFWKTFTSC', False, [(2,13)], 'Growth hormone inhibitor'),
+    ('CALCITONIN',      '2GLH', 'A', 'CSNLSTCVLGKLSQELHKLQTYPRTNTGSGTP', False, [(0,6)], 'Calcium hormone, salmon form'),
     ('GnRH',            '1YY1', 'A', 'QHWSYGLRPG',   False, [],       'Reproductive hormone'),
-    ('GASTRIN',         None,   'A', 'QGPWLEEEEEAYGWMDF', False, [],   'Stomach acid secretion signal'),
+    ('GASTRIN',         '7F8W', 'E', 'QGPWLEEEEEAYGWMDF', False, [],   'Stomach acid secretion signal'),
     ('MOTILIN',         '1LBJ', 'A', 'FVPIFTYGELQRMQEKERNKGQ', False, [], 'GI motility hormone'),
 
     # -------------------------------------------------------------------------
@@ -43,56 +46,67 @@ PEPTIDE_SOURCES = [
     ('NEUROPEPTIDE Y',  '1RON', 'A', 'YPSKPDNPGEDAPAEDMARYYSALRHYINLITRQRY', False, [], 'Appetite & stress regulator'),
     ('BETA-ENDORPHIN',  '6TUB', 'A', 'YGGFMTSEKSQTPLVTLFKNAIIKNAYKKGE', False, [], 'Runners high endorphin'),
     ('DYNORPHIN A',     '2N2F', 'A', 'YGGFLRRIRPKLK', False, [],       'Kappa opioid neuropeptide'),
-    ('NEUROTENSIN',     '2LNE', 'A', 'QLYENKPRRPYIL', False, [],       'Dopamine modulator'),
-    ('OREXIN-A',        '1R02', 'A', 'QPLPDCCRQKTCSCRLYELLHGAGNHAAGILTL', False, [(5,11),(6,14)], 'Sleep/wake regulator'),
-    ('OREXIN-B',        '1CQ0', 'A', 'RSGPPGLQGRLQRLLQASGNHAAGILTM', False, [], 'Appetite/wakefulness signal'),
+    ('NEUROTENSIN',     '2LNE', 'A', 'ELYENKPRRPYIL', False, [],       'Dopamine modulator'),
+    ('OREXIN-A',        '1R02', 'A', 'QPLPDCCRQKTCSCRLYELLHGAGNHAAGILTL', False, [(5,11),(6,13)], 'Sleep/wake regulator'),
+    ('OREXIN-B',        '1CQ0', 'A', 'FSGPPGLQGRLQRLLQASGNHAAGILTM', False, [], 'Appetite/wakefulness signal'),
 
     # -------------------------------------------------------------------------
     # VASOACTIVE / CARDIOVASCULAR
     # -------------------------------------------------------------------------
     ('BRADYKININ',      '6F3V', 'A', 'RPPGFSPFR',    False, [],       'Pain & inflammation signal'),
     ('ANGIOTENSIN II',  '1N9V', 'A', 'DRVYIHPF',     False, [],       'Blood pressure regulator'),
-    ('ANP',             '1ANP', 'A', 'SLRRSSCFGGRMDRIGAQSGLGCNSFRY', False, [(6,22)], 'Heart blood pressure signal'),
-    ('ENDOTHELIN-1',    '1EDN', 'A', 'CSCSSLMDKECVYFCHLDIIW', False, [(0,10),(2,14)], 'Vasoconstrictor peptide'),
+    ('ANP',             '1ANP', 'A', 'SLDRSSCFTGSLDSIRAQSGLGCNSFRY', False, [(6,22)], 'Heart pressure signal, lab variant'),
+    ('ENDOTHELIN-1',    '1EDN', 'A', 'CSCSSLMDKECVYFCHLDIIW', False, [(0,14),(2,10)], 'Vasoconstrictor peptide'),
 
     # -------------------------------------------------------------------------
     # ANTIMICROBIAL
     # -------------------------------------------------------------------------
     ('MAGAININ 2',      '2MAG', 'A', 'GIGKFLHSAKKFGKAFVGEIMNS', False, [], 'Frog skin antibiotic'),
     ('MELITTIN',        '2MLT', 'A', 'GIGAVLKVLTTGLPALISWIKRKRQQ', False, [], 'Bee venom pore-former'),
-    ('DEFENSIN',        '1DFN', 'A', 'ACYCRIPACIAGERRYGTCIYQGRLWAFCC', False, [(1,28),(4,19),(9,29)], 'Human innate immune defense'),
+    ('DEFENSIN',        '1DFN', 'A', 'DCYCRIPACIAGERRYGTCIYQGRLWAFCC', False, [(1,29),(3,18),(8,28)], 'Human innate immune defense'),
     ('LL-37',           '2K6O', 'A', 'LLGDFFRKSKEKIGKEFKRIVQRIKDFLRNLVPRTES', False, [], 'Human cathelicidin antibiotic'),
-    ('GRAMICIDIN S',    None,   'A', 'VOLFPVOLFP',   True,  [],       'Bacterial cyclic antibiotic'),
-    ('NISIN',           '1WCO', 'B', 'ITSISLCTPGCKTGALMGCNMKTATCHCSIHVSK', False, [], 'Food preservative lantibiotic'),
-    ('TACHYPLESIN',     '1MA2', 'A', 'KWCFRVCYRGICYRRCR', False, [(2,15),(5,12)], 'Horseshoe crab antimicrobial'),
+    ('GRAMICIDIN S',    '1TK2', 'B', 'VOLFPVOLFP',   True,  [],       'Bacterial cyclic antibiotic'),
+    ('NISIN',           '1WCO', 'N', 'ITSISLCTPGCKTGALMGCNMKTATCNCSIHVSK', False, [], 'Food preservative lantibiotic'),
+    ('TACHYPLESIN',     '1MA2', 'A', 'KWCFRVCYRGICYRRCR', False, [(2,15),(6,11)], 'Horseshoe crab antimicrobial'),
 
     # -------------------------------------------------------------------------
     # TOXINS / VENOMS
     # -------------------------------------------------------------------------
-    ('CONOTOXIN',       '1IM1', 'A', 'GCCSDPRCAWRC',  False, [(2,7),(3,11)], 'Cone snail neurotoxin'),
+    ('CONOTOXIN',       '1IM1', 'A', 'GCCSDPRCAWRC',  False, [(1,7),(2,11)], 'Cone snail neurotoxin'),
     ('ZICONOTIDE',      '1TTK', 'A', 'CKGKGAKCSRLMYDCCTGSCRSGKC', False, [(0,15),(7,19),(14,24)], 'Cone snail painkiller drug'),
-    ('CHLOROTOXIN',     '1CHL', 'A', 'MCMPCFTTDHQMARKCDDCCGGKGRGKCYGPQCLCR', False, [(1,19),(4,32),(7,27),(16,34)], 'Scorpion glioma-binding toxin'),
+    ('CHLOROTOXIN',     '1CHL', 'A', 'MCMPCFTTDHQMARKCDDCCGGKGRGKCYGPQCLCR', False, [(1,18),(4,27),(15,32),(19,34)], 'Scorpion glioma-binding toxin'),
     ('APAMIN',          '7OXF', 'A', 'CNCKAPETALCARRCQQH', False, [(0,10),(2,14)], 'Bee venom neurotoxin'),
-    ('SHK TOXIN',       '1ROO', 'A', 'RSCIDTIPKSRCTAFQCKHSMKYRLSFCRKTCGTC', False, [(2,32),(5,27),(16,24)], 'Sea anemone K+ channel blocker'),
+    ('SHK TOXIN',       '1ROO', 'A', 'RSCIDTIPKSRCTAFQCKHSMKYRLSFCRKTCGTC', False, [(2,34),(11,27),(16,31)], 'Sea anemone K+ channel blocker'),
     ('EXENDIN-4',       '1JRJ', 'A', 'HGEGTFTSDLSKQMEEEAVRLFIEWLKNGGPSSGAPPPS', False, [], 'Gila monster GLP-1 drug'),
 
     # -------------------------------------------------------------------------
     # SIGNALING / IMMUNE / OTHER
     # -------------------------------------------------------------------------
-    ('ACTH',            None,   'A', 'SYSMEHFRWGKPVGKKRRPVKVYPNGAEDESAEAFPLEF', False, [], 'Stress response hormone'),
-    ('SECRETIN',        None,   'A', 'HSDGTFTSELSRLREGARLQRLLQGLV', False, [], 'Digestive hormone'),
-    ('GLUTATHIONE',     None,   'A', 'ECG',           False, [],       'Master antioxidant tripeptide'),
-    ('HEPCIDIN',        '1M4F', 'A', 'DTHFPICIFCCGCCHRSKCGMCCKT', False, [(6,12),(7,22),(10,17),(13,21)], 'Iron metabolism master regulator'),
+    ('ACTH',            '8GY7', 'M', 'SYSMEHFRWGKPVGKKRR', False, [], 'Stress hormone, first 18 of 39'),
+    ('SECRETIN',        '6WZG', 'P', 'HSDGTFTSELSRLREGARLQRLLQGLV', False, [], 'Digestive hormone'),
+    ('GLUTATHIONE',     '1AQW', 'A', 'ECG',           False, [],       'Master antioxidant tripeptide'),
+    ('HEPCIDIN',        '1M4F', 'A', 'DTHFPICIFCCGCCHRSKCGMCCKT', False, [(6,22),(9,21),(10,18),(12,13)], 'Iron metabolism master regulator'),
     ('VIP',             '2RRH', 'A', 'HSDAVFTDNYTRLRKQMAVKKYLNSILN', False, [], 'Vasoactive intestinal peptide'),
-    ('KALATA B1',       '1NB1', 'A', 'GLPVCGETCVGGTCNTPGCTCSWPVCTRN', True, [(4,18),(9,21),(14,27)], 'Cyclotide - knotted ring'),
+    ('KALATA B1',       '1NB1', 'A', 'CGETCVGGTCNTPGCTCSWPVCTRNGLPV', True, [(0,14),(4,16),(9,21)], 'Cyclotide - knotted ring'),
 
     # -------------------------------------------------------------------------
     # BOUNDARY: also in PROTEINS visual (small proteins / large peptides)
     # -------------------------------------------------------------------------
-    ('INSULIN',         '4INS', 'B', 'FVNQHLCGSHLVEALYLVCGERGFFYTPKT', False, [(6,19)], 'Blood sugar hormone B-chain'),
+    ('INSULIN',         '4INS', 'B', 'FVNQHLCGSHLVEALYLVCGERGFFYTPKA', False, [], 'Pig insulin, B chain of two'),
     ('AMYLOID BETA',    '1IYT', 'A', 'DAEFRHDSGYEVHHQKLVFFAEDVGSNKGAIIGLMVGGVVIA', False, [], 'Alzheimers plaque peptide'),
-    ('CRAMBIN',         '1CRN', 'A', 'TTCCPSIVARSNFNVCRLPGTPEALCATYTGCIIIPGATCPGDYAN', False, [(2,15),(3,31),(16,25)], 'Tiny plant seed protein'),
+    ('CRAMBIN',         '1CRN', 'A', 'TTCCPSIVARSNFNVCRLPGTPEAICATYTGCIIIPGATCPGDYAN', False, [(2,39),(3,31),(15,25)], 'Tiny plant seed protein'),
 ]
+
+
+# Residues whose alpha carbon is not called CA in the file
+ALPHA_CARBONS = {
+    'MPR': ('C2',),                 # deamino-Cys in oxytocin 1XY2
+    'GSH': ('CA1', 'CA2', 'CA3'),   # glutathione deposited as one ligand
+}
+
+
+def is_alpha_carbon(res_name, atom_name):
+    return atom_name in ALPHA_CARBONS.get(res_name, ('CA',))
 
 
 def fetch_pdb(pdb_id):
@@ -107,11 +121,12 @@ def fetch_pdb(pdb_id):
         return None
 
 
-def extract_ca_coords(pdb_text, chain='A'):
+def extract_ca_coords(pdb_text, chain='A', chain_only_ligand=None):
     """Extract Cα coordinates from PDB text for a given chain.
 
     Returns list of (x, y, z) tuples, one per residue.
-    Only takes MODEL 1 if multiple NMR models exist.
+    Only takes MODEL 1 if multiple NMR models exist. chain_only_ligand limits
+    it to one residue name, for a peptide bound as a ligand in a protein chain.
     """
     coords = []
     seen_res = set()
@@ -133,9 +148,12 @@ def extract_ca_coords(pdb_text, chain='A'):
             atom_name = line[12:16].strip()
             alt_loc = line[16]
             chain_id = line[21]
-            res_seq = line[22:27].strip()  # includes insertion code
+            res_name = line[17:20].strip()
+            res_seq = (line[22:27].strip(), atom_name)  # includes insertion code
 
-            if atom_name == 'CA' and chain_id == chain and alt_loc in (' ', 'A'):
+            if (is_alpha_carbon(res_name, atom_name) and chain_id == chain
+                    and alt_loc in (' ', 'A')
+                    and (chain_only_ligand is None or res_name == chain_only_ligand)):
                 if res_seq not in seen_res:
                     seen_res.add(res_seq)
                     x = float(line[30:38])
@@ -144,6 +162,24 @@ def extract_ca_coords(pdb_text, chain='A'):
                     coords.append((x, y, z))
 
     return coords
+
+
+def ssbond_pairs(pdb_text, chain):
+    """Disulfides inside one chain, as 0-indexed residue pairs."""
+    index = {}
+    for line in pdb_text.split('\n'):
+        if line.startswith('ENDMDL'):
+            break
+        if (line.startswith(('ATOM', 'HETATM')) and line[21] == chain
+                and is_alpha_carbon(line[17:20].strip(), line[12:16].strip())):
+            index.setdefault(line[22:27].strip(), len(index))
+    pairs = []
+    for line in pdb_text.split('\n'):
+        if line.startswith('SSBOND') and line[15] == line[29] == chain:
+            i, j = index[line[17:22].strip()], index[line[31:36].strip()]
+            if i != j:  # a symmetry copy, not a bridge in this molecule
+                pairs.append((min(i, j), max(i, j)))
+    return sorted(set(pairs))
 
 
 def center_and_normalize(coords):
@@ -213,9 +249,9 @@ def extract_all_nmr_models(pdb_text, chain, max_models=6):
             atom_name = line[12:16].strip()
             alt_loc = line[16]
             chain_id = line[21]
-            res_seq = line[22:27].strip()
+            res_seq = (line[22:27].strip(), atom_name)
 
-            if atom_name == 'CA' and chain_id == chain and alt_loc in (' ', 'A'):
+            if is_alpha_carbon(line[17:20].strip(), atom_name) and chain_id == chain and alt_loc in (' ', 'A'):
                 if res_seq not in seen_res:
                     seen_res.add(res_seq)
                     x = float(line[30:38])
@@ -453,7 +489,14 @@ def main():
 
         pdb_text = fetch_pdb(pdb_id)
         if pdb_text:
-            raw_coords = extract_ca_coords(pdb_text, chain)
+            raw_coords = extract_ca_coords(
+                pdb_text, chain, 'GSH' if name == 'GLUTATHIONE' else None)
+            listed = ssbond_pairs(pdb_text, chain)
+            if listed and listed != sorted(disulfide):
+                sys.exit(f"{name}: {pdb_id} lists disulfides {listed}, "
+                         f"table has {disulfide}")
+            if any(sequence[i] + sequence[j] != 'CC' for i, j in disulfide):
+                sys.exit(f"{name}: a disulfide does not join two cysteines")
             if len(raw_coords) > len(sequence):
                 # The visual colours one bead per sequence letter, so extra CA
                 # atoms crash it. Assumes the extras are C-terminal (VIP/2RRH
@@ -462,6 +505,9 @@ def main():
                       f"sequence has {len(sequence)} AA. Dropping the last "
                       f"{len(raw_coords) - len(sequence)}.", file=sys.stderr)
                 raw_coords = raw_coords[:len(sequence)]
+            if len(raw_coords) < len(sequence):
+                sys.exit(f"{name}: {len(raw_coords)} CA atoms for "
+                         f"{len(sequence)} letters")
             if len(raw_coords) >= 3:
                 coords = center_and_normalize(raw_coords)
                 source = 'PDB'

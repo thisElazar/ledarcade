@@ -1,7 +1,8 @@
 """
 Singer Sewing Machine
 =====================
-Side-view cutaway of a classic black-and-gold Singer treadle sewing machine.
+Side-view cutaway of a black-and-gold Singer-style sewing machine with a
+rotary hook, which turns twice for every stitch.
 The hand wheel drives a needle bar via crank-slider linkage. Thread loops
 through a bobbin mechanism beneath the fabric. Fabric feeds in discrete
 steps, accumulating visible stitch marks.
@@ -110,6 +111,10 @@ TABLE_Y = 56
 SPOOL_X = 30
 SPOOL_Y = 14
 
+# The hook takes the needle thread just after the needle starts to rise
+CATCH_ANGLE = math.radians(150)   # of the main shaft; needle is lowest near 120
+HOOK_TURNS = 2                    # hook turns per stitch
+
 # Speed levels
 SPEED_RPMS = [20, 60, 120, 200, 300, 400]
 
@@ -137,7 +142,8 @@ class Singer(Visual):
         self.last_half_id = 0  # for detecting stitch cycle completion
         self.stitches = []  # list of x positions (in fabric-local coords)
         self.stitch_count = 0
-        self.hook_angle = 0.0  # rotating hook angle (1:1 with main shaft)
+        self.hook_angle = 0.0  # rotating hook angle
+        self.last_catch = -1  # stitches whose loop has been caught, less one
         self.catch_flash_timer = 0.0  # countdown for catch flash effect
 
     def handle_input(self, input_state):
@@ -158,13 +164,14 @@ class Singer(Visual):
         omega = rpm * 2.0 * math.pi / 60.0
         self.theta += omega * dt
 
-        # Hook rotates 1:1 with main shaft
-        self.hook_angle = self.theta % (2.0 * math.pi)
+        # The hook tip is at the top, by the needle, at the moment of the catch
+        since_catch = self.theta - CATCH_ANGLE
+        self.hook_angle = (HOOK_TURNS * since_catch - math.pi / 2.0) % (2.0 * math.pi)
 
-        # Catch flash: trigger when hook is near 90 degrees (catch point)
-        # and needle is below fabric
-        hook_deg = math.degrees(self.hook_angle)
-        if 85 < hook_deg < 95:
+        # Catch flash: once per stitch, although the hook passes twice
+        catches = math.floor(since_catch / (2.0 * math.pi))
+        if catches != self.last_catch:
+            self.last_catch = catches
             self.catch_flash_timer = 0.15  # flash duration in seconds
         if self.catch_flash_timer > 0:
             self.catch_flash_timer -= dt
@@ -214,9 +221,9 @@ class Singer(Visual):
 
         # Draw order: back to front
         self._draw_table(d)
-        self._draw_bobbin_area(d)
         self._draw_fabric(d)
         self._draw_machine_body(d)
+        self._draw_bobbin_area(d)
         self._draw_hand_wheel(d)
         self._draw_connecting_rod(d, cpx, cpy, needle_bar_y)
         self._draw_needle(d, needle_bar_y)
@@ -413,105 +420,26 @@ class Singer(Visual):
         throat_y = FABRIC_Y_BOT + 1  # throat plate surface
         d.draw_line(cx, cy, cx, throat_y, BOBBIN_THREAD)
 
-        # Lower thread: phase-dependent upper-thread loop below fabric
-        # Only visible when needle is below the fabric
-        if needle_tip_y <= FABRIC_Y_TOP:
+        # How far the hook has carried the loop since the catch (0-2 turns)
+        carried = HOOK_TURNS * ((self.theta - CATCH_ANGLE) % (2.0 * math.pi))
+
+        if carried > 1.5 * math.pi:
+            # Loop has slipped off the hook; the next one starts with the needle
+            if needle_tip_y > FABRIC_Y_BOT:
+                d.draw_line(NEEDLE_X, needle_tip_y, cx, max(needle_tip_y, cy - r), THREAD_DIM)
             return
 
-        hook_deg = math.degrees(self.hook_angle)
-
-        if hook_deg < 90:
-            # Phase 1: Approaching — thread goes straight from needle to bobbin area
-            target_y = min(needle_tip_y + 2, cy - r)
-            if target_y > FABRIC_Y_BOT:
-                d.draw_line(NEEDLE_X, needle_tip_y, cx, target_y, THREAD_DIM)
-
-        elif hook_deg < 180:
-            # Phase 2: Catching + carrying — thread loops from needle to hook tip
-            # then around toward the bobbin
-            phase_t = (hook_deg - 90) / 90.0  # 0 to 1
-
-            # Hook tip position
-            tip_a = self.hook_angle
-            tip_x = int(round(cx + hook_r * math.cos(tip_a)))
-            tip_y = int(round(cy + hook_r * math.sin(tip_a)))
-
-            # Thread from needle tip to hook tip
-            d.draw_line(NEEDLE_X, needle_tip_y, tip_x, tip_y, THREAD_COLOR)
-
-            # Thread from hook tip curving around bobbin (partial arc)
-            arc_end_angle = self.hook_angle + math.pi * phase_t
-            steps = max(4, int(8 * phase_t))
-            prev_x, prev_y = tip_x, tip_y
-            for i in range(1, steps + 1):
-                t = i / steps
-                a = self.hook_angle + t * math.pi * phase_t
-                ax = int(round(cx + hook_r * math.cos(a)))
-                ay = int(round(cy + hook_r * math.sin(a)))
-                d.draw_line(prev_x, prev_y, ax, ay, THREAD_DIM)
-                prev_x, prev_y = ax, ay
-
-        elif hook_deg < 270:
-            # Phase 3: Carrying around — loop at maximum, wrapping the bobbin
-            phase_t = (hook_deg - 180) / 90.0  # 0 to 1
-
-            # Hook tip
-            tip_a = self.hook_angle
-            tip_x = int(round(cx + hook_r * math.cos(tip_a)))
-            tip_y = int(round(cy + hook_r * math.sin(tip_a)))
-
-            # Thread from needle down to one side of bobbin
-            d.draw_line(NEEDLE_X, needle_tip_y, cx - hook_r, cy, THREAD_COLOR)
-
-            # Large loop around bobbin: arc from one side through hook tip
-            arc_start = math.pi  # left side
-            arc_end = self.hook_angle
-            arc_span = (arc_end - arc_start) % (2.0 * math.pi)
-            steps = max(6, int(12 * (arc_span / (2.0 * math.pi))))
-            prev_x = int(round(cx + hook_r * math.cos(arc_start)))
-            prev_y = int(round(cy + hook_r * math.sin(arc_start)))
-            for i in range(1, steps + 1):
-                t = i / steps
-                a = arc_start + t * arc_span
-                ax = int(round(cx + hook_r * math.cos(a)))
-                ay = int(round(cy + hook_r * math.sin(a)))
-                d.draw_line(prev_x, prev_y, ax, ay, THREAD_DIM)
-                prev_x, prev_y = ax, ay
-
-            # Thread from hook tip back up to needle area
-            d.draw_line(tip_x, tip_y, NEEDLE_X + 1, needle_tip_y + 1, THREAD_DIM)
-
-        else:
-            # Phase 4: Releasing — loop slips off, thread pulls tight
-            phase_t = (hook_deg - 270) / 90.0  # 0 to 1
-
-            # Thread tightens: goes from needle straight down past bobbin
-            # and the loop shrinks as it slides off
-            tighten = 1.0 - phase_t  # decreasing loop size
-
-            if tighten > 0.1:
-                # Shrinking loop
-                loop_r = hook_r * tighten
-                d.draw_line(NEEDLE_X, needle_tip_y, cx, cy - int(round(loop_r)),
-                            THREAD_COLOR)
-                # Small remnant arc
-                arc_steps = max(3, int(6 * tighten))
-                start_a = -math.pi / 2.0
-                span = math.pi * tighten
-                prev_x = int(round(cx + loop_r * math.cos(start_a)))
-                prev_y = int(round(cy + loop_r * math.sin(start_a)))
-                for i in range(1, arc_steps + 1):
-                    t = i / arc_steps
-                    a = start_a + t * span
-                    ax = int(round(cx + loop_r * math.cos(a)))
-                    ay = int(round(cy + loop_r * math.sin(a)))
-                    d.draw_line(prev_x, prev_y, ax, ay, THREAD_DIM)
-                    prev_x, prev_y = ax, ay
-            else:
-                # Thread fully tight — simple straight line
-                target_y = min(needle_tip_y + 2, cy - r)
-                if target_y > FABRIC_Y_BOT:
-                    d.draw_line(NEEDLE_X, needle_tip_y, cx, target_y, THREAD_DIM)
+        # Loop: down through the throat plate, then round the bobbin to the hook tip
+        top_y = cy - hook_r
+        d.draw_line(NEEDLE_X, throat_y, cx, top_y, THREAD_COLOR)
+        steps = max(1, int(12 * carried / math.pi))
+        prev_x, prev_y = cx, top_y
+        for i in range(1, steps + 1):
+            a = -math.pi / 2.0 + carried * i / steps
+            ax = int(round(cx + hook_r * math.cos(a)))
+            ay = int(round(cy + hook_r * math.sin(a)))
+            d.draw_line(prev_x, prev_y, ax, ay, THREAD_COLOR)
+            prev_x, prev_y = ax, ay
 
     def _draw_spool(self, d):
         """Draw thread spool at top of machine."""
@@ -562,7 +490,7 @@ class Singer(Visual):
         # Bobbin case (background fill)
         d.draw_circle(cx, cy, r + 1, BODY_DARK, filled=True)
 
-        # Bobbin disc (rotates with main shaft)
+        # Bobbin disc
         bobbin_theta = self.theta * 1.5
         self._draw_circle_pixels(d, cx, cy, r, BOBBIN_COLOR)
         self._draw_circle_pixels(d, cx, cy, r - 1, BOBBIN_DARK)

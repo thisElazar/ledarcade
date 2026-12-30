@@ -2,9 +2,10 @@
 Drift Simulation Engine
 =======================
 LED arcade port of the Drift WebDemo water simulation.
-Faithful to the original: same permutation table, terrain presets with island
-falloff, 8-neighbor pressure-based flow with wall detection, and exact color
-gradients from terrainMesh.js / waterMesh.js.
+Taken from the original: permutation table, terrain presets with island
+falloff, 8-neighbor pressure-based flow with wall detection, and the color
+gradients of terrainMesh.js / waterMesh.js. Left out: its waves and erosion.
+The height range and spring rate are this port's own.
 """
 
 import random

@@ -6,9 +6,12 @@ tell time, find latitude, predict sunrise/sunset, and locate stars.
 
 Components:
 - Mater: Outer ring with degree markings
-- Tympan: Climate plate with altitude/azimuth curves (fixed)
-- Rete: Star map overlay with pointed star markers (rotates slowly)
-- Alidade: Rotating rule/sighting bar across the face
+- Tympan: Plate for one latitude: horizon, altitude circles, azimuth lines (fixed)
+- Rete: Star map overlay with pointed star markers (rotates once a sidereal day)
+- Rule: Rotating bar across the face (the sighting alidade is on the back)
+
+Everything on the plate and rete is placed by stereographic projection from
+the south celestial pole, as on the real instrument: south is up, east is left.
 
 Controls:
   Left/Right - Adjust rotation speed
@@ -28,7 +31,9 @@ BRASS_HIGHLIGHT = (240, 210, 100)
 # Background and markings
 BACKGROUND = (8, 8, 12)
 MARKING_DARK = (60, 50, 20)
-TYMPAN_LINE = (80, 65, 30)
+TYMPAN_LINE = (150, 118, 40)
+TYMPAN_AZIMUTH = (75, 58, 14)
+HORIZON_LINE = (70, 130, 150)
 STAR_COLOR = (255, 240, 180)
 STAR_DIM = (180, 160, 100)
 
@@ -40,24 +45,69 @@ OUTER_RADIUS = 30      # Outer edge of mater
 MATER_INNER = 27       # Inner edge of mater ring
 TYMPAN_RADIUS = 26     # Tympan plate
 RETE_RADIUS = 25       # Rete overlay
-ALIDADE_LENGTH = 28    # Alidade extends past center
+RULE_LENGTH = 28       # Rule reaches the mater scale
 
 # Speed levels (radians per second for rete)
 SPEED_LEVELS = [0.02, 0.05, 0.1, 0.2, 0.4, 0.8]
 
-# Star positions on the rete (angle offset from rete zero, radius from center)
-# Based on typical astrolabe star pointers
+# The plate is cut for one latitude
+LATITUDE = math.radians(40)
+OBLIQUITY = math.radians(23.44)
+# The rim is the Tropic of Capricorn, which fixes the radius of the equator
+EQUATOR_RADIUS = RETE_RADIUS / math.tan(math.pi / 4 + OBLIQUITY / 2)
+
+# Bright stars: right ascension and declination in degrees (J2000, Hipparcos)
 RETE_STARS = [
-    {"name": "Vega", "angle": 0.0, "radius": 8, "bright": True},
-    {"name": "Altair", "angle": 0.8, "radius": 14, "bright": True},
-    {"name": "Deneb", "angle": 1.5, "radius": 10, "bright": False},
-    {"name": "Capella", "angle": 2.2, "radius": 18, "bright": True},
-    {"name": "Aldebaran", "angle": 3.0, "radius": 22, "bright": True},
-    {"name": "Rigel", "angle": 3.8, "radius": 20, "bright": False},
-    {"name": "Sirius", "angle": 4.5, "radius": 24, "bright": True},
-    {"name": "Procyon", "angle": 5.2, "radius": 16, "bright": False},
-    {"name": "Regulus", "angle": 5.8, "radius": 12, "bright": False},
+    {"name": "Vega", "ra": 279.23, "dec": 38.78, "bright": True},
+    {"name": "Altair", "ra": 297.70, "dec": 8.87, "bright": True},
+    {"name": "Deneb", "ra": 310.36, "dec": 45.28, "bright": False},
+    {"name": "Capella", "ra": 79.17, "dec": 46.00, "bright": True},
+    {"name": "Aldebaran", "ra": 68.98, "dec": 16.51, "bright": True},
+    {"name": "Rigel", "ra": 78.63, "dec": -8.20, "bright": False},
+    {"name": "Sirius", "ra": 101.29, "dec": -16.72, "bright": True},
+    {"name": "Procyon", "ra": 114.83, "dec": 5.22, "bright": False},
+    {"name": "Regulus", "ra": 152.09, "dec": 11.97, "bright": False},
+    {"name": "Arcturus", "ra": 213.92, "dec": 19.18, "bright": True},
+    {"name": "Spica", "ra": 201.30, "dec": -11.16, "bright": False},
 ]
+
+
+def project(hour_angle, dec):
+    """Stereographic projection from the south celestial pole (radians).
+
+    Returns (x, y) offsets from the plate centre in pixels. The meridian is
+    straight up; a positive hour angle (west) goes right, i.e. clockwise.
+    """
+    r = EQUATOR_RADIUS * math.tan(math.pi / 4 - dec / 2)
+    return r * math.sin(hour_angle), -r * math.cos(hour_angle)
+
+
+def horizon_to_equator(altitude, azimuth):
+    """(hour angle, declination) of a sky direction at LATITUDE; azimuth from
+    north through east."""
+    sin_dec = (math.sin(altitude) * math.sin(LATITUDE)
+               + math.cos(altitude) * math.cos(LATITUDE) * math.cos(azimuth))
+    dec = math.asin(max(-1.0, min(1.0, sin_dec)))
+    ha = math.atan2(-math.sin(azimuth) * math.cos(altitude),
+                    math.sin(altitude) * math.cos(LATITUDE)
+                    - math.cos(altitude) * math.sin(LATITUDE) * math.cos(azimuth))
+    return ha, dec
+
+
+def _plate_points(altitudes, azimuths):
+    """Set of plate pixels for the given altitude/azimuth pairs (degrees)."""
+    points = set()
+    for alt in altitudes:
+        for az in azimuths:
+            x, y = project(*horizon_to_equator(math.radians(alt), math.radians(az)))
+            if x * x + y * y <= TYMPAN_RADIUS * TYMPAN_RADIUS:
+                points.add((int(round(CX + x)), int(round(CY + y))))
+    return points
+
+
+HORIZON = _plate_points([0], range(360))
+ALTITUDE_CIRCLES = _plate_points([20, 40, 60], range(0, 360, 2))
+AZIMUTH_LINES = _plate_points(range(2, 90, 3), range(0, 360, 45))
 
 
 class Astrolabe(Visual):
@@ -65,7 +115,7 @@ class Astrolabe(Visual):
     description = "Medieval astronomical instrument"
     category = "mechanics"
     GUIDE = {
-        'desc': 'A brass instrument for telling time, finding latitude, predicting sunrise/sunset, and locating stars. Used by astronomers and navigators for over a thousand years.',
+        'desc': 'A brass instrument for telling time, finding latitude, predicting sunrise/sunset, and locating stars. The star map is a true projection and turns once a day over a plate cut for 40 degrees north.',
         'credit': 'Greek roots; Islamic/European, 900–1600s',
     }
 
@@ -79,7 +129,7 @@ class Astrolabe(Visual):
 
         # Rotation angles
         self.rete_angle = 0.0       # Star map rotation
-        self.alidade_angle = 0.3    # Rule rotation (slightly offset)
+        self.rule_angle = 0.3       # Rule rotation (slightly offset)
 
     def handle_input(self, input_state) -> bool:
         consumed = False
@@ -99,8 +149,8 @@ class Astrolabe(Visual):
         # Rotate rete (star map) slowly
         self.rete_angle += self.rete_speed * dt
 
-        # Alidade rotates slower, in opposite direction
-        self.alidade_angle -= self.rete_speed * 0.3 * dt
+        # Rule rotates slower, in opposite direction
+        self.rule_angle -= self.rete_speed * 0.3 * dt
 
     def draw(self):
         d = self.display
@@ -110,7 +160,7 @@ class Astrolabe(Visual):
         self._draw_mater(d)           # Outer ring with markings
         self._draw_tympan(d)          # Climate plate (fixed)
         self._draw_rete(d)            # Star map (rotates)
-        self._draw_alidade(d)         # Sighting rule (rotates)
+        self._draw_rule(d)            # Rule (rotates)
         self._draw_center_pin(d)      # Central pivot
 
     def _draw_mater(self, d):
@@ -176,54 +226,29 @@ class Astrolabe(Visual):
                 if dist <= TYMPAN_RADIUS and dist > 3:
                     d.set_pixel(x, y, BRASS_DARK)
 
-        # Draw altitude circles (almucantars) - concentric arcs
-        # In a real astrolabe these are projected circles of equal altitude
-        altitude_radii = [6, 12, 18, 24]
-        for r in altitude_radii:
-            self._draw_circle_outline(d, CX, CY, r, TYMPAN_LINE)
-
-        # Draw azimuth lines (radial lines from center)
-        num_azimuth = 8
-        TWO_PI = 2.0 * math.pi
-        for i in range(num_azimuth):
-            angle = i * TWO_PI / num_azimuth
-            # Line from center outward
-            for dist in range(4, TYMPAN_RADIUS + 1, 2):
-                px = int(round(CX + dist * math.cos(angle)))
-                py = int(round(CY + dist * math.sin(angle)))
-                if 0 <= px < 64 and 0 <= py < 64:
-                    d.set_pixel(px, py, TYMPAN_LINE)
-
-        # Draw horizon line (horizontal across middle)
-        for x in range(CX - TYMPAN_RADIUS, CX + TYMPAN_RADIUS + 1):
-            dx = x - CX
-            if dx * dx <= TYMPAN_RADIUS * TYMPAN_RADIUS:
-                d.set_pixel(x, CY, BRASS_AGED)
+        # Altitude circles (almucantars), azimuth lines, and the horizon
+        for x, y in AZIMUTH_LINES:
+            d.set_pixel(x, y, TYMPAN_AZIMUTH)
+        for x, y in ALTITUDE_CIRCLES:
+            d.set_pixel(x, y, TYMPAN_LINE)
+        for x, y in HORIZON:
+            d.set_pixel(x, y, HORIZON_LINE)
 
     def _draw_rete(self, d):
         """Draw the rete (star map overlay) - rotates with time."""
         TWO_PI = 2.0 * math.pi
 
-        # Draw ecliptic circle (offset, rotates with rete)
-        # The ecliptic on an astrolabe is an off-center circle
-        ecliptic_offset = 8
-        ecliptic_radius = 16
-        ecl_cx = CX + ecliptic_offset * math.cos(self.rete_angle + math.pi/2)
-        ecl_cy = CY + ecliptic_offset * math.sin(self.rete_angle + math.pi/2)
-
-        # Draw ecliptic as dotted circle
-        steps = 48
-        for i in range(steps):
-            if i % 2 == 0:  # Dotted pattern
-                angle = i * TWO_PI / steps
-                px = int(round(ecl_cx + ecliptic_radius * math.cos(angle)))
-                py = int(round(ecl_cy + ecliptic_radius * math.sin(angle)))
-                dist_from_center = math.sqrt((px - CX)**2 + (py - CY)**2)
-                if dist_from_center <= RETE_RADIUS and 0 <= px < 64 and 0 <= py < 64:
-                    d.set_pixel(px, py, BRASS_AGED)
+        # Ecliptic: the Sun's yearly path, projected degree by degree
+        for i in range(0, 360, 6):
+            lon = math.radians(i)
+            ra = math.atan2(math.sin(lon) * math.cos(OBLIQUITY), math.cos(lon))
+            dec = math.asin(math.sin(lon) * math.sin(OBLIQUITY))
+            x, y = project(self.rete_angle - ra, dec)
+            px, py = int(round(CX + x)), int(round(CY + y))
+            d.set_pixel(px, py, BRASS_HIGHLIGHT if i % 30 == 0 else BRASS_POLISHED)
 
         # Draw rete frame (Gothic/Arabic decorative cutouts represented as arcs)
-        # Draw partial arcs representing the open metalwork
+        # Draw partial arcs representing the open metalwork (ornament only)
         for arc_idx in range(4):
             arc_angle = self.rete_angle + arc_idx * math.pi / 2
             arc_r = 20
@@ -239,12 +264,14 @@ class Astrolabe(Visual):
 
         # Draw star pointers
         for star in RETE_STARS:
-            # Calculate star position based on rete rotation
-            star_angle = self.rete_angle + star["angle"]
-            star_r = star["radius"]
+            # Hour angle = sidereal time (the rete's rotation) - right ascension
+            ox, oy = project(self.rete_angle - math.radians(star["ra"]),
+                             math.radians(star["dec"]))
+            star_angle = math.atan2(oy, ox)
+            star_r = math.hypot(ox, oy)
 
-            sx = int(round(CX + star_r * math.cos(star_angle)))
-            sy = int(round(CY + star_r * math.sin(star_angle)))
+            sx = int(round(CX + ox))
+            sy = int(round(CY + oy))
 
             if 0 <= sx < 64 and 0 <= sy < 64:
                 # Check if within rete bounds
@@ -262,7 +289,7 @@ class Astrolabe(Visual):
                     if star["bright"]:
                         d.set_pixel(sx, sy, STAR_COLOR)
                         # Add small glow for bright stars
-                        pulse = 0.7 + 0.3 * math.sin(self.time * 2 + star["angle"])
+                        pulse = 0.7 + 0.3 * math.sin(self.time * 2 + star["ra"])
                         for dx, dy in [(-1, 0), (1, 0), (0, -1), (0, 1)]:
                             nx, ny = sx + dx, sy + dy
                             if 0 <= nx < 64 and 0 <= ny < 64:
@@ -277,31 +304,15 @@ class Astrolabe(Visual):
                     else:
                         d.set_pixel(sx, sy, STAR_DIM)
 
-    def _draw_alidade(self, d):
-        """Draw the alidade (sighting rule) that rotates across the face."""
-        # Alidade is a straight rule passing through the center
-        # It rotates to measure angles
-
-        # Draw line across entire instrument
-        for i in range(-ALIDADE_LENGTH, ALIDADE_LENGTH + 1):
-            px = int(round(CX + i * math.cos(self.alidade_angle)))
-            py = int(round(CY + i * math.sin(self.alidade_angle)))
+    def _draw_rule(self, d):
+        """Draw the rule: a straight bar through the centre, read off the scale."""
+        for i in range(-RULE_LENGTH, RULE_LENGTH + 1):
+            px = int(round(CX + i * math.cos(self.rule_angle)))
+            py = int(round(CY + i * math.sin(self.rule_angle)))
 
             dist = math.sqrt((px - CX)**2 + (py - CY)**2)
-            if dist <= OUTER_RADIUS - 1 and 0 <= px < 64 and 0 <= py < 64:
-                # Rule is brass with slight variation
-                if abs(i) < 2:
-                    continue  # Skip center (will draw pivot)
-                elif dist <= ALIDADE_LENGTH - 2:
-                    d.set_pixel(px, py, BRASS_HIGHLIGHT)
-
-        # Draw sighting holes at the ends of the alidade
-        for end in [-1, 1]:
-            hole_r = ALIDADE_LENGTH - 4
-            hx = int(round(CX + end * hole_r * math.cos(self.alidade_angle)))
-            hy = int(round(CY + end * hole_r * math.sin(self.alidade_angle)))
-            if 0 <= hx < 64 and 0 <= hy < 64:
-                d.set_pixel(hx, hy, BRASS_DARK)
+            if 2 <= abs(i) and dist <= RULE_LENGTH - 2:
+                d.set_pixel(px, py, BRASS_HIGHLIGHT)
 
     def _draw_center_pin(self, d):
         """Draw the central pivot pin."""
@@ -316,15 +327,3 @@ class Astrolabe(Visual):
                         d.set_pixel(px, py, BRASS_HIGHLIGHT)
                     else:
                         d.set_pixel(px, py, BRASS_POLISHED)
-
-    def _draw_circle_outline(self, d, cx, cy, r, color):
-        """Draw a circle outline using midpoint algorithm."""
-        # Simple circle drawing
-        steps = max(16, int(r * 4))
-        TWO_PI = 2.0 * math.pi
-        for i in range(steps):
-            angle = i * TWO_PI / steps
-            px = int(round(cx + r * math.cos(angle)))
-            py = int(round(cy + r * math.sin(angle)))
-            if 0 <= px < 64 and 0 <= py < 64:
-                d.set_pixel(px, py, color)

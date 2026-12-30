@@ -72,7 +72,7 @@ class Primes(Visual):
     description = "Prime number patterns"
     category = "math"
     GUIDE = {
-        'desc': 'Prime number sieves and distributions. The Sieve of Eratosthenes animates as composites are eliminated, revealing the primes that remain.',
+        'desc': 'Three ways to lay out the whole numbers with the primes lit: the square Ulam spiral, the round Sacks spiral, and a plain scrolling grid. In the spirals the primes line up along diagonals and curves.',
     }
 
     def reset(self):

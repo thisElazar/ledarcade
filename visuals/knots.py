@@ -1,9 +1,11 @@
 """Knots - Animated knot-tying reference on 64x64 LED matrix.
 
-Each knot shows a step-by-step rope animation that progressively forms the
-knot shape through keyframe stages.  Below: name, use description.
+Each knot is a rope path in three dimensions: (x, y) on the panel plus a height
+that says which strand lies on top where two cross.  The working end travels
+along that path, so every crossing is formed the way it is when tying.
+Below: step name, use description.
 
-Ten knots across three families: Essential, Hitches, Bends.
+Nine knots across three families: Essential, Hitches, Loops & Bends.
 """
 
 import math
@@ -12,13 +14,11 @@ from . import Visual
 # ── Rope colors ──────────────────────────────────────────────────
 ROPE_MAIN = (200, 170, 110)
 ROPE_HI   = (230, 205, 150)
-ROPE_SHAD = (150, 125, 75)
 ROPE_TIP  = (255, 245, 210)    # bright working-end marker
 
 # Second rope (for sheet bend, square knot)
 ROPE2_MAIN = (140, 90, 60)
 ROPE2_HI   = (175, 120, 85)
-ROPE2_SHAD = (100, 65, 40)
 ROPE2_TIP  = (220, 160, 110)
 
 # Speed multipliers
@@ -33,225 +33,135 @@ SEP_COLOR = (50, 50, 70)
 LABEL_DIM = (70, 70, 90)
 
 # Families
-FAMILIES = ["ESSENTIAL", "HITCHES", "BENDS"]
+FAMILIES = ["ESSENTIAL", "HITCHES", "LOOPS & BENDS"]
 FAMILY_COLORS = [
     (180, 140, 80),    # ESSENTIAL = warm tan
     (120, 160, 200),   # HITCHES = steel blue
-    (160, 130, 100),   # BENDS = brown
+    (160, 130, 100),   # LOOPS & BENDS = brown
 ]
 
 # ── Knot data ─────────────────────────────────────────────────────
-# Each keyframe is a list of (x, y) points the rope passes through.
-# The animation area is roughly y=9..33, x=2..61.
-# 'post' entries define a vertical post/cleat to draw behind the rope.
+# 'ropes': each rope is a list of (x, y, z) control points from its standing
+# end to its working end. x is 0..63, y stays inside the animation area
+# (8..43). Where strands cross, the one with the larger z is on top. Against a
+# post or cleat, z < 0 passes behind it and z > 0 in front.
+# 'steps': (label, number of control points laid down so far, over all ropes).
 
 KNOTS = [
     # ── ESSENTIAL (0) ──
     {'name': 'OVERHAND', 'family': 0, 'num': 1,
      'desc': 'SIMPLEST KNOT / STOPPER / BASE FOR OTHERS',
-     'labels': ['ROPE', 'LOOP', 'TUCK', 'PULL', 'OVERHAND'],
-     'frames': [
-         # Straight rope
-         [(8, 22), (16, 22), (24, 22), (32, 22), (40, 22), (48, 22), (56, 22)],
-         # Form a loop
-         [(8, 22), (20, 22), (32, 16), (40, 22), (32, 28), (24, 22), (32, 16)],
-         # Tuck end through
-         [(8, 22), (20, 22), (30, 16), (38, 22), (30, 28), (26, 22), (30, 14), (38, 18)],
-         # Pulling tight
-         [(10, 22), (22, 22), (28, 18), (32, 22), (28, 26), (26, 22), (30, 18), (42, 20)],
-         # Finished overhand
-         [(12, 22), (24, 22), (29, 19), (32, 22), (29, 25), (27, 22), (31, 19), (40, 22)],
-     ],
-     'hold': [1.5, 1.2, 1.2, 1.2, 2.5]},
+     'steps': [('ROPE', 3), ('LOOP', 9), ('BEHIND', 11), ('UP THRU', 14),
+               ('OVERHAND', 16)],
+     'ropes': [
+         [(1, 28, 1), (18, 28, 1), (27, 28, 0), (36, 28, -1), (46, 27, 0),
+          (52, 21, 0), (49, 15, 1), (41, 14, 1), (26, 16, 0), (18, 28, -1),
+          (20, 36, 0), (28, 37, 0), (36, 28, 1), (41, 14, -1), (47, 9, 0),
+          (60, 10, 0)],
+     ]},
 
     {'name': 'FIGURE EIGHT', 'family': 0, 'num': 2,
-     'desc': 'STOPPER KNOT / CLIMBING / SAILING / EASY TO UNTIE',
-     'labels': ['ROPE', 'LOOP', 'TWIST', 'TUCK', 'PULL', 'FIGURE 8'],
-     'frames': [
-         [(8, 22), (16, 22), (24, 22), (32, 22), (40, 22), (48, 22), (56, 22)],
-         # Make a loop
-         [(8, 22), (18, 22), (28, 14), (38, 22), (28, 30), (18, 22)],
-         # Cross over (figure 8 shape forming)
-         [(8, 22), (18, 22), (28, 14), (38, 22), (28, 30), (20, 24), (28, 18), (38, 14)],
-         # Tuck through
-         [(8, 22), (18, 22), (26, 14), (36, 20), (30, 28), (22, 24), (26, 16), (36, 12)],
-         # Tighten
-         [(12, 22), (22, 22), (27, 16), (33, 22), (27, 28), (24, 22), (28, 17), (36, 18)],
-         # Done
-         [(14, 22), (24, 22), (28, 17), (33, 22), (28, 27), (25, 22), (29, 17), (36, 20)],
-     ],
-     'hold': [1.5, 1.0, 1.0, 1.0, 1.0, 2.5]},
+     'desc': 'STOPPER KNOT / SAILING / EASY TO UNTIE',
+     'steps': [('ROPE', 4), ('LOOP', 9), ('BEHIND', 13), ('DOWN THRU', 16),
+               ('FIGURE 8', 18)],
+     'ropes': [
+         [(1, 25, 1), (12, 25, 1), (24, 25, -1), (36, 30, 0), (48, 27, 1),
+          (53, 19, 0), (47, 12, 0), (36, 14, -1), (24, 25, 1), (19, 34, 0),
+          (13, 34, 0), (12, 25, -1), (15, 14, 0), (25, 11, 0), (36, 14, 1),
+          (42, 21, 0), (48, 27, -1), (59, 34, 0)],
+     ]},
 
     {'name': 'SQUARE KNOT', 'family': 0, 'num': 3,
-     'desc': 'REEF KNOT / FIRST AID / PACKAGES / FLAT & SECURE',
-     'labels': ['TWO ROPES', 'CROSS', 'WRAP', 'CROSS BACK', 'PULL', 'SQUARE'],
-     'two_ropes': True,
-     'frames': [
-         # Two rope ends
-         [(8, 20), (20, 20), (32, 20)],
-         # Cross right over left
-         [(8, 20), (22, 20), (34, 18), (40, 14)],
-         # Wrap under
-         [(8, 20), (22, 20), (30, 16), (26, 14), (22, 18), (30, 22)],
-         # Cross left over right
-         [(8, 20), (22, 20), (30, 16), (26, 14), (24, 18), (30, 22), (36, 18)],
-         # Pull tight
-         [(10, 20), (24, 20), (29, 17), (32, 20), (29, 23), (26, 20), (30, 17), (38, 20)],
-         # Finished
-         [(12, 20), (25, 20), (29, 17), (33, 20), (29, 23), (26, 20), (30, 17), (40, 20)],
-     ],
-     'frames2': [
-         [(56, 24), (44, 24), (32, 24)],
-         [(56, 24), (42, 24), (30, 26), (24, 30)],
-         [(56, 24), (42, 24), (34, 28), (38, 30), (42, 26), (34, 22)],
-         [(56, 24), (42, 24), (34, 28), (38, 30), (40, 26), (34, 22), (28, 26)],
-         [(54, 24), (40, 24), (35, 27), (32, 24), (35, 21), (38, 24), (34, 27), (26, 24)],
-         [(52, 24), (39, 24), (35, 27), (31, 24), (35, 21), (38, 24), (34, 27), (24, 24)],
-     ],
-     'hold': [1.5, 1.0, 1.0, 1.0, 1.0, 2.5]},
+     'desc': 'REEF KNOT / TIES A PARCEL OR BANDAGE / NEVER JOIN TWO ROPES WITH IT',
+     'steps': [('TWO ENDS', 7), ('UP THRU', 11), ('BEHIND', 15),
+               ('BACK DOWN', 18), ('SQUARE', 20)],
+     'ropes': [
+         [(1, 18, 0), (14, 18, 0), (30, 18, 0), (42, 19, 0), (48, 26, 0),
+          (42, 33, 0), (30, 34, 0), (14, 34, 0), (1, 34, 0)],
+         [(62, 22, 0), (47, 22, -1), (38, 21, 0), (30, 18, 1), (22, 12, 0),
+          (15, 13, 0), (14, 18, -1), (13, 26, -1), (14, 34, -1), (15, 39, 0),
+          (22, 40, 0), (30, 34, 1), (38, 31, 0), (47, 30, -1), (62, 30, 0)],
+     ]},
 
     {'name': 'SLIP KNOT', 'family': 0, 'num': 4,
-     'desc': 'QUICK RELEASE / CROCHET / TEMPORARY TIE / PULL TO UNDO',
-     'labels': ['ROPE', 'BIGHT', 'LOOP OVER', 'PULL BIGHT', 'SLIP KNOT'],
-     'frames': [
-         [(8, 22), (16, 22), (24, 22), (32, 22), (40, 22), (48, 22), (56, 22)],
-         # Form a bight (U-shape in standing part)
-         [(8, 22), (18, 22), (24, 28), (30, 22), (40, 22), (48, 22), (56, 22)],
-         # Loop the working end around
-         [(8, 22), (18, 22), (24, 28), (30, 18), (36, 24), (30, 30), (24, 24), (30, 18)],
-         # Pull bight through
-         [(8, 22), (20, 22), (26, 26), (32, 20), (28, 16), (24, 20), (28, 24), (40, 22)],
-         # Finished slip knot
-         [(10, 22), (22, 22), (28, 24), (32, 20), (28, 16), (25, 20), (29, 24), (42, 22)],
-     ],
-     'hold': [1.5, 1.2, 1.2, 1.2, 2.5]},
+     'desc': 'QUICK RELEASE / TEMPORARY TIE / PULL THE END TO UNDO',
+     'steps': [('ROPE', 3), ('LOOP', 8), ('BEHIND', 10), ('PUSH BIGHT', 15),
+               ('SLIP KNOT', 20)],
+     'ropes': [
+         [(1, 27, 1), (14, 27, 1), (28, 27, -1), (36, 26, -1), (42, 21, 1),
+          (41, 14, 1), (34, 9, 0), (22, 12, 0), (14, 27, -1), (15, 36, 0),
+          (22, 36, 0), (28, 27, 1), (33, 18, 0), (41, 14, -1), (53, 11, 0),
+          (60, 16, 0), (54, 22, 0), (42, 21, -1), (36, 26, 1), (34, 36, 0),
+          (44, 39, 0), (60, 39, 0)],
+     ]},
 
     # ── HITCHES (1) ──
     {'name': 'CLOVE HITCH', 'family': 1, 'num': 5,
-     'desc': 'SECURING TO A POST / QUICK TIE / ADJUSTABLE',
-     'labels': ['ROPE', 'WRAP 1', 'WRAP 2', 'TUCK', 'CLOVE HITCH'],
-     'post': (32, 12, 32),  # x, y_top, y_bot
-     'frames': [
-         [(8, 22), (16, 22), (24, 22), (40, 22), (48, 22), (56, 22)],
-         # First wrap around post
-         [(8, 22), (18, 22), (28, 18), (36, 22), (40, 26), (36, 30), (28, 26)],
-         # Second wrap
-         [(8, 22), (18, 22), (28, 18), (36, 20), (36, 26), (28, 30), (28, 24), (36, 18)],
-         # Tuck under
-         [(8, 22), (18, 22), (28, 18), (36, 20), (36, 26), (28, 28), (28, 22), (36, 16), (44, 14)],
-         # Done
-         [(8, 22), (20, 22), (28, 18), (36, 20), (36, 26), (28, 28), (28, 22), (36, 16), (46, 14)],
-     ],
-     'hold': [1.5, 1.2, 1.2, 1.2, 2.5]},
+     'desc': 'QUICK TIE TO A POST / ADJUSTABLE / CAN SLIP OR ROLL',
+     'post': (25, 8, 39, 43),  # x0, y0, x1, y1
+     'steps': [('ROPE', 2), ('WRAP 1', 7), ('CROSS OVER', 10), ('WRAP 2', 13),
+               ('TUCK UNDER', 15), ('CLOVE HITCH', 16)],
+     'ropes': [
+         [(1, 21, 1), (20, 21, 1), (44, 29, 1), (48, 34, 0), (42, 38, -1),
+          (22, 38, -1), (16, 35, 0), (20, 31, 2), (32, 23, 2), (44, 14, 2),
+          (47, 10, 0), (42, 9, -1), (21, 9, -1), (17, 12, 0), (21, 14, 1),
+          (44, 22, 1), (62, 22, 1)],
+     ]},
 
     {'name': 'CLEAT HITCH', 'family': 1, 'num': 6,
      'desc': 'DOCKING BOATS / SECURING TO CLEATS / NAUTICAL',
-     'labels': ['ROPE', 'AROUND', 'CROSS', 'FIGURE 8', 'LOCK', 'CLEAT'],
-     'cleat': True,
-     'frames': [
-         [(8, 24), (16, 24), (24, 24), (32, 24), (40, 24), (48, 24)],
-         # Around the far horn
-         [(8, 24), (18, 24), (36, 20), (42, 24), (36, 28), (28, 24)],
-         # Cross over
-         [(8, 24), (18, 24), (36, 20), (42, 24), (36, 28), (26, 22), (36, 18)],
-         # Figure-8 pattern
-         [(8, 24), (18, 24), (36, 20), (42, 24), (36, 28), (26, 22), (36, 18), (42, 22)],
-         # Locking hitch
-         [(8, 24), (18, 24), (36, 20), (42, 24), (36, 28), (26, 22), (36, 18), (40, 20), (32, 18)],
-         # Done
-         [(8, 24), (18, 24), (36, 20), (42, 24), (36, 28), (26, 22), (36, 18), (40, 20), (30, 16)],
-     ],
-     'hold': [1.5, 1.0, 1.0, 1.0, 1.0, 2.5]},
+     'cleat': (5, 24, 59, 27),  # x0, y0, x1, y1
+     'steps': [('ROPE', 2), ('AROUND', 9), ('CROSS OVER', 13),
+               ('FIGURE 8', 18), ('LOCK UNDER', 24), ('CLEAT HITCH', 25)],
+     'ropes': [
+         [(1, 41, 0), (26, 41, 0), (39, 38, 0), (44, 32, 0), (44, 25, -1),
+          (41, 17, 0), (32, 14, 0), (24, 17, 0), (21, 25, -1), (24, 31, 0),
+          (33, 25, 1), (43, 14, 1), (50, 14, 1), (54, 25, -1), (50, 34, 1),
+          (42, 31, 2), (32, 25, 3), (20, 14, 3), (13, 14, 0), (9, 25, -1),
+          (12, 36, 0), (22, 38, 0), (40, 29.6, 1), (51, 18, 3), (57, 10, 3)],
+     ]},
 
     {'name': 'TAUT-LINE', 'family': 1, 'num': 7,
-     'desc': 'ADJUSTABLE CAMPING / GUY LINES / SLIDES UNDER LOAD',
-     'labels': ['ROPE', 'LOOP', 'WRAP 1', 'WRAP 2', 'TUCK OUT', 'TAUT-LINE'],
-     'post': (20, 12, 32),
-     'frames': [
-         [(8, 16), (16, 16), (20, 16), (20, 28), (32, 28), (44, 28), (56, 28)],
-         # Form loop around standing line
-         [(8, 16), (16, 16), (20, 16), (20, 28), (28, 24), (24, 20), (20, 24)],
-         # First wrap inside loop
-         [(8, 16), (16, 16), (20, 16), (20, 28), (26, 24), (22, 20), (20, 24), (24, 28)],
-         # Second wrap
-         [(8, 16), (16, 16), (20, 16), (20, 28), (26, 22), (22, 18), (20, 22), (24, 26), (28, 22)],
-         # Tuck outside the loop
-         [(8, 16), (16, 16), (20, 16), (20, 28), (26, 22), (22, 18), (22, 22), (26, 26), (30, 22), (36, 18)],
-         # Done
-         [(8, 16), (16, 16), (20, 16), (20, 28), (26, 22), (22, 18), (22, 22), (26, 26), (30, 22), (40, 16)],
-     ],
-     'hold': [1.5, 1.0, 1.0, 1.0, 1.0, 2.5]},
+     'desc': 'TENT GUY LINES / SLIDES WHEN SLACK / HOLDS UNDER LOAD',
+     'post': (4, 8, 9, 43),
+     'steps': [('ROPE', 3), ('ROUND POST', 8), ('WRAP 1', 14), ('WRAP 2', 19),
+               ('OVER BOTH', 26), ('TUCK UNDER', 31), ('TAUT-LINE', 32)],
+     'ropes': [
+         [(62, 20, 0), (30, 20, 0), (12, 20, 1), (4, 21, 1), (1, 26, 0),
+          (4, 32, -1), (12, 38, -1), (24, 40, 0), (38, 39, 0), (42, 34, 0),
+          (42, 27, 1), (42, 20, 1), (41, 12, 0), (37, 13, -1), (35, 20, -1),
+          (33, 28, -1), (31, 27, 1), (31, 20, 1), (30, 12, 0), (26, 13, -1),
+          (24, 20, -1), (22, 28, 0), (27, 29, 2), (37, 25, 2), (45, 20, 2),
+          (52, 12, 2), (57, 13, 0), (57, 20, -1), (56, 27, 0), (52, 27, 1),
+          (51, 20, 1), (47, 9, 1)],
+     ]},
 
-    {"name": "TRUCKER'S", 'family': 1, 'num': 8,
-     'desc': 'SECURING LOADS / 3:1 ADVANTAGE / VERY STRONG',
-     'labels': ['ROPE', 'BIGHT', 'LOOP', 'THREAD', 'PULL', "TRUCKER'S"],
-     'frames': [
-         [(8, 14), (20, 14), (32, 14), (44, 14), (56, 14), (56, 22), (56, 30)],
-         # Form a bight in the middle
-         [(8, 14), (20, 14), (28, 20), (36, 14), (48, 14), (56, 22), (56, 30)],
-         # Make a slip loop
-         [(8, 14), (20, 14), (26, 18), (32, 14), (28, 22), (34, 18), (48, 14), (56, 22), (56, 30)],
-         # Thread working end through anchor and back up
-         [(8, 14), (20, 14), (26, 18), (32, 14), (28, 22), (34, 18), (46, 16), (50, 24), (44, 30), (36, 26)],
-         # Pull tight for mechanical advantage
-         [(8, 14), (20, 14), (26, 18), (32, 14), (28, 22), (34, 18), (44, 18), (48, 26), (42, 30), (34, 24)],
-         # Done
-         [(8, 14), (20, 14), (26, 18), (32, 14), (28, 22), (34, 18), (42, 18), (46, 26), (40, 30), (32, 24)],
-     ],
-     'hold': [1.5, 1.0, 1.0, 1.0, 1.0, 2.5]},
+    # ── LOOPS & BENDS (2) ──
+    {'name': 'BOWLINE', 'family': 2, 'num': 8,
+     'desc': 'FIXED LOOP / SAILING / CAN SHAKE LOOSE WHEN SLACK',
+     'steps': [('ROPE', 3), ('SMALL LOOP', 13), ('BIG LOOP', 21),
+               ('UP THRU', 24), ('BEHIND', 26), ('DOWN THRU', 28),
+               ('BOWLINE', 29)],
+     'ropes': [
+         [(62, 25, 1), (57, 25, 1), (49, 25, -1), (40, 17, -1), (34, 13, 0),
+          (29, 13, 0), (28, 17, 1), (27, 25, 1), (28, 33, 1), (31, 38, 0),
+          (36, 38, 0), (40, 33, -1), (49, 25, 1), (52, 17, -1), (52, 12, 0),
+          (47, 9, 0), (30, 9, 0), (11, 9, 0), (4, 16, 0), (4, 27, 0),
+          (10, 33, 0), (28, 33, -1), (40, 33, 1), (50, 32, 0), (57, 25, -1),
+          (52, 17, 1), (40, 17, 1), (28, 17, -1), (17, 19, 0)],
+     ]},
 
-    # ── BENDS (2) ──
-    {'name': 'BOWLINE', 'family': 2, 'num': 9,
-     'desc': 'KING OF KNOTS / RESCUE / SAILING / WILL NOT SLIP',
-     'labels': ['ROPE', 'LOOP', 'UP THRU', 'AROUND', 'BACK DOWN', 'BOWLINE'],
-     'frames': [
-         [(8, 28), (16, 28), (24, 28), (32, 28), (40, 28), (48, 28), (56, 28)],
-         # Small loop in standing part
-         [(8, 28), (16, 28), (24, 28), (30, 22), (36, 28), (44, 28), (56, 28)],
-         # Working end up through loop
-         [(8, 28), (16, 28), (24, 28), (30, 22), (36, 28), (36, 22), (32, 16), (28, 20)],
-         # Around behind standing part
-         [(8, 28), (16, 28), (24, 28), (30, 22), (36, 28), (36, 22), (30, 14), (22, 16), (20, 22)],
-         # Back down through loop
-         [(8, 28), (16, 28), (24, 28), (30, 22), (36, 28), (36, 22), (30, 14), (22, 18), (26, 24), (32, 20)],
-         # Finished bowline with loop
-         [(8, 28), (18, 28), (26, 28), (30, 22), (36, 28), (36, 22), (30, 14), (22, 18), (26, 24), (32, 20)],
-     ],
-     'hold': [1.5, 1.0, 1.0, 1.0, 1.0, 2.5]},
-
-    {'name': 'SHEET BEND', 'family': 2, 'num': 10,
-     'desc': 'JOINING TWO ROPES / DIFFERENT SIZES / RELIABLE',
-     'labels': ['TWO ROPES', 'BIGHT', 'THROUGH', 'AROUND', 'TUCK', 'SHEET BEND'],
-     'two_ropes': True,
-     'frames': [
-         # Rope 1 straight
-         [(8, 20), (20, 20), (32, 20), (44, 20), (56, 20)],
-         # Rope 1 forms a bight
-         [(8, 20), (20, 20), (32, 16), (44, 20), (56, 20)],
-         # Still a bight
-         [(8, 20), (20, 20), (32, 14), (44, 20), (56, 20)],
-         # Bight held
-         [(8, 20), (20, 20), (32, 14), (44, 20), (56, 20)],
-         # Bight held
-         [(8, 20), (20, 20), (32, 14), (44, 20), (56, 20)],
-         # Done
-         [(8, 20), (20, 20), (32, 14), (44, 20), (56, 20)],
-     ],
-     'frames2': [
-         # Rope 2 straight below
-         [(8, 28), (20, 28), (32, 28), (44, 28), (56, 28)],
-         # Rope 2 approaches
-         [(8, 28), (20, 28), (28, 26), (36, 28), (48, 28)],
-         # Through the bight from below
-         [(8, 28), (22, 28), (28, 22), (32, 12), (36, 18), (42, 28)],
-         # Around behind both legs
-         [(8, 28), (22, 28), (28, 22), (32, 12), (24, 14), (18, 18), (22, 24)],
-         # Tuck under itself
-         [(8, 28), (22, 28), (28, 22), (32, 12), (24, 14), (20, 18), (24, 22), (32, 18)],
-         # Done
-         [(8, 28), (22, 28), (28, 22), (32, 12), (24, 14), (20, 18), (24, 22), (34, 18)],
-     ],
-     'hold': [1.5, 1.0, 1.0, 1.0, 1.0, 2.5]},
+    {'name': 'SHEET BEND', 'family': 2, 'num': 9,
+     'desc': 'JOINS TWO ROPES / THICK ONE MAKES THE U / SHORT ENDS ON THE SAME SIDE',
+     'steps': [('TWO ROPES', 9), ('UP THRU', 13), ('BEHIND', 18),
+               ('TUCK UNDER', 23), ('SHEET BEND', 24)],
+     'ropes': [
+         [(1, 34, 0), (14, 34, 0), (28, 34, 0), (46, 33, 0), (55, 26, 0),
+          (46, 18, 0), (32, 18, 0), (14, 18, 0), (6, 18, 0)],
+         [(62, 26, 0), (55, 26, -1), (42, 25, 2), (32, 18, 1), (24, 12, 0),
+          (15, 13, 0), (14, 18, -1), (13, 26, -1), (14, 34, -1), (16, 40, 0),
+          (23, 40, 0), (30, 34, 1), (42, 25, 0.5), (46, 18, 1), (48, 10, 0)],
+     ]},
 ]
 
 # Build per-family index
@@ -264,93 +174,185 @@ def _dim(color, factor=0.4):
     return (int(color[0] * factor), int(color[1] * factor), int(color[2] * factor))
 
 
-def _lerp_points(pts_a, pts_b, t):
-    """Interpolate between two keyframes. Handles different point counts."""
-    len_a, len_b = len(pts_a), len(pts_b)
-    # Use the longer list as target length
-    n = max(len_a, len_b)
-    result = []
-    for i in range(n):
-        # Map index into each list
-        ia = min(i, len_a - 1)
-        ib = min(i, len_b - 1)
-        ax, ay = pts_a[ia]
-        bx, by = pts_b[ib]
-        result.append((ax + (bx - ax) * t, ay + (by - ay) * t))
-    return result
+def _spline(points, n_sub=6):
+    """Catmull-Rom through (x, y, z) control points; z is blended linearly.
 
-
-def _catmull_rom(points, n_sub=6):
-    """Subdivide control points into a smooth Catmull-Rom spline.
-
-    Duplicates first/last points as ghost endpoints for natural boundaries.
-    Each original segment becomes n_sub sub-segments.
+    Returns samples (x, y, z, u) where u counts control points passed.
     """
-    if len(points) < 2:
-        return list(points)
-    # Ghost endpoints
     pts = [points[0]] + list(points) + [points[-1]]
-    result = []
+    out = []
     for i in range(1, len(pts) - 2):
         p0, p1, p2, p3 = pts[i - 1], pts[i], pts[i + 1], pts[i + 2]
         for j in range(n_sub):
             t = j / n_sub
-            t2 = t * t
-            t3 = t2 * t
-            # Catmull-Rom basis
-            x = 0.5 * ((2 * p1[0]) +
-                        (-p0[0] + p2[0]) * t +
-                        (2 * p0[0] - 5 * p1[0] + 4 * p2[0] - p3[0]) * t2 +
-                        (-p0[0] + 3 * p1[0] - 3 * p2[0] + p3[0]) * t3)
-            y = 0.5 * ((2 * p1[1]) +
-                        (-p0[1] + p2[1]) * t +
-                        (2 * p0[1] - 5 * p1[1] + 4 * p2[1] - p3[1]) * t2 +
-                        (-p0[1] + 3 * p1[1] - 3 * p2[1] + p3[1]) * t3)
-            result.append((x, y))
-    # Always include the last point
-    result.append(points[-1])
-    return result
+            xy = [0.5 * (2 * p1[k] + (p2[k] - p0[k]) * t +
+                         (2 * p0[k] - 5 * p1[k] + 4 * p2[k] - p3[k]) * t * t +
+                         (3 * p1[k] - p0[k] - 3 * p2[k] + p3[k]) * t * t * t)
+                  for k in (0, 1)]
+            out.append((xy[0], xy[1], p1[2] + (p2[2] - p1[2]) * t, i - 1 + t))
+    last = points[-1]
+    out.append((float(last[0]), float(last[1]), float(last[2]),
+                float(len(points) - 1)))
+    return out
 
 
 def _seg_intersect(a, b, c, d):
-    """Line-segment intersection test between AB and CD.
-
-    Returns (ix, iy, t, u) if they intersect within margin, else None.
-    Margin avoids false positives near shared endpoints.
-    """
-    dx1 = b[0] - a[0]
-    dy1 = b[1] - a[1]
-    dx2 = d[0] - c[0]
-    dy2 = d[1] - c[1]
+    """Where segments AB and CD cross: (x, y, t, u), or None."""
+    dx1, dy1 = b[0] - a[0], b[1] - a[1]
+    dx2, dy2 = d[0] - c[0], d[1] - c[1]
     denom = dx1 * dy2 - dy1 * dx2
     if abs(denom) < 1e-10:
         return None
     t = ((c[0] - a[0]) * dy2 - (c[1] - a[1]) * dx2) / denom
     u = ((c[0] - a[0]) * dy1 - (c[1] - a[1]) * dx1) / denom
-    if 0.05 < t < 0.95 and 0.05 < u < 0.95:
-        ix = a[0] + t * dx1
-        iy = a[1] + t * dy1
-        return (ix, iy, t, u)
+    if 0 <= t < 1 and 0 <= u < 1:
+        return (a[0] + t * dx1, a[1] + t * dy1, t, u)
     return None
 
 
-def _find_crossings(pts, min_sep=8):
-    """Find self-crossings in a polyline.
+def find_crossings(paths):
+    """Every crossing in a set of sampled ropes.
 
-    Skips adjacent segments within min_sep indices.
-    Returns list of (cx, cy, under_seg_idx, over_seg_idx).
-    Convention: later segment = over (working end on top).
+    Returns (x, y, over, under); over and under are (rope, position), with
+    position in samples from the standing end. The higher strand is over.
     """
-    crossings = []
-    n = len(pts) - 1
-    for i in range(n):
-        for j in range(i + min_sep, n):
-            hit = _seg_intersect(pts[i], pts[i + 1], pts[j], pts[j + 1])
+    segs = [(r, i) for r, p in enumerate(paths) for i in range(len(p) - 1)]
+    found = []
+    for m, (r1, i) in enumerate(segs):
+        a, b = paths[r1][i], paths[r1][i + 1]
+        for r2, j in segs[m + 1:]:
+            if r1 == r2 and j - i < 2:
+                continue
+            c, d = paths[r2][j], paths[r2][j + 1]
+            if (max(a[0], b[0]) < min(c[0], d[0])
+                    or max(c[0], d[0]) < min(a[0], b[0])):
+                continue
+            hit = _seg_intersect(a, b, c, d)
             if hit:
-                cx, cy, _t, _u = hit
-                # Earlier segment (i) is over, later (j) is under
-                crossings.append((cx, cy, j, i))
-    return crossings
+                x, y, t, u = hit
+                # A crossing on a sample point can hit both segments beside it
+                if any(abs(x - f[0]) + abs(y - f[1]) < 0.01 for f in found):
+                    continue
+                z1 = a[2] + (b[2] - a[2]) * t
+                z2 = c[2] + (d[2] - c[2]) * u
+                one, two = (r1, i + t), (r2, j + u)
+                found.append((x, y, one, two) if z1 > z2 else (x, y, two, one))
+    return found
+
+
+ROPE_COLORS = [(ROPE_MAIN, ROPE_HI, ROPE_TIP), (ROPE2_MAIN, ROPE2_HI, ROPE2_TIP)]
+
+
+class _Diagram:
+    """One knot's rope, sampled and turned into pixels once."""
+
+    OVER_R = 4     # px of the upper strand redrawn on each side of a crossing
+    UNDER_R = 7    # px of the lower strand the gap may be cut from
+
+    def __init__(self, knot):
+        self.paths = [_spline(r) for r in knot['ropes']]
+        self.crossings = find_crossings(self.paths)
+        self.solid = set()
+        for key in ('post', 'cleat'):
+            if key in knot:
+                x0, y0, x1, y1 = knot[key]
+                self.solid = {(x, y) for x in range(x0, x1 + 1)
+                              for y in range(y0, y1 + 1)}
+
+        # Position along all ropes laid end to end, in px
+        self.arc = []
+        self.control_arc = []
+        total = 0.0
+        for path in self.paths:
+            arc = [total]
+            for a, b in zip(path, path[1:]):
+                total += math.hypot(b[0] - a[0], b[1] - a[1])
+                arc.append(total)
+            self.arc.append(arc)
+            self.control_arc += [s for s, p in zip(arc, path) if p[3] == int(p[3])]
+        self.length = total
+
+        # A 2x2 brush every half px, in the order the rope is laid
+        self.dabs = []
+        for r, path in enumerate(self.paths):
+            for i in range(len(path) - 1):
+                a, b = path[i], path[i + 1]
+                s0, s1 = self.arc[r][i], self.arc[r][i + 1]
+                n = max(1, int(2 * (s1 - s0)))
+                for k in range(n):
+                    t = k / n
+                    self.dabs.append((s0 + (s1 - s0) * t, r,
+                                      int(a[0] + (b[0] - a[0]) * t),
+                                      int(a[1] + (b[1] - a[1]) * t),
+                                      a[2] + (b[2] - a[2]) * t))
+
+        self.overlaps = []
+        for _x, _y, over, under in self.crossings:
+            so, su = self._arc_at(over), self._arc_at(under)
+            top = [d for d in self.dabs if abs(d[0] - so) <= self.OVER_R]
+            low = {q for d in self.dabs if abs(d[0] - su) <= self.UNDER_R
+                   for q in self._cells(d)}
+            halo = {(d[2] + i, d[3] + j) for d in top
+                    for i in range(-1, 3) for j in range(-1, 3)}
+            self.overlaps.append((max(so, su), top, halo & low, top[0][4]))
+        self.overlaps.sort(key=lambda o: o[3])
+
+    def _arc_at(self, pos):
+        r, s = pos
+        i = int(s)
+        arc = self.arc[r]
+        return arc[i] + (arc[min(i + 1, len(arc) - 1)] - arc[i]) * (s - i)
+
+    @staticmethod
+    def _cells(dab):
+        _s, _r, x, y, _z = dab
+        return ((x, y), (x + 1, y), (x, y + 1), (x + 1, y + 1))
+
+    def _paint(self, out, dab):
+        s, r, _x, _y, z = dab
+        main, hi, _tip = ROPE_COLORS[r]
+        f = 0.6 + 0.4 * s / self.length
+        c = _dim(hi if int(s / 2) % 3 else main, f)
+        for q in self._cells(dab):
+            if z >= 0 or q not in self.solid:
+                out[q] = c
+
+    def pixels(self, laid):
+        """{(x, y): color} with the first `laid` px of rope in place."""
+        out = {}
+        for dab in self.dabs:
+            if dab[0] > laid:
+                break
+            self._paint(out, dab)
+        for needed, top, gap, _z in self.overlaps:
+            if needed > laid:
+                continue
+            for q in gap:
+                out.pop(q, None)
+            for dab in top:
+                if dab[0] <= laid:
+                    self._paint(out, dab)
+        return out
+
+    def tip(self, laid):
+        """(x, y, color, hidden) of the working end."""
+        last = self.dabs[0]
+        for dab in self.dabs:
+            if dab[0] > laid:
+                break
+            last = dab
+        _s, r, x, y, z = last
+        return x, y, ROPE_COLORS[r][2], z < 0
+
+
+_diagrams = {}
+
+
+def diagram(idx):
+    """The drawn form of KNOTS[idx], built on first use."""
+    if idx not in _diagrams:
+        _diagrams[idx] = _Diagram(KNOTS[idx])
+    return _diagrams[idx]
 
 
 class Knots(Visual):
@@ -358,15 +360,15 @@ class Knots(Visual):
     description = "Knot-tying reference"
     category = "household"
     GUIDE = {
-        'desc': 'Animated knot tying. Step-by-step demonstrations of bowline, cleat hitch, figure-eight, and more — rendered as colored rope on the LED grid.',
+        'desc': 'Animated knot tying. Nine knots, from overhand to bowline, laid out loose so you can see which strand goes over and which goes under at every crossing. Snug the knot up by hand after the last step. A picture guide only: do not trust a life to it.',
         'controls': {
             'Up/Down': 'Previous / next knot',
             'Left/Right': 'Slow down / speed up',
             'Button': 'Restart the tie',
         },
         'legend': {
-            'header number': "This knot's number in the list of 10.",
-            '#/#': 'Current knot position out of 10 total knots.',
+            'header number': "This knot's number in the list of 9.",
+            '#/#': 'Current knot position out of 9 total knots.',
         },
     }
 
@@ -384,20 +386,32 @@ class Knots(Visual):
     DESC_Y = 51
     FOOT_SEP_Y = 57
     FOOT_Y = 59
-    ROPE_Y_SHIFT = 4   # shift rope data down to center in expanded area
 
-    # Transition
-    TRANSITION_TIME = 0.4  # seconds to interpolate between keyframes
+    # Timing at 1x
+    ROPE_SPEED = 26.0   # px of rope per second
+    HOLD = 0.8          # seconds between steps
+    HOLD_DONE = 4.0     # seconds on the finished knot
 
     def reset(self):
         self.time = 0.0
         self.knot_idx = 0
         self.speed_idx = DEFAULT_SPEED_IDX
-        self.frame = 0
-        self.frame_timer = 0.0
-        self.transition_t = 1.0  # 1.0 = fully at current frame
+        self._restart()
         self._name_scroll_x = 0.0
         self._desc_scroll_x = 0.0
+
+    def _restart(self):
+        self.frame = 0
+        self.frame_timer = 0.0
+        self.laid = self._goal()
+
+    def _goal(self):
+        """Px of rope in place once the current step is done."""
+        points = self._current()['steps'][self.frame][1]
+        dia = diagram(self.knot_idx % len(KNOTS))
+        if self.frame == len(self._current()['steps']) - 1:
+            return dia.length
+        return dia.control_arc[points - 1]
 
     def _current(self):
         return KNOTS[self.knot_idx % len(KNOTS)]
@@ -406,9 +420,7 @@ class Knots(Visual):
         self.knot_idx = (self.knot_idx + direction) % len(KNOTS)
         self._name_scroll_x = 0.0
         self._desc_scroll_x = 0.0
-        self.frame = 0
-        self.frame_timer = 0.0
-        self.transition_t = 1.0
+        self._restart()
 
     def _jump_family(self, direction):
         cur = self._current()['family']
@@ -417,9 +429,7 @@ class Knots(Visual):
             self.knot_idx = _FAMILY_KNOTS[target][0]
         self._name_scroll_x = 0.0
         self._desc_scroll_x = 0.0
-        self.frame = 0
-        self.frame_timer = 0.0
-        self.transition_t = 1.0
+        self._restart()
 
     def handle_input(self, input_state) -> bool:
         consumed = False
@@ -440,9 +450,7 @@ class Knots(Visual):
 
         if input_state.action_l or input_state.action_r:
             # Restart current knot animation
-            self.frame = 0
-            self.frame_timer = 0.0
-            self.transition_t = 1.0
+            self._restart()
             consumed = True
 
         return consumed
@@ -451,22 +459,20 @@ class Knots(Visual):
         self.time += dt
         speed = SPEEDS[self.speed_idx]
 
-        knot = self._current()
-        n_frames = len(knot['frames'])
-
-        # Advance animation (scaled by speed)
-        self.frame_timer += dt * speed
-        hold = knot['hold'][self.frame]
-
-        if self.transition_t < 1.0:
-            self.transition_t = min(1.0, self.transition_t + dt * speed / self.TRANSITION_TIME)
-
-        if self.frame_timer >= hold:
-            self.frame_timer -= hold
-            old_frame = self.frame
-            self.frame = (self.frame + 1) % n_frames
-            if self.frame != old_frame:
-                self.transition_t = 0.0
+        # Feed rope up to the current step, then hold before the next one
+        steps = self._current()['steps']
+        goal = self._goal()
+        if self.laid < goal:
+            self.laid = min(goal, self.laid + dt * speed * self.ROPE_SPEED)
+        else:
+            self.frame_timer += dt * speed
+            last = self.frame == len(steps) - 1
+            if self.frame_timer >= (self.HOLD_DONE if last else self.HOLD):
+                if last:
+                    self._restart()
+                else:
+                    self.frame += 1
+                    self.frame_timer = 0.0
 
         # Scroll text
         knot = self._current()
@@ -523,176 +529,48 @@ class Knots(Visual):
         d.draw_text_small(63 - spd_px, self.FOOT_Y, spd_str, TEXT_DIM)
 
     def _draw_animation(self, d, knot):
-        frame = self.frame
-        n_frames = len(knot['frames'])
-        ys = self.ROPE_Y_SHIFT
+        dia = diagram(self.knot_idx)
 
         # Step label — below the animation area
-        label = knot['labels'][frame] if frame < len(knot['labels']) else ''
-        label_px = len(label) * 4
-        d.draw_text_small((64 - label_px) // 2, self.LABEL_Y, label, LABEL_DIM)
+        label = knot['steps'][self.frame][0]
+        d.draw_text_small((64 - len(label) * 4) // 2, self.LABEL_Y, label, LABEL_DIM)
 
-        # Draw post if present (shifted)
         if 'post' in knot:
-            px, py_top, py_bot = knot['post']
-            post_color = (80, 70, 55)
-            post_hi = (100, 90, 70)
-            for y in range(py_top + ys, py_bot + ys + 1):
-                d.set_pixel(px - 1, y, post_color)
-                d.set_pixel(px, y, post_hi)
-                d.set_pixel(px + 1, y, post_color)
+            self._draw_post(d, knot['post'])
+        if 'cleat' in knot:
+            self._draw_cleat(d, knot['cleat'])
 
-        # Draw cleat if present (shifted)
-        if knot.get('cleat'):
-            self._draw_cleat(d, 32, 24 + ys)
+        for (x, y), color in dia.pixels(self.laid).items():
+            if self.ANIM_TOP <= y <= self.ANIM_BOT and 0 <= x < 64:
+                d.set_pixel(x, y, color)
 
-        # ── Current rope with interpolation ──
-        cur_pts = knot['frames'][frame]
-        if self.transition_t < 1.0 and frame > 0:
-            prev_pts = knot['frames'][frame - 1]
-            t = self.transition_t
-            t = t * t * (3 - 2 * t)  # smoothstep
-            pts = _lerp_points(prev_pts, cur_pts, t)
-        else:
-            pts = [(float(x), float(y)) for x, y in cur_pts]
-        pts = [(x, y + ys) for x, y in pts]
+        # Bright working end while the rope is moving
+        if self.laid < dia.length:
+            x, y, color, behind = dia.tip(self.laid)
+            for q in ((x, y), (x + 1, y), (x, y + 1), (x + 1, y + 1)):
+                if not (behind and q in dia.solid):
+                    d.set_pixel(q[0], q[1], color)
 
-        self._draw_rope(d, pts, ROPE_MAIN, ROPE_HI, ROPE_SHAD)
-        self._draw_tip(d, pts, ROPE_TIP)
+    def _draw_post(self, d, box):
+        """Vertical post, lit from the left."""
+        x0, y0, x1, y1 = box
+        for x in range(x0, x1 + 1):
+            f = 1.0 - 0.6 * (x - x0) / max(1, x1 - x0)
+            c = _dim((95, 80, 60), f)
+            for y in range(y0, y1 + 1):
+                d.set_pixel(x, y, c)
 
-        # ── Second rope if present ──
-        if knot.get('two_ropes') and 'frames2' in knot:
-            cur_pts2 = knot['frames2'][frame]
-            if self.transition_t < 1.0 and frame > 0:
-                prev_pts2 = knot['frames2'][frame - 1]
-                t = self.transition_t
-                t = t * t * (3 - 2 * t)
-                pts2 = _lerp_points(prev_pts2, cur_pts2, t)
-            else:
-                pts2 = [(float(x), float(y)) for x, y in cur_pts2]
-            pts2 = [(x, y + ys) for x, y in pts2]
-            self._draw_rope(d, pts2, ROPE2_MAIN, ROPE2_HI, ROPE2_SHAD)
-            self._draw_tip(d, pts2, ROPE2_TIP)
-
-    # Crossing classification
-    _ST_NORMAL = 0
-    _ST_UNDER  = 1
-    _ST_GAP    = 2
-    _ST_OVER   = 3
-
-    # Radii (in smooth-segment indices)
-    _GAP_R  = 2   # ~4px gap at crossing on under strand
-    _DIM_R  = 5   # dim zone around crossing on under strand
-    _OVER_R = 3   # over strand highlight zone
-    _UNDER_DIM = 0.45
-
-    def _draw_rope(self, d, points, color, highlight, _shadow):
-        """Draw 2px rope with spline smoothing and crossing gaps."""
-        if len(points) < 2:
-            return
-
-        # 1. Subdivide into smooth spline
-        smooth = _catmull_rom(points, n_sub=6)
-        n_segs = len(smooth) - 1
-        if n_segs < 1:
-            return
-
-        # 2. Find self-crossings
-        crossings = _find_crossings(smooth, min_sep=8)
-
-        # 3. Classify each segment
-        state = [self._ST_NORMAL] * n_segs
-        for _cx, _cy, under_i, over_i in crossings:
-            # Mark under strand: gap at crossing, dim nearby
-            for off in range(-self._DIM_R, self._DIM_R + 1):
-                idx = under_i + off
-                if 0 <= idx < n_segs:
-                    if abs(off) <= self._GAP_R:
-                        state[idx] = self._ST_GAP
-                    elif state[idx] == self._ST_NORMAL:
-                        state[idx] = self._ST_UNDER
-            # Mark over strand
-            for off in range(-self._OVER_R, self._OVER_R + 1):
-                idx = over_i + off
-                if 0 <= idx < n_segs:
-                    if state[idx] != self._ST_GAP:
-                        state[idx] = self._ST_OVER
-
-        # 4. Draw in 3 passes: normal, under-dim, over (so over is on top)
-        for draw_pass in (self._ST_NORMAL, self._ST_UNDER, self._ST_OVER):
-            for i in range(n_segs):
-                if state[i] == self._ST_GAP:
+    def _draw_cleat(self, d, box):
+        """Cleat seen from above: a long bar with a bolted middle."""
+        x0, y0, x1, y1 = box
+        mid = (x0 + x1) // 2
+        for x in range(x0, x1 + 1):
+            for y in range(y0, y1 + 1):
+                if x in (x0, x1) and y in (y0, y1):
                     continue
-                if state[i] != draw_pass:
-                    continue
-
-                # Gradient: standing end dim, working end bright
-                f = (0.5 + 0.5 * (i / max(1, n_segs - 1)))
-                if state[i] == self._ST_UNDER:
-                    f *= self._UNDER_DIM
-                seg_c = _dim(color, f)
-                seg_h = _dim(highlight, f)
-
-                x0, y0 = int(smooth[i][0]), int(smooth[i][1])
-                x1, y1 = int(smooth[i + 1][0]), int(smooth[i + 1][1])
-
-                # Clamp to animation area
-                y0 = max(self.ANIM_TOP, min(self.ANIM_BOT, y0))
-                y1 = max(self.ANIM_TOP, min(self.ANIM_BOT, y1))
-                x0 = max(0, min(63, x0))
-                x1 = max(0, min(63, x1))
-
-                # Main line
-                d.draw_line(x0, y0, x1, y1, seg_c)
-
-                # Highlight offset (2px total width)
-                dx = x1 - x0
-                dy = y1 - y0
-                length = math.sqrt(dx * dx + dy * dy)
-                if length > 0:
-                    nx = -dy / length
-                    ny = dx / length
-                    d.draw_line(x0 + int(round(nx)), y0 + int(round(ny)),
-                                x1 + int(round(nx)), y1 + int(round(ny)),
-                                seg_h)
-
-        # Dots at original control points for knot texture
-        for idx, (px, py) in enumerate(points):
-            ix, iy = int(px), int(py)
-            if self.ANIM_TOP <= iy <= self.ANIM_BOT and 0 <= ix < 64:
-                f = idx / max(1, len(points) - 1)
-                d.set_pixel(ix, iy, _dim(highlight, 0.5 + 0.5 * f))
-
-    def _draw_tip(self, d, points, color):
-        """Draw a bright marker at the working end of the rope."""
-        if not points:
-            return
-        tx, ty = int(points[-1][0]), int(points[-1][1])
-        for dx in range(-1, 2):
-            for dy in range(-1, 2):
-                px, py = tx + dx, ty + dy
-                if self.ANIM_TOP <= py <= self.ANIM_BOT and 0 <= px < 64:
-                    d.set_pixel(px, py, color)
-
-    def _draw_cleat(self, d, cx, cy):
-        """Draw a simple boat cleat shape."""
-        cleat_color = (100, 100, 110)
-        cleat_hi = (130, 130, 145)
-        cleat_dark = (70, 70, 80)
-        # Base
-        for x in range(cx - 3, cx + 4):
-            d.set_pixel(x, cy, cleat_color)
-            d.set_pixel(x, cy + 1, cleat_dark)
-        # Horns
-        for x in range(cx - 6, cx - 2):
-            d.set_pixel(x, cy - 1, cleat_hi)
-            d.set_pixel(x, cy - 2, cleat_color)
-        for x in range(cx + 3, cx + 7):
-            d.set_pixel(x, cy - 1, cleat_hi)
-            d.set_pixel(x, cy - 2, cleat_color)
-        # Center post
-        d.set_pixel(cx, cy - 1, cleat_hi)
-        d.set_pixel(cx, cy - 2, cleat_hi)
+                d.set_pixel(x, y, (75, 80, 95) if y < y1 else (45, 48, 60))
+        for bx in (mid - 5, mid + 5):
+            d.set_pixel(bx, y0 + 1, (30, 32, 40))
 
     # ── Text helpers ──────────────────────────────────────────────
 

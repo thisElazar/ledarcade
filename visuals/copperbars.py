@@ -33,7 +33,7 @@ class CopperBars(Visual):
     description = "Amiga raster bars"
     category = "digital"
     GUIDE = {
-        'desc': 'Metallic gradient bars bouncing on sine waves. Uses the Amiga copper chip technique — changing colors mid-scanline. A signature effect of late-80s demos.',
+        'desc': 'Metallic gradient bars bouncing on sine waves. On the Amiga, the Copper coprocessor made bars like these by changing the display colour from one scanline to the next; here they are drawn in software. A demoscene signature.',
     }
 
     def __init__(self, display: Display):

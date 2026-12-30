@@ -43,7 +43,7 @@ class GrandfatherClock(Visual):
     description = "Escapement clock"
     category = "mechanics"
     GUIDE = {
-        'desc': 'Longcase pendulum clock with escapement mechanism. The pendulum swings, the escape wheel ticks, the hands turn.',
+        'desc': 'Longcase pendulum clock with escapement mechanism. The pendulum swings, the escape wheel moves on half a tooth at each tick, the hands turn. The hands run fast here so that you can see them move.',
         'credit': 'Pendulum clock: Huygens, 1656',
     }
 
@@ -149,14 +149,14 @@ class GrandfatherClock(Visual):
             self.flash_timer = 0.12
             self.tick_side = tick_id % 2  # 0 or 1
 
-            # Advance escapement wheel one tooth
-            self.escape_target += self.step_size
+            # Each tick frees half a tooth: one tooth per full there-and-back swing
+            self.escape_target += self.step_size / 2.0
             self.total_ticks += 1
 
             # Update clock hands
-            # Minute hand: full revolution per 60 ticks (arbitrary mapping for visual interest)
+            # Hands run fast so they can be seen moving: minute hand once per 60 ticks
             self.hand_min_angle = (self.total_ticks / 60.0) * 2.0 * math.pi
-            # Hour hand: full revolution per 720 ticks
+            # Hour hand: 12 times slower, as on any clock
             self.hand_hour_angle = (self.total_ticks / 720.0) * 2.0 * math.pi
 
         # Ease escapement wheel toward target (quick animated step)
@@ -165,8 +165,8 @@ class GrandfatherClock(Visual):
             step = self.step_size * 12.0 * dt  # fast ease-out
             self.escape_angle += min(diff, step)
 
-        # Gear rotation tracks escapement (with ratio)
-        self.gear_angle = self.escape_angle * (self.ESCAPE_TEETH / self.GEAR_TEETH_N)
+        # Gear rotation tracks escapement (with ratio, meshed so it turns the other way)
+        self.gear_angle = -self.escape_angle * (self.ESCAPE_TEETH / self.GEAR_TEETH_N)
 
         # Decay flash timer
         if self.flash_timer > 0:

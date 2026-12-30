@@ -21,7 +21,7 @@ class Lake(Visual):
     description = "Flow field lake"
     category = "nature"
     GUIDE = {
-        'desc': 'A lake surface with ripples, reflections, and gentle wave motion. Pixels shimmer as if catching light on water.',
+        'desc': 'A lake seen from above as a field of flow lines. Wind stirs slow eddies across it, and passing ships drag wakes through the pattern.',
     }
 
     def __init__(self, display: Display):

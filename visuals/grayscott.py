@@ -19,7 +19,7 @@ class GrayScott(Visual):
     description = "Reaction-diffusion patterns"
     category = "automata"
     GUIDE = {
-        'desc': 'Turing proposed that reaction-diffusion could explain biological pattern formation. The Gray-Scott model uses two parameters: F (feed rate, how fast chemical U is replenished) and K (kill rate, how fast chemical V is removed). Different F/K combinations produce distinct pattern families — spots, stripes, coral, and worms — cycled here from Pearson’s 1993 taxonomy. Up/Down changes palette.',
+        'desc': 'Turing proposed that reaction-diffusion could explain biological pattern formation. The Gray-Scott model uses two parameters: F (feed rate, how fast chemical U is replenished) and K (kill rate, how fast chemical V is removed). Different F/K combinations produce distinct pattern families — spots, stripes, coral, and worms, which Pearson mapped in 1993. This one holds a single F/K pair: multiplying spots by default, or whatever was last saved in GRAY-SCOTT LAB. Up/Down changes palette.',
         'credit': 'Turing 1952 · Gray & Scott 1983 · Pearson 1993',
     }
 

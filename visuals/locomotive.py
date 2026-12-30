@@ -143,7 +143,7 @@ class Locomotive(Visual):
     description = "Steam locomotive"
     category = "mechanics"
     GUIDE = {
-        'desc': "Side-view cutaway with driving wheels, coupling rods, and crankshaft. The crank-slider mechanism converts the piston's linear motion into rotary motion.",
+        'desc': "Side-view cutaway with driving wheels, coupling rods, and a connecting rod to a crank pin on the wheel. The crank-slider mechanism converts the piston's linear motion into rotary motion.",
     }
 
     def __init__(self, display: Display):

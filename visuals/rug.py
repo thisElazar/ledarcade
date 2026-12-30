@@ -7,9 +7,6 @@ with edge seeding, patterns grow inward creating carpet-like
 fractal designs.
 
 Based on the "Rug" rule from CelLab by Rudy Rucker and John Walker.
-Documentation notes: "Rug rules will look better when wrap is turned off"
-and starting blank in nowrap mode creates "a chaotic carpet slowly
-growing inward."
 Source: https://fourmilab.ch/cellab/
 
 Controls:
@@ -27,7 +24,7 @@ class Rug(Visual):
     description = "Carpet fractals"
     category = "automata"
     GUIDE = {
-        'desc': 'An averaging cellular automaton. Each cell becomes the average of its neighbors, then saturates, producing symmetric patterns that look like woven rugs.',
+        'desc': 'An averaging cellular automaton. Each cell becomes the average of its neighbors plus one, wrapping back to zero at the top; that wrap makes the bands. Seeded from the edges, it grows symmetric patterns that look like woven rugs.',
     }
 
     def __init__(self, display: Display):

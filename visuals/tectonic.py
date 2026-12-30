@@ -1,12 +1,15 @@
 """
-Tectonic - Three Plate Boundary Cross-Sections
+Tectonic - Six Plate Tectonics Cross-Sections
 ================================================
-Three full-screen textbook-style side-view cross-sections on a 64x64
-LED matrix, one for each tectonic boundary type:
+Six full-screen textbook-style side-view cross-sections on a 64x64
+LED matrix: the three plate boundary types, and three things plates do:
 
   1. DIVERGENT  -- rift valley, magma rising, plates pulling apart
   2. CONVERGENT -- subduction zone, oceanic trench, volcanic arc
   3. TRANSFORM  -- strike-slip fault, earthquake events, offset terrain
+  4. HOTSPOT    -- mantle plume under a moving plate
+  5. TSUNAMI    -- undersea rupture and the wave it sends out
+  6. MOUNTAIN   -- crust folding under compression
 
 Auto-cycles every 10 seconds with a 0.5s fade transition.
 
@@ -78,7 +81,7 @@ class Tectonic(Visual):
     description = "Plate dynamics"
     category = "science_macro"
     GUIDE = {
-        'desc': 'Tectonic plates shifting, colliding, and diverging. Subduction zones, rift valleys, and mountain building driven by convection currents in the mantle.',
+        'desc': 'Tectonic plates shifting, colliding, and diverging. Subduction zones, rift valleys, and mountain building. The pull of sinking plates is thought to do much of the work, as part of slow convection in the mantle.',
         'credit': 'Wegener 1912; Hess 1962',
     }
 
@@ -231,7 +234,8 @@ class Tectonic(Visual):
             ("HOTSPOT: PLUME", (255, 100, 50)),
             ("TSUNAMI: WAVE", (80, 180, 255)),
             ("MOUNTAIN: OROGENY", (180, 200, 140)),
-            ("WEGENER 1912", (255, 255, 255)),
+            ("WEGENER 1912: DRIFT", (255, 255, 255)),
+            ("HESS 1962: SEAFLOOR SPREADING", (255, 255, 255)),
         ]
         segments = []
         px_off = 0

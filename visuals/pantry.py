@@ -1,7 +1,7 @@
 """Pantry - Building blocks of cooking on 64x64 LED matrix.
 
 Aromatics, roux, stocks, and herb bundles with ratio blocks
-showing component proportions as colored squares.
+showing typical component proportions as colored squares.
 """
 
 from . import Visual
@@ -59,15 +59,15 @@ ITEMS = [
 
     # STOCKS (family 2)
     {'name': 'CHICKEN STOCK', 'family': 2, 'num': 9,
-     'parts': [('BONES', 3, (220, 200, 160)), ('WATER', 5, (80, 140, 255)), ('MIRPX', 1, (200, 160, 80))],
+     'parts': [('BONES', 8, (220, 200, 160)), ('WATER', 12, (80, 140, 255)), ('MIRPX', 1, (200, 160, 80))],
      'method': 'RAW BONES + COLD WATER  NEVER BOIL  SKIM  3-4 HRS',
      'use': 'SOUPS  SAUCES  RISOTTO  BRAISES'},
     {'name': 'BROWN BEEF', 'family': 2, 'num': 10,
-     'parts': [('BONES', 3, (160, 100, 50)), ('WATER', 5, (80, 140, 255)), ('MIRPX', 1, (200, 160, 80))],
+     'parts': [('BONES', 8, (160, 100, 50)), ('WATER', 12, (80, 140, 255)), ('MIRPX', 1, (200, 160, 80))],
      'method': 'ROAST BONES 425F  DEGLAZE PAN  SIMMER 8-12 HRS',
      'use': 'DEMI-GLACE  BROWN SAUCES  BRAISES'},
     {'name': 'FISH FUMET', 'family': 2, 'num': 11,
-     'parts': [('BONES', 2, (200, 200, 220)), ('WATER', 3, (80, 140, 255)), ('WINE', 1, (220, 220, 160))],
+     'parts': [('BONES', 11, (200, 200, 220)), ('WATER', 8, (80, 140, 255)), ('WINE', 2, (220, 220, 160)), ('MIRPX', 1, (200, 160, 80))],
      'method': 'LEAN WHITE FISH ONLY  SWEAT + WINE  30-45 MIN MAX',
      'use': 'FISH SAUCES  POACHING  RISOTTO'},
     {'name': 'VEGETABLE', 'family': 2, 'num': 12,
@@ -101,7 +101,7 @@ class Pantry(Visual):
     description = "Cooking building blocks"
     category = "cooking"
     GUIDE = {
-        'desc': 'Cooking building blocks — aromatics, roux, stocks, and herb bundles with ratio blocks showing component proportions. 14 items across 4 families with method and use descriptions.',
+        'desc': 'Cooking building blocks — aromatics, roux, stocks, and herb bundles with ratio blocks showing typical proportions, which vary from cook to cook. 14 items across 4 families with method and use descriptions.',
         'controls': {
             'Left/Right': 'Cycle through entries',
             'Up/Down': 'Jump between families',
@@ -110,8 +110,8 @@ class Pantry(Visual):
         'legend': {
             'header number': 'Catalogue number (1–14) of this item, printed in the family\'s color.',
             'ingredient parts': 'Number of parts that component contributes to the ratio.',
-            'MIRPX': 'Diced onion, carrot, and celery aromatic base — used as one part in stocks.',
-            'PPPRCN': 'Peppercorn, one of the herbs in a sachet d\'epices bundle.',
+            'MIRPX': 'Mirepoix: the diced onion, carrot, and celery base, used in stocks.',
+            'PPPRCN': 'Peppercorn, the spice in a sachet d\'epices bundle.',
             'bottom-right #/#': 'Item position within its family — each family has its own count.',
         },
     }

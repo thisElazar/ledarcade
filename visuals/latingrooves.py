@@ -1,10 +1,12 @@
 """
 Latin Grooves - Multi-instrument Latin step sequencer on 64x64 LED matrix.
 ==========================================================================
-A 16-step drum machine with Latin percussion instruments and genre presets.
+A step sequencer with Latin percussion instruments and genre presets.
+Clave, cascara, bell and tumbao grids match LATIN DNA; the rest are simplified
+practice-style parts, not transcriptions.
 
 Controls:
-  Left/Right - Adjust BPM (40-230)
+  Left/Right - Adjust BPM (40-240)
   Up/Down    - Cycle genre pattern
 """
 
@@ -24,41 +26,43 @@ INSTRUMENTS = [
     ("KEYS",   (255, 100, 200)),   # Pink
 ]
 
-# Genre patterns: each maps instrument index to 16-step arrays
+# Genre patterns: each maps instrument index to a step array.
+# Clave-based genres are two bars of 8ths; the others one bar of 16ths, or
+# four triplet beats for Bembe. STEPS_PER_BEAT gives the timing.
 PATTERNS = {
     "Salsa": {
         0: [1,0,0,1,0,0,1,0, 0,0,1,0,1,0,0,0],  # son clave 3-2
         1: [1,0,0,0,1,0,1,0, 1,0,0,0,1,0,1,0],  # campana bell
-        2: [0,0,1,0,0,0,0,1, 0,0,1,0,0,0,0,1],  # hi conga slaps
-        3: [1,0,0,0,1,0,1,1, 1,0,0,0,1,0,1,1],  # lo conga tumbao
-        4: [1,0,1,1,0,1,1,0, 1,1,0,1,1,0,1,0],  # cascara on timbales
+        2: [0,0,1,0,0,0,0,0, 0,0,1,0,0,0,0,0],  # conga slap on 2
+        3: [0,0,0,0,0,0,1,1, 0,0,0,0,0,0,1,1],  # conga open tones
+        4: [1,0,1,1,0,1,0,1, 1,0,1,0,1,1,0,1],  # cascara on timbales
         5: [1,0,1,0,1,0,1,0, 1,0,1,0,1,0,1,0],  # guiro steady
         6: [0,0,0,1,0,0,0,0, 0,0,0,1,0,0,0,0],  # bass anticipated
         7: [0,1,0,1,0,1,0,1, 0,1,0,1,0,1,0,1],  # piano montuno
     },
     "Bossa Nova": {
-        0: [1,0,0,1,0,0,1,0, 0,1,0,0,1,0,0,0],  # bossa clave
+        0: [1,0,0,1,0,0,1,0, 0,0,1,0,0,1,0,0],  # bossa clave
         1: [0,0,0,0,0,0,0,0, 0,0,0,0,0,0,0,0],  # no bell
         2: [0,0,0,0,0,0,0,0, 0,0,0,0,0,0,0,0],  # no hi conga
         3: [0,0,0,0,0,0,0,0, 0,0,0,0,0,0,0,0],  # no lo conga
-        4: [1,0,1,0,1,0,1,0, 1,0,1,0,1,0,1,0],  # hi-hat 8ths
-        5: [1,0,1,0,1,0,1,0, 1,0,1,0,1,0,1,0],  # shaker 8ths
-        6: [1,0,0,0,0,0,0,0, 1,0,0,0,0,0,0,0],  # bass on 1 and 3
+        4: [1,1,1,1,1,1,1,1, 1,1,1,1,1,1,1,1],  # hi-hat 8ths
+        5: [1,1,1,1,1,1,1,1, 1,1,1,1,1,1,1,1],  # shaker 8ths
+        6: [1,0,0,0,1,0,0,0, 1,0,0,0,1,0,0,0],  # bass on 1 and 3
         7: [1,0,0,1,0,1,0,0, 1,0,0,1,0,1,0,0],  # guitar pattern
     },
     "Samba": {
         0: [0,0,0,0,0,0,0,0, 0,0,0,0,0,0,0,0],  # no clave
         1: [1,0,0,1,0,0,1,0, 1,0,0,0,1,0,0,1],  # agogo bells
         2: [0,0,0,0,0,0,0,0, 0,0,0,0,0,0,0,0],  # no hi conga
-        3: [0,0,0,0,0,0,0,0, 1,0,0,0,0,0,0,0],  # surdo low on beat 2
+        3: [0,0,0,0,1,0,0,0, 0,0,0,0,1,0,0,0],  # surdo low on beat 2
         4: [1,1,1,1,1,1,1,1, 1,1,1,1,1,1,1,1],  # caixa 16ths
         5: [1,1,1,1,1,1,1,1, 1,1,1,1,1,1,1,1],  # shaker 16ths
-        6: [1,0,0,0,0,0,0,0, 0,0,0,0,0,0,0,0],  # surdo high on 1
+        6: [1,0,0,0,0,0,0,0, 1,0,0,0,0,0,0,0],  # surdo high on 1
         7: [1,0,1,1,0,1,1,0, 1,0,0,0,1,0,0,1],  # tamborim
     },
     "Cha-Cha-Cha": {
         0: [0,0,1,0,1,0,0,0, 1,0,0,1,0,0,1,0],  # son clave 2-3
-        1: [1,0,0,0,1,0,0,0, 1,0,0,0,1,0,0,0],  # cowbell quarters
+        1: [1,0,1,0,1,0,1,0, 1,0,1,0,1,0,1,0],  # cowbell quarters
         2: [0,0,0,0,0,0,0,0, 0,0,0,0,0,0,0,0],  # no hi conga
         3: [0,0,0,0,0,0,0,0, 0,0,0,0,0,0,0,0],  # no lo conga
         4: [0,0,0,0,0,0,0,0, 0,0,0,0,0,0,0,0],  # no timbale
@@ -68,10 +72,10 @@ PATTERNS = {
     },
     "Mambo": {
         0: [1,0,0,1,0,0,1,0, 0,0,1,0,1,0,0,0],  # son clave 3-2
-        1: [1,0,1,0,1,0,1,0, 1,0,1,0,1,0,1,0],  # bell 8ths
-        2: [0,0,1,0,0,0,0,1, 0,0,1,0,0,0,0,1],  # hi conga
-        3: [1,0,0,0,1,0,1,1, 1,0,0,0,1,0,1,1],  # lo conga tumbao
-        4: [1,0,1,1,0,1,1,0, 1,1,0,1,1,0,1,0],  # cascara
+        1: [1,0,1,0,1,0,1,0, 1,0,1,0,1,0,1,0],  # bell quarters
+        2: [0,0,1,0,0,0,0,0, 0,0,1,0,0,0,0,0],  # conga slap on 2
+        3: [0,0,0,0,0,0,1,1, 0,0,0,0,0,0,1,1],  # conga open tones
+        4: [1,0,1,1,0,1,0,1, 1,0,1,0,1,1,0,1],  # cascara
         5: [0,0,0,0,0,0,0,0, 0,0,0,0,0,0,0,0],  # no guiro
         6: [0,0,0,1,0,0,0,0, 0,0,0,1,0,0,0,0],  # bass anticipated
         7: [0,0,1,0,0,1,0,0, 0,0,1,0,0,1,0,0],  # horn riffs
@@ -111,14 +115,14 @@ PATTERNS = {
         1: [0,0,0,0,0,0,0,0, 0,0,0,0,0,0,0,0],  # no bell
         2: [0,0,1,0,1,0,0,1, 0,0,1,0,1,0,0,1],  # quinto improvise
         3: [1,0,0,1,0,0,1,0, 1,0,0,1,0,0,1,0],  # tumbadora ostinato
-        4: [1,0,1,1,0,1,1,0, 1,1,0,1,1,0,1,0],  # palitos/cascara
+        4: [1,0,1,1,0,1,0,1, 1,0,1,0,1,1,0,1],  # palitos/cascara
         5: [0,0,0,0,0,0,0,0, 0,0,0,0,0,0,0,0],  # no guiro
         6: [0,0,0,0,0,0,0,0, 0,0,0,0,0,0,0,0],  # no bass
         7: [0,0,0,0,0,0,0,0, 0,0,0,0,0,0,0,0],  # no keys
     },
     "Mozambique": {
         0: [0,0,1,0,1,0,0,0, 1,0,0,1,0,0,0,1],  # rumba clave 2-3
-        1: [1,0,1,1,0,1,1,0, 1,1,0,1,1,0,1,0],  # bell pattern
+        1: [1,0,1,0,1,1,0,1, 1,0,1,1,0,1,0,1],  # cascara on bell, turned to 2-3
         2: [0,0,0,0,0,0,0,0, 0,0,0,0,0,0,0,0],  # no hi conga
         3: [1,0,0,1,0,0,1,0, 0,0,1,0,0,1,0,0],  # congas
         4: [0,0,0,0,0,0,0,0, 0,0,0,0,0,0,0,0],  # no timbale
@@ -137,30 +141,36 @@ PATTERNS = {
         7: [0,0,0,0,0,0,0,0, 0,0,0,0,0,0,0,0],  # no keys
     },
     "Bembe": {
-        0: [0,0,0,0,0,0,0,0, 0,0,0,0,0,0,0,0],  # no clave
-        1: [1,0,1,1,0,1,1,0, 1,1,0,1,0,0,0,0],  # bembe bell (approx 16)
-        2: [0,0,0,0,1,0,0,0, 0,0,0,0,1,0,0,0],  # hi conga
-        3: [1,0,0,0,0,0,1,0, 0,0,1,0,0,0,0,0],  # lo conga
-        4: [0,0,0,0,0,0,0,0, 0,0,0,0,0,0,0,0],  # no timbale
-        5: [1,0,1,0,1,0,1,0, 1,0,1,0,1,0,1,0],  # shaker
-        6: [1,0,0,0,0,0,0,0, 0,0,0,0,0,0,0,0],  # bass
-        7: [0,0,0,0,0,0,0,0, 0,0,0,0,0,0,0,0],  # no keys
+        0: [0,0,0, 0,0,0, 0,0,0, 0,0,0],  # no clave
+        1: [1,0,1, 0,1,1, 0,1,0, 1,0,1],  # seven-stroke bell
+        2: [0,0,0, 0,0,0, 0,0,0, 0,0,0],  # no hi conga
+        3: [0,0,0, 0,0,0, 0,0,0, 0,0,0],  # no lo conga
+        4: [0,0,0, 0,0,0, 0,0,0, 0,0,0],  # no timbale
+        5: [1,0,0, 1,0,0, 1,0,0, 1,0,0],  # shaker on the four beats
+        6: [0,0,0, 0,0,0, 0,0,0, 0,0,0],  # no bass
+        7: [0,0,0, 0,0,0, 0,0,0, 0,0,0],  # no keys
     },
 }
 
 PATTERN_BPM = {
-    "Salsa": 95,
+    "Salsa": 190,
     "Bossa Nova": 125,
     "Samba": 105,
     "Cha-Cha-Cha": 120,
-    "Mambo": 115,
+    "Mambo": 200,
     "Cumbia": 95,
     "Merengue": 150,
     "Reggaeton": 90,
-    "Guaguanco": 105,
-    "Mozambique": 110,
-    "Songo": 100,
+    "Guaguanco": 210,
+    "Mozambique": 220,
+    "Songo": 200,
     "Bembe": 120,
+}
+
+# Steps in one beat; genres not listed run in 16ths
+STEPS_PER_BEAT = {
+    "Salsa": 2, "Bossa Nova": 2, "Cha-Cha-Cha": 2, "Mambo": 2,
+    "Guaguanco": 2, "Mozambique": 2, "Songo": 2, "Bembe": 3,
 }
 
 GENRE_NAMES = list(PATTERNS.keys())
@@ -171,16 +181,13 @@ class LatinGrooves(Visual):
     description = "Latin percussion sequencer"
     category = "music"
     GUIDE = {
-        'desc': 'Latin dance rhythms animated as layered percussion parts. Salsa, samba, bossa nova, cumbia, and more — each groove broken into its component instruments.',
+        'desc': 'Latin dance rhythms animated as layered percussion parts. Salsa, samba, bossa nova, cumbia, and more — each groove as a simplified grid of its main instruments.',
         'legend': {
             'BPM': 'Tempo of the current groove in beats per minute.',
         },
     }
 
-    PAD_COLS = 16
     PAD_ROWS = 8
-    PAD_W = 3
-    PAD_GAP_X = 1
     HEADER_H = 8
     ROW_H = 7
     PAD_H = 5
@@ -192,9 +199,6 @@ class LatinGrooves(Visual):
         self.time = 0.0
         self.bpm = 95
         self.genre_index = 0
-        self.step_time = 0.0
-        self.current_step = 0
-        self.flash_timers = {}
         self.flash_duration = 0.08
         self._load_pattern()
 
@@ -202,15 +206,22 @@ class LatinGrooves(Visual):
         genre = GENRE_NAMES[self.genre_index]
         self.pattern = PATTERNS[genre]
         self.bpm = PATTERN_BPM.get(genre, 100)
+        self.steps_per_beat = STEPS_PER_BEAT.get(genre, 4)
+        self.cols = len(self.pattern[0])
+        self.pitch = GRID_SIZE // self.cols   # 4 px for 16 steps, 5 for 12
+        self.pad_w = self.pitch - 1
+        self.current_step = 0
+        self.step_time = 0.0
+        self.flash_timers = {}
 
     def _step_interval(self):
-        return 60.0 / (self.bpm * 4)
+        return 60.0 / (self.bpm * self.steps_per_beat)
 
     def handle_input(self, input_state) -> bool:
         consumed = False
 
         if input_state.right_pressed:
-            self.bpm = min(230, self.bpm + 5)
+            self.bpm = min(240, self.bpm + 5)
             consumed = True
         if input_state.left_pressed:
             self.bpm = max(40, self.bpm - 5)
@@ -234,10 +245,10 @@ class LatinGrooves(Visual):
         self.step_time += dt
         while self.step_time >= interval:
             self.step_time -= interval
-            self.current_step = (self.current_step + 1) % self.PAD_COLS
+            self.current_step = (self.current_step + 1) % self.cols
 
             for row in range(self.PAD_ROWS):
-                if self.pattern.get(row, [0]*16)[self.current_step]:
+                if self.pattern[row][self.current_step]:
                     self.flash_timers[(row, self.current_step)] = self.flash_duration
 
         expired = []
@@ -264,9 +275,9 @@ class LatinGrooves(Visual):
             base_color = INSTRUMENTS[row][1]
             y_top = self.HEADER_H + row * self.ROW_H + 1
 
-            for col in range(self.PAD_COLS):
-                x_left = col * (self.PAD_W + self.PAD_GAP_X)
-                active = self.pattern.get(row, [0]*16)[col]
+            for col in range(self.cols):
+                x_left = col * self.pitch
+                active = self.pattern[row][col]
 
                 if (row, col) in self.flash_timers:
                     t = self.flash_timers[(row, col)] / self.flash_duration
@@ -281,14 +292,14 @@ class LatinGrooves(Visual):
                     color = (base_color[0] // 6, base_color[1] // 6, base_color[2] // 6)
 
                 for py in range(self.PAD_H):
-                    for px in range(self.PAD_W):
+                    for px in range(self.pad_w):
                         sx = x_left + px
                         sy = y_top + py
                         if 0 <= sx < GRID_SIZE and 0 <= sy < GRID_SIZE:
                             self.display.set_pixel(sx, sy, color)
 
         # Playhead
-        head_x = self.current_step * (self.PAD_W + self.PAD_GAP_X) + self.PAD_W // 2
+        head_x = self.current_step * self.pitch + self.pad_w // 2
         pulse = int(180 + 75 * math.sin(self.time * 12.0))
         pulse = max(0, min(255, pulse))
 
@@ -307,19 +318,18 @@ class LatinGrooves(Visual):
 
         # Beat markers
         marker_y = GRID_SIZE - 1
-        for beat in range(4):
-            step = beat * 4
-            mx = step * (self.PAD_W + self.PAD_GAP_X) + self.PAD_W // 2
+        for step in range(0, self.cols, self.steps_per_beat):
+            mx = step * self.pitch + self.pad_w // 2
             if 0 <= mx < GRID_SIZE:
                 brightness = 120 if step == self.current_step else 40
                 self.display.set_pixel(mx, marker_y, (brightness, brightness, brightness))
 
     def _get_pad_at(self, x, y):
-        col = x // (self.PAD_W + self.PAD_GAP_X)
-        x_in_cell = x % (self.PAD_W + self.PAD_GAP_X)
-        if x_in_cell >= self.PAD_W:
+        col = x // self.pitch
+        x_in_cell = x % self.pitch
+        if x_in_cell >= self.pad_w:
             return None
-        if col < 0 or col >= self.PAD_COLS:
+        if col < 0 or col >= self.cols:
             return None
 
         row_pixel = y - self.HEADER_H
@@ -333,7 +343,7 @@ class LatinGrooves(Visual):
             return None
 
         base_color = INSTRUMENTS[row][1]
-        active = self.pattern.get(row, [0]*16)[col]
+        active = self.pattern[row][col]
 
         if (row, col) in self.flash_timers:
             t = self.flash_timers[(row, col)] / self.flash_duration

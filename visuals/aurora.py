@@ -5,8 +5,10 @@ A cellular automaton creating globby paint effects
 that flow vertically down the screen with 1D glider
 interactions on a ring topology.
 
-Based on the "Aurora" rule from CelLab by Rudy Rucker and John Walker.
-Source: https://fourmilab.ch/cellab/
+Inspired by the "Aurora" rule in CelLab by Rudy Rucker and John Walker,
+which averages three cells in a row and adds one. This is a different rule:
+a wider weighted average with random drift and fresh streaks from the top.
+See: https://fourmilab.ch/cellab/
 
 Controls:
   Up/Down    - Change color palette
@@ -187,9 +189,7 @@ class Aurora(Visual):
 
     def step_ca(self):
         """
-        Perform one step of the Aurora cellular automaton.
-
-        The Aurora rule creates flowing paint effects by:
+        Perform one step of the flowing-paint automaton:
         1. Each row is treated as a 1D ring
         2. Cells interact with horizontal neighbors (1D CA behavior)
         3. Results flow/shift downward creating vertical streaming

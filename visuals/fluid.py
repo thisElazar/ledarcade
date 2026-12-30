@@ -5,7 +5,7 @@ Jos Stam's "Stable Fluids" on a 64x64 grid: semi-Lagrangian
 advection with Gauss-Seidel pressure projection.
 
 Five standalone visuals share the solver:
-  Wind Tunnel  - Flow past obstacle, vortex shedding
+  Wind Tunnel  - Flow past obstacle
   Ink Drops    - Colored density injected at random points
   Color Mix    - Two colored fluids stirred together
   Fluid Play   - Joystick-driven cursor drags through fluid
@@ -377,10 +377,10 @@ class FluidTunnel(Visual):
     description = "Flow past obstacle"
     category = "science_bench"
     GUIDE = {
-        'desc': 'Computational fluid dynamics with obstacles. Semi-Lagrangian advection shows vortex shedding, turbulence, and flow separation around objects. Real aerodynamics at 64×64.',
+        'desc': 'Smoke streams past an obstacle in a small fluid simulation. See the flow split, speed up around the sides and leave a slow wake behind. The solver is built to stay stable rather than exact and smooths out fine eddies, so read it as a sketch of a wind tunnel, not a measurement.',
         'credit': 'Jos Stam, SIGGRAPH 1999',
         'legend': {
-            'Re=#': 'Reynolds number — a measure of how much the flow tends to swirl and form eddies (higher means more turbulent, swirling flow).',
+            'VISCOSITY #': 'How thick the simulated fluid is, in units of this simulation. Lower lets the wake wander more.',
         },
     }
 
@@ -421,14 +421,12 @@ class FluidTunnel(Visual):
         else:
             return 'VORTICITY'
 
-    # Re = U * L / viscosity.  U = 3.0 (inflow), L = 8/N (circle diameter).
-    _RE_UL = 3.0 * 8.0 / N
     _VISC_MIN = 0.00005
     _VISC_MAX = 0.002
 
-    def _re_label(self):
-        re = self._RE_UL / self.viscosity
-        return 'Re=%d' % int(re)
+    def _viscosity_label(self):
+        # The solver adds smoothing of its own, so no Reynolds number is shown
+        return 'VISCOSITY %.1f' % (self.viscosity * 10000)
 
     def handle_input(self, input_state) -> bool:
         consumed = False
@@ -444,12 +442,12 @@ class FluidTunnel(Visual):
             consumed = True
         if input_state.left:
             self.viscosity = min(self._VISC_MAX, self.viscosity * 1.25)
-            self.overlay_text = self._re_label()
+            self.overlay_text = self._viscosity_label()
             self.overlay_timer = 2.0
             consumed = True
         if input_state.right:
             self.viscosity = max(self._VISC_MIN, self.viscosity * 0.8)
-            self.overlay_text = self._re_label()
+            self.overlay_text = self._viscosity_label()
             self.overlay_timer = 2.0
             consumed = True
         if input_state.action_l or input_state.action_r:
@@ -516,7 +514,8 @@ class FluidInk(Visual):
     description = "Swirling ink drops"
     category = "science_bench"
     GUIDE = {
-        'desc': 'Drops of colored ink falling into a fluid simulation. The ink spreads, curls, and diffuses according to Navier-Stokes equations.',
+        'desc': 'Drops of ink appear in a tank, each with a push in a random direction, then curl, stretch and spread as the simulated fluid carries them. Color shows how much ink is there.',
+        'credit': 'Jos Stam, SIGGRAPH 1999',
     }
 
     _N_VIZ_MODES = len(PALETTES) + 2
@@ -610,7 +609,7 @@ class FluidInk(Visual):
 PAINT_PALETTES = [
     # Vermillion + Ultramarine -> rich Purple
     {'a': (255, 50, 10), 'b': (10, 30, 255)},
-    # Cadmium Yellow + Cerulean -> army Green
+    # Cadmium Yellow + Cerulean -> gray-green
     {'a': (255, 210, 0), 'b': (0, 80, 255)},
     # Scarlet + Amber -> burnt Orange
     {'a': (230, 30, 10), 'b': (255, 200, 0)},
@@ -636,7 +635,8 @@ class FluidMixing(Visual):
     description = "Paint colors mixing"
     category = "science_bench"
     GUIDE = {
-        'desc': 'Computational fluid dynamics with colored dyes mixing in a flow field. Pigments swirl, fold, and blend according to Navier-Stokes equations.',
+        'desc': 'Two colors stirred together. The swirling and folding come from a fluid simulation; the blended color is an average of the two, slightly darkened, not true paint mixing.',
+        'credit': 'Jos Stam, SIGGRAPH 1999',
     }
 
     _N_VIZ_MODES = len(PAINT_PALETTES)
@@ -1167,13 +1167,13 @@ class FluidSculpt(Visual):
     description = "Move obstacle in flow"
     category = "science_bench"
     GUIDE = {
-        'desc': "Move a solid obstacle through a flowing wind tunnel and watch the wake respond — vortices shed and reattach as you reshape the flow. Powered by Stam's Stable Fluids solver.",
+        'desc': "Move a solid obstacle through a flowing wind tunnel and watch the wake bend and swirl behind it. Powered by Stam's Stable Fluids solver.",
         'credit': 'Jos Stam, SIGGRAPH 1999',
         'legend': {
             'VEL + palette name': 'Colour shows how fast the fluid is moving; the second word is the colour palette in use.',
             'DIR + palette name': 'Colour shows which way the fluid is flowing, brightness how fast.',
             'VORT + palette name': 'Colour shows spin (vorticity): one colour for clockwise swirl, the other for counter-clockwise.',
-            'TESLA': 'The Tesla-valve shape, one of eleven cycled with both buttons. TESLA REV is the same valve installed backwards.',
+            'TESLA': 'A simple baffle after the idea of a Tesla valve, one of eleven shapes cycled with both buttons. TESLA REV is the same shape turned around.',
         },
     }
 
