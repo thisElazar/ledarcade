@@ -4075,38 +4075,6 @@
    "confidence": "high",
    "notes": "Only on-screen text is '{n} RPM', used in its ordinary sense (driving-wheel revolutions/minute) and listed as a universal unit in the rubric, so nothing to record. _draw_hud is the only text-drawing method in the source."
   },
-  "visuals/loom.py::Loom": {
-   "found": "2026-09-20",
-   "labels": {
-    "PPM": {
-     "as_drawn": "{n} PPM",
-     "meaning": "shuttle passes per minute (the current weaving-speed setting)",
-     "kind": "abbreviation",
-     "where": "top-left, always",
-     "evidence": "visuals/loom.py:506-507",
-     "explained_same_screen": false,
-     "spelled_out_elsewhere": "",
-     "on_site": false,
-     "in_recording": true,
-     "checked": true
-    },
-    "<bare number: shuttle passes completed>": {
-     "as_drawn": "{n}",
-     "meaning": "count of completed shuttle passes (rows woven)",
-     "kind": "bare-number",
-     "where": "top-right, always, next to the PPM readout",
-     "evidence": "visuals/loom.py:510",
-     "explained_same_screen": false,
-     "spelled_out_elsewhere": "",
-     "on_site": false,
-     "in_recording": true,
-     "checked": true
-    }
-   },
-   "other_encodings": [],
-   "confidence": "high",
-   "notes": "PPM is not a universal abbreviation here (means passes/minute, not the common parts-per-million reading). guide_controls only says 'weaving speed'."
-  },
   "visuals/maxwell.py::MaxwellDemon": {
    "found": "2026-09-20",
    "labels": {
@@ -6143,10 +6111,10 @@
    "found": "2026-09-20",
    "labels": {},
    "other_encodings": [
-    "fabric square color/brightness = which thread is on top at that point (warp color = warp thread showing, weft color/dimmer = weft thread showing) — this is the whole point of the visual but the warp-vs-weft color mapping itself is never labeled on screen"
+    "cloth color = which thread is on top at that crossing (warp color = lifted warp thread, weft color = shuttle thread). The loom above the cloth shows both threads being laid, so the mapping can be seen rather than read."
    ],
    "confidence": "high",
-   "notes": "Weave name, origin, and palette name are proper names/plain words. The 'SPEED .5X' overlay spells out SPEED and uses the universal X-multiplier convention, so no legend needed."
+   "notes": "Weave names are proper names/plain words. The 'SPEED .5X' overlay spells out SPEED and uses the universal X-multiplier convention, so no legend needed."
   },
   "visuals/wifi_config.py::WiFiConfig": {
    "found": "2026-09-20",
