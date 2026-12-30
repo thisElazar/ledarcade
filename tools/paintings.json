@@ -98,7 +98,7 @@
     "arcimboldo_summer": {
         "title": "Summer",
         "artist": "Giuseppe Arcimboldo",
-        "year": 1563,
+        "year": 1572,
         "movement": "Renaissance",
         "file": "Giuseppe Arcimboldo - Summer - WGA00814.jpg",
         "crop": "top"
@@ -529,7 +529,7 @@
     },
     "the_fifer": {
         "title": "The Fifer",
-        "artist": "Edouard Manet",
+        "artist": "Édouard Manet",
         "year": 1866,
         "movement": "Realism",
         "file": "Manet, Edouard - Young Flautist, or The Fifer, 1866 (2).jpg",
@@ -554,7 +554,7 @@
     "rouen_cathedral": {
         "title": "Rouen Cathedral (Sunset)",
         "artist": "Claude Monet",
-        "year": 1894,
+        "year": 1892,
         "movement": "Impressionism",
         "file": "Claude Monet - Rouen Cathedral, Facade (Sunset).JPG",
         "crop": "center"
@@ -795,7 +795,7 @@
     "cezanne_curtain": {
         "title": "Still Life with a Curtain",
         "artist": "Paul Cézanne",
-        "year": 1895,
+        "year": 1898,
         "movement": "Post-Impressionism",
         "file": "Cézanne, Paul - Still Life with a Curtain.jpg",
         "crop": "center"
@@ -907,7 +907,7 @@
     "klimt_farm_garden": {
         "title": "Farm Garden with Sunflowers",
         "artist": "Gustav Klimt",
-        "year": 1907,
+        "year": 1906,
         "movement": "Art Nouveau",
         "file": "Gustav Klimt - Bauerngarten mit Sonnenblumen - 3685 - Österreichische Galerie Belvedere.jpg",
         "crop": "center"
@@ -1333,7 +1333,7 @@
     "piero_flagellation": {
         "title": "The Flagellation of Christ",
         "artist": "Piero della Francesca",
-        "year": 1455,
+        "year": 1459,
         "movement": "Renaissance",
         "file": "Piero della Francesca 042.jpg",
         "crop": "center"
@@ -1365,7 +1365,7 @@
     "cimabue_maesta": {
         "title": "Maestà",
         "artist": "Cimabue",
-        "year": 1280,
+        "year": 1290,
         "movement": "Proto-Renaissance",
         "file": "Cimabue - Maestà di Santa Trinita - Google Art Project.jpg",
         "crop": "top"
@@ -1405,7 +1405,7 @@
     "memling_portrait": {
         "title": "Portrait of a Young Woman",
         "artist": "Attributed to Hans Memling",
-        "year": 1480,
+        "year": 1472,
         "movement": "Northern Renaissance",
         "file": "PORTRAIT OF A YOUNG WOMAN ATTRIBUTED TO HANS MEMLING.jpg",
         "crop": "top"
@@ -1569,7 +1569,7 @@
     "flora_stabiae": {
         "title": "Flora",
         "artist": "Anonymous (Stabiae)",
-        "year": 60,
+        "year": -10,
         "movement": "Roman Fresco",
         "file": "Wall painting - Flora - Stabiae (villa di Arianna) - Napoli MAN 8834.jpg",
         "crop": "top"
@@ -1601,7 +1601,7 @@
     "lindisfarne_gospels": {
         "title": "Carpet Page",
         "artist": "Eadfrith of Lindisfarne",
-        "year": 700,
+        "year": 715,
         "movement": "Insular Illumination",
         "file": "Meister des Book of Lindisfarne 002.jpg",
         "crop": "center"
@@ -1609,7 +1609,7 @@
     "ethiopian_st_george": {
         "title": "Saint George Icon",
         "artist": "Anonymous (Ethiopian)",
-        "year": 1500,
+        "year": 1420,
         "movement": "Ethiopian",
         "file": "Ethiopian - Diptych Icon with Saint George, and Mary and the Infant Christ - Walters 3616 - Open.jpg",
         "crop": "center"
@@ -1631,8 +1631,8 @@
         "crop": [0.5, 0.40, 0.65]
     },
     "akbar_court": {
-        "title": "Court of Akbar",
-        "artist": "Anonymous (Mughal)",
+        "title": "Akbar Arrests Shah Abu'l-Maali",
+        "artist": "Basawan",
         "year": 1590,
         "movement": "Mughal",
         "file": "Court of Akbar from Akbarnama.jpg",
@@ -1640,7 +1640,7 @@
     },
     "radha_krishna": {
         "title": "Radha and Krishna in the Boat of Love",
-        "artist": "Anonymous (Rajput)",
+        "artist": "Nihal Chand",
         "year": 1750,
         "movement": "Indian (Rajput)",
         "file": "Radha and Krishna in the boat of love - Google Art Project.jpg",
@@ -1744,7 +1744,7 @@
     },
     "durer_rhinoceros": {
         "title": "Rhinoceros",
-        "artist": "Albrecht Durer",
+        "artist": "Albrecht Dürer",
         "year": 1515,
         "movement": "Northern Renaissance",
         "file": "The Rhinoceros (NGA 1964.8.697) enhanced.png",
@@ -1752,7 +1752,7 @@
     },
     "durer_melencolia": {
         "title": "Melencolia I",
-        "artist": "Albrecht Durer",
+        "artist": "Albrecht Dürer",
         "year": 1514,
         "movement": "Northern Renaissance",
         "file": "Albrecht Dürer - Melencolia I - Google Art Project (427760).jpg",
@@ -1809,7 +1809,7 @@
     "la_tour_cheat": {
         "title": "The Cheat with the Ace of Diamonds",
         "artist": "Georges de La Tour",
-        "year": 1635,
+        "year": 1636,
         "movement": "Baroque",
         "file": "Georges de La Tour - Cheater with the Ace of Diamonds - WGA12334.jpg",
         "crop": "center"
@@ -1849,7 +1849,7 @@
     "constable_clouds": {
         "title": "Cloud Study",
         "artist": "John Constable",
-        "year": 1822,
+        "year": 1821,
         "movement": "Romanticism",
         "file": "John Constable - Cloud Study - Google Art Project (2442698).jpg",
         "crop": "center"

@@ -2589,6 +2589,32 @@
      "code_matches": "yes",
      "code_note": "",
      "ruling": ""
+    },
+    {
+     "kind": "data",
+     "claim": "Title, artist and year of 234 of the 235 paintings",
+     "source": "Wikidata record named on each Commons file page (193); Commons page or Wikipedia article for the rest",
+     "evidence": "visuals/painting.py",
+     "checked": "2026-12-30",
+     "verdict": "correct",
+     "url": "https://www.wikidata.org/",
+     "proposed_claim": "",
+     "code_matches": "yes",
+     "code_note": "",
+     "ruling": "Every one compared. Where sources differ on a year, the one given by the work's own Wikipedia article is used; ranges show one year inside the range."
+    },
+    {
+     "kind": "data",
+     "claim": "BLACKSMITH SHOP year, 1780",
+     "source": "",
+     "evidence": "visuals/painting.py",
+     "checked": null,
+     "verdict": null,
+     "url": "",
+     "proposed_claim": "",
+     "code_matches": "yes",
+     "code_note": "",
+     "ruling": "The painter and album are confirmed on Wikipedia. No opened page gives the album a date."
     }
    ]
   },

@@ -89,3 +89,15 @@ def test_museum_walk_stays_clear_of_walls():
     m = gallery3d.GalleryMuseum(Display())
     for x, y, _, _ in m.WAYPOINTS:
         assert m.MAP[int(y)][int(x)] == 0
+
+
+def test_painting_captions_match_the_manifest_and_their_sources():
+    """Captions corrected against Wikidata, Commons and Wikipedia."""
+    manifest = _load("paintings.json")
+    assert {k: (v["title"], v["artist"], v["year"]) for k, v in manifest.items()} == PAINTING_META
+    years = {"arcimboldo_summer": 1572, "rouen_cathedral": 1892, "cimabue_maesta": 1290,
+             "piero_flagellation": 1459, "lindisfarne_gospels": 715}
+    for pid, year in years.items():
+        assert PAINTING_META[pid][2] == year
+    assert PAINTING_META["akbar_court"][1] == "Basawan"
+    assert PAINTING_META["radha_krishna"][1] == "Nihal Chand"
