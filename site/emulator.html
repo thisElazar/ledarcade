@@ -1063,6 +1063,27 @@ _menu = EmulatorMenu(_catalog)
     }
   }
 
+  // Titles and movements the cabinet reads from tools/*.json, handed to the
+  // module as a global because there is no repo on disk here.
+  const dataFilesLoaded = new Set();
+  async function loadDataFile(name) {
+    if (dataFilesLoaded.has(name)) return;
+    try {
+      const resp = await fetch(GITHUB_RAW + 'tools/' + name);
+      if (!resp.ok) return;
+      const pyData = pyodide.toPy(await resp.json());
+      pyodide.globals.set('_tmp_data', pyData);
+      pyodide.runPython(`
+globals().setdefault('_DATA_FILES', {})['${name}'] = _tmp_data
+del _tmp_data
+      `);
+      pyData.destroy();
+      dataFilesLoaded.add(name);
+    } catch(e) {
+      console.error('Data file error for ' + name + ':', e);
+    }
+  }
+
   async function loadHaeckelAtlas() {
     if (haeckelAtlasLoaded) return;
     try {
@@ -1221,10 +1242,14 @@ del _tmp_museum
         await loadRedouteAtlas();
         await loadSebaAtlas();
         await loadGouldAtlas();
+        for (const c of ['haeckel', 'audubon', 'merian', 'redoute', 'gould']) {
+          await loadDataFile(c + '_plates.json');
+        }
       }
       if (modulePath === 'visuals/gallery3d.py') {
         await loadPaintingAtlas();
         await loadGalleryAtlas();
+        await loadDataFile('paintings.json');
       }
 
       pyodide.runPython(source);

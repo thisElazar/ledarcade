@@ -6,11 +6,11 @@ can run in the browser without filesystem access.
 
 Handles:
 - GalleryArt: PNG paintings → 64×64 base64 RGB
-- GallerySprites: PNG sequences + GIFs → 64×64 base64 RGB frames
 - GallerySMB3/Kirby/Zelda/KidIcarus: BFS sprite extraction → 64×64 base64 RGB
 
 Salon paintings are served from the existing paintings_atlas.json.
 Adventure Time is deferred (too large).
+GallerySprites is copyrighted game art: it is never written to the site.
 Immersive-only galleries (Automata, Science, Digital, Effects) are skipped.
 
 Usage: python tools/build_gallery_atlas.py
@@ -183,17 +183,6 @@ GALLERY_ART_PAINTINGS = {
     9: ("png", "paintings/nighthawks.png"),
 }
 
-GALLERY_SPRITES_PAINTINGS = {
-    2: ("png_seq", ["mario_walk1.png", "mario_walk2.png", "mario_walk3.png"]),
-    3: ("png_seq", ["sonic_run1.png", "sonic_run2.png", "sonic_run3.png", "sonic_run4.png"]),
-    4: ("gif", "ani_link_spin.gif"),
-    5: ("gif", "SamusRunningR.gif"),
-    6: ("gif", "yoshi_tongue.gif"),
-    7: ("gif", "kirby_eats.gif"),
-    8: ("gif", "megamanxpack2.gif"),
-    9: ("gif", "Metroidgif.gif"),
-}
-
 SPRITE_MUSEUMS = {
     "GallerySMB3": ["smb3_heroes.png", "smb3_enemies.png", "smb3_bosses.png"],
     "GalleryKirby": ["kirby_heroes.png", "kirby_enemies.png",
@@ -254,21 +243,12 @@ def main():
         atlas["GalleryArt"] = art
         print(f"  {len(art)} textures")
 
-    # GallerySprites
-    print("Building GallerySprites...")
-    sprites = build_fixed_gallery("GallerySprites", GALLERY_SPRITES_PAINTINGS)
-    if sprites:
-        atlas["GallerySprites"] = sprites
-        print(f"  {len(sprites)} textures")
-
-    # Every source this script reads for these two galleries is gitignored
+    # Every source this script reads for this gallery is gitignored
     # (copyright), so a checkout that has never had them produces a valid-looking
     # atlas with entries quietly missing — and writing it would overwrite the
     # tracked one, which is the last copy outside git history. A short build is
     # always a missing-source problem, never something to ship.
     missing = [f"GalleryArt cell {c}" for c in GALLERY_ART_PAINTINGS if str(c) not in art]
-    missing += [f"GallerySprites cell {c}" for c in GALLERY_SPRITES_PAINTINGS
-                if str(c) not in sprites]
     if missing:
         print(f"\nRefusing to write {OUT_PATH.name}: {len(missing)} source(s) missing")
         for item in missing:
