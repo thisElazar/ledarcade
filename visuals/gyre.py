@@ -7,7 +7,8 @@ is divided into quadrants, and cells copy from different
 neighbors based on their quadrant, creating a refraction effect
 at boundaries that draws patterns into spiraling gyres.
 
-Named after the Gyre rule in CelLab by Rudy Rucker and John Walker;
+Named after Gosper's Gyre, a rule Bill Gosper thought of and Rudy Rucker
+and John Walker included in CelLab;
 the smoothing and the injected blobs are additions here.
 See: https://fourmilab.ch/cellab/
 
@@ -26,7 +27,7 @@ class Gyre(Visual):
     description = "Swirling vortex"
     category = "automata"
     GUIDE = {
-        'desc': 'A cellular automaton where each quadrant of the grid copies from a different neighbour, so patterns refract at the boundaries and get drawn into swirling spiral gyres. Named after the Gyre rule in Rucker & Walker’s CelLab, with smoothing and fresh blobs of colour added.',
+        'desc': 'A cellular automaton where each quadrant of the grid copies from a different neighbour, so patterns refract at the boundaries and get drawn into swirling spiral gyres. Named after Gosper’s Gyre, Bill Gosper’s rule in Rucker & Walker’s CelLab, with smoothing and fresh blobs of colour added.',
     }
 
     def __init__(self, display: Display):
