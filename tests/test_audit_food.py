@@ -250,18 +250,42 @@ def test_greeting_glyphs_fit_the_panel():
 
 # ── FLAVORS ─────────────────────────────────────────────────────────
 
-def test_flavor_rows_only_name_listed_ingredients():
-    from visuals import flavors
-    listed = set()
-    for c in flavors.CUISINES:
-        names = c['ingredients'].split(' + ')
-        listed.update(names)
-        assert not any(isinstance(v, (list, tuple)) for v in c.values()), 'scores are back'
-        for row in flavors.ingredients_by_taste(c):
-            assert set(row) <= set(names)
-            for n in row:
-                assert len(flavors.SHORT_NAMES.get(n, n)) <= 12
-    assert set(flavors.INGREDIENT_TASTES) <= listed
+def test_flavor_palettes_are_measured_and_fit():
+    from visuals.flavors import CUISINES, PROFILE_ROWS, REGIONS
+    assert len({c['name'] for c in CUISINES}) == len(CUISINES) == 20
+    assert {c['region'] for c in CUISINES} == set(range(len(REGIONS)))
+    for c in CUISINES:
+        assert c['recipes'] >= 300, 'too few recipes to speak of a palette'
+        assert len(c['palette']) == 5 and len(c['profile']) == len(PROFILE_ROWS)
+        for name, pct in c['palette']:
+            assert 0 < pct <= 100
+            assert (len(name) + len(str(pct))) * 4 + 4 <= 64, (c['name'], name)
+        # three flavors cannot meet more often than the rarest of them appears
+        for name, pct in c['palette']:
+            if name in c['trio']:
+                assert c['trio_share'] <= pct, (c['name'], name)
+
+
+def test_flavor_rules_read_the_recipe_wording():
+    import re
+    from tools.build_flavor_palettes import FLAVORS
+    rules = {n: re.compile(p) for n, p, _ in FLAVORS}
+    def found(line):
+        return {n for n, r in rules.items() if r.search(line)}
+    assert found('2 tablespoons thai red curry paste') == {'CURRY PASTE'}
+    assert found('1/4 cup fish sauce') == {'FISH SAUCE'}
+    assert found('3 tablespoons rice wine vinegar') == {'RICE VINEGAR'}
+    assert found('4 green onions, chopped') == {'SCALLION'}
+    assert found('1/2 cup peanut butter') == {'PEANUT'}
+    assert found('1 cup sour cream') == {'SOUR CREAM'}
+    assert found('2 cups buttermilk') == {'BUTTERMILK'}
+    assert found('1 tablespoon cornstarch') == set()
+
+
+def test_spice_origins_fit_the_screen():
+    from visuals.spices import BLENDS
+    for b in BLENDS:
+        assert len(b['origin']) <= 15, b['name']
 
 
 # ── BAKING, SAUCES, SPICES, PANTRY ──────────────────────────────────

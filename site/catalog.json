@@ -2619,7 +2619,10 @@
           "name": "FLAVORS",
           "cls": "Flavors",
           "module": "visuals/flavors.py",
-          "is_game": false
+          "is_game": false,
+          "deps": [
+            "visuals/flavor_data.py"
+          ]
         },
         {
           "name": "KNIFE CUTS",
@@ -6025,7 +6028,10 @@
             {
               "name": "FLAVORS",
               "cls": "Flavors",
-              "module": "visuals/flavors.py"
+              "module": "visuals/flavors.py",
+              "deps": [
+                "visuals/flavor_data.py"
+              ]
             },
             {
               "name": "KNIFE CUTS",

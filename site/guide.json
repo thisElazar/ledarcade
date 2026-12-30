@@ -3189,20 +3189,17 @@
      "name": "FLAVORS",
      "cls": "Flavors",
      "module": "visuals/flavors.py",
-     "desc": "Typical ingredients of 13 cuisines in 6 regions, sorted by the taste they bring: sweet, sour, salty, spicy or umami. A short, informal list for each cuisine, not a measurement; a dash means none of the ingredients listed.",
+     "desc": "The flavor palette of 20 cuisines, measured from about 44,000 recipes. One page shows the five flavors that set a cuisine apart from the others and three that go together; the other shows how often its recipes are sweet, sour, hot, umami, herby or spiced. The recipes come mostly from English-language sites, so this is how each cuisine is written down there.",
+     "credit": "CulinaryDB, CoSyLab, IIIT-Delhi; method after Ahn et al. 2011",
      "legend": {
-      "SWT": "Listed ingredients that bring sweetness.",
-      "SOR": "Listed ingredients that bring sourness.",
-      "SLT": "Listed ingredients that bring saltiness.",
-      "SPC": "Listed ingredients that bring heat.",
-      "UMA": "Listed ingredients that bring umami.",
-      "#/#": "Right: position within region. Left: overall position (1-13).",
-      "cuisine # in header": "Cuisine's number in the overall 1-13 list."
+      "palette bars": "Share of the cuisine's recipes that use that flavor. The most distinctive flavor is on top, even when another is more common.",
+      "TOGETHER": "Three flavors that mark out this cuisine when they appear in one recipe, and the share of recipes that have all three.",
+      "SWEET to SPICE bars": "Share of recipes with at least one sweet, sour, hot, umami, herb or spice ingredient."
      },
      "controls": {
-      "Left/Right": "Cycle through entries",
+      "Left/Right": "Change cuisine",
       "Up/Down": "Jump between regions",
-      "Button": "Reset scrolling to start"
+      "Button": "Switch between palette and profile"
      }
     },
     {
@@ -3242,7 +3239,7 @@
      "name": "PASTA",
      "cls": "Pasta",
      "module": "visuals/pasta.py",
-     "desc": "Pixel art pasta shape reference. 20 shapes, each rendered as a small illustration with its name, what the name means (or that this is disputed), a region it is associated with, and sauce pairings. 5 families: long, tube, shaped, filled, and sheet.",
+     "desc": "Pixel art pasta shape reference. 20 shapes, each rendered as a small illustration with its name, what the name means (or that this is disputed), a region it is associated with, and sauces or dishes it is used in. 5 families: long, tube, shaped, filled, and sheet.",
      "legend": {
       "top-left #": "Shape number in the 20-shape catalog.",
       "#/#": "Position within the current pasta family."

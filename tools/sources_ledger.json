@@ -2837,7 +2837,124 @@
    "claims": [
     {
      "kind": "data",
-     "claim": "Core beats of the named styles",
+     "claim": "BACKBEAT, ROCK and BLAST BEAT",
+     "source": "Wikipedia, Drum beat (printed notation)",
+     "evidence": "visuals/drummachine.py",
+     "checked": "2026-12-30",
+     "verdict": "correct",
+     "url": "https://en.wikipedia.org/wiki/Drum_beat",
+     "proposed_claim": "",
+     "code_matches": "yes",
+     "code_note": "",
+     "ruling": "Kick, snare and cymbal match the notation hit for hit."
+    },
+    {
+     "kind": "data",
+     "claim": "ONE DROP",
+     "source": "Wikipedia, One drop rhythm (printed notation)",
+     "evidence": "visuals/drummachine.py",
+     "checked": "2026-12-30",
+     "verdict": "correct",
+     "url": "https://en.wikipedia.org/wiki/One_drop_rhythm",
+     "proposed_claim": "",
+     "code_matches": "yes",
+     "code_note": "",
+     "ruling": "Matches the notation hit for hit."
+    },
+    {
+     "kind": "data",
+     "claim": "BO DIDDLEY tom line",
+     "source": "Wikipedia, Bo Diddley beat (printed notation)",
+     "evidence": "visuals/drummachine.py",
+     "checked": "2026-12-30",
+     "verdict": "correct",
+     "url": "https://en.wikipedia.org/wiki/Bo_Diddley_beat",
+     "proposed_claim": "",
+     "code_matches": "yes",
+     "code_note": "",
+     "ruling": "The five hits match. The kick under them is our own."
+    },
+    {
+     "kind": "data",
+     "claim": "HALF TIME: snare on 3",
+     "source": "Wikipedia, Half-time (music)",
+     "evidence": "visuals/drummachine.py",
+     "checked": "2026-12-30",
+     "verdict": "correct",
+     "url": "https://en.wikipedia.org/wiki/Half-time_(music)",
+     "proposed_claim": "",
+     "code_matches": "yes",
+     "code_note": "",
+     "ruling": "The second kick is our own."
+    },
+    {
+     "kind": "data",
+     "claim": "4 ON FLOOR and HOUSE",
+     "source": "Wikipedia, Four on the floor and House music",
+     "evidence": "visuals/drummachine.py",
+     "checked": "2026-12-30",
+     "verdict": "correct",
+     "url": "https://en.wikipedia.org/wiki/House_music",
+     "proposed_claim": "",
+     "code_matches": "yes",
+     "code_note": "",
+     "ruling": "Kick on every beat, clap on 2 and 4, hats off the beat, 115 to 130 BPM. The 16th-note hats are our own."
+    },
+    {
+     "kind": "data",
+     "claim": "DISCO and MOTOWN",
+     "source": "Drumeo, The Ultimate Guide To Soul And Funk Drumming",
+     "evidence": "visuals/drummachine.py",
+     "checked": "2026-12-30",
+     "verdict": "correct",
+     "url": "https://www.drumeo.com/beat/the-ultimate-guide-to-soul-and-funk-drumming/",
+     "proposed_claim": "",
+     "code_matches": "yes",
+     "code_note": "",
+     "ruling": "Disco: four on the floor, backbeats, open hats on the upbeats. Motown: snare on every quarter note over eighth-note hats. The Motown kick is our own."
+    },
+    {
+     "kind": "data",
+     "claim": "DRUM N BASS two-step",
+     "source": "MusicRadar, 6 different jungle and drum and bass grooves",
+     "evidence": "visuals/drummachine.py",
+     "checked": "2026-12-30",
+     "verdict": "correct",
+     "url": "https://www.musicradar.com/how-to/how-to-program-6-different-jungle-and-drum-n-bass-grooves",
+     "proposed_claim": "",
+     "code_matches": "yes",
+     "code_note": "",
+     "ruling": "Second kick an eighth note before the second snare, about 170 BPM."
+    },
+    {
+     "kind": "data",
+     "claim": "TRAP: snare or clap on 3, eighth-note hats with rolls",
+     "source": "MusicRadar, 6 classic hip-hop, trap and grime beats",
+     "evidence": "visuals/drummachine.py",
+     "checked": "2026-12-30",
+     "verdict": "correct",
+     "url": "https://www.musicradar.com/how-to/how-to-program-6-classic-hip-hop-trap-and-grime-beats",
+     "proposed_claim": "",
+     "code_matches": "yes",
+     "code_note": "",
+     "ruling": "The article asks for a syncopated kick without fixing it; ours is one choice."
+    },
+    {
+     "kind": "data",
+     "claim": "BOOM BAP",
+     "source": "Search excerpt only: kick on steps 1, 8 and 11, snare on 5 and 13",
+     "evidence": "visuals/drummachine.py",
+     "checked": null,
+     "verdict": null,
+     "url": "",
+     "proposed_claim": "",
+     "code_matches": "",
+     "code_note": "",
+     "ruling": "Matches ours exactly, but the page was not opened."
+    },
+    {
+     "kind": "data",
+     "claim": "SURF, FUNK and PUNK",
      "source": "",
      "evidence": "visuals/drummachine.py",
      "checked": null,
@@ -2846,7 +2963,7 @@
      "proposed_claim": "",
      "code_matches": "",
      "code_note": "",
-     "ruling": "Added 2026-12-30 so the table is on record. Typical patterns typed by hand. Blast beat, Motown and trap were matched to search excerpts; SURF was not found."
+     "ruling": "No source found for these exact bars. The SURF snare figure is printed in Wikipedia, Beat (music), as a backbeat pattern, but not under that name."
     }
    ]
   },
@@ -2855,17 +2972,43 @@
    "category": "cooking",
    "claims": [
     {
-     "kind": "data",
-     "claim": "Typical ingredients of 13 cuisines and the taste each brings",
-     "source": "",
+     "kind": "credit",
+     "claim": "CulinaryDB, CoSyLab, IIIT-Delhi; method after Ahn et al. 2011",
+     "source": "CulinaryDB and Ahn et al. 2011",
      "evidence": "visuals/flavors.py",
-     "checked": null,
-     "verdict": null,
-     "url": "",
+     "checked": "2026-12-30",
+     "verdict": "correct",
+     "url": "https://cosylab.iiitd.edu.in/culinarydb/",
      "proposed_claim": "",
-     "code_matches": "",
+     "code_matches": "yes",
      "code_note": "",
-     "ruling": "Added 2026-12-30 so the table is on record. The sorting by taste is an informal judgement and the guide says so. The ingredient lists have no single source."
+     "ruling": "Both opened. The data was downloaded and the shares computed from it."
+    },
+    {
+     "kind": "data",
+     "claim": "Palettes, profiles and trios of 20 cuisines, as shares of 43,936 recipes",
+     "source": "CulinaryDB (CC BY-NC-SA 3.0)",
+     "evidence": "visuals/flavor_data.py",
+     "checked": "2026-12-30",
+     "verdict": "correct",
+     "url": "https://cosylab.iiitd.edu.in/culinarydb/",
+     "proposed_claim": "",
+     "code_matches": "yes",
+     "code_note": "",
+     "ruling": "Computed by tools/build_flavor_palettes.py from the original wording of each recipe line. The recipes are mostly from English-language sites. Which flavors count as sour, hot, umami and so on is set in that script and is our own sorting."
+    },
+    {
+     "kind": "data",
+     "claim": "Most distinctive = share in this cuisine minus the average share in the others",
+     "source": "Ahn, Ahnert, Bagrow & Barabasi 2011, Flavor network and the principles of food pairing",
+     "evidence": "tools/build_flavor_palettes.py",
+     "checked": "2026-12-30",
+     "verdict": "correct",
+     "url": "https://doi.org/10.1038/srep00196",
+     "proposed_claim": "",
+     "code_matches": "yes",
+     "code_note": "",
+     "ruling": "Paper read in the PMC open archive. The same measure run on the paper's own recipes gave its published top six for North American and East Asian cuisine, with all 12 percentages equal."
     }
    ]
   },
@@ -2875,16 +3018,29 @@
    "claims": [
     {
      "kind": "data",
-     "claim": "20 shapes with name meanings and home regions",
-     "source": "",
+     "claim": "Name meanings and home regions of 20 shapes",
+     "source": "Wikipedia, the article on each shape",
      "evidence": "visuals/pasta.py",
-     "checked": null,
-     "verdict": null,
-     "url": "",
+     "checked": "2026-12-30",
+     "verdict": "correct",
+     "url": "https://en.wikipedia.org/wiki/List_of_pasta",
      "proposed_claim": "",
-     "code_matches": "",
+     "code_matches": "yes",
      "code_note": "",
-     "ruling": "Added 2026-12-30 so the table is on record. Seven doubtful entries were matched to search excerpts and disputed origins are marked on screen; the others were not looked up."
+     "ruling": "All 20 articles opened; the url is the index to them. Disputed name origins are marked on screen. CAVATAPPI corrected from the 1960s to the 1970s and CONCHIGLIE from Campania to southern Italy."
+    },
+    {
+     "kind": "data",
+     "claim": "Sauces and dishes for 20 shapes",
+     "source": "Wikipedia articles on the shapes and sauces; recipe titles in CulinaryDB",
+     "evidence": "visuals/pasta.py",
+     "checked": "2026-12-30",
+     "verdict": "correct",
+     "url": "https://en.wikipedia.org/wiki/List_of_pasta",
+     "proposed_claim": "",
+     "code_matches": "yes",
+     "code_note": "",
+     "ruling": "Pairings found in neither were removed. Those for FUSILLI, FARFALLE and CONCHIGLIE rest mostly on recipe titles."
     }
    ]
   },
@@ -2894,16 +3050,29 @@
    "claims": [
     {
      "kind": "data",
-     "claim": "20 blends with typical spices, origin and name meaning",
-     "source": "",
+     "claim": "Origins, name meanings and typical spices of 20 blends",
+     "source": "Wikipedia, the article on each blend",
      "evidence": "visuals/spices.py",
-     "checked": null,
-     "verdict": null,
-     "url": "",
+     "checked": "2026-12-30",
+     "verdict": "correct",
+     "url": "https://en.wikipedia.org/wiki/Ras_el_hanout",
      "proposed_claim": "",
-     "code_matches": "",
+     "code_matches": "yes",
      "code_note": "",
-     "ruling": "Added 2026-12-30 so the table is on record. Five doubtful entries were matched to search excerpts; the others were not looked up. No quantities are given."
+     "ruling": "All 20 articles opened; the url is the first of them. BERBERE, ADVIEH, CHILI POWDER, ADOBO and MADRAS CURRY now list the spices their articles give; lavender was dropped from HERBES DE PROVENCE as a North American addition. Cooks vary all of them."
+    },
+    {
+     "kind": "data",
+     "claim": "What each blend is used in",
+     "source": "Wikipedia, the article on each blend and on wat, merguez and shakshouka",
+     "evidence": "visuals/spices.py",
+     "checked": "2026-12-30",
+     "verdict": "correct",
+     "url": "https://en.wikipedia.org/wiki/Ras_el_hanout",
+     "proposed_claim": "",
+     "code_matches": "yes",
+     "code_note": "",
+     "ruling": "Uses not found were removed. KITFO was wrong under BERBERE: it is made with mitmita."
     }
    ]
   },
