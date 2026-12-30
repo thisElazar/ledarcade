@@ -2,11 +2,12 @@
 Hodge - Hodgepodge Machine Visual
 =================================
 A cellular automaton simulating the Belousov-Zhabotinsky
-chemical reaction. Creates beautiful spiral wave patterns
-that self-organize from random initial conditions.
+chemical reaction. Drifting wave fronts self-organize from random
+initial conditions.
 
-Based on the Hodgepodge Machine by Gerhardt & Schuster,
-as implemented in CelLab by Rudy Rucker and John Walker.
+A variant of the Hodgepodge Machine by Gerhardt & Schuster: an infected
+cell here takes the average of its whole 3x3 block, where the published
+rule averages over the infected cells only. CelLab has a version too.
 Source: https://fourmilab.ch/cellab/
 
 Controls:
@@ -21,10 +22,10 @@ from . import Visual, Display, Colors, GRID_SIZE
 
 class Hodge(Visual):
     name = "HODGE"
-    description = "Spiral waves"
+    description = "Chemical waves"
     category = "automata"
     GUIDE = {
-        'desc': 'Models the Belousov-Zhabotinsky chemical reaction, a real oscillator that produces spiral waves in a petri dish. Self-organizing spirals emerge from random initial conditions.',
+        'desc': 'Inspired by the Belousov-Zhabotinsky chemical reaction, a real oscillator that produces spiral waves in a petri dish. This variant of the Hodgepodge Machine makes drifting wave fronts and curling fragments out of random noise.',
         'credit': 'Gerhardt & Schuster, 1989',
     }
 

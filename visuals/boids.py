@@ -44,7 +44,7 @@ class Boids(Visual):
     description = "Flocking swarm"
     category = "automata"
     GUIDE = {
-        'desc': 'Three rules per agent: stay close, match heading, don’t collide. Flocking behavior emerges with no central control. The same algorithm is used in film VFX, robotics, and crowd simulation.',
+        'desc': 'Three rules per agent: stay close, match heading, don’t collide. Flocking behavior emerges with no central control. Models like it have animated film crowds and swarms, including the bats in Batman Returns, and can steer teams of robots.',
         'credit': 'Craig Reynolds, 1987',
     }
 

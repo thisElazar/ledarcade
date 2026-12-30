@@ -2756,11 +2756,10 @@ class WonderC64(Visual):
         self.time += dt
 
     def draw(self):
-        # C64 colors: light blue bg, dark blue border
-        border = (50, 50, 180)
-        bg = (100, 100, 255)
+        # C64 power-on colours: dark blue screen, light blue border and text
+        border = (100, 100, 255)
+        bg = (50, 50, 180)
         text_color = (100, 100, 255)
-        cursor_color = (100, 100, 255)
 
         # Fill border
         self.display.clear(border)
@@ -2781,13 +2780,11 @@ class WonderC64(Visual):
             (3.5, "READY.", 5, 42),
         ]
 
-        white = (255, 255, 255)
-
         for start_t, text, tx, ty in lines:
             if t < start_t:
                 continue
             chars = min(len(text), int((t - start_t) * 12) + 1)
-            self.display.draw_text_small(tx, ty, text[:chars], white)
+            self.display.draw_text_small(tx, ty, text[:chars], text_color)
 
         # After READY, show cursor blinking
         if t > 4.0:
@@ -2797,14 +2794,14 @@ class WonderC64(Visual):
             if t > 5.5:
                 # Type "RUN" then show title
                 run_chars = min(3, int((t - 5.5) * 8) + 1)
-                self.display.draw_text_small(5, 50, "RUN"[:run_chars], white)
+                self.display.draw_text_small(5, 50, "RUN"[:run_chars], text_color)
                 cursor_x = 5 + run_chars * 5
             if blink and t < 7.0:
                 for dy in range(5):
                     for dx in range(4):
                         px, py = cursor_x + dx, cursor_y + dy
                         if 0 <= px < 60 and 0 <= py < 60:
-                            self.display.set_pixel(px, py, white)
+                            self.display.set_pixel(px, py, text_color)
 
         # After typing RUN, show title
         if t > 7.0:

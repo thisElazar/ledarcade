@@ -1,7 +1,8 @@
 """
 Matrix - Digital rain effect
 ============================
-Falling green characters like The Matrix.
+Falling green streaks like the code in The Matrix. At this size each
+character is just a flickering block of light.
 
 Controls:
   Left/Right - Adjust speed
@@ -22,8 +23,6 @@ class Drop:
         self.y = random.uniform(-20, -1)
         self.speed = random.uniform(15, 35)
         self.length = random.randint(5, 15)
-        self.char_timer = 0
-        self.chars = [random.randint(0, 9) for _ in range(self.length)]
 
 
 class Matrix(Visual):
@@ -31,7 +30,7 @@ class Matrix(Visual):
     description = "Digital rain"
     category = "digital"
     GUIDE = {
-        'desc': 'Falling green characters with trail fading, from the film’s “digital rain” effect. Designed by Simon Whiteley using characters scanned from a Japanese cookbook.',
+        'desc': 'Falling green streaks with fading, flickering trails, after the film’s “digital rain”. The film’s version was designed by Simon Whiteley, who has said he scanned its characters from his wife’s Japanese cookbooks; here each one is a block of light.',
     }
 
     def __init__(self, display: Display):
@@ -70,13 +69,6 @@ class Matrix(Visual):
         for drop in self.drops:
             # Move drop down
             drop.y += drop.speed * self.speed_mult * dt
-
-            # Randomly change characters in trail
-            drop.char_timer += dt
-            if drop.char_timer > 0.1:
-                drop.char_timer = 0
-                idx = random.randint(0, drop.length - 1)
-                drop.chars[idx] = random.randint(0, 9)
 
             # Reset when fully off screen
             if drop.y - drop.length > GRID_SIZE:

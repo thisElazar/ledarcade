@@ -19,7 +19,7 @@ class Moire(Visual):
     description = "Interference patterns"
     category = "digital"
     GUIDE = {
-        'desc': 'Two overlapping grids, slightly offset and rotating, produce shimmering moiré interference patterns.',
+        'desc': 'Two overlapping patterns, slightly offset and turning, produce shimmering moiré interference. Opens on concentric circles; the button steps through lines, grids, and spokes.',
     }
 
     def __init__(self, display: Display):

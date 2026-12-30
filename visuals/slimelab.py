@@ -48,7 +48,7 @@ class SlimeLab(Visual):
     description = "Explore Slime parameter space"
     category = "automata"
     GUIDE = {
-        'desc': 'Six slime-mold colonies compete under your control. Adjust growth chance against attack power to decide whether one colony overruns the other or they reach a truce.',
+        'desc': 'Six slime-mold colonies compete under your control. Adjust growth chance against attack power to decide whether one colony overruns the rest or they reach a truce.',
         'credit': 'Original rule',
         'legend': {
             'grow=#': 'Probability per step that empty cells next to a colony get colonized.',

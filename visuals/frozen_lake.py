@@ -12,10 +12,6 @@ to floor. Cracks widen into glowing channels. The boundary between
 above and below becomes less certain. Things that were held begin
 to rise.
 
-Based on convergent imagination experiments (basin-mapping-findings.md):
-252 independent AI invocations across two model architectures
-converged on this same scene.
-
 Controls:
   Action (Space/Z) - Presence arrives (hold or tap to sustain)
   Joystick         - Shift viewpoint across the lake
@@ -150,7 +146,7 @@ class FrozenLake(Visual):
     description = "Black ice, hairline cracks, something moving below"
     category = "digital"
     GUIDE = {
-        'desc': 'A frozen black lake under a dark sky. Derived from convergent imagery that emerged independently across multiple AI imagination experiments.',
+        'desc': 'A frozen black lake under a dark sky. Hairline cracks glow in the ice, shapes drift far below, and trapped things are not quite still. Press a button and presence arrives: warmth spreads from the cracks and what was held begins to rise.',
     }
 
     # Presence timing

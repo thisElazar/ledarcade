@@ -2,7 +2,7 @@
 Hodge Lab - Hodgepodge Machine Parameter Explorer
 ==================================================
 Explore the g (growth) x n (max states) parameter space of the
-Hodgepodge Machine with joystick controls.
+Hodgepodge Machine with joystick controls. Same rule variant as HODGE.
 
 Controls:
   Left/Right - Adjust g (infection growth constant)
@@ -19,8 +19,8 @@ import settings
 # Named regions in g x n space
 _REGIONS = [
     ('SLOW PULSES',   1.0,  3.0,   8,  32),
-    ('BZ CLASSIC',    4.0,  7.0,  48,  80),
-    ('TIGHT SPIRALS', 8.0, 12.0,  48,  80),
+    ('BZ WAVES',      4.0,  7.0,  48,  80),
+    ('PULSING CELLS', 8.0, 12.0,  48,  80),
     ('TURBULENCE',   13.0, 20.0,   8, 128),
     ('SUBTLE WAVES',  2.0,  4.0,  80, 128),
     ('BOLD BANDS',    4.0,  8.0,   8,  24),
@@ -39,10 +39,10 @@ class HodgeLab(Visual):
     description = "Explore Hodgepodge parameter space"
     category = "automata"
     GUIDE = {
-        'desc': 'A hands-on version of the Hodgepodge Machine. Adjust the growth rate and maximum state count to steer the Belousov-Zhabotinsky spiral waves between calm and chaotic.',
+        'desc': 'A hands-on version of the Hodgepodge Machine. Adjust the growth rate and maximum state count to steer its chemical-style waves between calm and chaotic.',
         'credit': 'Gerhardt & Schuster, 1989',
         'legend': {
-            'BZ CLASSIC': 'Belousov-Zhabotinsky reaction — produces the spiral wave pattern.',
+            'BZ WAVES': 'Named for the Belousov-Zhabotinsky reaction: drifting wave fronts and curling fragments.',
             'g=': 'Growth rate: controls spread speed (higher = faster, bolder patterns).',
             'n=': 'Max state count: number of infection stages cells pass through.',
         },

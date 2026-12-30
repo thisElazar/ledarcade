@@ -30,7 +30,7 @@ class Sandpile(Visual):
     description = "Fractal avalanches"
     category = "automata"
     GUIDE = {
-        'desc': 'The Abelian Sandpile Model. Drop grains one at a time; chain-reaction avalanches form fractal patterns. Demonstrates self-organized criticality — the mechanism behind power laws in earthquakes and markets.',
+        'desc': 'The Abelian Sandpile Model. Grains drop in small handfuls; chain-reaction avalanches form fractal patterns. Demonstrates self-organized criticality — an idea its authors’ sandpile introduced, since proposed (and debated) as an explanation for power laws in earthquakes and markets.',
         'credit': 'Bak, Tang & Wiesenfeld, 1987',
     }
 

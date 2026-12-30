@@ -20,7 +20,7 @@ class StarWarsCA(Visual):
     description = "Generations 345/2/4"
     category = "automata"
     GUIDE = {
-        'desc': 'A totalistic cellular automaton with birth/survival rules. Produces long-lived oscillating structures and traveling sparks.',
+        'desc': 'A cellular automaton with birth/survival rules based on how many neighbors are alive, plus two dying states. Produces long-lived oscillating structures and traveling sparks.',
     }
 
     # Generations rule 345/2/4

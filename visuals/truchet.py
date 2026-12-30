@@ -3,7 +3,8 @@ Truchet Tiles - Flowing Arc Patterns
 =====================================
 Quarter-circle Truchet tiles create flowing organic curves and
 maze-like patterns from simple random tile orientations.
-Invented by Sebastien Truchet in 1704.
+Sebastien Truchet's own tiles (1704) were squares split along the
+diagonal; the arc tile drawn here is from Cyril Stanley Smith (1987).
 
 Controls:
   Up/Down     - Cycle color palette
@@ -21,7 +22,7 @@ class Truchet(Visual):
     description = "Flowing arc tiles"
     category = "digital"
     GUIDE = {
-        'desc': 'Quarter-circle tiles placed randomly create flowing organic curves. Discovered by a Dominican priest over 300 years ago.',
+        'desc': 'Quarter-circle tiles placed randomly create flowing organic curves. Sébastien Truchet, a Carmelite friar, studied tile patterns like these in 1704 using squares split along the diagonal; the arc tile drawn here comes from Cyril Stanley Smith’s 1987 paper on his work.',
         'credit': 'Truchet 1704 · arcs: Smith 1987',
     }
 

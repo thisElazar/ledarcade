@@ -26,7 +26,7 @@ class Quarks(Visual):
     description = "Flowing mandalas"
     category = "automata"
     GUIDE = {
-        'desc': 'A heat-diffusion cellular automaton (CelLab’s “Rug” rule — average your neighbours, add one) with roaming “quark” hotspots injecting energy. Smooth mandala-like colour waves ripple out from wherever the hotspots wander.',
+        'desc': 'A heat-diffusion cellular automaton (CelLab’s “Rug” rule — average your neighbours, add one) with roaming “quark” hotspots added here to inject energy. Smooth mandala-like colour waves ripple out from wherever the hotspots wander.',
     }
 
     def __init__(self, display: Display):

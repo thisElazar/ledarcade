@@ -128,7 +128,10 @@ def _draw_turing(display, v, palette_idx):
 
 
 # ── Pearson classification (documented sample points) ────────────
-# From Pearson 1993 "Complex Patterns in a Simple System" + Munafo extensions.
+# ALPHA-MU are Pearson's classes (1993, "Complex Patterns in a Simple System");
+# NU, XI, PI, RHO and SIGMA are Robert Munafo's additions (mrob.com/pub/comp/
+# xmorphia/pearson-classes.html). Only some points have been checked against
+# that page: ALPHA, BETA, EPSILON, ETA, ZETA (0.026, 0.059) and XI (0.014, 0.047).
 # Each entry is (F, k, label) at a documented example coordinate.
 
 _PEARSON_POINTS = [
@@ -387,12 +390,12 @@ class TuringPatterns(_TuringBase):
     description = "Explore the full Gray-Scott parameter space"
     category = "automata"
     GUIDE = {
-        'desc': 'Reaction-diffusion patterns computed on a grid. Four pattern families: spots, stripes, coral, and worms. The mechanism Turing proposed for how leopards get their spots.',
+        'desc': 'Reaction-diffusion patterns computed on a grid. Four pattern families: spots, stripes, coral, and worms. Turing proposed reaction-diffusion in 1952 as a way living things could form patterns; James Murray later applied it to the leopard’s spots.',
         'credit': 'Gray & Scott 1983; Pearson 1993',
         'legend': {
             'F=#': 'Chemical feed rate — controls how fast pattern U is replenished.',
             'K=#': 'Chemical removal rate — controls how fast pattern V is removed.',
-            'LAMBDA': 'Pearson pattern classification (ALPHA–SIGMA) — identifies the morphology at the current parameters.',
+            'LAMBDA': 'Pattern class named at nearby parameters: ALPHA–MU are Pearson’s, NU–SIGMA were added by Robert Munafo.',
         },
     }
     _f_center = 0.035

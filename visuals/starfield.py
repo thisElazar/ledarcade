@@ -31,7 +31,7 @@ class Starfield(Visual):
     description = "3D star tunnel"
     category = "digital"
     GUIDE = {
-        'desc': '3D stars rushing toward you with perspective projection. Dots start small in the center and streak outward as they approach.',
+        'desc': '3D stars rushing toward you with perspective projection. Dots spread outward from the center, brightening and growing as they approach. Warp mode turns them into streaks.',
     }
 
     def __init__(self, display: Display):

@@ -17,7 +17,7 @@ class Timers(Visual):
     description = "Idle, cycle, sleep timers"
     category = "utility"
     GUIDE = {
-        'desc': "Set the cabinet's timing: how long before the idle screensaver kicks in, how fast idle visuals cycle, and when the panel sleeps.",
+        'desc': "Set the cabinet's timing: how long before the idle screensaver kicks in, how fast idle visuals cycle, and when the panel sleeps. Sleep only blanks the screen: the computer stays on, and any input wakes it.",
         'legend': {
             '#S': 'Seconds.',
             '#M': 'Whole minutes.',
@@ -127,15 +127,15 @@ class Timers(Visual):
                 d.set_pixel(56, ay + 1, color)
 
         # Descriptions
-        d.draw_line(0, 51, 63, 51, Colors.DARK_GRAY)
+        d.draw_line(0, 48, 63, 48, Colors.DARK_GRAY)
         descs = [
-            "SCREENSAVER DELAY",
+            "IDLE DELAY",
             "VISUAL ROTATION",
             "TITLE CARD TIME",
-            "AUTO POWER OFF",
+            "SCREEN OFF ONLY",
         ]
-        d.draw_text_small(2, 53, descs[self.selected], Colors.DARK_GRAY)
+        d.draw_text_small(2, 50, descs[self.selected], Colors.DARK_GRAY)
 
         # Footer
-        d.draw_line(0, 59, 63, 59, Colors.DARK_GRAY)
-        d.draw_text_small(2, 61, "BTN:ACCEPT", Colors.GRAY)
+        d.draw_line(0, 57, 63, 57, Colors.DARK_GRAY)
+        d.draw_text_small(2, 59, "BTN:ACCEPT", Colors.GRAY)

@@ -1,8 +1,8 @@
 """
 Credits - Attribution and credits display
 ==========================================
-Scrolling display of all sources, inspirations, and credits
-used in the LED Arcade project.
+Scrolling display of the main sources, inspirations, and credits
+behind the LED Arcade project.
 
 Controls:
   Up/Down  - Slow down / speed up scroll
@@ -20,7 +20,7 @@ class Credits(Visual):
     description = "Project credits"
     category = "utility"
     GUIDE = {
-        'desc': "A scrolling roll of every source, inspiration, and attribution behind the cabinet's games and visuals.",
+        'desc': "A scrolling roll of sources, inspirations, and attributions behind the cabinet's games and visuals.",
         'legend': {
             '345/2/4': "The Star Wars automaton's rule: a cell survives with 3, 4 or 5 neighbours, is born with 2, and has 4 states.",
             'SIR MODEL': 'Epidemic model (Susceptible-Infected-Recovered).',
@@ -74,14 +74,12 @@ class Credits(Visual):
             ("SINESCROLL", W),
             ("TWISTER", W),
             ("AMIGA BARS", W),
-            ("COPPERBARS", W),
             ("LARSON SCAN", W),
             ("TRANCE", W),
             ("MATRIX", W),
             ("STARFIELD", W),
             ("WONDER CABINET", W),
             ("WIN95 MAZE", W),
-            ("CYCLIC", W),
             ("", G),
             # --- Collections ---
             ("- COLLECTIONS -", M),
@@ -104,6 +102,7 @@ class Credits(Visual):
             ("MOLECULES", G),
             ("HIPPARCOS ESA", W),
             ("FONTTOOLS", W),
+            ("NOTO FONTS", W),
             ("WORLD SCRIPTS", G),
             ("TOMBATOSSALS", W),
             ("CHORDS-DB", G),

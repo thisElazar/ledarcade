@@ -46,7 +46,7 @@ class Mitosis(Visual):
     description = "Cell division"
     category = "automata"
     GUIDE = {
-        'desc': 'A simulation of cell division. Cells grow, duplicate their contents, pinch in half, and separate.',
+        'desc': 'A simulation of cell division. Round cells grow until they reach a set size, split into two daughters that push apart, and compete for space until they fade.',
     }
 
     def __init__(self, display: Display):

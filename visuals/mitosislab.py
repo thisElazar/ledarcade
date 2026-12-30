@@ -58,7 +58,7 @@ class MitosisLab(Visual):
     description = "Explore Mitosis parameter space"
     category = "automata"
     GUIDE = {
-        'desc': 'The cell-division simulation opened up for tinkering. Trade growth rate against competition strength and watch colonies bloom, crowd, and pinch apart.',
+        'desc': 'The cell-division simulation opened up for tinkering. Trade growth rate against competition strength and watch colonies bloom, crowd, and split.',
         'legend': {
             'grow=#': 'Base multiplier on how fast cell colonies expand.',
             'comp=#': 'How aggressively overlapping colonies drain energy from each other.',

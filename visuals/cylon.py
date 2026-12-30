@@ -19,7 +19,7 @@ class Cylon(Visual):
     description = "Larson scanner"
     category = "digital"
     GUIDE = {
-        'desc': 'A bright dot sweeping back and forth with a fading trail — the Cylon eye from Battlestar Galactica (and Kit from Knight Rider). Named after producer Glen A. Larson.',
+        'desc': 'A bright dot sweeping back and forth with a fading trail — the Cylon eye from Battlestar Galactica (and KITT from Knight Rider). Named after producer Glen A. Larson.',
     }
 
     def __init__(self, display: Display):

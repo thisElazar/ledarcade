@@ -5,9 +5,10 @@ A cellular automaton that combines Life's persistence with
 Brain's refractory states. Firing cells leave slowly fading
 trails, creating beautiful dissolving patterns.
 
-Inspired by the "Faders" family of rules in CelLab by Rudy Rucker and
-John Walker (this uses a B23/S23 birth/survival with a fading tail).
-Source: https://fourmilab.ch/cellab/
+Named after the "Faders" rule in CelLab by Rudy Rucker and John Walker.
+The rule here (B23/S23 birth/survival with a fading tail) is our own and
+has not been compared with theirs.
+See: https://fourmilab.ch/cellab/
 
 Controls:
   Up/Down    - Change color palette
@@ -24,7 +25,7 @@ class Faders(Visual):
     description = "Fading trails"
     category = "automata"
     GUIDE = {
-        'desc': "Cells glow, fade, and reactivate based on their neighbors' brightness. Produces cascading pulses and traveling waves of light.",
+        'desc': "A dark cell fires when two or three neighbors are firing, then fades slowly and cannot fire again until it is fully dark. Produces cascading pulses and traveling waves of light.",
     }
 
     def __init__(self, display: Display):
