@@ -13,7 +13,7 @@ Mechanics:
   - If an atom hits the source point (center), BOTH rays die and you lose 2 lives
   - Rays are independent: one can complete while the other is destroyed
   - Areas without atoms are automatically filled when walls complete
-  - You start each level with lives equal to the number of atoms
+  - You start with 2 lives, and they carry over from level to level
 
 Difficulty:
   - You have a 5-second SHIELD at the start of each level (cyan forcefield)
@@ -69,7 +69,7 @@ class JezzBall(Game):
     category = "retro"
     GUIDE = {
         'desc': 'Trap bouncing balls by building walls. Claim 75% of the area to advance. Don’t let a ball hit a wall while it’s forming.',
-        'how': "Build walls to trap the bouncing atoms; wall off 75% or more of the area to clear a level, with bonus points for extra fill. A wall hit while forming costs 2 lives, and an atom hitting your unshielded cursor costs 1. Running out of lives ends the game.",
+        'how': "Build walls to trap the bouncing atoms; wall off 75% or more of the area to clear a level, with bonus points for extra fill. An atom hitting a wall while it forms costs 1 life, or 2 if it hits the point the wall started from, and an atom hitting your unshielded cursor costs 1. Running out of lives ends the game.",
         'legend': {
             'L#': 'Current level number.',
             'H/V': 'Cursor is set to build a horizontal (H) or vertical (V) wall.',

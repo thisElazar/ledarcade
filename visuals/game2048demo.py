@@ -8,7 +8,7 @@ AI Strategy (Corner Strategy):
 - Priority order: Down, Left, Right, Up
 - Only use Up as a last resort
 - If a move doesn't change the board, try the next in priority
-- This simple strategy frequently reaches 2048
+- This simple strategy usually tops out at 128 or 256, now and then 512
 """
 
 from . import Visual, Display, Colors, GRID_SIZE

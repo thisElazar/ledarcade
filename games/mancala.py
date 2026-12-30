@@ -1,6 +1,6 @@
 """
-Mancala - Ancient Strategy Game
-===============================
+Mancala - Kalah Rules
+=====================
 Sow seeds around the board and capture the most!
 
 Controls:
@@ -20,7 +20,7 @@ class Mancala(Game):
     description = "Sow & Capture"
     category = "2_player"
     GUIDE = {
-        'desc': 'Sow seeds around pits, capture your opponent’s. The player with the most seeds wins. One of the oldest known games.',
+        'desc': 'Sow seeds around pits, capture your opponent’s. The player with the most seeds wins. These are the rules of Kalah, a 1940 American version of the much older mancala family.',
         'how': "Each pit starts with 4 seeds; sowing scoops them out and drops one in each pit going counter-clockwise, skipping your opponent's store. Land your last seed in your own empty pit to capture it and everything opposite it, or land it in your own store for another turn. The game ends once one side's pits are empty.",
         'legend': {
             'P#': "Shows whose turn it is at the top of the board, labels each side's store, and names the winner at the end ('P1 WINS!').",

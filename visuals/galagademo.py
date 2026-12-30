@@ -2,11 +2,10 @@
 Galaga Demo - AI Attract Mode
 =============================
 Galaga plays itself using simple AI for idle screen demos.
-The AI dodges bullets, shoots enemies, and prioritizes UFOs.
+The AI dodges bullets and shoots enemies.
 
 AI Strategy:
 - Dodge enemy bullets when they're close and threatening
-- Prioritize UFO if present
 - Target the lowest alive enemy in formation or nearest diver
 - Move toward target x, shoot when aligned
 """
@@ -37,6 +36,7 @@ class GalagaDemo(Visual):
         self.ai_shoot = False
         self.decision_timer = 0.0
         self.decision_interval = 0.05  # 50ms - fast reactions needed
+        self.fire_timer = 0.0
 
     def handle_input(self, input_state):
         # Demo doesn't respond to input (auto-plays)
@@ -65,8 +65,11 @@ class GalagaDemo(Visual):
             ai_input.left = True
         elif self.ai_move > 0:
             ai_input.right = True
-        if self.ai_shoot:
-            ai_input.action_l_held = True
+        # The game fires once per press, so tap instead of holding
+        self.fire_timer -= dt
+        if self.ai_shoot and self.fire_timer <= 0:
+            ai_input.action_l = True
+            self.fire_timer = 0.2
 
         self.game.update(ai_input, dt)
 
@@ -90,18 +93,10 @@ class GalagaDemo(Visual):
             self.ai_shoot = False  # Focus on dodging
             return
 
-        # Priority 2: Target UFO if present
-        target_x = None
-        if hasattr(game, 'ufo') and game.ufo is not None:
-            target_x = game.ufo['x'] + 2
+        # Priority 2: Target nearest diver
+        target_x = self._find_nearest_diver(player_x)
 
-        # Priority 3: Target nearest diver
-        if target_x is None:
-            nearest_diver = self._find_nearest_diver(player_x)
-            if nearest_diver is not None:
-                target_x = nearest_diver
-
-        # Priority 4: Target lowest alive enemy in formation
+        # Priority 3: Target lowest alive enemy in formation
         if target_x is None:
             target_x = self._find_lowest_formation_enemy()
 

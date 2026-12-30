@@ -10,7 +10,8 @@ rather than every legal one. It is not a reconstruction of that program.
 What this one does:
 - 2-ply alpha-beta search (1 move ahead per side), for speed on a Pi
 - Only considers 7 "most plausible" moves per position (Bernstein's idea)
-- Evaluation: material, mobility, area control, king defense
+- Evaluation: material and piece-square tables (Bernstein's program also
+  weighed mobility, area control and king defense)
 
 What the original did that this does not: a 4-ply minimax on an IBM 704,
 taking about eight minutes per move.

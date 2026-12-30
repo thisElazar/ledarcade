@@ -110,7 +110,7 @@ class Pong(Game):
         self.volley_count = 0
         self.ball_speed = self.ball_base_speed
 
-        # Serve toward the player who just lost (original Pong rules)
+        # Serve toward the player who just lost the point
         # If AI scored, serve toward player (left). If player scored, serve toward AI (right).
         direction = -1 if self.last_scorer == 'ai' else 1
         angle = random.uniform(-0.5, 0.5)

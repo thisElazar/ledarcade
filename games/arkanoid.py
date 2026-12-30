@@ -163,7 +163,7 @@ class Arkanoid(Game):
         self.balls.append(ball)
 
     def define_levels(self):
-        """Build level list from NES Arkanoid level data."""
+        """Build level list from the Arkanoid level data."""
         return [{'name': d['name'], 'bricks': self.parse_level(d['rows'])}
                 for d in LEVEL_DATA]
 

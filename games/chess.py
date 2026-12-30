@@ -90,7 +90,7 @@ class Chess(Game):
     category = "2_player"
     GUIDE = {
         'desc': '64 squares, 32 pieces. Checkmate the opponent’s king to win. Each piece type rendered as a recognizable sprite on the LED grid.',
-        'how': "If the player to move has no legal move but isn't in check, the game ends in a stalemate with no winner instead of a checkmate.",
+        'how': "If the player to move has no legal move but isn't in check, the game ends in a stalemate with no winner instead of a checkmate. The game does not call draws by repetition, by the fifty-move rule or for lack of material: agree those between you.",
         'legend': {
             'P#': 'Whose turn it is — P1 is white, P2 is black.',
         },
@@ -188,6 +188,13 @@ class Chess(Game):
             for sx in range(8):
                 piece = self.board[sy][sx]
                 if piece and piece.color == by_color:
+                    if piece.type == PAWN:
+                        # Pawns attack diagonally, whether or not the square is
+                        # occupied; the square in front is a move, not an attack
+                        direction = -1 if by_color == WHITE else 1
+                        if y == sy + direction and abs(x - sx) == 1:
+                            return True
+                        continue
                     moves = self.get_raw_moves(sx, sy, piece)
                     if (x, y) in moves:
                         return True

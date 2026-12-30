@@ -1,8 +1,8 @@
 """
-3D Monster Maze - ZX81 Classic (1982)
-======================================
+3D Monster Maze - ZX81 Classic (J.K. Greye, late 1981)
+======================================================
 Navigate a first-person maze to find the exit while a T-Rex hunts you.
-Pre-computed wall rectangle rendering (faithful to original), 5-state Rex AI.
+Pre-computed wall rectangle rendering, 5-state Rex AI.
 
 Controls:
   Left/Right  - Turn 90 degrees
@@ -195,7 +195,7 @@ class MonsterMaze(Game):
     category = "retro"
     GUIDE = {
         'desc': 'Escape a T-Rex stalking you through a first-person 3D maze. Based on one of the earliest survival horror games.',
-        'how': "Find the exit before the Rex finds you. Reaching the exit scores 100 points times your level plus a bonus for taking fewer steps, then drops you into a new maze where the Rex starts closer and moves faster. Getting caught ends the game.",
+        'how': "Find the exit before the Rex finds you. Reaching the exit scores 100 points times your level plus a bonus for taking fewer steps, then drops you into a new maze where the Rex moves faster and can start closer. Getting caught ends the game.",
         'legend': {
             'L#': "Current maze level.",
             'N, E, S, W': "Compass direction you are currently facing.",
@@ -246,10 +246,11 @@ class MonsterMaze(Game):
             open_cells = [(1, 1)]
         self.exit_x, self.exit_y = random.choice(open_cells)
 
-        # Place Rex in north half, distance >= 6 from player
+        # Place Rex in the north half, distance >= 6 from the player; each level
+        # opens one more row to the south and lets it start a step closer
         rex_cells = []
         min_rex_dist = max(3, 6 - (self.level - 1))
-        for y in range(MAZE_SIZE // 2):
+        for y in range(min(self.py, MAZE_SIZE // 2 + self.level - 1)):
             for x in range(MAZE_SIZE):
                 if not self.walls[y][x] and (x, y) != (self.exit_x, self.exit_y):
                     if manhattan(x, y, 13, 13) >= min_rex_dist:

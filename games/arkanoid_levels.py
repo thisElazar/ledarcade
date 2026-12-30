@@ -1,6 +1,11 @@
 """
-Arkanoid level data - 33 NES original levels
-=============================================
+Arkanoid level data - the 33 round layouts
+==========================================
+Compared with a disassembly of the 1986 MSX cartridge
+(github.com/0xe1f/Arkanoid): 14 of its 32 rounds have exactly these bricks,
+silver and gold; the others differ mainly because its field is 12 rows tall.
+The colors have not been checked against any version.
+
 Each level has 11-character row strings.
 Characters: 0=empty, 1=white, 2=orange, 3=cyan, 4=green,
             5=red, 6=blue, 7=pink, 8=yellow, 9=silver, A=gold

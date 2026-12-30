@@ -1,7 +1,7 @@
 """
 Mastermind - Code Breaking Game
 ================================
-The classic 1970 Mordecai Meirowitz code-breaking game.
+Mordecai Meirowitz's code-breaking game, invented in 1970 and sold from 1971.
 Guess the secret 4-color code in 10 tries or less.
 After each guess, get feedback on correct colors and positions.
 
@@ -21,7 +21,7 @@ class Mastermind(Game):
     category = "toys"
     GUIDE = {
         'desc': 'Guess a hidden color code in limited tries. Each guess gets feedback: right color in right place, or right color in wrong place. Deduce the code before your guesses run out.',
-        'how': 'You are cycling through 6 possible peg colors across 4 positions, and colors can repeat in the secret code. You get 10 guesses total; each one returns white pegs for correct colors in the wrong spot and black pegs for correct color and position. Solving it in fewer guesses than your best sets a new best score. Running out of guesses ends the round and reveals the secret code.',
+        'how': 'You are cycling through 6 possible peg colors across 4 positions, and colors can repeat in the secret code. You get 10 guesses total; each one returns a white peg for every correct color in the correct position and a gray peg for every correct color in the wrong spot. Solving it in fewer guesses than your best sets a new best score. Running out of guesses ends the round and reveals the secret code.',
     }
 
     # Available colors (6 colors like the original)
@@ -35,8 +35,8 @@ class Mastermind(Game):
     ]
 
     # Feedback peg colors
-    BLACK_PEG = Colors.WHITE  # Correct color AND position
-    WHITE_PEG = Colors.GRAY   # Correct color, wrong position
+    EXACT_PEG = Colors.WHITE  # Correct color AND position
+    COLOR_PEG = Colors.GRAY   # Correct color, wrong position
 
     # Layout
     CODE_LENGTH = 4
@@ -70,31 +70,31 @@ class Mastermind(Game):
     def evaluate_guess(self, guess):
         """
         Evaluate a guess against the secret code.
-        Returns (black_pegs, white_pegs).
-        Black = correct color and position
-        White = correct color, wrong position
+        Returns (exact, misplaced).
+        exact = correct color and position (drawn white)
+        misplaced = correct color, wrong position (drawn gray)
         """
-        black = 0
-        white = 0
+        exact = 0
+        misplaced = 0
 
         secret_copy = list(self.secret)
         guess_copy = list(guess)
 
-        # First pass: find exact matches (black pegs)
+        # First pass: find exact matches
         for i in range(self.CODE_LENGTH):
             if guess_copy[i] == secret_copy[i]:
-                black += 1
+                exact += 1
                 secret_copy[i] = -1
                 guess_copy[i] = -2
 
-        # Second pass: find color matches (white pegs)
+        # Second pass: find color matches
         for i in range(self.CODE_LENGTH):
             if guess_copy[i] >= 0:
                 if guess_copy[i] in secret_copy:
-                    white += 1
+                    misplaced += 1
                     secret_copy[secret_copy.index(guess_copy[i])] = -1
 
-        return (black, white)
+        return (exact, misplaced)
 
     def submit_guess(self):
         """Submit the current guess."""
@@ -103,7 +103,7 @@ class Mastermind(Game):
         self.guesses.append((guess, feedback))
 
         if feedback[0] == self.CODE_LENGTH:
-            # All black = win!
+            # All exact = win!
             self.won = True
             if len(self.guesses) < self.best_score:
                 self.best_score = len(self.guesses)
@@ -160,12 +160,12 @@ class Mastermind(Game):
 
             # Draw feedback pegs (smaller, to the right)
             fx = self.BOARD_X + self.CODE_LENGTH * (self.PEG_SIZE + 1) + 2
-            black_pegs, white_pegs = feedback
-            for i in range(black_pegs):
-                self.display.draw_rect(fx + (i % 2) * 3, y + (i // 2) * 3, 2, 2, self.BLACK_PEG)
-            for i in range(white_pegs):
-                pi = black_pegs + i
-                self.display.draw_rect(fx + (pi % 2) * 3, y + (pi // 2) * 3, 2, 2, self.WHITE_PEG)
+            exact, misplaced = feedback
+            for i in range(exact):
+                self.display.draw_rect(fx + (i % 2) * 3, y + (i // 2) * 3, 2, 2, self.EXACT_PEG)
+            for i in range(misplaced):
+                pi = exact + i
+                self.display.draw_rect(fx + (pi % 2) * 3, y + (pi // 2) * 3, 2, 2, self.COLOR_PEG)
 
         # Draw current guess row (if game not over)
         if not self.won and not self.lost:

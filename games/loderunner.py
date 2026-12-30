@@ -184,7 +184,8 @@ class LodeRunner(Game):
         self.tiles[self.LEVEL_HEIGHT - 1][self.player_x] = self.SOLID
 
         # --- Place enemies on reachable surfaces, far from player ---
-        # Original: 1 guard on level 1, slow ramp to ~5
+        # 1 guard on level 1, one more every 2 levels up to 5 (gentler than the
+        # original, which opens with 3)
         num_enemies = min(1 + (self.level - 1) // 2, 5)
         enemy_spots = []
         for fy in floor_rows:

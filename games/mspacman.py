@@ -22,6 +22,9 @@ class MsPacMan(Game):
         'how': 'Power pellets turn the ghosts frightened and edible for a few seconds; eating one scores 200, and each ghost eaten during the same pellet doubles that value up to 1600. Regular dots are worth 10 each, and fruit pays 100 up to 5000 depending on type. You start with 3 lives, and touching a ghost that is not frightened costs one, ending the run at zero.',
     }
 
+    # Dots plus power pellets in each of the four arcade mazes
+    ARCADE_DOTS = (224, 244, 242, 238)
+
     # 4 cycling maze layouts (21x19 tiles at 3px each = 63x57)
     # 0=empty, 1=wall, 2=dot, 3=power pellet, 4=ghost house door
     # Inspired by original Ms. Pac-Man arcade mazes with wide corridors.
@@ -250,6 +253,7 @@ class MsPacMan(Game):
 
     def _load_maze(self, maze_index):
         """Load a maze layout by index."""
+        self.maze_index = maze_index
         maze_data = self.MAZES[maze_index]
         self.wall_color = maze_data['wall_color']
         self.tunnel_rows = maze_data['tunnel_rows']
@@ -446,12 +450,13 @@ class MsPacMan(Game):
         self.pellet_flash += dt
 
     def _check_fruit_spawn(self):
-        """Spawn fruit at the arcade dot counts (70 and 170 of 244, scaled to our maze)."""
+        """Spawn fruit at the arcade dot counts (64 and 176), scaled to our maze."""
         if self.fruit_spawned_count >= 2 or self.fruit['active']:
             return
-        if self.fruit_spawned_count == 0 and self.dots_eaten >= self.dots_total * 70 // 244:
+        arcade_total = self.ARCADE_DOTS[self.maze_index]
+        if self.fruit_spawned_count == 0 and self.dots_eaten >= self.dots_total * 64 // arcade_total:
             self._spawn_fruit()
-        elif self.fruit_spawned_count == 1 and self.dots_eaten >= self.dots_total * 170 // 244:
+        elif self.fruit_spawned_count == 1 and self.dots_eaten >= self.dots_total * 176 // arcade_total:
             self._spawn_fruit()
 
     def _spawn_fruit(self):

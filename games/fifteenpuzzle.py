@@ -6,7 +6,7 @@ by sliding them into the empty space.
 
 Controls:
   Arrow Keys - Slide tile into empty space
-  Space      - Shuffle / New game (when solved)
+  Space      - Shuffle / New game (at any time)
 """
 
 import random

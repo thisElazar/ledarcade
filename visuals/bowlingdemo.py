@@ -127,8 +127,8 @@ class BowlingDemo(Visual):
             if not hasattr(self, '_last_frame') or self._last_frame != self.game.current_frame:
                 self._last_frame = self.game.current_frame
                 self._pick_new_target()
-        elif phase == PHASE_POSITION and self.game.ball_in_frame == 1:
-            # Second ball in frame - adjust strategy for remaining pins
+        elif phase == PHASE_POSITION and any(p.knocked for p in self.game.pins):
+            # Pins left from the last ball - adjust strategy for them
             self._adjust_for_spare()
 
         self.game.update(ai_input, dt)

@@ -6,8 +6,8 @@ Protect 10 humans from alien Landers in a wrapping 256px world.
 Controls:
   Left/Right - Thrust + set facing direction
   Up/Down    - Vertical movement
-  Space      - Fire laser (hold for auto-fire)
-  Z          - Smart bomb (kills all visible enemies)
+  Button     - Fire laser (hold for auto-fire)
+  Both       - Smart bomb (kills all visible enemies)
 """
 
 import random

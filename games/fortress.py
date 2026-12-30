@@ -35,7 +35,7 @@ PASSABLE = (EMPTY, SEA, RUBBLE)
 CASTLE_CENTRES = [(5, 3), (4, 15), (9, 9)]
 RING = 4                   # the chosen castle starts with a 9x9 wall ring
 
-# Wall pieces, 1 to 5 blocks as in the original, weighted toward the middle
+# Wall pieces, 1 to 5 blocks; the shapes and weights are our own choice
 PIECES = [
     ([(0, 0)], 1),
     ([(0, 0), (1, 0)], 3),

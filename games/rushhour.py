@@ -1,7 +1,7 @@
 """
 Rush Hour - Sliding Block Puzzle
 ================================
-The classic 1970s sliding block puzzle by Nob Yoshigahara.
+Nob Yoshigahara's 1970s sliding block puzzle, sold as Rush Hour from 1996.
 Get the red car (X) to the exit on the right!
 
 Controls:

@@ -454,9 +454,7 @@ class Bowling(Game):
                     if second == 10:
                         self.last_was_strike = True
                         self._reset_pins()
-                    elif first + second >= 10:
-                        self.last_was_spare = True
-                        self._reset_pins()
+                    # Otherwise ball 3 plays at the pins still standing
                     self.ball_in_frame = 2
                     self.phase = PHASE_SCORE_SHOW
                     self.phase_timer = SCORE_SHOW_TIME
@@ -469,7 +467,10 @@ class Bowling(Game):
                 else:
                     self._advance_turn()
             elif total_rolls >= 3:
-                if knocked == 10:
+                first, second = self.rolls[p][f][:2]
+                if first == 10 and second < 10:
+                    self.last_was_spare = second + knocked == 10
+                elif knocked == 10:
                     self.last_was_strike = True
                 self._advance_turn()
 

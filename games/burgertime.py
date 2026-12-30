@@ -177,7 +177,7 @@ class BurgerTime(Game):
     category = "arcade"
     GUIDE = {
         'desc': 'Walk across burger ingredients to drop them down platforms — each enemy riding a piece adds an extra floor of travel (and survives the landing, briefly stunned). Dodge the hot dogs, pickles, and eggs. Peppers are earned only from bonus food, so grab it when it appears. Assemble all burgers to clear the level.',
-        'how': 'You start with 3 lives and 5 peppers. Dropping an ingredient scores 50 points per floor it falls, and catching an enemy under it multiplies that score. Clearing every burger on a level scores extra points and moves you to the next level; losing all 3 lives ends the game.',
+        'how': 'You start with 3 lives and 5 peppers. Dropping an ingredient scores 50 points per floor it falls, crushing an enemy under it adds 300, and dropping it with enemies aboard adds 500 for one, doubling with each extra rider. Clearing every burger on a level scores extra points and moves you to the next level; losing all 3 lives ends the game.',
         'legend': {
             'top-left number': 'Your score.',
             'L#': 'Current level number.',
@@ -305,7 +305,7 @@ class BurgerTime(Game):
         for bx in BURGER_X:
             self.plates.append({'x': bx, 'y': PLATE_Y})
 
-        # Spawn enemies — arcade-accurate staged composition
+        # Spawn enemies — our own staged composition
         # (hotdogs, eggs, pickles) per level
         spawn_table = [
             (2, 1, 0),  # Level 1: 2 hotdogs, 1 egg
