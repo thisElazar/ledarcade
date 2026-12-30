@@ -25,13 +25,13 @@
      "claim": "Used for the Batman Returns bat swarm; can steer robot teams",
      "source": "Wikipedia, Boids, search excerpt",
      "evidence": "visuals/boids.py",
-     "checked": null,
-     "verdict": null,
+     "checked": "2026-12-30",
+     "verdict": "correct",
      "url": "https://en.wikipedia.org/wiki/Boids",
      "proposed_claim": "",
      "code_matches": "",
      "code_note": "",
-     "ruling": "Matched to a search excerpt only; the page itself was not opened."
+     "ruling": "Page opened 2026-12-30; it says this."
     }
    ]
   },
@@ -116,15 +116,15 @@
     {
      "kind": "data",
      "claim": "NU, XI, PI, RHO, SIGMA were added by Munafo",
-     "source": "R. Munafo, Pearson's Classification (Extended), search excerpt",
+     "source": "Robert Munafo, \"Pearson's Classification (Extended)\"",
      "evidence": "visuals/turing.py",
-     "checked": null,
-     "verdict": null,
+     "checked": "2026-12-30",
+     "verdict": "correct",
      "url": "https://mrob.com/pub/comp/xmorphia/pearson-classes.html",
      "proposed_claim": "",
      "code_matches": "yes",
      "code_note": "Most sample points still unchecked.",
-     "ruling": "Matched to a search excerpt only; the page itself was not opened."
+     "ruling": "Page opened 2026-12-30. All 30 class points in GRAY-SCOTT LAB match its examples."
     },
     {
      "kind": "data",
@@ -893,22 +893,22 @@
      "url": "https://pas.org/wp-content/uploads/2024/04/pas-rudiments.pdf",
      "proposed_claim": "",
      "code_matches": "yes",
-     "code_note": "Names and numbers only were compared with the PAS list. Stickings were checked separately against four open data sets; accents of 27 and 28 are unresolved. I extracted the text of PAS's own PDF and compared it line by line against the RUDIMENTS table in visuals/rudiments.py: all 40 entries match PAS's numbering and names, including the awkward ones — 4 Multiple Bounce Roll, 8 Six Stroke Roll, 20 Flam, 25 Single Flammed Mill, 27 Pataflafla, 28 Swiss Army Triplet, 31 Drag, 34 Lesson 25, 36/37 Drag Paradiddle #1 and #2, 40 Triple Ratamacue. The code's 'cat' field splits them 15 rolls / 4 diddles / 12 flams / 9 drags, which is PAS's own I-IV grouping and boundaries (roll rudiments 1-15, diddle 16-19, flam 20-30, drag 31-40).",
+     "code_note": " I extracted the text of PAS's own PDF and compared it line by line against the RUDIMENTS table in visuals/rudiments.py: all 40 entries match PAS's numbering and names, including the awkward ones — 4 Multiple Bounce Roll, 8 Six Stroke Roll, 20 Flam, 25 Single Flammed Mill, 27 Pataflafla, 28 Swiss Army Triplet, 31 Drag, 34 Lesson 25, 36/37 Drag Paradiddle #1 and #2, 40 Triple Ratamacue. The code's 'cat' field splits them 15 rolls / 4 diddles / 12 flams / 9 drags, which is PAS's own I-IV grouping and boundaries (roll rudiments 1-15, diddle 16-19, flam 20-30, drag 31-40).",
      "ruling": "Verdict and corrected line upheld; the ruling's evidence is overturned on two points. I downloaded the PAS PDF and extracted its full text. The copyright line reads exactly \"Copyright © 1984 by the Percussive Arts Society™, 127 E. Michigan Street, Suite 600, Indianapolis, IN 46204\" — so 1984 is sourced. But the PDF contains no mention of a \"PAS International Drum Rudiment Committee\" and no mention of Jay Wanamaker (I grepped the extracted text; zero hits). That clause was added to the citation from memory, not fetched, and must come out — it is exactly the failure mode this audit exists for. Second, the category split is miscounted: PAS's headings are I. Roll 1-15 (15), II. Diddle 16-19 (4), III. Flam 20-30 (11), IV. Drag 31-40 (10), not \"12 flams / 9 drags\". The good news is that this makes the code MORE accurate than the ruling said: I counted the 'cat' fields in visuals/rudiments.py and they are exactly 15 / 4 / 11 / 10, and the 'pas' fields run 1..40 with no gaps. All 40 names match PAS's own spellings including Multiple Bounce Roll, Six Stroke Roll, Single Flammed Mill, Pataflafla, Swiss Army Triplet, Lesson 25, Drag Paradiddle #1/#2 and Triple Ratamacue. The credit also says the same name twice (\"PAS, Percussive Arts Society\"); \"Percussive Arts Society, 1984\" or \"PAS, 1984\" both fix that.",
      "researcher_note": "Attribution is to the right body — PAS standardised the list, it is their copyrighted document, and the code reproduces it faithfully — so this is only a completeness fix, not a correction. Adding 1984 makes it a citation rather than a bare name, and 1984 is printed in the copyright line of PAS's own PDF. The current line also says the acronym and the expansion of the same name twice (\"PAS, Percussive Arts Society\"), which wastes the panel width that the year needs. If 29 characters is too wide, \"PAS, 1984\" works since the visual's own description already says \"PAS 40 drum rudiments\". Note pas.org/resources/rudiments renders only the category links, so the numbered list came from the PDF itself."
     },
     {
      "kind": "data",
      "claim": "40 stickings",
-     "source": "Four open rudiment data sets on GitHub",
+     "source": "PAS International Drum Rudiments sheet",
      "evidence": "visuals/rudiments.py",
      "checked": "2026-12-30",
      "verdict": "correct",
-     "url": "https://github.com/nekorushi/rudiment-trainer",
+     "url": "https://pas.org/wp-content/uploads/2024/04/pas-rudiments.pdf",
      "proposed_claim": "",
-     "code_matches": "partly",
-     "code_note": "Stickings agree across sources; accents of 27 and 28 unresolved.",
-     "ruling": ""
+     "code_matches": "yes",
+     "code_note": "",
+     "ruling": "Every sticking and accent was read against the PAS sheet; four had wrong accents (2, 3, 27, 28) and were corrected."
     }
    ]
   },
@@ -2148,13 +2148,13 @@
      "claim": "Houndstooth is a 2/2 twill in bands of four dark and four light threads in warp and weft",
      "source": "Wikipedia, \"Houndstooth\"",
      "evidence": "visuals/weaving.py WEAVES",
-     "checked": null,
-     "verdict": null,
+     "checked": "2026-12-30",
+     "verdict": "correct",
      "url": "https://en.wikipedia.org/wiki/Houndstooth",
      "proposed_claim": "",
      "code_matches": "yes",
      "code_note": "HOUNDSTOOTH is now made by thread color order over a 2/2 twill; the old draft was not a twill.",
-     "ruling": "Matched 2026-12-30 against web-search excerpts of the cited page. The page itself could not be opened from the build session, so this stays unreviewed until someone reads it directly."
+     "ruling": "Page opened 2026-12-30; it says this."
     },
     {
      "kind": "data",
@@ -2215,16 +2215,16 @@
    "claims": [
     {
      "kind": "data",
-     "claim": "A staple of Amiga and Atari ST demos",
+     "claim": "A classic effect of Amiga demos",
      "source": "Wikipedia, Demo effect, search excerpt",
      "evidence": "visuals/rotozoom.py",
-     "checked": null,
-     "verdict": null,
+     "checked": "2026-12-30",
+     "verdict": "correct",
      "url": "https://en.wikipedia.org/wiki/Demo_effect",
      "proposed_claim": "",
      "code_matches": "",
      "code_note": "",
-     "ruling": "Matched to a search excerpt only; the page itself was not opened."
+     "ruling": "Page opened 2026-12-30: it lists the rotozoomer as a demo effect and names an Amiga example (Sanity). Atari ST was not mentioned and was dropped."
     }
    ]
   },
@@ -2253,16 +2253,16 @@
    "claims": [
     {
      "kind": "data",
-     "claim": "Simon Whiteley, characters scanned from his wife's Japanese cookbooks",
+     "claim": "Simon Whiteley; he likes to say the code is made of sushi recipes",
      "source": "Wikipedia, Digital rain, search excerpt",
      "evidence": "visuals/matrix.py",
-     "checked": null,
-     "verdict": null,
+     "checked": "2026-12-30",
+     "verdict": "correct",
      "url": "https://en.wikipedia.org/wiki/Digital_rain",
      "proposed_claim": "",
      "code_matches": "",
      "code_note": "",
-     "ruling": "Matched to a search excerpt only; the page itself was not opened."
+     "ruling": "Page opened 2026-12-30: it credits Whiteley and quotes the sushi-recipe line, which it says others dispute."
     }
    ]
   },
@@ -2288,13 +2288,13 @@
      "claim": "Square knot: never join two ropes with it",
      "source": "Wikipedia, Reef knot (search excerpt)",
      "evidence": "visuals/knots.py",
-     "checked": null,
-     "verdict": null,
+     "checked": "2026-12-30",
+     "verdict": "correct",
      "url": "https://en.wikipedia.org/wiki/Reef_knot",
      "proposed_claim": "",
      "code_matches": "yes",
      "code_note": "",
-     "ruling": "Matched to a search excerpt only; the page itself was not opened."
+     "ruling": "Page opened 2026-12-30; it says this."
     }
    ]
   },
@@ -2326,26 +2326,26 @@
      "claim": "Telugu: Bhattiprolu ~300-100 BC",
      "source": "Wikipedia (search excerpt)",
      "evidence": "visuals/scripts.py",
-     "checked": null,
-     "verdict": null,
+     "checked": "2026-12-30",
+     "verdict": "correct",
      "url": "https://en.wikipedia.org/wiki/Bhattiprolu_script",
      "proposed_claim": "",
      "code_matches": "yes",
      "code_note": "",
-     "ruling": "Matched to a search excerpt only; the page itself was not opened."
+     "ruling": "Page opened 2026-12-30; it says this."
     },
     {
      "kind": "data",
      "claim": "Cyrillic: Preslav school ~890 AD",
      "source": "Wikipedia (search excerpt)",
      "evidence": "visuals/scripts.py",
-     "checked": null,
-     "verdict": null,
+     "checked": "2026-12-30",
+     "verdict": "correct",
      "url": "https://en.wikipedia.org/wiki/Cyrillic_script",
      "proposed_claim": "",
      "code_matches": "yes",
      "code_note": "",
-     "ruling": "Matched to a search excerpt only; the page itself was not opened."
+     "ruling": "Page opened 2026-12-30; it says this."
     },
     {
      "kind": "data",
@@ -2549,13 +2549,13 @@
      "claim": "Discovered 1858",
      "source": "Search excerpts, Wikipedia and MacTutor",
      "evidence": "visuals/mobius.py",
-     "checked": null,
-     "verdict": null,
+     "checked": "2026-12-30",
+     "verdict": "correct",
      "url": "https://en.wikipedia.org/wiki/M%C3%B6bius_strip",
      "proposed_claim": "",
      "code_matches": "yes",
      "code_note": "",
-     "ruling": "Matched to a search excerpt only; the page itself was not opened."
+     "ruling": "Page opened 2026-12-30: found independently by Listing and Mobius in 1858; Roman mosaics show the shape earlier."
     }
    ]
   },
@@ -2568,13 +2568,13 @@
      "claim": "Comanche-style voxel space",
      "source": "Search excerpt",
      "evidence": "visuals/drift3d.py",
-     "checked": null,
-     "verdict": null,
+     "checked": "2026-12-30",
+     "verdict": "correct",
      "url": "https://en.wikipedia.org/wiki/Voxel_Space",
      "proposed_claim": "",
      "code_matches": "yes",
      "code_note": "",
-     "ruling": "Matched to a search excerpt only; the page itself was not opened."
+     "ruling": "Page opened 2026-12-30; it says this."
     }
    ]
   },

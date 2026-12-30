@@ -30,7 +30,7 @@ class Matrix(Visual):
     description = "Digital rain"
     category = "digital"
     GUIDE = {
-        'desc': 'Falling green streaks with fading, flickering trails, after the film’s “digital rain”. The film’s version was designed by Simon Whiteley, who has said he scanned its characters from his wife’s Japanese cookbooks; here each one is a block of light.',
+        'desc': 'Falling green streaks with fading, flickering trails, after the film’s “digital rain”. The film’s version was designed by Simon Whiteley, who likes to say the code is made of Japanese sushi recipes; here each one is a block of light.',
     }
 
     def __init__(self, display: Display):

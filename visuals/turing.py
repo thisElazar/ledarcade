@@ -130,8 +130,8 @@ def _draw_turing(display, v, palette_idx):
 # ── Pearson classification (documented sample points) ────────────
 # ALPHA-MU are Pearson's classes (1993, "Complex Patterns in a Simple System");
 # NU, XI, PI, RHO and SIGMA are Robert Munafo's additions (mrob.com/pub/comp/
-# xmorphia/pearson-classes.html). Only some points have been checked against
-# that page: ALPHA, BETA, EPSILON, ETA, ZETA (0.026, 0.059) and XI (0.014, 0.047).
+# xmorphia/pearson-classes.html). All 30 points were compared with that page
+# on 2026-12-30 and match.
 # Each entry is (F, k, label) at a documented example coordinate.
 
 _PEARSON_POINTS = [

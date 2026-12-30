@@ -27,7 +27,7 @@ class Rotozoom(Visual):
     description = "Rotating zoom"
     category = "digital"
     GUIDE = {
-        'desc': 'Simultaneous rotation and zoom of a procedural texture using rotation matrix math. A staple of Amiga and Atari ST demos.',
+        'desc': 'Simultaneous rotation and zoom of a procedural texture using rotation matrix math. A classic effect of Amiga demos.',
     }
 
     def __init__(self, display: Display):

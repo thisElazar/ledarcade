@@ -441,3 +441,12 @@ def test_sign_count_and_labels():
     assert count == len(stems)
     from assets.signs.manifest import SIGN_MANIFEST as built
     assert sorted(map(tuple, built)) == sorted(map(tuple, signs.SIGN_MANIFEST))
+
+
+def test_accents_follow_the_pas_sheet():
+    """Read off the notation at pas.org: which strokes carry an accent."""
+    from visuals.rudiments import ACCENTS
+    for name, hits in {'SINGLE STROKE FOUR': set(), 'SINGLE STROKE SEVEN': set(),
+                       'PATAFLAFLA': {0, 3, 4, 7}, 'SWISS ARMY TRIPLET': {0, 3}}.items():
+        notes = notes_of(rudiment(name))
+        assert {i for i, n in enumerate(notes) if n[1] in ACCENTS} == hits, name

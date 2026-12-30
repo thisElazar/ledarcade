@@ -3898,7 +3898,7 @@
      "name": "MATRIX",
      "cls": "Matrix",
      "module": "visuals/matrix.py",
-     "desc": "Falling green streaks with fading, flickering trails, after the film\u2019s \u201cdigital rain\u201d. The film\u2019s version was designed by Simon Whiteley, who has said he scanned its characters from his wife\u2019s Japanese cookbooks; here each one is a block of light.",
+     "desc": "Falling green streaks with fading, flickering trails, after the film\u2019s \u201cdigital rain\u201d. The film\u2019s version was designed by Simon Whiteley, who likes to say the code is made of Japanese sushi recipes; here each one is a block of light.",
      "controls": {
       "Left/Right": "Adjust speed",
       "Space": "Toggle rainbow mode"
@@ -3950,7 +3950,7 @@
      "name": "ROTOZOOM",
      "cls": "Rotozoom",
      "module": "visuals/rotozoom.py",
-     "desc": "Simultaneous rotation and zoom of a procedural texture using rotation matrix math. A staple of Amiga and Atari ST demos.",
+     "desc": "Simultaneous rotation and zoom of a procedural texture using rotation matrix math. A classic effect of Amiga demos.",
      "controls": {
       "Left/Right": "Adjust rotation speed",
       "Up/Down": "Cycle color palette",
