@@ -67,7 +67,7 @@ Ambient art, simulations, and demos. Many "visuals" are whole collections of sce
 
 | Category | Scenes | What it is |
 |----------|--------|------------|
-| Art | 236 | Painting and generative-art galleries |
+| Art | 235 | Painting and generative-art galleries |
 | Titles | 71 | Wonder-cabinet title screens |
 | Demos | 48 | Demoscene-style effects |
 | Automata | 26 | Cellular automata, flocking, slime mold |

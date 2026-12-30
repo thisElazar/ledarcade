@@ -1678,12 +1678,6 @@
           "is_game": false
         },
         {
-          "name": "RAIN, STEAM AND SPEED",
-          "cls": "PaintingTurnerRainSteam",
-          "module": "visuals/painting.py",
-          "is_game": false
-        },
-        {
           "name": "REPLY OF THE ZAPOROZHIAN COSSACKS",
           "cls": "PaintingCossacks",
           "module": "visuals/painting.py",
@@ -8040,11 +8034,6 @@
             {
               "name": "CLOUD STUDY",
               "cls": "PaintingConstableClouds",
-              "module": "visuals/painting.py"
-            },
-            {
-              "name": "RAIN, STEAM AND SPEED",
-              "cls": "PaintingTurnerRainSteam",
               "module": "visuals/painting.py"
             },
             {

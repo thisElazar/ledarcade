@@ -2,7 +2,7 @@
  "meta": {
   "games": 61,
   "visuals": 178,
-  "paintings": 236,
+  "paintings": 235,
   "demos": 48,
   "titles": 70
  },
@@ -2083,10 +2083,6 @@
       {
        "title": "Snow Storm: Steam-Boat off a Harbour's Mouth",
        "year": 1842
-      },
-      {
-       "title": "Rain, Steam and Speed",
-       "year": 1844
       },
       {
        "title": "Rain, Steam and Speed",
@@ -6844,7 +6840,6 @@
       "WEAVER AT THE LOOM",
       "THE CHESS PLAYERS",
       "CLOUD STUDY",
-      "RAIN, STEAM AND SPEED",
       "THE BURNING OF THE HOUSES OF PARLIAMENT",
       "NEWTON",
       "GARE SAINT-LAZARE",

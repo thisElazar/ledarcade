@@ -262,7 +262,6 @@ PAINTING_META = {
     "van_gogh_weaver": ("Weaver at the Loom", "Vincent van Gogh", 1884),
     "eakins_chess": ("The Chess Players", "Thomas Eakins", 1876),
     "constable_clouds": ("Cloud Study", "John Constable", 1822),
-    "turner_rain_steam": ("Rain, Steam and Speed", "J.M.W. Turner", 1844),
     "turner_parliament": ("The Burning of the Houses of Parliament", "J.M.W. Turner", 1835),
     "blake_newton": ("Newton", "William Blake", 1795),
     "monet_gare": ("Gare Saint-Lazare", "Claude Monet", 1877),
