@@ -8,7 +8,7 @@ closes -- creating an ever-more-intricate pattern of near-misses.
 Controls:
   Up/Down    - Cycle palette
   Left/Right - Rotation speed
-  Button     - Toggle arms / reset trail
+  Button     - Show / hide arms
 """
 
 import math
@@ -96,14 +96,7 @@ class Pi(Visual):
             self.speed = min(5.0, self.speed + 0.1)
             consumed = True
         if input_state.action_l or input_state.action_r:
-            if self.trail:
-                # First press: toggle arms
-                self.show_arms = not self.show_arms
-            else:
-                self.show_arms = True
-            # If arms already toggled off, reset trail
-            if not self.show_arms:
-                pass  # just toggled off
+            self.show_arms = not self.show_arms
             consumed = True
         return consumed
 

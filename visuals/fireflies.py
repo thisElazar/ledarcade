@@ -3,7 +3,8 @@ Fireflies - Synchronized Flashing
 ==================================
 Fireflies with internal oscillators gradually synchronize their
 flashing through local coupling, creating mesmerizing waves of
-coordinated light from initial chaos (Kuramoto model).
+coordinated light from initial chaos. Coupling is by pulses: a flash nudges
+nearby clocks by the sine of the phase gap, as in the Kuramoto model.
 
 Controls:
   Up/Down     - Change color palette
@@ -83,7 +84,7 @@ class Fireflies(Visual):
     description = "Synchronized flashing"
     category = "nature"
     GUIDE = {
-        'desc': 'Kuramoto model of coupled oscillators. Each firefly has its own internal clock but synchronizes with visible neighbors — the same behavior seen in real firefly swarms.',
+        'desc': 'Each firefly has its own internal clock, and every flash nudges the clocks of its neighbours, a pulsed cousin of the Kuramoto model. Order grows out of noise. A few real firefly species flash in step like this.',
     }
 
     # Population
@@ -223,7 +224,7 @@ class Fireflies(Visual):
         return consumed
 
     # ------------------------------------------------------------------
-    # Update (Kuramoto model step)
+    # Update (pulse-coupled oscillators)
     # ------------------------------------------------------------------
 
     def update(self, dt: float):
@@ -263,7 +264,7 @@ class Fireflies(Visual):
                 fp = flasher.phase
                 for nb in neighbors:
                     if nb is not flasher:
-                        # Kuramoto coupling: nudge toward flasher's phase
+                        # Kuramoto-style sine: nudge toward flasher's phase
                         nb.nudge_accum += coupling * sin(fp - nb.phase)
 
             # Apply accumulated nudges

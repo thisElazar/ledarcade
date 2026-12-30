@@ -242,16 +242,18 @@ def _truncated_cuboctahedron():
 def _snub_cube():
     # Tribonacci constant: t^3 = t^2 + t + 1
     t = 1.8392867552141612
-    # Even (cyclic) permutations of (±1, ±1/t, ±t) — single chirality
+    # (±1, ±1/t, ±t): cyclic permutations with an even number of plus signs,
+    # the other three permutations with an odd number. One chirality.
+    a, b, c = 1.0, 1 / t, t
     verts = []
-    for sa in (1, -1):
-        for sb in (1, -1):
-            for sc in (1, -1):
-                a, b, c = sa, sb / t, sc * t
-                verts.append((a, b, c))
-                verts.append((b, c, a))
-                verts.append((c, a, b))
-    verts = _dedup(verts)
+    for parity, perms in (
+        (0, [(a, b, c), (b, c, a), (c, a, b)]),
+        (1, [(a, c, b), (c, b, a), (b, a, c)]),
+    ):
+        for perm in perms:
+            for v in _all_sign_perms(perm):
+                if sum(x > 0 for x in v) % 2 == parity:
+                    verts.append(v)
     verts = _normalize(verts)
     edges = _edges_by_count(verts, 60)
     return verts, edges, 24, 60, 38
@@ -327,42 +329,41 @@ def _truncated_icosidodecahedron():
 
 
 def _snub_dodecahedron():
-    p = PHI
-    # The snub dodecahedron has 60 vertices generated from even permutations
-    # of several base coordinates. Using the known construction:
-    # xi is the positive real root of 8x^3 - 8x^2 + 1 = 0
-    # Actually use: even permutations of (±2α, ±2, ±2β) with appropriate signs
-    # where α = phi, β = phi^2 (simplified approximation for wireframe display)
-
-    # Use the correct mathematical construction from Wikipedia:
-    # Even permutations of the following with even number of negatives:
-    # (2φ, 2, 2/φ)  — gives 12 vertices per base = 60 total from 5 bases
-
-    # The actual snub dodecahedron can be generated from 5 orbits under
-    # icosahedral symmetry. Each orbit has 12 vertices from even perms
-    # of a base with even sign count.
-
-    # Simplified but visually correct: use the approach from
-    # "snub" operation on icosidodecahedron
-    # Generate 60 vertices via icosahedral rotations of a seed
-
-    # Build icosahedral rotation matrices
-    rots = _icosahedral_rotations()
-    # Seed point for snub dodecahedron (one vertex)
-    seed = (0.9510565, 0.3090170, 0.0)  # on unit sphere
-    # Slight offset to break symmetry for snub chirality
-    seed = (0.9432, 0.3317, 0.0150)
-
-    raw = []
-    for rot in rots:
-        x = rot[0][0] * seed[0] + rot[0][1] * seed[1] + rot[0][2] * seed[2]
-        y = rot[1][0] * seed[0] + rot[1][1] * seed[1] + rot[1][2] * seed[2]
-        z = rot[2][0] * seed[0] + rot[2][1] * seed[1] + rot[2][2] * seed[2]
-        raw.append((x, y, z))
-    verts = _dedup(raw, tol=1e-3)
+    # The 60 icosahedral rotations of one seed point on the unit sphere.
+    seed = _snub_dodecahedron_seed()
+    verts = [tuple(sum(row[k] * seed[k] for k in range(3)) for row in rot)
+             for rot in _icosahedral_rotations()]
     verts = _normalize(verts)
     edges = _edges_by_count(verts, 150)
-    return verts, edges, len(verts), len(edges), 92
+    return verts, edges, 60, 150, 92
+
+
+def _snub_dodecahedron_seed():
+    """Point moved the same distance by neighbouring 5-, 3- and 2-fold turns.
+
+    A turn by angle w about unit axis n moves p by 2 sin(w/2) sqrt(1 - (p.n)^2),
+    so an edge length fixes the three dot products p.n and hence p. Bisect on
+    the edge length until p lands on the unit sphere.
+    """
+    a5 = _normalize([(0, 1, PHI)])[0]
+    a3 = _normalize([(PHI, 0, 1 + 2 * PHI)])[0]
+    a2 = (0, 0, 1)
+
+    def point(edge):
+        d5, d3, d2 = (math.sqrt(1 - (edge / 2 / math.sin(math.pi / n)) ** 2)
+                      for n in (5, 3, 2))
+        # Solve p.a5 = d5, p.a3 = d3, p.a2 = d2 (a5 has no x, a3 no y)
+        z = d2 / a2[2]
+        return ((d3 - z * a3[2]) / a3[0], (d5 - z * a5[2]) / a5[1], z)
+
+    lo, hi = 0.1, 1.0
+    for _ in range(60):
+        mid = (lo + hi) / 2
+        if sum(c * c for c in point(mid)) > 1:
+            lo = mid
+        else:
+            hi = mid
+    return point(lo)
 
 
 def _icosahedral_rotations():
@@ -526,203 +527,90 @@ def _great_icosahedron():
 # ─── CATALAN (duals of Archimedean) ───────────────────────────────────
 # Catalans have vertices at multiple radii — use _scale_to_unit, not _normalize
 
+def _polar_dual(solid):
+    """Polar dual of a convex solid centred on the origin.
+
+    Each face plane n.x = 1 becomes the vertex n; each edge becomes the edge
+    joining the two faces that met along it.
+    """
+    verts, edges, nv, ne, nf = solid
+    nbrs = [[] for _ in verts]
+    for a, b in edges:
+        nbrs[a].append(b)
+        nbrs[b].append(a)
+
+    faces = {}   # frozenset of vertex indices -> pole of the face plane
+    for i, (x1, y1, z1) in enumerate(verts):
+        for m, j in enumerate(nbrs[i]):
+            for k in nbrs[i][m + 1:]:
+                ux, uy, uz = verts[j][0] - x1, verts[j][1] - y1, verts[j][2] - z1
+                wx, wy, wz = verts[k][0] - x1, verts[k][1] - y1, verts[k][2] - z1
+                nx, ny, nz = uy * wz - uz * wy, uz * wx - ux * wz, ux * wy - uy * wx
+                h = nx * x1 + ny * y1 + nz * z1
+                if abs(h) < 1e-9:
+                    continue
+                pole = (nx / h, ny / h, nz / h)
+                dots = [pole[0] * x + pole[1] * y + pole[2] * z for x, y, z in verts]
+                if max(dots) < 1 + 1e-6:
+                    faces[frozenset(q for q, dot in enumerate(dots) if dot > 1 - 1e-6)] = pole
+
+    face_sets = list(faces)
+    dual_edges = []
+    for a, b in edges:
+        dual_edges.append(tuple(f for f, on in enumerate(face_sets) if a in on and b in on))
+    return _scale_to_unit([faces[f] for f in face_sets]), dual_edges, nf, ne, nv
+
+
 def _triakis_tetrahedron():
-    # Dual of truncated tetrahedron: 8V, 18E, 12F
-    # 4 tetrahedron vertices + 4 dual tetrahedron vertices (raised)
-    s = 5.0 / 3.0
-    verts = [
-        (1, 1, 1), (1, -1, -1), (-1, 1, -1), (-1, -1, 1),
-        (-s, -s, -s), (-s, s, s), (s, -s, s), (s, s, -s),
-    ]
-    verts = _scale_to_unit(verts)
-    edges = _edges_by_count(verts, 18)
-    return verts, edges, 8, 18, 12
+    return _polar_dual(_truncated_tetrahedron())
 
 
 def _rhombic_dodecahedron():
-    # Dual of cuboctahedron: 14V, 24E, 12F
-    # 8 cube vertices + 6 octahedron vertices (at different radius)
-    verts = [(x, y, z) for x in (-1, 1) for y in (-1, 1) for z in (-1, 1)]
-    s = 2.0
-    verts += [(s, 0, 0), (-s, 0, 0), (0, s, 0), (0, -s, 0), (0, 0, s), (0, 0, -s)]
-    verts = _scale_to_unit(verts)
-    edges = _edges_by_count(verts, 24)
-    return verts, edges, 14, 24, 12
+    return _polar_dual(_cuboctahedron())
 
 
 def _triakis_octahedron():
-    # Dual of truncated cube: 14V, 36E, 24F
-    # 6 octahedron vertices (raised) + 8 cube vertices
-    s = 1 + math.sqrt(2)
-    verts = [(s, 0, 0), (-s, 0, 0), (0, s, 0), (0, -s, 0), (0, 0, s), (0, 0, -s)]
-    verts += [(x, y, z) for x in (-1, 1) for y in (-1, 1) for z in (-1, 1)]
-    verts = _scale_to_unit(verts)
-    edges = _edges_by_count(verts, 36)
-    return verts, edges, 14, 36, 24
+    return _polar_dual(_truncated_cube())
 
 
 def _tetrakis_hexahedron():
-    # Dual of truncated octahedron: 14V, 36E, 24F
-    # 8 cube vertices + 6 raised octahedron vertices
-    verts = [(x, y, z) for x in (-1, 1) for y in (-1, 1) for z in (-1, 1)]
-    s = 1 + math.sqrt(2)
-    verts += [(s, 0, 0), (-s, 0, 0), (0, s, 0), (0, -s, 0), (0, 0, s), (0, 0, -s)]
-    verts = _scale_to_unit(verts)
-    edges = _edges_by_count(verts, 36)
-    return verts, edges, 14, 36, 24
+    return _polar_dual(_truncated_octahedron())
 
 
 def _deltoidal_icositetrahedron():
-    # Dual of rhombicuboctahedron: 26V, 48E, 24F
-    # 6 octahedral + 8 cube + 12 cuboctahedral vertices
-    s1 = 2.0
-    verts = [(s1, 0, 0), (-s1, 0, 0), (0, s1, 0), (0, -s1, 0), (0, 0, s1), (0, 0, -s1)]
-    verts += [(x, y, z) for x in (-1, 1) for y in (-1, 1) for z in (-1, 1)]
-    s2 = 1.0
-    for pair in [(s2, s2, 0), (s2, 0, s2), (0, s2, s2)]:
-        verts += _all_sign_perms(pair)
-    verts = _dedup(verts)
-    verts = _scale_to_unit(verts)
-    edges = _edges_by_count(verts, 48)
-    return verts, edges, 26, 48, 24
+    return _polar_dual(_rhombicuboctahedron())
 
 
 def _disdyakis_dodecahedron():
-    # Dual of truncated cuboctahedron: 26V, 72E, 48F
-    # 6 octahedral + 8 cube + 12 edge-midpoint vertices (3 different radii)
-    s3 = 1 + math.sqrt(2)
-    verts = [(s3, 0, 0), (-s3, 0, 0), (0, s3, 0), (0, -s3, 0), (0, 0, s3), (0, 0, -s3)]
-    s2 = 1 + 1 / math.sqrt(2)
-    verts += [(x, y, z) for x in (-s2, s2) for y in (-s2, s2) for z in (-s2, s2)]
-    for pair in [(1, 1, 0), (1, 0, 1), (0, 1, 1)]:
-        verts += _all_sign_perms(pair)
-    verts = _dedup(verts)
-    verts = _scale_to_unit(verts)
-    edges = _edges_by_count(verts, 72)
-    return verts, edges, 26, 72, 48
+    return _polar_dual(_truncated_cuboctahedron())
 
 
 def _pentagonal_icositetrahedron():
-    # Dual of snub cube: 38V, 60E, 24F
-    # 6 axial + 8 cube-like + 24 from permutations
-    s = 1.1489705752
-    t = 0.6435257759
-    u = 0.3553095084
-    verts = []
-    for v in [(s, 0, 0), (-s, 0, 0), (0, s, 0), (0, -s, 0), (0, 0, s), (0, 0, -s)]:
-        verts.append(v)
-    c = 0.7357220783
-    verts += [(x, y, z) for x in (-c, c) for y in (-c, c) for z in (-c, c)]
-    for sa in (1, -1):
-        for sb in (1, -1):
-            for sc in (1, -1):
-                verts.append((sa * t, sb * u, sc * s))
-                verts.append((sb * u, sc * s, sa * t))
-                verts.append((sc * s, sa * t, sb * u))
-    verts = _dedup(verts)
-    verts = _scale_to_unit(verts)
-    edges = _edges_by_count(verts, 60)
-    return verts, edges, 38, 60, 24
+    return _polar_dual(_snub_cube())
 
 
 def _rhombic_triacontahedron():
-    # Dual of icosidodecahedron: 32V, 60E, 30F
-    # 12 icosahedron + 20 dodecahedron vertices at different radii
-    p = PHI
-    verts = _icosa_verts()  # 12 at radius ~1.9
-    # Dodecahedron at scaled radius
-    s = PHI
-    dv = _dodeca_verts()
-    verts += [(x * s, y * s, z * s) for x, y, z in dv]  # 20 at radius ~2.8
-    verts = _dedup(verts)
-    verts = _scale_to_unit(verts)
-    edges = _edges_by_count(verts, 60)
-    return verts, edges, 32, 60, 30
+    return _polar_dual(_icosidodecahedron())
 
 
 def _triakis_icosahedron():
-    # Dual of truncated dodecahedron: 32V, 90E, 60F
-    # 12 icosahedron vertices (raised) + 20 dodecahedron vertices
-    verts = [(x * 1.4, y * 1.4, z * 1.4) for x, y, z in _icosa_verts()]
-    verts += _dodeca_verts()
-    verts = _dedup(verts)
-    verts = _scale_to_unit(verts)
-    edges = _edges_by_count(verts, 90)
-    return verts, edges, 32, 90, 60
+    return _polar_dual(_truncated_dodecahedron())
 
 
 def _pentakis_dodecahedron():
-    # Dual of truncated icosahedron: 32V, 90E, 60F
-    # 20 dodecahedron vertices + 12 icosahedron vertices (raised outward)
-    verts = list(_dodeca_verts())
-    verts += [(x * 1.6, y * 1.6, z * 1.6) for x, y, z in _icosa_verts()]
-    verts = _dedup(verts)
-    verts = _scale_to_unit(verts)
-    edges = _edges_by_count(verts, 90)
-    return verts, edges, 32, 90, 60
+    return _polar_dual(_truncated_icosahedron())
 
 
 def _deltoidal_hexecontahedron():
-    # Dual of rhombicosidodecahedron: 62V, 120E, 60F
-    # 12 icosahedron + 20 dodecahedron + 30 icosidodecahedron midpoint vertices
-    verts = list(_icosa_verts())  # 12 vertices
-    verts += [(x * 1.22, y * 1.22, z * 1.22) for x, y, z in _dodeca_verts()]  # 20
-    p = PHI
-    p2 = p * p
-    s = 1.08
-    mid_verts = _even_perms((0.5 * s, p / 2 * s, p2 / 2 * s))
-    # Also the 6 axis points from icosidodecahedron
-    for v in [(0, 0, p * s), (0, 0, -p * s),
-              (0, p * s, 0), (0, -p * s, 0),
-              (p * s, 0, 0), (-p * s, 0, 0)]:
-        mid_verts.append(v)
-    mid_verts = _dedup(mid_verts)
-    verts += mid_verts
-    verts = _dedup(verts)
-    verts = _scale_to_unit(verts)
-    edges = _edges_by_count(verts, 120)
-    return verts, edges, 62, 120, 60
+    return _polar_dual(_rhombicosidodecahedron())
 
 
 def _disdyakis_triacontahedron():
-    # Dual of truncated icosidodecahedron: 62V, 180E, 120F
-    # Same vertex orbits as deltoidal hexecontahedron but at different radii
-    verts = list(_icosa_verts())
-    verts += [(x * 1.31, y * 1.31, z * 1.31) for x, y, z in _dodeca_verts()]
-    p = PHI
-    p2 = p * p
-    s = 1.16
-    mid_verts = _even_perms((0.5 * s, p / 2 * s, p2 / 2 * s))
-    for v in [(0, 0, p * s), (0, 0, -p * s),
-              (0, p * s, 0), (0, -p * s, 0),
-              (p * s, 0, 0), (-p * s, 0, 0)]:
-        mid_verts.append(v)
-    mid_verts = _dedup(mid_verts)
-    verts += mid_verts
-    verts = _dedup(verts)
-    verts = _scale_to_unit(verts)
-    edges = _edges_by_count(verts, 180)
-    return verts, edges, 62, 180, 120
+    return _polar_dual(_truncated_icosidodecahedron())
 
 
 def _pentagonal_hexecontahedron():
-    # Dual of snub dodecahedron: 92V, 150E, 60F
-    # 12 icosahedral + 20 dodecahedral + 60 snub-type vertices
-    verts = list(_icosa_verts())
-    verts += [(x * 1.15, y * 1.15, z * 1.15) for x, y, z in _dodeca_verts()]
-    # 60 additional vertices from rotated/offset positions
-    # Use icosahedral rotations of a seed point at a different radius
-    rots = _icosahedral_rotations()
-    seed = (0.85, 0.35, 0.12)
-    for rot in rots:
-        x = rot[0][0] * seed[0] + rot[0][1] * seed[1] + rot[0][2] * seed[2]
-        y = rot[1][0] * seed[0] + rot[1][1] * seed[1] + rot[1][2] * seed[2]
-        z = rot[2][0] * seed[0] + rot[2][1] * seed[1] + rot[2][2] * seed[2]
-        verts.append((x, y, z))
-    verts = _dedup(verts, tol=1e-3)
-    verts = _scale_to_unit(verts)
-    edges = _edges_by_count(verts, 150)
-    return verts, edges, len(verts), len(edges), 60
+    return _polar_dual(_snub_dodecahedron())
 
 
 # ─── FAMILY GROUPING ──────────────────────────────────────────────────

@@ -1,9 +1,8 @@
 """
 Erosion - Hydraulic Landscape
 ================================
-Rain falls on procedural terrain, flows downhill, carves valleys and
-rivers. Watch a river system emerge from nothing as water finds its
-path through the landscape.
+Rain falls on procedural terrain, flows downhill, cuts gullies and
+fills in the hollows as water finds its path through the landscape.
 
 Controls:
   Left/Right  - Rainfall intensity
@@ -44,7 +43,7 @@ class Erosion(Visual):
     description = "Hydraulic landscape"
     category = "nature"
     GUIDE = {
-        'desc': 'Hydraulic erosion simulation. Water droplets carve channels through procedural terrain, depositing sediment in valleys and deltas.',
+        'desc': 'Hydraulic erosion simulation. Water droplets run downhill over made-up terrain, cutting gullies into the slopes and dropping sediment where the ground levels out.',
     }
 
     TERRAIN_COLORS = [
@@ -57,6 +56,8 @@ class Erosion(Visual):
 
     WATER_COLOR = (40, 100, 220)
 
+    CAPACITY = 10.0
+    ERODE_RATE = 0.1
     DEPOSIT_RATE = 0.3
     EVAPORATION = 0.01
     MAX_DROPLET_STEPS = 64
@@ -252,6 +253,23 @@ class Erosion(Visual):
 
         return gx, gy, height
 
+    def _add_height(self, fx, fy, amount):
+        """Share amount between the four cells around a point, as _gradient
+        reads them. Returns what was applied, heights being held to 0..1."""
+        ix = max(0, min(int(fx), GRID_SIZE - 2))
+        iy = max(0, min(int(fy), GRID_SIZE - 2))
+        u = fx - ix
+        v = fy - iy
+        applied = 0.0
+        for row, x, w in ((self.height[iy], ix, (1.0 - u) * (1.0 - v)),
+                          (self.height[iy], ix + 1, u * (1.0 - v)),
+                          (self.height[iy + 1], ix, (1.0 - u) * v),
+                          (self.height[iy + 1], ix + 1, u * v)):
+            old = row[x]
+            row[x] = max(0.0, min(1.0, old + amount * w))
+            applied += row[x] - old
+        return applied
+
     def _erode_droplet(self, start_x, start_y):
         px = float(start_x)
         py = float(start_y)
@@ -260,7 +278,6 @@ class Erosion(Visual):
         speed = 1.0
         volume = 1.0
         sediment = 0.0
-        h = self.height
         flow = self.flow
         size = GRID_SIZE
         inertia = self.INERTIA
@@ -298,33 +315,25 @@ class Erosion(Visual):
             height_diff = new_h - old_h
 
             slope = max(-height_diff, 0.0)
-            capacity = max(slope * speed * volume, self.MIN_CAPACITY)
+            capacity = max(slope * speed * volume * self.CAPACITY, self.MIN_CAPACITY)
 
-            if sediment < capacity:
-                amount = min((capacity - sediment) * (1.0 - hardness),
-                             -height_diff if height_diff < 0 else capacity * 0.1)
-                amount = max(0.0, amount)
-                cix = max(0, min(ix, size - 1))
-                ciy = max(0, min(iy, size - 1))
-                h[ciy][cix] = max(0.0, h[ciy][cix] - amount)
-                sediment += amount
-            else:
+            if height_diff > 0:
+                # Running uphill: drop sediment to fill the pit behind
+                amount = min(sediment, height_diff)
+            elif sediment > capacity:
                 amount = self.DEPOSIT_RATE * (sediment - capacity)
-                cix = max(0, min(ix, size - 1))
-                ciy = max(0, min(iy, size - 1))
-                h[ciy][cix] = min(1.0, h[ciy][cix] + amount)
-                sediment -= amount
+            else:
+                amount = -min((capacity - sediment) * (1.0 - hardness) * self.ERODE_RATE, -height_diff)
+            sediment -= self._add_height(px, py, amount)
 
-            speed = math.sqrt(max(0.0, speed * speed + height_diff * self.GRAVITY))
+            # Falling (negative height_diff) speeds the droplet up
+            speed = math.sqrt(max(0.0, speed * speed - height_diff * self.GRAVITY))
             speed *= (1.0 - self.FRICTION)
             speed = max(speed, 0.1)
 
             volume -= self.EVAPORATION
             if volume < 0.01:
-                cix = int(new_px)
-                ciy = int(new_py)
-                if 0 <= cix < size and 0 <= ciy < size:
-                    h[ciy][cix] = min(1.0, h[ciy][cix] + sediment)
+                self._add_height(new_px, new_py, sediment)
                 break
 
             px = new_px

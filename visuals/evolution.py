@@ -139,7 +139,7 @@ class Evolution(Visual):
     description = "Fitness landscapes"
     category = "science_macro"
     GUIDE = {
-        'desc': 'Natural selection in action. Organisms compete for resources, reproduce with mutation, and adapt over generations. Fitness landscapes shift as populations explore genetic space.',
+        'desc': 'Natural selection in action. The higher an organism sits on the fitness curve, the more often it is picked to reproduce, and each child mutates a little. Four landscapes to climb; in SHIFTING the peak itself moves.',
         'legend': {
             'MUT #': 'Mutation rate: offspring variation. Higher explores more, lower exploits more.',
             'G#': 'Generation count: simulation steps elapsed, roughly 10 per second.',

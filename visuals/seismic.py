@@ -4,8 +4,7 @@ Seismic - Earthquake Wave Propagation
 Earthquake generates P-waves (fast, compressional) and S-waves (slower,
 shear) that propagate through Earth's layered interior.  Waves refract
 at layer boundaries via Snell's law.  S-waves are blocked by the liquid
-outer core, creating a shadow zone -- literally how we discovered Earth
-has a liquid core.
+outer core, leaving a shadow zone on the far side.
 
 Controls:
   Left/Right  - Aim epicenter cursor on crust
@@ -22,14 +21,18 @@ from . import Visual, Display, Colors, GRID_SIZE
 CX, CY = 32, 32        # Earth center
 R_EARTH = 30            # Outer radius
 
-# Layer boundaries (inner radius of each shell)
+# Layer boundaries to scale with the PREM Earth model (1221, 3480 and 5701 km
+# of 6371), except the crust, which would be a sixth of a pixel thick
+R_ICB, R_CMB, R_670, R_MOHO = 5.75, 16.4, 26.8, 28.5
+
+# One typical PREM speed per shell, km/s
 LAYERS = [
     # (name, r_inner, r_outer, color, p_speed, s_speed)
-    ("inner_core",  0,  6, (240, 220, 140), 11.0, 3.5),
-    ("outer_core",  6, 12, (200, 160,  40),  8.0, 0.0),  # liquid!
-    ("lower_mantle",12, 22, (160,  50,  30), 13.0, 7.0),
-    ("upper_mantle",22, 28, (180,  80,  40),  8.0, 4.5),
-    ("crust",       28, 30, (160, 120,  80),  6.0, 3.5),
+    ("inner_core",   0,  R_ICB, (240, 220, 140), 11.1, 3.6),
+    ("outer_core",   R_ICB, R_CMB, (200, 160,  40),  9.0, 0.0),  # liquid!
+    ("lower_mantle", R_CMB, R_670, (160,  50,  30), 12.5, 6.9),
+    ("upper_mantle", R_670, R_MOHO, (180,  80,  40),  8.7, 4.7),
+    ("crust",        R_MOHO, R_EARTH, (160, 120,  80),  6.0, 3.4),
 ]
 
 BG_COLOR = (5, 5, 15)
@@ -57,13 +60,13 @@ INTRO_DURATIONS = [1.8, 1.8, 3.0, 3.0, 4.0, 2.0]
 
 # ── Layer ring colors (brighter for boundary outlines) ─────────
 LAYER_BOUNDARY_COLORS = [
-    (255, 240, 180),  # inner core boundary (r=6)
-    (220, 180,  60),  # outer core boundary (r=12)
-    (180,  70,  40),  # lower mantle boundary (r=22)
-    (200, 100,  60),  # upper mantle boundary (r=28)
+    (255, 240, 180),  # inner core boundary
+    (220, 180,  60),  # outer core boundary
+    (180,  70,  40),  # lower mantle boundary
+    (200, 100,  60),  # upper mantle boundary
 ]
 
-LAYER_BOUNDARY_RADII = [6, 12, 22, 28]
+LAYER_BOUNDARY_RADII = [R_ICB, R_CMB, R_670, R_MOHO]
 
 # ── Precomputed layer lookup (2D list) ──────────────────────────
 # earth_layer[y][x] = layer index, or -1 if outside earth
@@ -114,6 +117,22 @@ def _get_speeds(r):
     if idx < 0:
         return (0.0, 0.0)
     return (LAYERS[idx][4], LAYERS[idx][5])
+
+
+def _s_shadow_onset():
+    """Degrees from the quake at which direct S-waves stop arriving.
+
+    The last ray through just grazes the core. Its ray parameter r*sin(i)/v is
+    the same in every shell, which fixes the angle it sweeps in each one.
+    """
+    p = R_CMB / LAYERS[2][5]
+    half = 0.0
+    for _, r_in, r_out, _, _, v in LAYERS[2:]:
+        half += math.acos(p * v / r_out) - math.acos(min(1.0, p * v / r_in))
+    return math.degrees(2 * half)
+
+
+S_SHADOW_ONSET = _s_shadow_onset()
 
 
 def _trace_ray(source_x, source_y, angle, wave_type):
@@ -347,7 +366,7 @@ class Seismic(Visual):
     description = "Earthquake wave propagation"
     category = "science_macro"
     GUIDE = {
-        'desc': 'Seismic wave propagation through layered earth. P-waves compress, S-waves shear, surface waves roll. Wavefronts refract at layer boundaries following Snell’s law.',
+        'desc': 'Seismic wave propagation through layered earth. P-waves compress, S-waves shear and cannot cross the liquid outer core. Wavefronts refract at layer boundaries following Snell’s law.',
         'legend': {
             'P': 'P-wave (primary wave) - fast, compressive, arrives first.',
             'S': 'S-wave (secondary wave) - slower, shear motion, blocked by liquid core.',
@@ -453,7 +472,8 @@ class Seismic(Visual):
             ("P-WAVES: COMPRESSION", P_COLOR),
             ("S-WAVES: SHEAR", S_COLOR),
             ("LIQUID CORE BLOCKS S", (200, 50, 50)),
-            ("OLDHAM 1906  GUTENBERG 1914", (255, 255, 255)),
+            ("OLDHAM 1906: A CORE", (255, 255, 255)),
+            ("JEFFREYS 1926: IT IS LIQUID", (255, 255, 255)),
         ]
         segments = []
         px_off = 0
@@ -484,7 +504,7 @@ class Seismic(Visual):
     def _get_source_pos(self):
         """Get earthquake source (x, y) on the crust surface."""
         angle = self.source_angle
-        r = R_EARTH - 1.5  # just inside crust
+        r = R_EARTH - 1  # inside crust
         return CX + r * math.cos(angle), CY + r * math.sin(angle)
 
     def _trigger_quake(self):
@@ -555,33 +575,12 @@ class Seismic(Visual):
         if self._shadow_valid:
             return self._shadow_pixels
 
-        # Collect angles on the surface where S-wave rays arrived
-        s_arrival_angles = set()
-        for path in self.s_rays:
-            if len(path) < 3:
-                continue
-            ex, ey = path[-1]
-            # Check if last point is near surface using the layer table
-            if 0 <= ex < GRID_SIZE and 0 <= ey < GRID_SIZE:
-                layer = _earth_layer[ey][ex]
-                if layer < 0:
-                    # outside earth = reached surface
-                    a = int(math.degrees(math.atan2(ey - CY, ex - CX))) % 360
-                    s_arrival_angles.add(a)
-                elif layer >= 3:  # upper_mantle or crust
-                    a = int(math.degrees(math.atan2(ey - CY, ex - CX))) % 360
-                    s_arrival_angles.add(a)
-
-        # Shadow zone: surface pixels where no S-wave arrived
         shadow_pixels = []
-        src_angle_deg = int(math.degrees(
-            self.source_angle)) % 360
+        src_angle_deg = math.degrees(self.source_angle)
 
         for deg in range(360):
             diff = (deg - src_angle_deg + 180) % 360 - 180
-            if abs(diff) < 15:
-                continue
-            if deg not in s_arrival_angles:
+            if abs(diff) >= S_SHADOW_ONSET:
                 rad = math.radians(deg)
                 cos_r = math.cos(rad)
                 sin_r = math.sin(rad)
@@ -635,7 +634,7 @@ class Seismic(Visual):
     def _trigger_intro_quake(self):
         """Launch intro-specific rays (reuses main ray tracing)."""
         angle = self.source_angle
-        r = R_EARTH - 1.5
+        r = R_EARTH - 1
         sx = CX + r * math.cos(angle)
         sy = CY + r * math.sin(angle)
         src_angle = math.atan2(sy - CY, sx - CX)
@@ -729,7 +728,7 @@ class Seismic(Visual):
 
             # Highlight outer core boundary pulsing
             pulse = 0.5 + 0.5 * math.sin(self.time * 4.0)
-            oc_r = 12
+            oc_r = R_CMB
             for deg in range(360):
                 rad = math.radians(deg)
                 px = int(CX + oc_r * math.cos(rad))
@@ -760,10 +759,10 @@ class Seismic(Visual):
 
         # Layer info for intro: (name, r_inner, r_outer, color, label, label_y)
         intro_layers = [
-            ("INNER CORE", 0,  6, (240, 220, 140), 30),
-            ("OUTER CORE", 6, 12, (200, 160,  40), 22),
-            ("MANTLE",    12, 22, (160,  50,  30), 14),
-            ("CRUST",     28, 30, (160, 120,  80),  4),
+            ("INNER CORE", 0,  R_ICB, (240, 220, 140), 30),
+            ("OUTER CORE", R_ICB, R_CMB, (200, 160,  40), 19),
+            ("MANTLE",    R_CMB, R_MOHO, (160,  50,  30), 8),
+            ("CRUST",     R_MOHO, R_EARTH, (160, 120,  80),  4),
         ]
 
         # Calculate which layers to show
@@ -1234,7 +1233,7 @@ class Seismic(Visual):
             # Replace question with answer
             alpha = min(1.0, (progress - answer_at) / 0.1)
             c = int(220 * alpha)
-            d.draw_text_small(2, 2, "BLOCKED BY LIQUID", (c, int(c * 0.3), int(c * 0.3)))
+            d.draw_text_small(2, 2, "LIQUID BLOCKS S", (c, int(c * 0.3), int(c * 0.3)))
 
     # ── Main draw ───────────────────────────────────────────────
 
@@ -1324,7 +1323,7 @@ class Seismic(Visual):
                   int(SHADOW_COLOR[2] * sc_mul))
             for px, py in shadow_pixels:
                 set_pixel(px, py, sc)
-            self.display.draw_text_small(2, 2, "BLOCKED BY LIQUID",
+            self.display.draw_text_small(2, 2, "LIQUID BLOCKS S",
                                          (180, 50, 50))
 
         # Quake flash

@@ -41,7 +41,7 @@ class DblPendulum(Visual):
     description = "Chaotic double pendulum"
     category = "math"
     GUIDE = {
-        'desc': 'Two arms, two masses, deterministic equations — yet the trajectory never repeats. The simplest physical system that produces chaos.',
+        'desc': 'Two arms, two masses, deterministic equations — yet the trajectory never repeats. One of the simplest physical systems that produces chaos.',
     }
 
     def __init__(self, display: Display):
@@ -115,7 +115,7 @@ class DblPendulum(Visual):
         if abs(denom) < 1e-10:
             denom = 1e-10
 
-        alpha1 = (-G * M * math.sin(a1)
+        alpha1 = (-G * (2 * m1 + m2) * math.sin(a1)
                    - m2 * G * math.sin(a1 - 2 * a2)
                    - 2 * m2 * sin_da * (w2 * w2 * L2 + w1 * w1 * L1 * cos_da)
                    ) / (L1 * denom)

@@ -231,7 +231,7 @@ class Fractals(Visual):
         if depth < 1:
             depth = 1
         # Start with equilateral triangle
-        cx, cy = 32, 34
+        cx, cy = 32, 30
         r = 28
         pts = []
         for i in range(3):
@@ -258,9 +258,9 @@ class Fractals(Visual):
         ay = y1 + dy / 3
         bx = x1 + dx * 2 / 3
         by = y1 + dy * 2 / 3
-        # Peak of equilateral triangle
-        px = (x1 + x2) / 2 + (y1 - y2) * math.sqrt(3) / 6
-        py = (y1 + y2) / 2 + (x2 - x1) * math.sqrt(3) / 6
+        # Peak of equilateral triangle, on the outer side of the edge
+        px = (x1 + x2) / 2 + (y2 - y1) * math.sqrt(3) / 6
+        py = (y1 + y2) / 2 + (x1 - x2) * math.sqrt(3) / 6
         s1 = self._koch_segments(x1, y1, ax, ay, depth - 1)
         s2 = self._koch_segments(ax, ay, px, py, depth - 1)
         s3 = self._koch_segments(px, py, bx, by, depth - 1)

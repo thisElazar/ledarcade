@@ -167,10 +167,11 @@ def _draw_bodies(display, bodies, palette_idx):
 
 # ── OrbitsSolar ───────────────────────────────────────────────────
 
-# Real solar system planet data:
-#   (orbit_px, color, draw_radius, mass)
-# Orbits compressed to fit 64x64: Mercury at 5px, Neptune at 28px
-# Masses negligible so planets don't perturb each other
+# Planets in order from the Sun: (orbit_px, color, draw_radius, mass)
+# Orbits are squeezed to fit 64x64: Mercury at 5px, Neptune at 28px. Speeds
+# follow from those radii, so the outer planets run far too fast: Neptune takes
+# 13 Mercury years here and about 680 in the sky. Masses are all the same tiny
+# number, so planets don't perturb each other
 SOLAR_PLANETS = [
     # Mercury — small, gray
     (5,  (160, 160, 160),    1, 0.01),
@@ -219,7 +220,7 @@ class OrbitsSolar(Visual):
     description = "Sun and planets"
     category = "science_macro"
     GUIDE = {
-        'desc': 'Newtonian gravity with Velocity Verlet integration. Planets orbit at correct relative speeds around a central star.',
+        'desc': 'The Sun and eight planets under Newtonian gravity. Inner planets outrun outer ones, as they should, but the orbits are squeezed to fit the screen, so the outer planets move much faster than in the real sky.',
     }
     TRAIL_LENGTH = 80
 
@@ -679,7 +680,7 @@ class OrbitsMulti(Visual):
     description = "Gravitational dance"
     category = "science_macro"
     GUIDE = {
-        'desc': 'Three bodies orbiting under mutual gravitational attraction. No closed-form solution exists — the system is inherently chaotic. Watch them dance, fling each other away, and sometimes find temporary stability.',
+        'desc': 'Three bodies pulling on each other by gravity. There is no general formula for where they go, and most starts are chaotic. A soft push keeps them on screen, and bodies that touch shed sparks, bounce, or merge.',
     }
     TRAIL_LENGTH = 120
     SOFT2 = 25.0       # Higher softening → gentler close passes

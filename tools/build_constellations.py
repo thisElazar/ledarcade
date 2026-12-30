@@ -6,6 +6,9 @@ Data sources (all fetched at build time):
   - Stellarium index.json (modern_st sky culture):
       constellation stick-figure polylines (HIP-ID chains)
       common star names
+  - Stellarium name.fab:
+      Bayer/Flamsteed designations, which also say which constellation
+      a star belongs to (figures borrow stars from their neighbours)
   - VizieR Hipparcos catalog I/239:
       RA (rad), Dec (rad), Vmag per HIP-ID
 
@@ -125,6 +128,44 @@ META = {
     'Hyi': ('HYDRUS',          'AUTUMN', False),
 }
 
+# Genitives, for stars known only by a designation ("ALPHA ANTLIAE")
+GENITIVE = {
+    'Ari': 'ARIETIS', 'Tau': 'TAURI', 'Gem': 'GEMINORUM', 'Cnc': 'CANCRI',
+    'Leo': 'LEONIS', 'Vir': 'VIRGINIS', 'Lib': 'LIBRAE', 'Sco': 'SCORPII',
+    'Sgr': 'SAGITTARII', 'Cap': 'CAPRICORNI', 'Aqr': 'AQUARII',
+    'Psc': 'PISCIUM', 'Ori': 'ORIONIS', 'CMa': 'CANIS MAJORIS',
+    'CMi': 'CANIS MINORIS', 'Per': 'PERSEI', 'Aur': 'AURIGAE',
+    'Mon': 'MONOCEROTIS', 'Lep': 'LEPORIS', 'Col': 'COLUMBAE', 'Cae': 'CAELI',
+    'Car': 'CARINAE', 'Pup': 'PUPPIS', 'Pic': 'PICTORIS', 'Dor': 'DORADUS',
+    'Eri': 'ERIDANI', 'Lyn': 'LYNCIS', 'Cam': 'CAMELOPARDALIS',
+    'Vol': 'VOLANTIS', 'Men': 'MENSAE', 'Ret': 'RETICULI', 'Hor': 'HOROLOGII',
+    'Pyx': 'PYXIDIS', 'UMa': 'URSAE MAJORIS', 'Crv': 'CORVI', 'Cru': 'CRUCIS',
+    'Cen': 'CENTAURI', 'Boo': 'BOOTIS', 'Hya': 'HYDRAE',
+    'CVn': 'CANUM VENATICORUM', 'Com': 'COMAE BERENICES',
+    'LMi': 'LEONIS MINORIS', 'Crt': 'CRATERIS', 'Sex': 'SEXTANTIS',
+    'Ant': 'ANTLIAE', 'Vel': 'VELORUM', 'Mus': 'MUSCAE',
+    'Cha': 'CHAMAELEONTIS', 'UMi': 'URSAE MINORIS', 'Cyg': 'CYGNI',
+    'Lyr': 'LYRAE', 'Aql': 'AQUILAE', 'Dra': 'DRACONIS',
+    'CrB': 'CORONAE BOREALIS', 'Her': 'HERCULIS', 'Oph': 'OPHIUCHI',
+    'Ser': 'SERPENTIS', 'Sct': 'SCUTI', 'Sge': 'SAGITTAE', 'Lup': 'LUPI',
+    'Nor': 'NORMAE', 'CrA': 'CORONAE AUSTRALIS', 'Ara': 'ARAE',
+    'TrA': 'TRIANGULI AUSTRALIS', 'Cir': 'CIRCINI', 'Cep': 'CEPHEI',
+    'Del': 'DELPHINI', 'Equ': 'EQUULEI', 'Vul': 'VULPECULAE',
+    'Tel': 'TELESCOPII', 'Pav': 'PAVONIS', 'Aps': 'APODIS', 'Lac': 'LACERTAE',
+    'Cas': 'CASSIOPEIAE', 'Peg': 'PEGASI', 'And': 'ANDROMEDAE', 'Cet': 'CETI',
+    'Tri': 'TRIANGULI', 'For': 'FORNACIS', 'Scl': 'SCULPTORIS',
+    'PsA': 'PISCIS AUSTRINI', 'Gru': 'GRUIS', 'Phe': 'PHOENICIS',
+    'Tuc': 'TUCANAE', 'Ind': 'INDI', 'Mic': 'MICROSCOPII', 'Oct': 'OCTANTIS',
+    'Hyi': 'HYDRI',
+}
+
+GREEK = dict(zip('αβγδεζηθικλμνξοπρστυφχψω', (
+    'ALPHA BETA GAMMA DELTA EPSILON ZETA ETA THETA IOTA KAPPA LAMBDA MU NU XI '
+    'OMICRON PI RHO SIGMA TAU UPSILON PHI CHI PSI OMEGA').split()))
+
+# Names in Stellarium's list that the IAU has not adopted
+UNOFFICIAL_NAMES = {'Regor'}
+
 ZODIAC_ORDER = [
     'Ari', 'Tau', 'Gem', 'Cnc', 'Leo', 'Vir',
     'Lib', 'Sco', 'Sgr', 'Cap', 'Aqr', 'Psc',
@@ -209,6 +250,37 @@ def parse_stellarium_json(data):
                     break
 
     return constellations, star_names
+
+
+def parse_designations(data):
+    """Parse Stellarium name.fab ("  677|α_And").
+
+    Returns {hip: (abbrev, [designation, ...])}. Some stars also carry an old
+    label from a neighbour (Alpheratz: α And, once δ Peg); the first one listed
+    is the constellation the star lies in, and only its labels are kept.
+    """
+    out = {}
+    for line in data.decode('utf-8').splitlines():
+        key, _, label = line.strip().partition('|')
+        parts = label.split('_')
+        if not key.isdigit() or len(parts) < 2 or parts[1] not in META:
+            continue
+        con, labels = out.setdefault(int(key), (parts[1], []))
+        if con == parts[1]:
+            labels.append(parts[0])
+    return out
+
+
+def bright_star_label(abbrev, hips, star_data, star_names, designations):
+    """Brightest star of the figure that belongs to the constellation itself."""
+    own = [h for h in hips if h in designations and designations[h][0] == abbrev]
+    best = min(own, key=lambda h: star_data[h][2])
+    name = star_names.get(best)
+    if name and name not in UNOFFICIAL_NAMES:
+        return name.upper().replace("'", '')
+    # Greek letter if it has one ("γ2" reads as Gamma), else Flamsteed number
+    desig = min(designations[best][1], key=lambda d: (d[0] not in GREEK, not d[0].isdigit()))
+    return f'{GREEK.get(desig[0], desig)} {GENITIVE[abbrev]}'
 
 
 # ── VizieR star catalog query ──────────────────────────────────
@@ -309,7 +381,7 @@ def mag_class(vmag):
 
 # ── Build one constellation ─────────────────────────────────────
 
-def build(abbrev, line_pairs, star_data, star_names):
+def build(abbrev, line_pairs, star_data, star_names, designations):
     """Build one constellation entry from catalog data."""
     name, season, zodiac = META[abbrev]
 
@@ -326,8 +398,8 @@ def build(abbrev, line_pairs, star_data, star_names):
         log(f"  SKIP {name}: only {len(have)} star(s) with data")
         return None
 
-    # Brightest star name
-    bright_name = star_names.get(have[0], f'HIP {have[0]}').upper()
+    bright_name = bright_star_label(abbrev, have, star_data, star_names,
+                                    designations)
 
     # Centroid (RA-wraparound safe)
     positions = [(star_data[h][0], star_data[h][1]) for h in have]
@@ -446,6 +518,10 @@ def main():
     log(f"  {len(constellations)} constellations, "
         f"{len(star_names)} named stars")
 
+    designations = parse_designations(fetch(
+        'https://raw.githubusercontent.com/Stellarium/stellarium/'
+        'master/stars/hip_gaia3/name.fab'))
+
     # 2. Collect all HIP IDs we need
     need = set()
     for abbrev in META:
@@ -472,7 +548,8 @@ def main():
         if abbrev not in constellations:
             log(f"  {META[abbrev][0]}: NOT in Stellarium data!")
             continue
-        entry = build(abbrev, constellations[abbrev], star_data, star_names)
+        entry = build(abbrev, constellations[abbrev], star_data, star_names,
+                      designations)
         if entry:
             results.append(entry)
             log(f"  {entry['name']:20s}  "
@@ -485,7 +562,8 @@ def main():
         if abbrev not in constellations:
             log(f"  {META[abbrev][0]}: NOT in Stellarium data!")
             continue
-        entry = build(abbrev, constellations[abbrev], star_data, star_names)
+        entry = build(abbrev, constellations[abbrev], star_data, star_names,
+                      designations)
         if entry:
             results.append(entry)
             log(f"  {entry['name']:20s}  "
