@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-Build pipeline: download naturalist plates from Wikimedia Commons,
+Build pipeline: download naturalist plates (Wikimedia Commons, or a direct "url"),
 resize to 64px wide (maintaining aspect ratio), color-correct for LED display.
 
 Usage:
@@ -286,6 +286,11 @@ def build_one(pid, entry, out_dir, collection_cfg=None):
         return False
 
     img = Image.open(src).convert("RGB")
+    # Optional "crop": [left, top, right, bottom] as fractions of the scan
+    if "crop" in entry:
+        w, h = img.size
+        l, t, r, b = entry["crop"]
+        img = img.crop((int(l * w), int(t * h), int(r * w), int(b * h)))
     # Resize to 64px wide, maintaining aspect ratio
     w, h = img.size
     new_h = int(h * WIDTH / w)
@@ -461,7 +466,7 @@ def main():
     args = sys.argv[1:]
     if not args:
         print("Usage: python tools/build_plates.py <collection> [options]")
-        print("Collections: haeckel, audubon, merian, redoute, seba, gould")
+        print("Collections: haeckel, audubon, merian, redoute, gould")
         print("Options: --list, --preview, --atlas, --search <query>, --clean")
         return
 

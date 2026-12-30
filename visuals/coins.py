@@ -2,7 +2,8 @@
 COINS OF THE WORLD -- Historic Coinage on 64x64 LED Matrix
 ============================================================
 29 historic coins from world civilizations spanning ancient to modern eras.
-Photographs sourced from Wikimedia Commons (CC BY-SA / CC0).
+Photographs from Wikimedia Commons under mixed licenses (CC BY-SA, CC BY,
+Attribution, CC0, public domain); see tools/coins_manifest.json.
 
 Images are pre-built by tools/build_coins.py.
 

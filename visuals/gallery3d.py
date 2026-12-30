@@ -32,9 +32,15 @@ except ImportError:           # web emulator: no levers, so no secret room eithe
     _levers = None
 
 # Pre-loaded texture data for emulator mode (injected before this module loads)
+try:
+    _ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+except NameError:       # the web emulator runs this source without a file
+    _ROOT = ""
+
 _PRELOADED_GALLERY = globals().get('_GALLERY_PIXELS', {})
 # Painting atlas (shared with painting.py, for Salon)
 _PRELOADED_PAINTINGS = globals().get('_PAINTING_PIXELS', {})
+_PRELOADED_DATA = globals().get('_DATA_FILES', {})   # tools/*.json by file name
 
 # Gold frame color
 GOLD = (180, 150, 50)
@@ -105,7 +111,7 @@ class _Gallery3DBase(Visual):
             self._decode_preloaded(preloaded)
             return
 
-        project_dir = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+        project_dir = _ROOT
         assets = os.path.join(project_dir, "assets")
 
         for cell_id, spec in self.PAINTINGS.items():
@@ -224,7 +230,7 @@ class _Gallery3DBase(Visual):
         if not self.IMMERSIVE:
             return
         import importlib
-        visuals_dir = os.path.dirname(os.path.abspath(__file__))
+        visuals_dir = os.path.join(_ROOT, "visuals")
         cache_dir = os.path.join(visuals_dir, ".gallery_cache")
         os.makedirs(cache_dir, exist_ok=True)
 
@@ -1008,7 +1014,7 @@ class GallerySalon(_Gallery3DBase):
     description = "Wall-to-wall paintings"
     category = "gallery"
     GUIDE = {
-        'desc': 'A walkable 3D gallery housing 116 classical paintings — Van Gogh, Monet, Hokusai, Vermeer, Klimt, and more. Four connected rooms with paintings stacked floor to ceiling. Joystick to walk; button for title plate.',
+        'desc': 'A walkable 3D gallery hung with 116 paintings, drawn at random from the collection each time you open it. Four connected rooms, stacked floor to ceiling; the upper rows repeat pictures from the eye-level row. Joystick to walk; button turns auto-walk on or off.',
     }
 
     _WALL_SCALE = 5  # paintings stacked 5 panels high
@@ -1028,7 +1034,7 @@ class GallerySalon(_Gallery3DBase):
         self.START_POS = (RW / 2.0, H / 2.0)  # center of Room 1
 
         # Collect painting PIDs
-        proj = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+        proj = _ROOT
         paint_dir = os.path.join(proj, "assets", "paintings")
         try:
             from visuals.painting import PAINTING_META
@@ -1393,6 +1399,7 @@ MOVEMENT_TO_WING = {
     "Proto-Renaissance": "Renaissance",
     "Mannerism": "Renaissance",
     # Baroque & Rococo
+    "Scientific": "Baroque & Rococo",       # one 1660 star atlas
     "Baroque": "Baroque & Rococo",
     "Rococo": "Baroque & Rococo",
     "Veduta": "Baroque & Rococo",
@@ -1416,13 +1423,10 @@ MOVEMENT_TO_WING = {
     "Hudson River School": "Romanticism & Realism",
     "Academic": "Romanticism & Realism",
     "Pre-Raphaelite": "Romanticism & Realism",
-    "Scientific": "Romanticism & Realism",
-    "Regionalism": "Romanticism & Realism",
     # Impressionism
     "Impressionism": "Impressionism",
     "Post-Impressionism": "Impressionism",
     "Pointillism": "Impressionism",
-    "Art Nouveau": "Impressionism",
     # Modern
     "Expressionism": "Modern",
     "Abstract": "Modern",
@@ -1431,6 +1435,9 @@ MOVEMENT_TO_WING = {
     "Suprematism": "Modern",
     "Futurism": "Modern",
     "Constructivism": "Modern",
+    "Art Nouveau": "Modern",
+    "Regionalism": "Modern",
+    "American Realism": "Modern",
 }
 
 WING_ORDER = [
@@ -1466,7 +1473,7 @@ class GalleryMuseum(_Gallery3DBase):
     description = "Paintings by period"
     category = "gallery"
     GUIDE = {
-        'desc': 'A walkable 3D museum in the style of early raycast games. Six themed galleries hang paintings, sprites, and animated rooms on their walls. Use the joystick to wander; the button reads the title plate.',
+        'desc': 'A walkable 3D museum in the style of early raycast games. The painting collection hangs in seven wings, from ancient and medieval to modern, each with its own wall tint. Joystick to walk; button turns auto-walk on or off.',
     }
 
     _WALL_SCALE = 2  # Normal-height walls: painting on bottom, plaster above
@@ -1498,14 +1505,14 @@ class GalleryMuseum(_Gallery3DBase):
         import json as _json
 
         # Load movement data from paintings.json
-        proj = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+        proj = _ROOT
         paint_dir = os.path.join(proj, "assets", "paintings")
         pj_path = os.path.join(proj, "tools", "paintings.json")
         try:
             with open(pj_path) as f:
                 pj_data = _json.load(f)
         except (OSError, ValueError):
-            pj_data = {}
+            pj_data = _PRELOADED_DATA.get("paintings.json", {})
 
         # Get available PIDs
         try:
@@ -1527,16 +1534,13 @@ class GalleryMuseum(_Gallery3DBase):
         for w in WING_ORDER:
             _rng.shuffle(wing_pids[w])
 
-        # Allocate rooms per wing — enough capacity for every painting
-        n_paintings = sum(len(v) for v in wing_pids.values())
+        # Whole rooms per wing, so each wing's wall color matches its paintings
         wing_rooms = {}
         for w in WING_ORDER:
             count = len(wing_pids[w])
             wing_rooms[w] = -(-count // 24) if count > 0 else 0  # ceil
 
-        total_rooms = sum(wing_rooms.values())
-        # Trim if over-allocated
-        total_rooms = min(total_rooms, max(1, -(-n_paintings // 24)))
+        total_rooms = max(1, sum(wing_rooms.values()))
 
         # Room: 14 wide × 15 tall — 2-cell corridors, no side-wall paintings
         #
@@ -1573,10 +1577,15 @@ class GalleryMuseum(_Gallery3DBase):
             self._wing_boundaries.append((x_start, x_end, WING_COLORS[w]))
             room_idx += n
 
-        # Build ordered PID list: wing by wing
+        # One entry per painting slot, wing by wing. A wing's spare slots are
+        # spread evenly through its rooms and stay plain wall.
         ordered_pids = []
         for w in WING_ORDER:
-            ordered_pids.extend(wing_pids[w])
+            n, slots = len(wing_pids[w]), wing_rooms[w] * 24
+            hung = iter(wing_pids[w])
+            for i in range(slots):
+                has = (i + 1) * n // slots > i * n // slots
+                ordered_pids.append(next(hung) if has else None)
 
         # Build MAP + PAINTINGS dict
         _P = "paintings/"
@@ -1588,7 +1597,7 @@ class GalleryMuseum(_Gallery3DBase):
             nonlocal cell_id
             pid = next(pid_iter, None)
             if pid is None:
-                return 1  # plain wall when out of paintings
+                return 1  # plain wall in a spare slot
             cid = cell_id
             self.PAINTINGS[cid] = ("png", _P + f"{pid}.png")
             cell_id += 1
