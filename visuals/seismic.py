@@ -473,7 +473,7 @@ class Seismic(Visual):
             ("S-WAVES: SHEAR", S_COLOR),
             ("LIQUID CORE BLOCKS S", (200, 50, 50)),
             ("OLDHAM 1906: A CORE", (255, 255, 255)),
-            ("JEFFREYS 1926: IT IS LIQUID", (255, 255, 255)),
+            ("JEFFREYS: IT IS LIQUID", (255, 255, 255)),
         ]
         segments = []
         px_off = 0

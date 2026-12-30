@@ -135,15 +135,15 @@
     {
      "kind": "data",
      "claim": "James Murray applied the idea to leopard spots",
-     "source": "J. D. Murray, How the Leopard Gets Its Spots, Scientific American, March 1988, search excerpt",
+     "source": "J. D. Murray, How the Leopard Gets Its Spots, Scientific American, March 1988",
      "evidence": "visuals/turing.py",
-     "checked": null,
-     "verdict": null,
+     "checked": "2026-12-30",
+     "verdict": "correct",
      "url": "https://www.math.ttu.edu/~anpeace/files/Math5354Papers/murray_SciAm.pdf",
      "proposed_claim": "",
      "code_matches": "",
      "code_note": "",
-     "ruling": "Matched to a search excerpt only; the page itself was not opened."
+     "ruling": "Article opened; it applies the reaction-diffusion model to leopard spots."
     }
    ]
   },
@@ -767,15 +767,15 @@
     {
      "kind": "data",
      "claim": "One card, one row of cloth",
-     "source": "Science History Institute (search excerpt)",
+     "source": "Wikipedia, Jacquard machine",
      "evidence": "visuals/jacquard.py",
-     "checked": null,
-     "verdict": null,
-     "url": "https://www.sciencehistory.org/distillations/magazine/the-french-connection",
+     "checked": "2026-12-30",
+     "verdict": "correct",
+     "url": "https://en.wikipedia.org/wiki/Jacquard_machine",
      "proposed_claim": "",
      "code_matches": "yes",
      "code_note": "",
-     "ruling": "Matched to a search excerpt only; the page itself was not opened."
+     "ruling": "\"One complete card corresponding to one row of the design.\""
     }
    ]
   },
@@ -1104,15 +1104,15 @@
     {
      "kind": "data",
      "claim": "stipple engravings; Malmaison models",
-     "source": "Cleveland Museum of Art",
+     "source": "Cleveland Museum of Art, 1943.138",
      "evidence": "visuals/plates.py",
-     "checked": null,
-     "verdict": null,
+     "checked": "2026-12-30",
+     "verdict": "correct",
      "url": "https://www.clevelandart.org/art/1943.138",
      "proposed_claim": "",
      "code_matches": "yes",
      "code_note": "",
-     "ruling": "Matched to a search excerpt only; the page itself was not opened."
+     "ruling": "Page read: stipple engraving, and his ties to Josephine at Malmaison."
     }
    ]
   },
@@ -1157,15 +1157,15 @@
     {
      "kind": "data",
      "claim": "Fast-spiking parameters",
-     "source": "BioModels entry for Izhikevich 2003",
+     "source": "Izhikevich, Simple Model of Spiking Neurons, 2003",
      "evidence": "visuals/neurons.py",
-     "checked": null,
-     "verdict": null,
-     "url": "https://www.omicsdi.org/dataset/biomodels/BIOMD0000000127",
+     "checked": "2026-12-30",
+     "verdict": "correct",
+     "url": "https://www.izhikevich.org/publications/spikes.pdf",
      "proposed_claim": "",
      "code_matches": "yes",
      "code_note": "Search excerpt.",
-     "ruling": "Matched to a search excerpt only; the page itself was not opened."
+     "ruling": "Paper opened: a = 0.1 for fast spiking; bursting and chattering resets match too."
     }
    ]
   },
@@ -1959,15 +1959,15 @@
     {
      "kind": "credit",
      "claim": "After Rucker & Walker, CelLab",
-     "source": "CelLab manual, sample rules index (Rucker & Walker), search excerpt",
+     "source": "CelLab user guide, rule definitions (Rucker & Walker)",
      "evidence": "visuals/aurora.py:8",
-     "checked": null,
-     "verdict": null,
-     "url": "https://fourmilab.ch/cellab/manual/rules.html",
+     "checked": "2026-12-30",
+     "verdict": "correct",
+     "url": "https://www.fourmilab.ch/cellab/manual/rules.html",
      "proposed_claim": "",
      "code_matches": "no",
      "code_note": "Inspired by Aurora; different rule.",
-     "ruling": "Matched to a search excerpt only; the page itself was not opened.",
+     "ruling": "Rule read: a one-dimensional version of Rug, named for the northern lights.",
      "researcher_note": "Carried over 2026-09-25 from the hand-typed CREDITS roll when the roll became generated from this ledger. Not verified."
     }
    ]
@@ -1979,15 +1979,15 @@
     {
      "kind": "credit",
      "claim": "After Rucker & Walker, CelLab",
-     "source": "CelLab manual, sample rules index (Rucker & Walker), search excerpt",
+     "source": "CelLab user guide, rule definitions (Rucker & Walker)",
      "evidence": "visuals/faders.py:8",
-     "checked": null,
-     "verdict": null,
-     "url": "https://fourmilab.ch/cellab/manual/rules.html",
+     "checked": "2026-12-30",
+     "verdict": "correct",
+     "url": "https://www.fourmilab.ch/cellab/manual/rules.html",
      "proposed_claim": "",
      "code_matches": "",
      "code_note": "Name only; the rule was not compared.",
-     "ruling": "Matched to a search excerpt only; the page itself was not opened.",
+     "ruling": "Rule read; Rucker says he found it himself.",
      "researcher_note": "Carried over 2026-09-25 from the hand-typed CREDITS roll when the roll became generated from this ledger. Not verified."
     }
    ]
@@ -1998,16 +1998,16 @@
    "claims": [
     {
      "kind": "credit",
-     "claim": "Rucker & Walker, CelLab",
-     "source": "CelLab manual, sample rules index (Rucker & Walker), search excerpt",
+     "claim": "Bill Gosper's rule, in Rucker & Walker's CelLab",
+     "source": "CelLab user guide, rule definitions (Rucker & Walker)",
      "evidence": "visuals/gyre.py:10",
-     "checked": null,
-     "verdict": null,
-     "url": "https://fourmilab.ch/cellab/manual/rules.html",
+     "checked": "2026-12-30",
+     "verdict": "correct",
+     "url": "https://www.fourmilab.ch/cellab/manual/rules.html",
      "proposed_claim": "",
-     "code_matches": "partly",
-     "code_note": "Gyre is listed; its rule text was not seen. Gosper dropped, no source.",
-     "ruling": "Matched to a search excerpt only; the page itself was not opened.",
+     "code_matches": "yes",
+     "code_note": "",
+     "ruling": "The manual calls it Gosper's Gyre and credits William Gosper with the idea.",
      "researcher_note": "Carried over 2026-09-25 from the hand-typed CREDITS roll when the roll became generated from this ledger. Not verified."
     }
    ]
@@ -2019,15 +2019,15 @@
     {
      "kind": "credit",
      "claim": "Rucker & Walker, CelLab",
-     "source": "CelLab manual, sample rules index (Rucker & Walker), search excerpt",
+     "source": "CelLab user guide, rule definitions (Rucker & Walker)",
      "evidence": "visuals/rug.py:9",
-     "checked": null,
-     "verdict": null,
-     "url": "https://fourmilab.ch/cellab/manual/rules.html",
+     "checked": "2026-12-30",
+     "verdict": "correct",
+     "url": "https://www.fourmilab.ch/cellab/manual/rules.html",
      "proposed_claim": "",
      "code_matches": "yes",
      "code_note": "Average plus one, supported through the Aurora description.",
-     "ruling": "Matched to a search excerpt only; the page itself was not opened.",
+     "ruling": "Rule read: neighborhood average plus one.",
      "researcher_note": "Carried over 2026-09-25 from the hand-typed CREDITS roll when the roll became generated from this ledger. Not verified."
     }
    ]
@@ -2039,15 +2039,15 @@
     {
      "kind": "credit",
      "claim": "Rucker & Walker, CelLab",
-     "source": "CelLab manual, sample rules index (Rucker & Walker), search excerpt",
+     "source": "CelLab user guide, rule definitions (Rucker & Walker)",
      "evidence": "visuals/quarks.py:9",
-     "checked": null,
-     "verdict": null,
-     "url": "https://fourmilab.ch/cellab/manual/rules.html",
+     "checked": "2026-12-30",
+     "verdict": "correct",
+     "url": "https://www.fourmilab.ch/cellab/manual/rules.html",
      "proposed_claim": "",
      "code_matches": "partly",
      "code_note": "Hotspots are ours.",
-     "ruling": "Matched to a search excerpt only; the page itself was not opened.",
+     "ruling": "Uses the Rug rule; the roaming hotspots are our own.",
      "researcher_note": "Carried over 2026-09-25 from the hand-typed CREDITS roll when the roll became generated from this ledger. Not verified."
     }
    ]
@@ -2059,15 +2059,15 @@
     {
      "kind": "credit",
      "claim": "Rucker & Walker, CelLab",
-     "source": "",
+     "source": "CelLab user guide, rule definitions (Rucker & Walker)",
      "evidence": "visuals/ripples.py:8",
-     "checked": null,
-     "verdict": null,
-     "url": "",
+     "checked": "2026-12-30",
+     "verdict": "correct",
+     "url": "https://www.fourmilab.ch/cellab/manual/rules.html",
      "proposed_claim": "",
      "code_matches": "",
      "code_note": "",
-     "ruling": "",
+     "ruling": "Inspired by the Pond rule, where a block of particles spreads as a circular wave.",
      "researcher_note": "Carried over 2026-09-25 from the hand-typed CREDITS roll when the roll became generated from this ledger. Not verified."
     }
    ]
@@ -2099,15 +2099,15 @@
     {
      "kind": "credit",
      "claim": "After the Kuramoto model",
-     "source": "",
+     "source": "Wikipedia, Kuramoto model",
      "evidence": "visuals/fireflies.py:6",
-     "checked": null,
-     "verdict": null,
-     "url": "",
+     "checked": "2026-12-30",
+     "verdict": "correct",
+     "url": "https://en.wikipedia.org/wiki/Kuramoto_model",
      "proposed_claim": "",
      "code_matches": "partly",
      "code_note": "Pulse coupling with a sine phase term; guide now says a pulsed cousin of the model.",
-     "ruling": "Matched to a search excerpt only; the page itself was not opened.",
+     "ruling": "A model of oscillators falling into step, which is what the visual simulates.",
      "researcher_note": "Carried over 2026-09-25 from the hand-typed CREDITS roll when the roll became generated from this ledger. Not verified."
     }
    ]
@@ -2119,15 +2119,15 @@
     {
      "kind": "credit",
      "claim": "Robert Bridson, 2007",
-     "source": "Bridson, Hourihan, Nordenstam, ACM TOG 26(3) art. 46",
+     "source": "ACM SIGGRAPH History Archives, Curl-noise for procedural fluid flow",
      "evidence": "visuals/flux.py:11",
-     "checked": null,
-     "verdict": null,
+     "checked": "2026-12-30",
+     "verdict": "correct",
      "url": "https://history.siggraph.org/?p=115355",
      "proposed_claim": "",
      "code_matches": "yes",
      "code_note": "Search excerpt only.",
-     "ruling": "Matched to a search excerpt only; the page itself was not opened.",
+     "ruling": "Page read: Bridson, Hourihan and Nordenstam.",
      "researcher_note": "Carried over 2026-09-25 from the hand-typed CREDITS roll when the roll became generated from this ledger. Not verified."
     }
    ]
@@ -2139,29 +2139,29 @@
     {
      "kind": "credit",
      "claim": "Kepler & Newton",
-     "source": "",
+     "source": "Wikipedia, Kepler's laws of planetary motion",
      "evidence": "credits roll only; visuals/orbits.py:4 says only Newtonian gravity",
-     "checked": null,
-     "verdict": null,
-     "url": "",
+     "checked": "2026-12-30",
+     "verdict": "correct",
+     "url": "https://en.wikipedia.org/wiki/Kepler%27s_laws_of_planetary_motion",
      "proposed_claim": "",
      "code_matches": "",
      "code_note": "",
-     "ruling": "",
+     "ruling": "Matches.",
      "researcher_note": "Carried over 2026-09-25 from the hand-typed CREDITS roll when the roll became generated from this ledger. Not verified."
     },
     {
      "kind": "data",
      "claim": "Planet year lengths",
-     "source": "NASA Planetary Fact Sheet",
+     "source": "Wikipedia, one article per planet",
      "evidence": "visuals/orbits.py",
-     "checked": null,
-     "verdict": null,
-     "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/index.html",
+     "checked": "2026-12-30",
+     "verdict": "correct",
+     "url": "https://en.wikipedia.org/wiki/Saturn",
      "proposed_claim": "",
      "code_matches": "partly",
      "code_note": "Labels give real years; on-screen speeds follow squeezed orbits, and the guide says so.",
-     "ruling": "Matched to a search excerpt only; the page itself was not opened."
+     "ruling": "Mars, Jupiter, Saturn, Uranus and Neptune read; rounded values match. Mercury, Venus and Earth agree with Kepler's third law."
     }
    ]
   },
@@ -2172,15 +2172,15 @@
     {
      "kind": "credit",
      "claim": "Newton 1704; Snell's law",
-     "source": "Newton, Opticks, first edition (date only; Snell part not checked)",
+     "source": "Wikipedia, Opticks and Snell's law",
      "evidence": "visuals/optics.py:176",
-     "checked": null,
-     "verdict": null,
-     "url": "https://archive.org/details/1704-newton-opticks-1ed",
+     "checked": "2026-12-30",
+     "verdict": "correct",
+     "url": "https://en.wikipedia.org/wiki/Opticks",
      "proposed_claim": "",
      "code_matches": "yes",
      "code_note": "Search excerpt only.",
-     "ruling": "Matched to a search excerpt only; the page itself was not opened.",
+     "ruling": "Opticks was published in 1704; the law of refraction carries Snell's name.",
      "researcher_note": "Carried over 2026-09-25 from the hand-typed CREDITS roll when the roll became generated from this ledger. Not verified."
     },
     {
@@ -2205,15 +2205,15 @@
     {
      "kind": "credit",
      "claim": "Mandelbrot · Julia · Sierpinski · Koch",
-     "source": "",
+     "source": "Wikipedia, Mandelbrot set, Julia set, Sierpinski triangle and Koch snowflake",
      "evidence": "visuals/fractals.py:4",
-     "checked": null,
-     "verdict": null,
-     "url": "",
+     "checked": "2026-12-30",
+     "verdict": "correct",
+     "url": "https://en.wikipedia.org/wiki/Mandelbrot_set",
      "proposed_claim": "",
      "code_matches": "",
      "code_note": "",
-     "ruling": "",
+     "ruling": "Each is named after the person credited.",
      "researcher_note": "Carried over 2026-09-25 from the hand-typed CREDITS roll when the roll became generated from this ledger. Not verified."
     }
    ]
@@ -2245,15 +2245,15 @@
     {
      "kind": "data",
      "claim": "flagcdn.com",
-     "source": "",
+     "source": "svg-country-flags (public domain), compared with ours",
      "evidence": "visuals/flags.py:5",
-     "checked": null,
-     "verdict": null,
-     "url": "",
+     "checked": "2026-12-30",
+     "verdict": "correct",
+     "url": "https://www.npmjs.com/package/svg-country-flags",
      "proposed_claim": "",
      "code_matches": "",
      "code_note": "",
-     "ruling": "",
+     "ruling": "All 195 compared. 56 that had lost a real color were redrawn from this set. Syria and Kyrgyzstan are newer here.",
      "researcher_note": "Carried over 2026-09-25 from the hand-typed CREDITS roll when the roll became generated from this ledger. Not verified."
     },
     {
@@ -2278,15 +2278,15 @@
     {
      "kind": "credit",
      "claim": "Nagel & Schreckenberg, 1992",
-     "source": "J. Phys. I France 2(12) 2221-2229",
+     "source": "Wikipedia, Nagel-Schreckenberg model",
      "evidence": "visuals/highway.py:2",
-     "checked": null,
-     "verdict": null,
-     "url": "https://jp1.journaldephysique.org/10.1051/jp1:1992277",
+     "checked": "2026-12-30",
+     "verdict": "correct",
+     "url": "https://en.wikipedia.org/wiki/Nagel%E2%80%93Schreckenberg_model",
      "proposed_claim": "",
      "code_matches": "yes",
      "code_note": "Search excerpt only.",
-     "ruling": "Matched to a search excerpt only; the page itself was not opened.",
+     "ruling": "Cites the 1992 paper by both authors.",
      "researcher_note": "Carried over 2026-09-25 from the hand-typed CREDITS roll when the roll became generated from this ledger. Not verified."
     }
    ]
@@ -2298,15 +2298,15 @@
     {
      "kind": "credit",
      "claim": "Lord Rayleigh, 1874",
-     "source": "Phil. Mag. 47, 81 (1874), as cited in a NIST paper, search excerpt",
+     "source": "NIST paper citing Rayleigh, Phil. Mag. 47, 81 (1874)",
      "evidence": "credits roll only; no mention in visuals/moire.py",
-     "checked": null,
-     "verdict": null,
+     "checked": "2026-12-30",
+     "verdict": "correct",
      "url": "https://nvlpubs.nist.gov/nistpubs/jres/067/2/V67.N02.A05.pdf",
      "proposed_claim": "",
      "code_matches": "partly",
      "code_note": "Early user of the effect; not claimed as inventor.",
-     "ruling": "Matched to a search excerpt only; the page itself was not opened.",
+     "ruling": "Paper opened: Rayleigh was \"probably the first to record\" the effect.",
      "researcher_note": "Carried over 2026-09-25 from the hand-typed CREDITS roll when the roll became generated from this ledger. Not verified."
     }
    ]
@@ -2318,15 +2318,15 @@
     {
      "kind": "credit",
      "claim": "Snell's law",
-     "source": "",
+     "source": "Wikipedia, Seismic wave",
      "evidence": "visuals/seismic.py:6",
-     "checked": null,
-     "verdict": null,
-     "url": "",
+     "checked": "2026-12-30",
+     "verdict": "correct",
+     "url": "https://en.wikipedia.org/wiki/Seismic_wave",
      "proposed_claim": "",
      "code_matches": "",
      "code_note": "",
-     "ruling": "",
+     "ruling": "P waves refract at the core and leave a shadow zone.",
      "researcher_note": "Carried over 2026-09-25 from the hand-typed CREDITS roll when the roll became generated from this ledger. Not verified."
     },
     {
@@ -2344,16 +2344,16 @@
     },
     {
      "kind": "data",
-     "claim": "Oldham 1906 (core); Jeffreys 1926 (liquid)",
-     "source": "Search excerpts",
+     "claim": "Oldham 1906 (core); Jeffreys (liquid)",
+     "source": "Wikipedia, Richard Dixon Oldham and Harold Jeffreys",
      "evidence": "visuals/seismic.py",
-     "checked": null,
-     "verdict": null,
-     "url": "https://ui.adsabs.harvard.edu/abs/1980AmJPh..48..705B/abstract",
+     "checked": "2026-12-30",
+     "verdict": "correct",
+     "url": "https://en.wikipedia.org/wiki/Richard_Dixon_Oldham",
      "proposed_claim": "",
      "code_matches": "yes",
      "code_note": "",
-     "ruling": "Matched to a search excerpt only; the page itself was not opened."
+     "ruling": "Oldham 1906 matches. Jeffreys and the liquid core match, but the year 1926 was not in the page, so it was taken off the screen."
     }
    ]
   },
@@ -2364,15 +2364,15 @@
     {
      "kind": "credit",
      "claim": "Hydraulic erosion model",
-     "source": "",
+     "source": "Our own",
      "evidence": "visuals/erosion.py:2",
-     "checked": null,
-     "verdict": null,
+     "checked": "2026-12-30",
+     "verdict": "not_an_attribution",
      "url": "",
      "proposed_claim": "",
      "code_matches": "",
      "code_note": "",
-     "ruling": "",
+     "ruling": "A plain description of the method, not a named model.",
      "researcher_note": "Carried over 2026-09-25 from the hand-typed CREDITS roll when the roll became generated from this ledger. Not verified."
     }
    ]
@@ -2384,29 +2384,29 @@
     {
      "kind": "credit",
      "claim": "1851",
-     "source": "US Patent 8,294, 12 August 1851",
+     "source": "Wikipedia, Isaac Singer",
      "evidence": "credits roll only; no date in visuals/singer.py",
-     "checked": null,
-     "verdict": null,
-     "url": "https://si.edu/object/nmah_1071133",
+     "checked": "2026-12-30",
+     "verdict": "correct",
+     "url": "https://en.wikipedia.org/wiki/Isaac_Singer",
      "proposed_claim": "",
      "code_matches": "yes",
      "code_note": "Corrected 2026-12-30 after the audit; this note describes the code before that: Search excerpt only.",
-     "ruling": "Matched to a search excerpt only; the page itself was not opened.",
+     "ruling": "US patent 8294, 12 August 1851.",
      "researcher_note": "Carried over 2026-09-25 from the hand-typed CREDITS roll when the roll became generated from this ledger. Not verified."
     },
     {
      "kind": "data",
      "claim": "1851 patent",
-     "source": "Smithsonian (search excerpt)",
+     "source": "Wikipedia, Isaac Singer",
      "evidence": "visuals/singer.py",
-     "checked": null,
-     "verdict": null,
-     "url": "https://si.edu/object/nmah_1071133",
+     "checked": "2026-12-30",
+     "verdict": "correct",
+     "url": "https://en.wikipedia.org/wiki/Isaac_Singer",
      "proposed_claim": "",
      "code_matches": "",
      "code_note": "The visual shows no date.",
-     "ruling": "Matched to a search excerpt only; the page itself was not opened."
+     "ruling": "US patent 8294, 12 August 1851."
     }
    ]
   },
@@ -2417,15 +2417,15 @@
     {
      "kind": "credit",
      "claim": "Fisch, Gravner & Griffeath, 1991",
-     "source": "R. Fisch, J. Gravner and D. Griffeath, \"Threshold-range scaling of excitable cellular automata\", Statistics and Computing 1 (1991), 23–39; Chapman and Hall; received December 1990, accepted May 1991.",
+     "source": "Fisch, Gravner and Griffeath, Threshold-range scaling of excitable cellular automata, Statistics and Computing 1 (1991)",
      "evidence": "visuals/cyclic.py:25",
-     "checked": null,
-     "verdict": null,
+     "checked": "2026-12-30",
+     "verdict": "correct",
      "url": "https://www.math.ucdavis.edu/~gravner/papers/fgg.pdf",
      "proposed_claim": "",
      "code_matches": "",
      "code_note": "",
-     "ruling": "",
+     "ruling": "Paper opened: authors, year and threshold rule match.",
      "researcher_note": "Added 2026-09-25 when the visual (formerly DemonSpirals, docstring 'Cyclic CA from David Griffeath') got the credit line its LAB already carried. The citation is the one verified for CYCLIC LAB; nobody has yet checked that this module's step rule is the same threshold CCA."
     }
    ]
@@ -2477,54 +2477,54 @@
     {
      "kind": "data",
      "claim": "Plain, basket 2/2 and warp rib 2/2 interlacements",
-     "source": "NPTEL, Weave design lecture (warp rib: \"two neighbouring picks move in a group\"); INFLIBNET e-book, \"8 Basic weaves\" (2x2 basket repeats on four ends and four picks)",
+     "source": "NPTEL, Weave design",
      "evidence": "visuals/weaving.py WEAVES",
-     "checked": null,
-     "verdict": null,
+     "checked": "2026-12-30",
+     "verdict": "correct",
      "url": "https://archive.nptel.ac.in/content/storage2/courses/116102005/m5-design/l21-weave%20design.htm",
      "proposed_claim": "",
      "code_matches": "yes",
      "code_note": "PLAIN 1/1; BASKET 4 ends x 4 picks; WARP RIB 2 ends x 4 picks. Replaces the old RIB draft, which was not a rib weave.",
-     "ruling": "Matched 2026-12-30 against web-search excerpts of the cited page. The page itself could not be opened from the build session, so this stays unreviewed until someone reads it directly."
+     "ruling": "Page read: in warp rib two picks move together, and 2x2 matt works in pairs both ways."
     },
     {
      "kind": "data",
      "claim": "2/2 twill, and herringbone as a twill whose reversal swaps warp floats for weft floats",
-     "source": "CottonWorks, \"Twill Weaves\"; Wikipedia, \"Herringbone (cloth)\"",
+     "source": "Wikipedia, Twill and Herringbone (cloth)",
      "evidence": "visuals/weaving.py WEAVES",
-     "checked": null,
-     "verdict": null,
-     "url": "https://cottonworks.com/en/topics/sourcing-manufacturing/weaving/twill-weaves",
+     "checked": "2026-12-30",
+     "verdict": "correct",
+     "url": "https://en.wikipedia.org/wiki/Herringbone_(cloth)",
      "proposed_claim": "",
      "code_matches": "yes",
      "code_note": "TWILL steps one end per pick on 4 ends x 4 picks. HERRINGBONE reverses every 8 ends with the break; the old draft reversed without it. Eight ends per direction is our choice. The search excerpt did not itself state the one-end step.",
-     "ruling": "Matched 2026-12-30 against web-search excerpts of the cited page. The page itself could not be opened from the build session, so this stays unreviewed until someone reads it directly."
+     "ruling": "Both match, including the break at each reversal."
     },
     {
      "kind": "data",
      "claim": "Denim is a 3/1 warp-faced twill with indigo warp and undyed weft",
-     "source": "CottonWorks, \"Denim Basics\"",
+     "source": "Wikipedia, Twill and Denim",
      "evidence": "visuals/weaving.py WEAVES",
-     "checked": null,
-     "verdict": null,
-     "url": "https://cottonworks.com/learning-hub/denim/denim-basics/",
+     "checked": "2026-12-30",
+     "verdict": "correct",
+     "url": "https://en.wikipedia.org/wiki/Denim",
      "proposed_claim": "",
      "code_matches": "yes",
      "code_note": "DENIM is 3/1. Sources also describe 2/1 denims. The Nimes origin shown before is disputed and is no longer shown.",
-     "ruling": "Matched 2026-12-30 against web-search excerpts of the cited page. The page itself could not be opened from the build session, so this stays unreviewed until someone reads it directly."
+     "ruling": "3/1 warp-faced twill, dyed warp, white weft."
     },
     {
      "kind": "data",
      "claim": "Point twill and diamond twill: point threading, and point threading with reversed treadling",
-     "source": "Handwoven, \"Twills\" glossary",
+     "source": "Handwoven, Twills",
      "evidence": "visuals/weaving.py WEAVES",
-     "checked": null,
-     "verdict": null,
+     "checked": "2026-12-30",
+     "verdict": "correct",
      "url": "https://handwovenmagazine.com/twills-handwoven-archives",
      "proposed_claim": "",
      "code_matches": "yes",
      "code_note": "Both use a 2/2 twill threaded 1-2-3-4-3-2. DIAMOND TWILL is the point-repeat type, not the broken type usual in early northern Europe, so no Norse origin is claimed.",
-     "ruling": "Matched 2026-12-30 against web-search excerpts of the cited page. The page itself could not be opened from the build session, so this stays unreviewed until someone reads it directly."
+     "ruling": "Page read. Diamond twill is threaded and treadled to a point."
     },
     {
      "kind": "data",
@@ -2542,15 +2542,15 @@
     {
      "kind": "data",
      "claim": "Five-end satin and sateen, counters 2 and 3",
-     "source": "CottonWorks, \"Satin Weaves\" (the only possible counters for a 5-harness satin are 2 and 3)",
+     "source": "Wikipedia, Satin; counters worked out",
      "evidence": "visuals/weaving.py WEAVES",
-     "checked": null,
-     "verdict": null,
-     "url": "https://cottonworks.com/en/topics/sourcing-manufacturing/weaving/satin-weaves",
+     "checked": "2026-12-30",
+     "verdict": "correct",
+     "url": "https://en.wikipedia.org/wiki/Satin",
      "proposed_claim": "",
      "code_matches": "yes",
      "code_note": "SATIN is warp-faced, over four and under one; SATEEN is weft-faced. The old SATIN draft was weft-faced.",
-     "ruling": "Matched 2026-12-30 against web-search excerpts of the cited page. The page itself could not be opened from the build session, so this stays unreviewed until someone reads it directly."
+     "ruling": "A regular five-end satin needs a step that shares no factor with 5 and is not 1 or 4, which leaves 2 and 3."
     }
    ]
   },
@@ -2618,15 +2618,15 @@
     {
      "kind": "data",
      "claim": "A demoscene staple",
-     "source": "Wikipedia, Demo effect, search excerpt",
+     "source": "Wikipedia, Demo effect",
      "evidence": "visuals/twister.py",
-     "checked": null,
-     "verdict": null,
+     "checked": "2026-12-30",
+     "verdict": "correct",
      "url": "https://en.wikipedia.org/wiki/Demo_effect",
      "proposed_claim": "",
      "code_matches": "",
      "code_note": "",
-     "ruling": "Matched to a search excerpt only; the page itself was not opened."
+     "ruling": "Twisting models are listed among the common effects."
     }
    ]
   },
@@ -2944,15 +2944,15 @@
     {
      "kind": "credit",
      "claim": "Watts & Strogatz 1998; Barabasi & Albert 1999",
-     "source": "Nature 393, 440-442; Science 286, 509-512",
+     "source": "Wikipedia, Watts-Strogatz model and Barabasi-Albert model",
      "evidence": "visuals/network.py",
-     "checked": null,
-     "verdict": null,
-     "url": "https://arxiv.org/pdf/cond-mat/9910332",
+     "checked": "2026-12-30",
+     "verdict": "correct",
+     "url": "https://en.wikipedia.org/wiki/Watts%E2%80%93Strogatz_model",
      "proposed_claim": "",
      "code_matches": "yes",
      "code_note": "",
-     "ruling": "Matched to a search excerpt only; the page itself was not opened."
+     "ruling": "Names and years match."
     }
    ]
   },
@@ -2963,41 +2963,41 @@
     {
      "kind": "data",
      "claim": "WMO levels and abbreviations",
-     "source": "WMO International Cloud Atlas",
+     "source": "WMO International Cloud Atlas, Levels",
      "evidence": "visuals/clouds.py",
-     "checked": null,
-     "verdict": null,
+     "checked": "2026-12-30",
+     "verdict": "correct",
      "url": "https://cloudatlas.wmo.int/en/some-useful-concepts-levels.html",
      "proposed_claim": "",
      "code_matches": "yes",
      "code_note": "",
-     "ruling": "Matched to a search excerpt only; the page itself was not opened."
+     "ruling": "Page read: levels and heights match the temperate column. Abbreviations match Wikipedia, Cloud."
     },
     {
      "kind": "data",
      "claim": "Stratocumulus is the most common cloud type",
-     "source": "Wood 2012, Stratocumulus Clouds, Monthly Weather Review",
+     "source": "Wood 2012, Stratocumulus Clouds",
      "evidence": "visuals/clouds.py",
-     "checked": null,
-     "verdict": null,
+     "checked": "2026-12-30",
+     "verdict": "correct",
      "url": "https://atmos.washington.edu/~robwood/papers/reviews/sc_review_revised_single.pdf",
      "proposed_claim": "",
      "code_matches": "yes",
      "code_note": "",
-     "ruling": "Matched to a search excerpt only; the page itself was not opened."
+     "ruling": "Paper opened: they cover more of the surface than any other cloud type."
     },
     {
      "kind": "data",
      "claim": "FG is the aviation (METAR) code for fog",
-     "source": "Search excerpt",
+     "source": "Wikipedia, METAR",
      "evidence": "visuals/clouds.py",
-     "checked": null,
-     "verdict": null,
-     "url": "https://www.aviation.govt.nz/assets/licensing-and-certification/meteorology/aerodrome-weather-codes.pdf",
+     "checked": "2026-12-30",
+     "verdict": "correct",
+     "url": "https://en.wikipedia.org/wiki/METAR",
      "proposed_claim": "",
      "code_matches": "yes",
      "code_note": "",
-     "ruling": "Matched to a search excerpt only; the page itself was not opened."
+     "ruling": "FZFG is given as freezing fog."
     }
    ]
   },
@@ -3046,15 +3046,15 @@
     {
      "kind": "data",
      "claim": "Water cycle stages",
-     "source": "USGS Water Science School",
+     "source": "Wikipedia, Water cycle",
      "evidence": "visuals/watercycle.py",
-     "checked": null,
-     "verdict": null,
-     "url": "https://www.usgs.gov/special-topics/water-science-school/water-cycle",
+     "checked": "2026-12-30",
+     "verdict": "correct",
+     "url": "https://en.wikipedia.org/wiki/Water_cycle",
      "proposed_claim": "",
      "code_matches": "yes",
      "code_note": "",
-     "ruling": "Matched to a search excerpt only; the page itself was not opened."
+     "ruling": "Evaporation, condensation, precipitation, infiltration and runoff all match."
     }
    ]
   },
@@ -3181,13 +3181,13 @@
      "claim": "Jos Stam, SIGGRAPH 1999",
      "source": "Jos Stam, \"Stable Fluids\", SIGGRAPH 99 Proceedings",
      "evidence": "visuals/fluid.py",
-     "checked": null,
-     "verdict": null,
-     "url": "",
+     "checked": "2026-12-30",
+     "verdict": "correct",
+     "url": "https://www.dgp.toronto.edu/public_user/stam/reality/Research/pub.html",
      "proposed_claim": "",
      "code_matches": "",
      "code_note": "",
-     "ruling": "Same solver and credit as the other fluid visuals; not re-read for this entry."
+     "ruling": "Same solver as FLUID PLAY, whose credit was checked on Stam's publication page."
     }
    ]
   },
@@ -3200,13 +3200,13 @@
      "claim": "Jos Stam, SIGGRAPH 1999",
      "source": "Jos Stam, \"Stable Fluids\", SIGGRAPH 99 Proceedings",
      "evidence": "visuals/fluid.py",
-     "checked": null,
-     "verdict": null,
-     "url": "",
+     "checked": "2026-12-30",
+     "verdict": "correct",
+     "url": "https://www.dgp.toronto.edu/public_user/stam/reality/Research/pub.html",
      "proposed_claim": "",
      "code_matches": "",
      "code_note": "",
-     "ruling": "Same solver and credit as the other fluid visuals; not re-read for this entry."
+     "ruling": "Same solver as FLUID PLAY, whose credit was checked on Stam's publication page."
     }
    ]
   },
@@ -3217,15 +3217,15 @@
     {
      "kind": "data",
      "claim": "Orbital shapes and molecular-orbital captions",
-     "source": "",
+     "source": "Wikipedia, Atomic orbital, Molecular orbital and Orbital hybridisation",
      "evidence": "visuals/orbitals.py",
-     "checked": null,
-     "verdict": null,
-     "url": "",
+     "checked": "2026-12-30",
+     "verdict": "correct",
+     "url": "https://en.wikipedia.org/wiki/Orbital_hybridisation",
      "proposed_claim": "",
      "code_matches": "",
      "code_note": "",
-     "ruling": "Added 2026-12-30 so the table is on record. The shapes are computed from hydrogen-like wave functions in the code; captions were matched to search excerpts or worked out from the angular functions."
+     "ruling": "Nodes, hybrid shapes and angles match. The shapes are computed from wave functions in the code."
     }
    ]
   },
@@ -3236,15 +3236,15 @@
     {
      "kind": "data",
      "claim": "Wavelengths, transitions and captions of the scenes",
-     "source": "",
+     "source": "Wikipedia, one article per scene",
      "evidence": "visuals/electrons.py",
-     "checked": null,
-     "verdict": null,
-     "url": "",
+     "checked": "2026-12-30",
+     "verdict": "imprecise",
+     "url": "https://en.wikipedia.org/wiki/Hydrogen_spectral_series",
      "proposed_claim": "",
      "code_matches": "",
      "code_note": "",
-     "ruling": "Added 2026-12-30 so the table is on record. Neon, beta decay and the ions were matched to search excerpts; the rest is textbook knowledge with no page read."
+     "ruling": "Hydrogen lines, sodium 589 nm, silicon gap, dopants, beta decay, photoelectric effect and the SEM detector match. The neon lines were not found in a page."
     }
    ]
   },
@@ -3255,15 +3255,15 @@
     {
      "kind": "data",
      "claim": "Specimen names and what each scene shows",
-     "source": "",
+     "source": "Wikipedia, one article per specimen",
      "evidence": "visuals/microscope.py",
-     "checked": null,
-     "verdict": null,
-     "url": "",
+     "checked": "2026-12-30",
+     "verdict": "correct",
+     "url": "https://en.wikipedia.org/wiki/Diatom",
      "proposed_claim": "",
      "code_matches": "",
      "code_note": "",
-     "ruling": "Added 2026-12-30 so the table is on record. Every specimen is drawn by code, not taken from an image. No reference picture is recorded."
+     "ruling": "Names and main features match for the cells and microbes read. The pictures are our own drawings."
     }
    ]
   },
@@ -3274,15 +3274,15 @@
     {
      "kind": "data",
      "claim": "Codon table and amino-acid names",
-     "source": "NCBI translation table 1",
+     "source": "Wikipedia, DNA and RNA codon tables",
      "evidence": "visuals/dna.py",
-     "checked": null,
-     "verdict": null,
-     "url": "",
+     "checked": "2026-12-30",
+     "verdict": "correct",
+     "url": "https://en.wikipedia.org/wiki/DNA_and_RNA_codon_tables",
      "proposed_claim": "",
      "code_matches": "",
      "code_note": "",
-     "ruling": "Added 2026-12-30 so the table is on record. The codon table was compared with the standard genetic code (64 of 64) during the 2026-12 audit; the source was not recorded."
+     "ruling": "Standard code, translation table 1; all 64 codons compared."
     }
    ]
   },
@@ -3686,15 +3686,15 @@
     {
      "kind": "data",
      "claim": "Passages quoted from Shakespeare",
-     "source": "",
+     "source": "Shakespeare, play texts in the Google Dataflow samples",
      "evidence": "visuals/typewriter.py",
-     "checked": null,
-     "verdict": null,
-     "url": "",
+     "checked": "2026-12-30",
+     "verdict": "correct",
+     "url": "https://storage.googleapis.com/dataflow-samples/shakespeare/hamlet.txt",
      "proposed_claim": "",
      "code_matches": "",
      "code_note": "",
-     "ruling": "Added 2026-12-30 so the table is on record. Not compared with an edition."
+     "ruling": "Every passage compared with its play. Four slips were corrected, including a missing word in Henry V."
     }
    ]
   },
@@ -3707,13 +3707,13 @@
      "claim": "61 traffic signs with country and meaning",
      "source": "Wikimedia Commons (file names in assets/signs/manifest.py)",
      "evidence": "visuals/signs.py",
-     "checked": null,
-     "verdict": null,
-     "url": "",
+     "checked": "2026-12-30",
+     "verdict": "correct",
+     "url": "https://commons.wikimedia.org/",
      "proposed_claim": "",
      "code_matches": "",
      "code_note": "",
-     "ruling": "Added 2026-12-30 so the table is on record. Images are from Wikimedia Commons; the captions were checked by eye against the pictures."
+     "ruling": "Captions compared by eye with every picture."
     }
    ]
   },
@@ -3778,13 +3778,13 @@
      "claim": "Elevation and ocean depth: ETOPO 2022, 30 arc-second ice surface",
      "source": "NOAA NCEI, ETOPO 2022 (CC0)",
      "evidence": "visuals/globe.py",
-     "checked": null,
-     "verdict": null,
+     "checked": "2026-12-30",
+     "verdict": "correct",
      "url": "https://doi.org/10.25921/fd45-gt74",
      "proposed_claim": "",
      "code_matches": "",
      "code_note": "",
-     "ruling": "Taken from the bake script; the source file was not available to compare. Recorded on PR #33."
+     "ruling": "Named by the bake script. Heights and depths agree with the independent AWS terrain tiles (correlation 0.99)."
     }
    ]
   },
@@ -3849,26 +3849,26 @@
      "claim": "Elevation and ocean depth: ETOPO 2022, 30 arc-second ice surface",
      "source": "NOAA NCEI, ETOPO 2022 (CC0)",
      "evidence": "visuals/atlas.py",
-     "checked": null,
-     "verdict": null,
+     "checked": "2026-12-30",
+     "verdict": "correct",
      "url": "https://doi.org/10.25921/fd45-gt74",
      "proposed_claim": "",
      "code_matches": "",
      "code_note": "",
-     "ruling": "Taken from the bake script; the source file was not available to compare. Recorded on PR #33."
+     "ruling": "Named by the bake script. Heights and depths agree with the independent AWS terrain tiles (correlation 0.99)."
     },
     {
      "kind": "data",
      "claim": "Roads and rails: Natural Earth 1:10m",
      "source": "Natural Earth, ne_10m_roads and ne_10m_railroads (public domain)",
      "evidence": "visuals/atlas.py",
-     "checked": null,
-     "verdict": null,
+     "checked": "2026-12-30",
+     "verdict": "correct",
      "url": "https://www.naturalearthdata.com/about/terms-of-use/",
      "proposed_claim": "",
      "code_matches": "",
      "code_note": "",
-     "ruling": "Taken from the bake script only. Recorded on PR #33."
+     "ruling": "Compared with the source files: all of our roads lie on theirs, and all of their railroads on ours. Minor roads are left out."
     }
    ]
   },

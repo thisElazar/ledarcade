@@ -2881,7 +2881,7 @@
      "name": "GYRE",
      "cls": "Gyre",
      "module": "visuals/gyre.py",
-     "desc": "A cellular automaton where each quadrant of the grid copies from a different neighbour, so patterns refract at the boundaries and get drawn into swirling spiral gyres. Named after the Gyre rule in Rucker & Walker\u2019s CelLab, with smoothing and fresh blobs of colour added.",
+     "desc": "A cellular automaton where each quadrant of the grid copies from a different neighbour, so patterns refract at the boundaries and get drawn into swirling spiral gyres. Named after Gosper\u2019s Gyre, Bill Gosper\u2019s rule in Rucker & Walker\u2019s CelLab, with smoothing and fresh blobs of colour added.",
      "controls": {
       "Up/Down": "Change color palette",
       "Left/Right": "Adjust speed",
@@ -3296,7 +3296,7 @@
      "name": "FLAGS",
      "cls": "Flags",
      "module": "visuals/flags.py",
-     "desc": "195 national flags on the LED matrix, all scaled to the same 3:2 shape whatever their true proportions. Joystick to browse; the country name is below. Images from flagcdn.com, except China and the USA, which are redrawn here so their stars stay readable.",
+     "desc": "195 national flags on the LED matrix, all scaled to the same 3:2 shape whatever their true proportions. Joystick to browse; the country name is below. Images from flagcdn.com and the public-domain svg-country-flags set, except China and the USA, which are redrawn here so their stars stay readable.",
      "controls": {
       "Up/Down": "Switch region",
       "Left/Right": "Browse flags",

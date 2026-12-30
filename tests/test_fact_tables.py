@@ -74,3 +74,19 @@ def test_every_table_of_facts_has_a_source_entry():
 
 def test_exceptions_are_still_needed():
     assert set(NOT_FACTS) <= set(_unsourced())
+
+
+def test_flags_keep_their_real_colors():
+    """Small details used to be merged into the field: Libya's crescent went green."""
+    from PIL import Image
+    want = {'ly': (255, 255, 255), 'sa': (255, 255, 255), 'sb': (255, 255, 255), 'ws': (255, 255, 255),
+            'gy': (0, 0, 0), 'gh': (0, 0, 0), 've': (255, 255, 255)}
+    for code, color in want.items():
+        img = Image.open(os.path.join(ROOT, 'assets', 'flags', code + '.png')).convert('RGB')
+        near = [c for _, c in img.getcolors(9999) if sum(abs(a - b) for a, b in zip(c, color)) < 60]
+        assert near, f'{code} lost {color}'
+
+
+def test_typewriter_quotes_shakespeare_correctly():
+    from visuals.typewriter import TYPE_TEXT
+    assert 'WITH OUR ENGLISH DEAD' in TYPE_TEXT and 'PIECE OF WORK IS A MAN' in TYPE_TEXT
