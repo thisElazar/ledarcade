@@ -731,7 +731,8 @@ class Atlas(Visual):
     description = "World atlas viewer"
     category = "road_rail"
     GUIDE = {
-        'desc': 'A browsable world atlas on the LED grid. Pan across terrain, satellite imagery, live day and night, city lights and elevation, with roads and rails when zoomed in close.',
+        'desc': 'A browsable world atlas on the LED grid. Pan across terrain, satellite imagery, live day and night, city lights and elevation, with roads and rails when zoomed in close. Map data is resampled to fit the cabinet.',
+        'credit': 'NASA Blue Marble and Black Marble; NOAA ETOPO 2022; ESA WorldCover 2021; Natural Earth',
     }
 
     def __init__(self, display: Display):

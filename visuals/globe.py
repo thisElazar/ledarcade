@@ -154,7 +154,8 @@ class Earth(Visual):
     description = "Rotating Earth"
     category = "science_macro"
     GUIDE = {
-        'desc': 'A rotating globe of continents and oceans, rendered on a 64×64 pixel sphere. Cycle the view for terrain, night lights, elevation, or LIVE, which shows where it is day and night right now.',
+        'desc': 'A rotating globe of continents and oceans, rendered on a 64×64 pixel sphere. Cycle the view for terrain, night lights, elevation, or LIVE, which shows where it is day and night right now. Map data is resampled to fit the cabinet.',
+        'credit': 'NASA Blue Marble and Black Marble; NOAA ETOPO 2022; ESA WorldCover 2021',
     }
 
     AUTO_SPEED = 8.0      # degrees/sec auto-rotation

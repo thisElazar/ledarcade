@@ -1,6 +1,12 @@
 {
  "_about": "Audited record of where the catalog's factual claims come from. Keyed by 'module::cls', one entry per item, one record per claim. Fields: kind (credit = the attribution line the cabinet and the Field Guide show; data = figures or tables typed or generated from somewhere else; experiment = a result of our own); claim (what the cabinet asserts TODAY); verdict (correct | imprecise | wrong | not_an_attribution | unverifiable); source + url (the citation that was actually fetched, not recalled); proposed_claim (what the line should read — a PROPOSAL, not applied to the code); code_matches + code_note (whether the implementation is the thing being credited); ruling (the adversarial checker's reasoning); checked (ISO date a source was read against what ships; null = still unverified). Edit this file, then run tools/build_sources.py to regenerate SOURCES.md. tools/build_credits.py renders the credit claims into the cabinet's CREDITS roll, and tools/build_history.py checks tools/history.json (the public timeline) against them.",
  "_coverage": "Seeded 2026-09-22 from the 56 catalog entries that carry a 'credit', plus 6 items whose data comes from outside the repo and which carry no credit at all. Extended 2026-09-24 with 5 data-provenance entries for items that assert nothing checkable in a credit field but whose data tables come from identifiable traditions. Not covered: the 235 paintings and 70 wondercabinet titles (their provenance is in the gallery data, not in code), the 48 demos (they replay their game's own claims), and every item that asserts nothing checkable. Extended 2026-09-25 with 19 entries for attributions the CREDITS roll made that no module's credit field carried (checked null: not verified). Extended 2026-12-30 with WEAVING's eleven drafts (checked null: matched to search excerpts only). Extended 2026-12-30 with the corrections made after the full catalog audit, and with an entry for every visible visual that ships a table of facts (tests/test_fact_tables.py fails on a new one without an entry).",
+ "_map_data": [
+  "EARTH and ATLAS read `world_atlas_pi.npz`, from this repository's `atlas-data` release. The layers were resampled or filtered to fit the cabinet. The file also holds layers that nothing draws; they are credited here because they are distributed with it.",
+  "**CC BY 4.0, resampled from the originals.** ESA WorldCover 10 m 2021 v200: © ESA WorldCover project, Zanaga et al. 2022, [doi:10.5281/zenodo.7254221](https://doi.org/10.5281/zenodo.7254221). HydroLAKES v1.0 (not drawn): Messager et al. 2016, [doi:10.1038/ncomms13603](https://doi.org/10.1038/ncomms13603). GeoNames, places of 10,000 people or more (not drawn): [geonames.org](https://www.geonames.org/). Licence: [creativecommons.org/licenses/by/4.0](https://creativecommons.org/licenses/by/4.0/).",
+  "**Other sources.** NASA Blue Marble: Next Generation (images by Reto Stöckli) and Black Marble 2016. NOAA NCEI ETOPO 2022, CC0. Natural Earth 1:10m roads, railroads and countries (countries not drawn), public domain. OurAirports (not drawn), public domain.",
+  "**HydroSHEDS.** The undrawn water layers use HydroRIVERS v1.0 (Lehner & Grill 2013, [doi:10.1002/hyp.9740](https://doi.org/10.1002/hyp.9740)). This product LED Arcade incorporates data from the HydroSHEDS version 1 database which is © World Wildlife Fund, Inc. (2006-2022) and has been used herein under license. WWF has not evaluated the data as altered and incorporated within LED Arcade, and therefore gives no warranty regarding its accuracy, completeness, currency or suitability for any particular purpose. Portions of the HydroSHEDS v1 database incorporate data which are the intellectual property rights of © USGS (2006-2008), NASA (2000-2005), ESRI (1992-1998), CIAT (2004-2006), UNEP-WCMC (1993), WWF (2004), Commonwealth of Australia (2007), and Her Royal Majesty and the British Crown and are used under license. The HydroSHEDS v1 database and more information are available at https://www.hydrosheds.org."
+ ],
  "entries": {
   "visuals/boids.py::Boids": {
    "name": "BOIDS",
@@ -2993,6 +2999,161 @@
      "code_matches": "",
      "code_note": "",
      "ruling": "Added 2026-12-30 so the table is on record. Images are from Wikimedia Commons; the captions were checked by eye against the pictures."
+    }
+   ]
+  },
+  "visuals/globe.py::Earth": {
+   "name": "EARTH",
+   "category": "science_macro",
+   "claims": [
+    {
+     "kind": "credit",
+     "claim": "NASA Blue Marble and Black Marble; NOAA ETOPO 2022; ESA WorldCover 2021",
+     "source": "Bake and download scripts of world_atlas_pi.npz, kept outside this repo",
+     "evidence": "visuals/globe.py",
+     "checked": "2026-12-30",
+     "verdict": "correct",
+     "url": "https://github.com/thisElazar/ledarcade/pull/33#issuecomment-8230897356",
+     "proposed_claim": "",
+     "code_matches": "yes",
+     "code_note": "",
+     "ruling": "Layer by layer below; named by the owner from the scripts that baked the file (PR #33)."
+    },
+    {
+     "kind": "data",
+     "claim": "Satellite color: Blue Marble Next Generation, July 2004",
+     "source": "NASA Blue Marble: Next Generation; images by Reto Stockli",
+     "evidence": "visuals/globe.py",
+     "checked": "2026-12-30",
+     "verdict": "correct",
+     "url": "https://science.nasa.gov/earth/earth-observatory/blue-marble-next-generation/",
+     "proposed_claim": "",
+     "code_matches": "yes",
+     "code_note": "Resampled.",
+     "ruling": "Owner re-derived the layer from the source file: correlation 0.99996. Recorded on PR #33."
+    },
+    {
+     "kind": "data",
+     "claim": "Night lights: Black Marble 2016, in greyscale",
+     "source": "NASA Black Marble 2016",
+     "evidence": "visuals/globe.py",
+     "checked": "2026-12-30",
+     "verdict": "correct",
+     "url": "https://science.nasa.gov/earth/earth-observatory/earth-at-night/maps/",
+     "proposed_claim": "",
+     "code_matches": "yes",
+     "code_note": "Resampled.",
+     "ruling": "Owner re-derived the layer from the source file: correlation 0.9999. Recorded on PR #33."
+    },
+    {
+     "kind": "data",
+     "claim": "Land cover: ESA WorldCover 10 m 2021 v200",
+     "source": "Zanaga et al. 2022, ESA WorldCover 10 m 2021 v200 (CC BY 4.0)",
+     "evidence": "visuals/globe.py",
+     "checked": "2026-12-30",
+     "verdict": "correct",
+     "url": "https://doi.org/10.5281/zenodo.7254221",
+     "proposed_claim": "",
+     "code_matches": "yes",
+     "code_note": "Resampled.",
+     "ruling": "Owner found a 100% match with the intermediate raster. Recorded on PR #33."
+    },
+    {
+     "kind": "data",
+     "claim": "Elevation and ocean depth: ETOPO 2022, 30 arc-second ice surface",
+     "source": "NOAA NCEI, ETOPO 2022 (CC0)",
+     "evidence": "visuals/globe.py",
+     "checked": null,
+     "verdict": null,
+     "url": "https://doi.org/10.25921/fd45-gt74",
+     "proposed_claim": "",
+     "code_matches": "",
+     "code_note": "",
+     "ruling": "Taken from the bake script; the source file was not available to compare. Recorded on PR #33."
+    }
+   ]
+  },
+  "visuals/atlas.py::Atlas": {
+   "name": "ATLAS",
+   "category": "road_rail",
+   "claims": [
+    {
+     "kind": "credit",
+     "claim": "NASA Blue Marble and Black Marble; NOAA ETOPO 2022; ESA WorldCover 2021; Natural Earth",
+     "source": "Bake and download scripts of world_atlas_pi.npz, kept outside this repo",
+     "evidence": "visuals/atlas.py",
+     "checked": "2026-12-30",
+     "verdict": "correct",
+     "url": "https://github.com/thisElazar/ledarcade/pull/33#issuecomment-8230897356",
+     "proposed_claim": "",
+     "code_matches": "yes",
+     "code_note": "",
+     "ruling": "Layer by layer below; named by the owner from the scripts that baked the file (PR #33)."
+    },
+    {
+     "kind": "data",
+     "claim": "Satellite color: Blue Marble Next Generation, July 2004",
+     "source": "NASA Blue Marble: Next Generation; images by Reto Stockli",
+     "evidence": "visuals/atlas.py",
+     "checked": "2026-12-30",
+     "verdict": "correct",
+     "url": "https://science.nasa.gov/earth/earth-observatory/blue-marble-next-generation/",
+     "proposed_claim": "",
+     "code_matches": "yes",
+     "code_note": "Resampled.",
+     "ruling": "Owner re-derived the layer from the source file: correlation 0.99996. Recorded on PR #33."
+    },
+    {
+     "kind": "data",
+     "claim": "Night lights: Black Marble 2016, in greyscale",
+     "source": "NASA Black Marble 2016",
+     "evidence": "visuals/atlas.py",
+     "checked": "2026-12-30",
+     "verdict": "correct",
+     "url": "https://science.nasa.gov/earth/earth-observatory/earth-at-night/maps/",
+     "proposed_claim": "",
+     "code_matches": "yes",
+     "code_note": "Resampled.",
+     "ruling": "Owner re-derived the layer from the source file: correlation 0.9999. Recorded on PR #33."
+    },
+    {
+     "kind": "data",
+     "claim": "Land cover: ESA WorldCover 10 m 2021 v200",
+     "source": "Zanaga et al. 2022, ESA WorldCover 10 m 2021 v200 (CC BY 4.0)",
+     "evidence": "visuals/atlas.py",
+     "checked": "2026-12-30",
+     "verdict": "correct",
+     "url": "https://doi.org/10.5281/zenodo.7254221",
+     "proposed_claim": "",
+     "code_matches": "yes",
+     "code_note": "Resampled.",
+     "ruling": "Owner found a 100% match with the intermediate raster. Recorded on PR #33."
+    },
+    {
+     "kind": "data",
+     "claim": "Elevation and ocean depth: ETOPO 2022, 30 arc-second ice surface",
+     "source": "NOAA NCEI, ETOPO 2022 (CC0)",
+     "evidence": "visuals/atlas.py",
+     "checked": null,
+     "verdict": null,
+     "url": "https://doi.org/10.25921/fd45-gt74",
+     "proposed_claim": "",
+     "code_matches": "",
+     "code_note": "",
+     "ruling": "Taken from the bake script; the source file was not available to compare. Recorded on PR #33."
+    },
+    {
+     "kind": "data",
+     "claim": "Roads and rails: Natural Earth 1:10m",
+     "source": "Natural Earth, ne_10m_roads and ne_10m_railroads (public domain)",
+     "evidence": "visuals/atlas.py",
+     "checked": null,
+     "verdict": null,
+     "url": "https://www.naturalearthdata.com/about/terms-of-use/",
+     "proposed_claim": "",
+     "code_matches": "",
+     "code_note": "",
+     "ruling": "Taken from the bake script only. Recorded on PR #33."
     }
    ]
   }

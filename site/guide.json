@@ -5068,7 +5068,8 @@
      "name": "ATLAS",
      "cls": "Atlas",
      "module": "visuals/atlas.py",
-     "desc": "A browsable world atlas on the LED grid. Pan across terrain, satellite imagery, live day and night, city lights and elevation, with roads and rails when zoomed in close.",
+     "desc": "A browsable world atlas on the LED grid. Pan across terrain, satellite imagery, live day and night, city lights and elevation, with roads and rails when zoomed in close. Map data is resampled to fit the cabinet.",
+     "credit": "NASA Blue Marble and Black Marble; NOAA ETOPO 2022; ESA WorldCover 2021; Natural Earth",
      "controls": {
       "Joystick": "Pan the map",
       "Action L": "Cycle visual mode",
@@ -5594,7 +5595,8 @@
      "name": "EARTH",
      "cls": "Earth",
      "module": "visuals/globe.py",
-     "desc": "A rotating globe of continents and oceans, rendered on a 64\u00d764 pixel sphere. Cycle the view for terrain, night lights, elevation, or LIVE, which shows where it is day and night right now.",
+     "desc": "A rotating globe of continents and oceans, rendered on a 64\u00d764 pixel sphere. Cycle the view for terrain, night lights, elevation, or LIVE, which shows where it is day and night right now. Map data is resampled to fit the cabinet.",
+     "credit": "NASA Blue Marble and Black Marble; NOAA ETOPO 2022; ESA WorldCover 2021",
      "controls": {
       "Joystick": "Rotate the globe (overrides auto-rotation)",
       "Action L": "Cycle visual mode",
