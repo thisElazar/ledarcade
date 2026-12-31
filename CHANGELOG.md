@@ -24,6 +24,15 @@ UPDATE menu.
 - Two-player game over takes Left/Right as well as Up/Down. Life counters show
   spares in every game, and twelve more games name the level you reached.
 
+**Flash safety**
+- EPILEPSY mode is rebuilt. It used to watch only the panel's average brightness,
+  so flashing over part of the screen, swapping patterns and gradual flashes got
+  through. It now follows every pixel and acts wherever a large patch flashes more
+  than three times a second. It is still off by default: SAFETY > EPILEPSY.
+- FIRE, SAIMON's yellow button and WAVE TANK no longer strobe, in any mode.
+- The sleep timer blanks the panel with EPILEPSY on.
+- The README warns about flashing images.
+
 **Fixed**
 - GOLD RUNNER never puts gold where you can't get it, and guards leave you room
   when you come back to life.

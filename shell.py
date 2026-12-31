@@ -657,10 +657,14 @@ def run(display, input_handler):
                 else:
                     uptime += dt
                 if sleep_minutes > 0 and uptime >= sleep_minutes * 60:
-                    display.clear()
-                    display.render()
-                    # Wait for any input to wake
+                    # Wait for any input to wake. Keep drawing black for two
+                    # seconds: EPILEPSY mode may hold bright pixels for one.
+                    blanking = 40
                     while True:
+                        if blanking:
+                            blanking -= 1
+                            display.clear()
+                            display.render()
                         time.sleep(0.05)
                         wake_input = input_handler.update()
                         if has_any_input(wake_input):

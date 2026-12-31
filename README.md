@@ -8,6 +8,8 @@ A self-contained **64×64 RGB LED arcade cabinet** — **60+ playable games** an
 
 The same code runs two ways: on a desktop via PyGame (a 640×640 window, 10× scale) for development, and on real hardware via an HUB75 LED matrix and arcade controls. Games and visuals are written once against a shared display interface; `arcade.py` backs it with PyGame, `hardware.py` backs it with the LED matrix — neither the games nor the visuals know the difference.
 
+> **Warning: flashing images.** Many games and visuals flash or move quickly, and a small number of people can have a seizure when exposed to flashing light, even with no history of epilepsy. Stop playing and see a doctor if you feel dizzy, have altered vision, twitch or lose awareness. **SAFETY > EPILEPSY** on the cabinet limits large flashes to the thresholds in [WCAG 2.2](https://www.w3.org/TR/WCAG22/#dfn-general-flash-and-red-flash-thresholds). It is off by default, reduces flashing rather than removing it, has not been measured on a panel, and is not a medical safeguard. It does nothing in the web emulator.
+
 ---
 
 ## Quick Start (desktop)
