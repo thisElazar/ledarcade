@@ -4,6 +4,19 @@ What is still open, checked against the code in December 2026. Finished work
 moves to [CHANGELOG.md](CHANGELOG.md); older plans and research are in
 [docs/archive](docs/archive/README.md).
 
+## Order of work
+
+1. **Reliable and consistent.** The picture run (`tools/snapshots.py`), checks
+   on controls, game balance, flashing and overlapping visuals, and every lab
+   mapped so a saved setting always gives a living picture.
+2. **Make your own.** A games folder beside `visuals/local/`, a template of each
+   kind, a guide, a checker to run on a laptop, and installing from a USB stick.
+   Visuals dropped into `visuals/local/` load today; games do not.
+3. **Better games.** The table below.
+4. **Reasons to come back.** Daily challenge, marathon and a livelier idle screen.
+
+New visuals and games fit in anywhere, built from the same templates owners get.
+
 ## Ways to play
 
 - **Marathon:** several games in a row with a combined score and stars.
@@ -27,7 +40,7 @@ moves to [CHANGELOG.md](CHANGELOG.md); older plans and research are in
 ## Checks we do not have yet
 
 - **Speed on the Pi.** Measured on a desktop, FROZEN LAKE is the slowest visual and EARTH takes seconds to open. Nobody has timed them on a Pi Zero 2 W.
-- **Long runs.** Tests run most visuals for 10 frames only.
+- **Long runs.** `tools/snapshots.py` follows each visual for 50 simulated seconds and flags crashes, black screens and pictures that die or stop. Nothing runs for an hour yet.
 - **Legibility.** Nothing flags text that overlaps, is cut off or is too dim. PANTRY's USE label overlaps today.
 - **Does it do what its description says?** LOOM did not, and no test noticed.
 

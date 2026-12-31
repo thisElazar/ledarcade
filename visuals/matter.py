@@ -125,6 +125,13 @@ class MatterPhases(Visual):
         self.time += dt
         if self.overlay_timer > 0:
             self.overlay_timer = max(0.0, self.overlay_timer - dt)
+        # The forces are tuned for steps of 1/60 s; at the cabinet's 1/30 the
+        # solid shook itself apart.
+        steps = max(1, min(4, math.ceil(dt * 60 - 1e-6)))
+        for _ in range(steps):
+            self._step(dt / steps)
+
+    def _step(self, dt):
 
         t = self.temp
         # Thermal noise — cubic so solid is calm, gas is wild

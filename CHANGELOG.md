@@ -4,6 +4,22 @@ Changes to the Wonder Cabinet software, newest first. Your cabinet shows
 "update available" in the menu when a new version is out; install it from the
 UPDATE menu.
 
+## Unreleased
+
+**New**
+- `tools/snapshots.py` runs every visual and game, takes pictures as they go,
+  flags what looks wrong and can compare with an earlier release.
+
+**Fixed**
+- PLASMA no longer strobes through its palettes while Up or Down is held.
+- MATTER's solid holds together at the cabinet's frame rate.
+- EARTH spins on its poles, and opens on the northern half as intended.
+- STARWARS starts a new battle once the last one has burned out.
+- LENIA no longer flickers when its settings kill everything. LENIA LAB and
+  CYCLIC LAB refuse to save settings that die or freeze.
+- CYCLIC LAB's labels say which settings freeze, from a measured map.
+- MOLECULES and LATTICES list the controls they really have.
+
 ## v1.4 — December 31, 2026
 
 ### New

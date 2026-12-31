@@ -5261,9 +5261,11 @@
       "second label": "The crystal system (cubic, hexagonal and so on), or a note when the model is not one single crystal."
      },
      "controls": {
-      "Up/Down": "Cycle through categories",
-      "Left/Right": "Browse structures in current category",
-      "Space": "Toggle auto-cycle on/off"
+      "Left/Right": "Rotate (pauses auto-cycle)",
+      "Up/Down": "Tilt; with a button held, zoom",
+      "Left button": "Previous crystal",
+      "Right button": "Next crystal",
+      "Both": "Next category"
      }
     },
     {
@@ -5298,9 +5300,11 @@
       "ONE ION PAIR etc": "A third label, shown when the model is only a part of the thing named, or stands in for it."
      },
      "controls": {
-      "Up/Down": "Cycle through groups (ALL, BASICS, DNA, etc.)",
-      "Left/Right": "Browse molecules in current group",
-      "Space": "Toggle auto-cycle on/off"
+      "Left/Right": "Rotate (pauses auto-cycle)",
+      "Up/Down": "Tilt; with a button held, zoom",
+      "Left button": "Previous molecule",
+      "Right button": "Next molecule",
+      "Both": "Next group (ALL, BASICS, DNA, etc.)"
      }
     },
     {

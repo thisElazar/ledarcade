@@ -37,24 +37,23 @@ def _render_globe(atlas, rot_lat, rot_lon, mode, radius=27.0):
     on_sphere = zz_sq > 0
     zz = np.sqrt(np.where(on_sphere, zz_sq, 0))
 
-    # Rotate: Y-axis (longitude), then X-axis (latitude tilt)
+    # Tilt toward the viewer first, then turn about the poles, so the middle
+    # of the disc is (rot_lat, rot_lon) and a spin never changes its latitude.
     rlat = np.radians(rot_lat)
     rlon = np.radians(rot_lon)
     cos_rlon, sin_rlon = np.cos(rlon), np.sin(rlon)
     cos_rlat, sin_rlat = np.cos(rlat), np.sin(rlat)
 
-    x1 = xx * cos_rlon + zz * sin_rlon
-    z1 = -xx * sin_rlon + zz * cos_rlon
-    y1 = yy
-    y2 = y1 * cos_rlat - z1 * sin_rlat
-    z2 = y1 * sin_rlat + z1 * cos_rlat
-    x2 = x1
+    y2 = yy * cos_rlat + zz * sin_rlat
+    z1 = zz * cos_rlat - yy * sin_rlat
+    x2 = xx * cos_rlon + z1 * sin_rlon
+    z2 = z1 * cos_rlon - xx * sin_rlon
 
     lat = np.degrees(np.arcsin(np.clip(y2, -1, 1)))
     lon = np.degrees(np.arctan2(x2, z2))
 
     # Lambertian shading — bright frontal lighting
-    shade = np.clip(x2 * 0.1 + y2 * 0.2 + zz * 0.85 + 0.25, 0.3, 1.3)
+    shade = np.clip(xx * 0.1 + yy * 0.2 + zz * 0.85 + 0.25, 0.3, 1.3)
 
     if mode == 'terrain':
         wc = _sample_at(atlas['worldcover'], bounds, lat, lon)
@@ -298,7 +297,7 @@ class Earth(Visual):
         if self._pan_dx or self._pan_dy:
             rot_speed = 60.0 * dt
             self._rot_lon -= self._pan_dx * rot_speed
-            self._rot_lat += self._pan_dy * rot_speed
+            self._rot_lat = max(-90.0, min(90.0, self._rot_lat - self._pan_dy * rot_speed))
             self._needs_render = True
 
         # Zoom

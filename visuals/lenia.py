@@ -135,6 +135,11 @@ def _nearest_region(mu, sigma):
     return ''
 
 
+# Updates to wait on an empty dish. Growth settings that kill everything used to
+# reseed at once, which flickered noise about three times a second.
+RESEED_AFTER = 75
+
+
 class Lenia(Visual):
     name = "LENIA"
     description = "Continuous cellular automaton"
@@ -192,7 +197,7 @@ class Lenia(Visual):
                                  self.dt, self.steps_per_frame)
         if self.grid.sum() < 2.0:
             self._dead_frames += 1
-            if self._dead_frames > 3:
+            if self._dead_frames > RESEED_AFTER:
                 self.grid = _init_lenia_grid()
                 self._dead_frames = 0
         else:
@@ -235,6 +240,8 @@ class LeniaLab(Visual):
         self._dead_frames = 0
         self.param_overlay_timer = 2.0
         self.saved_timer = 0.0
+        self.dies_timer = 0.0
+        self._since_death = 99.0
         self.confirm_timer = 0.0
         self._both_held_prev = False
 
@@ -262,7 +269,12 @@ class LeniaLab(Visual):
             self.confirm_timer = 3.0
             consumed = True
         elif self.confirm_timer > 0 and not both_held:
-            if input_state.action_r:
+            if input_state.action_r and self._since_death < 10.0:
+                # LENIA would sit empty on these; say so instead of saving.
+                self.dies_timer = 1.5
+                self.confirm_timer = 0.0
+                consumed = True
+            elif input_state.action_r:
                 settings.set('lenia_lab_mu', round(self.mu, 3))
                 settings.set('lenia_lab_sigma', round(self.sigma, 3))
                 settings.set('lenia_lab_palette', self.palette_idx)
@@ -284,9 +296,12 @@ class LeniaLab(Visual):
         self.time += dt
         self.grid = _step_lenia(self.grid, self.mu, self.sigma,
                                  self.dt, self.steps_per_frame)
+        self._since_death += dt
+        self.dies_timer = max(0.0, self.dies_timer - dt)
         if self.grid.sum() < 2.0:
+            self._since_death = 0.0
             self._dead_frames += 1
-            if self._dead_frames > 3:
+            if self._dead_frames > RESEED_AFTER:
                 self.grid = _init_lenia_grid()
                 self._dead_frames = 0
         else:
@@ -321,3 +336,5 @@ class LeniaLab(Visual):
             alpha = min(1.0, self.saved_timer / 0.5)
             c = (int(80 * alpha), int(255 * alpha), int(80 * alpha))
             self.display.draw_text_small(2, 20, "SAVED", c)
+        if self.dies_timer > 0:
+            self.display.draw_text_small(2, 20, "DIES OUT", (255, 90, 60))

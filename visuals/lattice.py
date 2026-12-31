@@ -5,9 +5,11 @@ Rotating 3D tiled unit cells of crystalline structures.
 Shows a few repeating cells, fading at the edges to suggest the crystal goes on.
 
 Controls:
-  Up/Down    - Cycle through categories
-  Left/Right - Browse structures in current category
-  Space      - Toggle auto-cycle on/off
+  Left/Right   - Rotate (pauses auto-cycle)
+  Up/Down      - Tilt; with a button held, zoom
+  Left button  - Previous crystal
+  Right button - Next crystal
+  Both         - Next category
 """
 
 import math
