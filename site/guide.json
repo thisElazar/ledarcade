@@ -5310,7 +5310,7 @@
      "desc": "The shapes electrons take around atoms. Hydrogen-like s, p, d, and f orbitals, sigma and pi bonds, sp/sp\u00b2/sp\u00b3 hybrids, and the delocalized clouds of benzene and metals. Each is computed from hydrogen-like wavefunctions and shown as a flat slice; bonds and hybrids are built by adding those functions together. Dots fall where the electron is likely to be (psi squared). The smooth view brightens faint parts so nodes and outer rings show.",
      "legend": {
       "N=/L=/ML=": "Quantum numbers: N is shell, L is orbital type (0=s, 1=p, 2=d, 3=f), ML is orientation.",
-      "SP/SP#": "Orbital hybridization: mixing of s, p, and d atomic orbitals. Lobes are laid flat, one colour each."
+      "SP/SP#": "Orbital hybridization: mixing of s, p, and d atomic orbitals. Lobes lie flat, one colour each. The d mixes are an old textbook model."
      },
      "controls": {
       "Up/Down": "Cycle through groups",
@@ -5371,7 +5371,7 @@
      "name": "SPECTROSCOPE",
      "cls": "Spectroscope",
      "module": "visuals/spectroscope.py",
-     "desc": "Emission lines of twenty elements at their real wavelengths, from violet at 380 nm to deep red at 780 nm. Taller, brighter lines are the stronger ones, roughly: true strengths depend on the lamp. Each element has a unique fingerprint of spectral lines \u2014 this is how we know what distant stars are made of.",
+     "desc": "Emission lines of twenty elements at their real wavelengths, from violet at 380 nm to deep red at 780 nm. Taller, brighter lines are the stronger ones, roughly: true strengths depend on the lamp. Some lines, like most of nitrogen\u2019s, come from atoms that have lost an electron. Each element has a unique fingerprint of spectral lines \u2014 this is how we know what distant stars are made of.",
      "legend": {
       "H SPECTRUM": "The letters before SPECTRUM are the element's chemical symbol (H is hydrogen)."
      },
@@ -5643,7 +5643,7 @@
      "name": "MOVEMENT",
      "cls": "Walk",
      "module": "visuals/walk.py",
-     "desc": "The mechanics of how a body moves. A stick figure built on Vitruvian proportions cycles through gaits from a walk to a sprint, driven by procedural biomechanical models, plus a set of exercises and moves against a wall \u2014 14 joints and 15 bones in motion.",
+     "desc": "A stick figure eight heads tall, the proportion Vitruvius gave, moves through gaits from a walk to a sprint, a set of exercises and moves against a wall. The poses were made for this display, not recorded from people \u2014 14 joints and 15 bones in motion.",
      "controls": {
       "Up/Down": "Cycle category (GAIT, EXERCISE, WALL)",
       "Left/Right": "Slow down / speed up playback",

@@ -2070,7 +2070,7 @@ RUBISCO = {
     'name': 'RUBISCO',
     'pdb': '8RUC',
     'shown': '1 OF 16 CHAINS',
-    'description': 'Most abundant protein',
+    'description': 'Most abundant enzyme',
     'residues': 466,
     'backbone': [
         (-35.279,  70.579,  78.625, 'C'),  # ALA 9

@@ -1,8 +1,8 @@
 """
 MOVEMENT - Human Motion
 ========================
-A stick figure performs various movements. Gaits are rendered from
-procedural biomechanical gait models; exercises are eased between key
+A stick figure performs various movements. Gaits are baked
+poses made by rule, not motion capture; exercises are eased between key
 poses. 14 joints, 15 bones, with hysteresis rendering to prevent pixel
 jitter.
 
@@ -1661,7 +1661,7 @@ class Walk(Visual):
     description = "Human motion"
     category = "science_macro"
     GUIDE = {
-        'desc': 'The mechanics of how a body moves. A stick figure built on Vitruvian proportions cycles through gaits from a walk to a sprint, driven by procedural biomechanical models, plus a set of exercises and moves against a wall — 14 joints and 15 bones in motion.',
+        'desc': 'A stick figure eight heads tall, the proportion Vitruvius gave, moves through gaits from a walk to a sprint, a set of exercises and moves against a wall. The poses were made for this display, not recorded from people — 14 joints and 15 bones in motion.',
     }
 
     def reset(self):

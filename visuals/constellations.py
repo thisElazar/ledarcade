@@ -354,7 +354,7 @@ CONSTELLATIONS = [
      'bright_star': 'ALPHA CAELI',
      'stars': [(33, 33, 3), (9, 2, 3), (31, 10, 3), (41, 48, 3)],
      'lines': [(1, 2), (2, 0), (0, 3)]},
-    {'name': 'CARINA', 'season': 'WINTER', 'zodiac': False,
+    {'name': 'CARINA', 'season': 'SPRING', 'zodiac': False,
      'bright_star': 'CANOPUS',
      'stars': [
               (48, 28, 1), (18, 36, 2), (32, 13, 2), (26, 26, 2), (24, 20, 2),
@@ -589,7 +589,7 @@ CONSTELLATIONS = [
      ],
      'lines': [(2, 1), (1, 0), (0, 3), (3, 4)]},
     {'name': 'ARA', 'season': 'SUMMER', 'zodiac': False,
-     'bright_star': 'ALPHA ARAE',
+     'bright_star': 'BETA ARAE',
      'stars': [
               (25, 3, 2), (29, 26, 2), (44, 28, 2), (29, 29, 2), (27, 47, 3),
               (2, 6, 3), (48, 41, 3), (45, 17, 3)
@@ -603,7 +603,7 @@ CONSTELLATIONS = [
      'bright_star': 'ALPHA CIRCINI',
      'stars': [(42, 48, 2), (13, 2, 3), (8, 6, 3)],
      'lines': [(1, 0), (0, 2)]},
-    {'name': 'CEPHEUS', 'season': 'SUMMER', 'zodiac': False,
+    {'name': 'CEPHEUS', 'season': 'AUTUMN', 'zodiac': False,
      'bright_star': 'ALDERAMIN',
      'stars': [
               (29, 36, 2), (10, 2, 2), (26, 20, 2), (16, 46, 2), (38, 36, 2),
@@ -619,7 +619,7 @@ CONSTELLATIONS = [
               (30, 17, 3), (26, 4, 3), (41, 48, 3), (9, 2, 3), (17, 12, 3)
      ],
      'lines': [(2, 0), (0, 1), (1, 3), (3, 4), (4, 0)]},
-    {'name': 'EQUULEUS', 'season': 'SUMMER', 'zodiac': False,
+    {'name': 'EQUULEUS', 'season': 'AUTUMN', 'zodiac': False,
      'bright_star': 'KITALPHA',
      'stars': [(19, 48, 3), (22, 3, 3), (31, 2, 3)],
      'lines': [(0, 1), (1, 2)]},
@@ -646,7 +646,7 @@ CONSTELLATIONS = [
      'bright_star': 'ALPHA APODIS',
      'stars': [(48, 33, 3), (7, 27, 3), (2, 17, 3), (13, 25, 3)],
      'lines': [(0, 1), (3, 2), (2, 1)]},
-    {'name': 'LACERTA', 'season': 'SUMMER', 'zodiac': False,
+    {'name': 'LACERTA', 'season': 'AUTUMN', 'zodiac': False,
      'bright_star': 'ALPHA LACERTAE',
      'stars': [
               (23, 8, 3), (32, 48, 3), (24, 16, 3), (27, 2, 3), (17, 27, 3),
@@ -717,7 +717,7 @@ CONSTELLATIONS = [
      ],
      'lines': [(1, 4), (4, 0), (0, 2), (2, 3), (3, 1)]},
     {'name': 'MICROSCOPIUM', 'season': 'AUTUMN', 'zodiac': False,
-     'bright_star': 'ALPHA MICROSCOPII',
+     'bright_star': 'GAMMA MICROSCOPII',
      'stars': [(41, 48, 3), (9, 2, 3)],
      'lines': [(0, 1)]},
     {'name': 'OCTANS', 'season': 'AUTUMN', 'zodiac': False,

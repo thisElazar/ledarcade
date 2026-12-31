@@ -59,9 +59,8 @@ def _wavelength_to_rgb(nm):
 
 
 # Element spectral data: (symbol, name, group, [(wavelength_nm, intensity 0-1), ...])
-# Most He, Ne, Ar, Kr, Xe, Hg, Cu, Zn and Fe positions match the NIST lines
-# shipped with the rascal and PypeIt calibration packages. Not found there:
-# Xe 462.4, 467.1, 529.2, 541.9, 597.0, Hg 615.0 and Zn 530.9, 589.4.
+# Every position is within 0.11 nm of a line of the neutral or once-ionized
+# atom in the NIST Atomic Spectra Database (wavelengths in air).
 # Intensities are set by eye: measured ones depend on the lamp.
 ELEMENTS = [
     ('H', 'HYDROGEN', 'nonmetal', [
@@ -99,7 +98,7 @@ ELEMENTS = [
     ]),
     ('Xe', 'XENON', 'noble', [
         (462.4, 0.6), (467.1, 0.4), (473.4, 0.5), (480.7, 0.7),
-        (492.3, 0.4), (529.2, 0.5), (541.9, 0.3), (597.0, 0.4),
+        (492.3, 0.4), (529.2, 0.5), (541.9, 0.3), (597.6, 0.4),
         (712.0, 0.5), (764.2, 0.5),
     ]),
     ('Hg', 'MERCURY', 'transition', [
@@ -132,7 +131,7 @@ ELEMENTS = [
     ('N', 'NITROGEN', 'nonmetal', [
         (395.6, 0.35), (399.5, 0.4), (404.1, 0.45),
         (444.7, 0.3), (460.1, 0.2), (463.1, 0.25), (500.5, 0.2),
-        (567.0, 0.15), (575.3, 0.2), (648.3, 0.3),
+        (568.0, 0.15), (575.3, 0.2), (648.3, 0.3),
     ]),
     ('O', 'OXYGEN', 'nonmetal', [
         (394.7, 0.3), (407.6, 0.2), (436.8, 0.25), (441.5, 0.3),
@@ -182,7 +181,7 @@ class Spectroscope(Visual):
     description = "Element emission spectra"
     category = "science_micro"
     GUIDE = {
-        'desc': 'Emission lines of twenty elements at their real wavelengths, from violet at 380 nm to deep red at 780 nm. Taller, brighter lines are the stronger ones, roughly: true strengths depend on the lamp. Each element has a unique fingerprint of spectral lines — this is how we know what distant stars are made of.',
+        'desc': 'Emission lines of twenty elements at their real wavelengths, from violet at 380 nm to deep red at 780 nm. Taller, brighter lines are the stronger ones, roughly: true strengths depend on the lamp. Some lines, like most of nitrogen’s, come from atoms that have lost an electron. Each element has a unique fingerprint of spectral lines — this is how we know what distant stars are made of.',
         'legend': {
             'H SPECTRUM': "The letters before SPECTRUM are the element's chemical symbol (H is hydrogen).",
         },

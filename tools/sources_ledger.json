@@ -941,7 +941,7 @@
      "claim": "Nearer the loop is quieter",
      "source": "Wikipedia, Theremin",
      "evidence": "visuals/theremin.py",
-     "checked": "2026-12-30",
+     "checked": "2026-12-31",
      "verdict": "correct",
      "url": "https://en.wikipedia.org/wiki/Theremin",
      "proposed_claim": "",
@@ -1199,6 +1199,19 @@
      "code_matches": "yes",
      "code_note": "C-14 kept at 5730 y (5700 y there).",
      "ruling": ""
+    },
+    {
+     "kind": "data",
+     "claim": "Every step and half-life of the seven chains",
+     "source": "radioactivedecay Python package (ICRP-107 data)",
+     "evidence": "",
+     "checked": "2026-12-31",
+     "verdict": "correct",
+     "url": "https://github.com/radioactivedecay/radioactivedecay",
+     "proposed_claim": "",
+     "code_matches": "yes",
+     "code_note": "",
+     "ruling": "All steps, modes and half-lives agree within rounding, including the excited forms Pa-234m and Ba-137m."
     }
    ]
   },
@@ -1474,15 +1487,15 @@
     {
      "kind": "data",
      "claim": "French daughter sauces",
-     "source": "Wikipedia, one article per sauce",
+     "source": "Escoffier, A Guide to Modern Cookery (Project Gutenberg), recipes 22-33, 44, 52, 62, 64, 65, 91, 92, 95, 99 and 104, and the Maltese, cream and supreme sauces; Wikipedia for present-day versions",
      "evidence": "visuals/sauces.py",
-     "checked": "2026-12-30",
+     "checked": "2026-12-31",
      "verdict": "correct",
-     "url": "https://en.wikipedia.org/wiki/French_mother_sauces",
+     "url": "https://www.gutenberg.org/ebooks/71395",
      "proposed_claim": "",
      "code_matches": "yes",
      "code_note": "",
-     "ruling": "Read for 14 sauces, including Hollandaise for CHORON, MALTAISE and MOUSSELINE. SUPREME, ALLEMANDE and NORMANDY were corrected."
+     "ruling": "Every French daughter sauce is in Escoffier with the additions we list. He binds NANTUA with crayfish butter, names MALTAISE 'Maltese', and adds brandy and tomato sauce to CHASSEUR."
     },
     {
      "kind": "data",
@@ -1571,15 +1584,15 @@
     {
      "kind": "data",
      "claim": "BAGEL and DETROIT water",
-     "source": "Wikipedia, Bagel and Detroit-style pizza",
+     "source": "King Arthur Baking, Bagels and Bialys workbook; Ooni, Pizza dough hydration; Wikipedia, Bagel",
      "evidence": "visuals/baking.py",
-     "checked": "2026-12-30",
+     "checked": "2026-12-31",
      "verdict": "correct",
-     "url": "https://en.wikipedia.org/wiki/Detroit-style_pizza",
+     "url": "https://ooni.com/blogs/ooni-insights/pizza-dough-hydration-explained",
      "proposed_claim": "",
      "code_matches": "yes",
      "code_note": "",
-     "ruling": "Bagels take about 50 to 57% water and Detroit 70% or more. DETROIT was raised from 65 to 70."
+     "ruling": "Ooni gives Detroit 70 to 80% water; ours is 70. The King Arthur bagel works out at 58% water, and Wikipedia gives 50 to 57; ours is 55."
     },
     {
      "kind": "data",
@@ -1649,15 +1662,15 @@
     {
      "kind": "data",
      "claim": "Typical bread salt and yeast",
-     "source": "Wikipedia, Baker percentage",
+     "source": "King Arthur Baking, Baker's percentage",
      "evidence": "visuals/baking.py",
-     "checked": "2026-12-30",
+     "checked": "2026-12-31",
      "verdict": "correct",
-     "url": "https://en.wikipedia.org/wiki/Baker_percentage",
+     "url": "https://www.kingarthurbaking.com/pro/reference/bakers-percentage",
      "proposed_claim": "",
      "code_matches": "yes",
      "code_note": "",
-     "ruling": "2 salt and 1 yeast, as in the common formulation."
+     "ruling": "Its white bread is 50 lb flour, 1 lb salt and 0.6 lb yeast, which is 2% and 1.2%."
     },
     {
      "kind": "data",
@@ -2099,15 +2112,15 @@
     {
      "kind": "credit",
      "claim": "After the Kuramoto model",
-     "source": "Wikipedia, Kuramoto model",
+     "source": "Kuramoto, Self-entrainment of a population of coupled non-linear oscillators (Crossref record); Wikipedia, Kuramoto model, for the equations",
      "evidence": "visuals/fireflies.py:6",
-     "checked": "2026-12-30",
+     "checked": "2026-12-31",
      "verdict": "correct",
-     "url": "https://en.wikipedia.org/wiki/Kuramoto_model",
+     "url": "https://doi.org/10.1007/BFb0013365",
      "proposed_claim": "",
      "code_matches": "partly",
      "code_note": "Pulse coupling with a sine phase term; guide now says a pulsed cousin of the model.",
-     "ruling": "A model of oscillators falling into step, which is what the visual simulates.",
+     "ruling": "Matches.",
      "researcher_note": "Carried over 2026-09-25 from the hand-typed CREDITS roll when the roll became generated from this ledger. Not verified."
     }
    ]
@@ -2139,11 +2152,11 @@
     {
      "kind": "credit",
      "claim": "Kepler & Newton",
-     "source": "Wikipedia, Kepler's laws of planetary motion",
+     "source": "OpenStax, Astronomy 2e, 3.1 The Laws of Planetary Motion and 3.3 Newton's Universal Law of Gravitation",
      "evidence": "credits roll only; visuals/orbits.py:4 says only Newtonian gravity",
-     "checked": "2026-12-30",
+     "checked": "2026-12-31",
      "verdict": "correct",
-     "url": "https://en.wikipedia.org/wiki/Kepler%27s_laws_of_planetary_motion",
+     "url": "https://openstax.org/books/astronomy-2e/pages/3-1-the-laws-of-planetary-motion",
      "proposed_claim": "",
      "code_matches": "",
      "code_note": "",
@@ -2153,15 +2166,28 @@
     {
      "kind": "data",
      "claim": "Planet year lengths",
-     "source": "Wikipedia, one article per planet",
+     "source": "NASA, Planetary Fact Sheet",
      "evidence": "visuals/orbits.py",
-     "checked": "2026-12-30",
+     "checked": "2026-12-31",
      "verdict": "correct",
-     "url": "https://en.wikipedia.org/wiki/Saturn",
+     "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/",
      "proposed_claim": "",
      "code_matches": "partly",
      "code_note": "Labels give real years; on-screen speeds follow squeezed orbits, and the guide says so.",
-     "ruling": "Mars, Jupiter, Saturn, Uranus and Neptune read; rounded values match. Mercury, Venus and Earth agree with Kepler's third law."
+     "ruling": "Periods in days: 88.0, 224.7, 365.2, 687.0, 4331, 10,747, 30,589 and 59,800. In whole years Neptune is 164 here and 165 in OpenStax, Astronomy 2e, table 3.2 (164.82)."
+    },
+    {
+     "kind": "data",
+     "claim": "Captions of the eight planets: smallest, hottest, farthest and so on",
+     "source": "NASA, Planetary Fact Sheet and planet pages; OpenStax, Astronomy 2e, 9.5",
+     "evidence": "",
+     "checked": "2026-12-31",
+     "verdict": "correct",
+     "url": "https://science.nasa.gov/venus/venus-facts/",
+     "proposed_claim": "",
+     "code_matches": "yes",
+     "code_note": "",
+     "ruling": "NASA calls Venus the hottest planet; Mercury has the smallest diameter and Neptune the greatest distance in the fact sheet."
     }
    ]
   },
@@ -2172,15 +2198,15 @@
     {
      "kind": "credit",
      "claim": "Newton 1704; Snell's law",
-     "source": "Wikipedia, Opticks and Snell's law",
+     "source": "Newton, Opticks, preface signed April 1, 1704 (Project Gutenberg); OpenStax, University Physics 3, 1.3 Refraction",
      "evidence": "visuals/optics.py:176",
-     "checked": "2026-12-30",
+     "checked": "2026-12-31",
      "verdict": "correct",
-     "url": "https://en.wikipedia.org/wiki/Opticks",
+     "url": "https://www.gutenberg.org/ebooks/33504",
      "proposed_claim": "",
      "code_matches": "yes",
      "code_note": "Search excerpt only.",
-     "ruling": "Opticks was published in 1704; the law of refraction carries Snell's name.",
+     "ruling": "Matches the original book and the textbook.",
      "researcher_note": "Carried over 2026-09-25 from the hand-typed CREDITS roll when the roll became generated from this ledger. Not verified."
     },
     {
@@ -2205,15 +2231,15 @@
     {
      "kind": "credit",
      "claim": "Mandelbrot · Julia · Sierpinski · Koch",
-     "source": "Wikipedia, Mandelbrot set, Julia set, Sierpinski triangle and Koch snowflake",
+     "source": "MacTutor (University of St Andrews), biographies of Mandelbrot, Julia, Sierpinski and Koch",
      "evidence": "visuals/fractals.py:4",
-     "checked": "2026-12-30",
+     "checked": "2026-12-31",
      "verdict": "correct",
-     "url": "https://en.wikipedia.org/wiki/Mandelbrot_set",
+     "url": "https://mathshistory.st-andrews.ac.uk/Biographies/Mandelbrot/",
      "proposed_claim": "",
      "code_matches": "",
      "code_note": "",
-     "ruling": "Each is named after the person credited.",
+     "ruling": "Each biography names the fractal credited.",
      "researcher_note": "Carried over 2026-09-25 from the hand-typed CREDITS roll when the roll became generated from this ledger. Not verified."
     }
    ]
@@ -2235,6 +2261,19 @@
      "code_note": "Star magnitude classes match. Current Stellarium figures differ from the shipped ones for SCORPIUS, URSA MAJOR and CETUS; shipped geometry was left alone.",
      "ruling": "",
      "researcher_note": "Carried over 2026-09-25 from the hand-typed CREDITS roll when the roll became generated from this ledger. Not verified."
+    },
+    {
+     "kind": "data",
+     "claim": "Brightest star and season of all 88 constellations",
+     "source": "Hipparcos magnitudes for the brightest star; seasons worked out from official boundaries; names compared with Wikipedia",
+     "evidence": "",
+     "checked": "2026-12-31",
+     "verdict": "correct",
+     "url": "https://github.com/ofrohn/d3-celestial",
+     "proposed_claim": "",
+     "code_matches": "yes",
+     "code_note": "",
+     "ruling": "Placing each area by its middle right ascension gives our season for 83 of 88. The other five (Cancer, Libra, Carina, Circinus, Microscopium) lie within about 20 minutes of a season line."
     }
    ]
   },
@@ -2278,15 +2317,15 @@
     {
      "kind": "credit",
      "claim": "Nagel & Schreckenberg, 1992",
-     "source": "Wikipedia, Nagel-Schreckenberg model",
+     "source": "Nagel & Schreckenberg, A cellular automaton model for freeway traffic, Journal de Physique I, 1992 (Crossref record)",
      "evidence": "visuals/highway.py:2",
-     "checked": "2026-12-30",
+     "checked": "2026-12-31",
      "verdict": "correct",
-     "url": "https://en.wikipedia.org/wiki/Nagel%E2%80%93Schreckenberg_model",
+     "url": "https://doi.org/10.1051/jp1:1992277",
      "proposed_claim": "",
      "code_matches": "yes",
      "code_note": "Search excerpt only.",
-     "ruling": "Cites the 1992 paper by both authors.",
+     "ruling": "Authors, title and year match.",
      "researcher_note": "Carried over 2026-09-25 from the hand-typed CREDITS roll when the roll became generated from this ledger. Not verified."
     }
    ]
@@ -2318,15 +2357,15 @@
     {
      "kind": "credit",
      "claim": "Snell's law",
-     "source": "Wikipedia, Seismic wave",
+     "source": "OpenStax, University Physics 3, 1.3 Refraction (Snell's law); Wikipedia, Seismic wave, for its use in the Earth",
      "evidence": "visuals/seismic.py:6",
-     "checked": "2026-12-30",
+     "checked": "2026-12-31",
      "verdict": "correct",
-     "url": "https://en.wikipedia.org/wiki/Seismic_wave",
+     "url": "https://openstax.org/books/university-physics-volume-3/pages/1-3-refraction",
      "proposed_claim": "",
      "code_matches": "",
      "code_note": "",
-     "ruling": "P waves refract at the core and leave a shadow zone.",
+     "ruling": "Matches.",
      "researcher_note": "Carried over 2026-09-25 from the hand-typed CREDITS roll when the roll became generated from this ledger. Not verified."
     },
     {
@@ -2345,15 +2384,15 @@
     {
      "kind": "data",
      "claim": "Oldham 1906 (core); Jeffreys (liquid)",
-     "source": "Wikipedia, Richard Dixon Oldham and Harold Jeffreys",
+     "source": "Oldham, The Constitution of the Interior of the Earth, as Revealed by Earthquakes, 1906; OpenStax, Astronomy 2e, 8.1 (liquid outer core); Wikipedia, Harold Jeffreys, for the credit",
      "evidence": "visuals/seismic.py",
-     "checked": "2026-12-30",
+     "checked": "2026-12-31",
      "verdict": "correct",
-     "url": "https://en.wikipedia.org/wiki/Richard_Dixon_Oldham",
+     "url": "https://doi.org/10.1144/gsl.jgs.1906.062.01-04.21",
      "proposed_claim": "",
      "code_matches": "yes",
      "code_note": "",
-     "ruling": "Oldham 1906 matches. Jeffreys and the liquid core match, but the year 1926 was not in the page, so it was taken off the screen."
+     "ruling": "The Crossref record and opening paragraph of the 1906 paper were read, not the whole paper. That Jeffreys showed the core is liquid rests on Wikipedia."
     }
    ]
   },
@@ -2490,28 +2529,28 @@
     {
      "kind": "data",
      "claim": "2/2 twill, and herringbone as a twill whose reversal swaps warp floats for weft floats",
-     "source": "Wikipedia, Twill and Herringbone (cloth)",
+     "source": "CottonWorks (Cotton Incorporated), Basic Woven Fabric Designs; Wikipedia, Herringbone (cloth), for the swap of floats",
      "evidence": "visuals/weaving.py WEAVES",
-     "checked": "2026-12-30",
+     "checked": "2026-12-31",
      "verdict": "correct",
-     "url": "https://en.wikipedia.org/wiki/Herringbone_(cloth)",
+     "url": "https://cottonworks.com/learning-hub/weaving/basic-woven-fabric-designs/",
      "proposed_claim": "",
      "code_matches": "yes",
      "code_note": "TWILL steps one end per pick on 4 ends x 4 picks. HERRINGBONE reverses every 8 ends with the break; the old draft reversed without it. Eight ends per direction is our choice. The search excerpt did not itself state the one-end step.",
-     "ruling": "Both match, including the break at each reversal."
+     "ruling": "\"The herringbone weave is a product of a 2 x 2 right-hand twill variation\" in which the draw is offset where it reverses."
     },
     {
      "kind": "data",
      "claim": "Denim is a 3/1 warp-faced twill with indigo warp and undyed weft",
-     "source": "Wikipedia, Twill and Denim",
+     "source": "CottonWorks (Cotton Incorporated), Denim Construction and Basic Woven Fabric Designs",
      "evidence": "visuals/weaving.py WEAVES",
-     "checked": "2026-12-30",
+     "checked": "2026-12-31",
      "verdict": "correct",
-     "url": "https://en.wikipedia.org/wiki/Denim",
+     "url": "https://cottonworks.com/learning-hub/denim/denim-construction/",
      "proposed_claim": "",
      "code_matches": "yes",
      "code_note": "DENIM is 3/1. Sources also describe 2/1 denims. The Nimes origin shown before is disputed and is no longer shown.",
-     "ruling": "3/1 warp-faced twill, dyed warp, white weft."
+     "ruling": "Warp dyed with indigo, filling left undyed. 3 x 1 right-hand twill is the most common twill in bottom-weight fabrics."
     },
     {
      "kind": "data",
@@ -2695,15 +2734,15 @@
     {
      "kind": "data",
      "claim": "Square knot: never join two ropes with it",
-     "source": "Wikipedia, Reef knot (search excerpt)",
+     "source": "Animated Knots, Square Knot, quoting The Ashley Book of Knots, page 258",
      "evidence": "visuals/knots.py",
-     "checked": "2026-12-30",
+     "checked": "2026-12-31",
      "verdict": "correct",
-     "url": "https://en.wikipedia.org/wiki/Reef_knot",
+     "url": "https://www.animatedknots.com/square-knot",
      "proposed_claim": "",
      "code_matches": "yes",
      "code_note": "",
-     "ruling": "Page opened 2026-12-30; it says this."
+     "ruling": "\"There have probably been more lives lost as a result of using a Square Knot as a bend ... than from the failure of any other half dozen knots combined.\""
     }
    ]
   },
@@ -2804,28 +2843,28 @@
     {
      "kind": "data",
      "claim": "Roux is equal parts fat and flour by weight",
-     "source": "Wikipedia, Roux",
+     "source": "Flavors of the Saucier (college textbook), thickening chapter; Escoffier, A Guide to Modern Cookery (Project Gutenberg)",
      "evidence": "visuals/pantry.py",
-     "checked": "2026-12-30",
+     "checked": "2026-12-31",
      "verdict": "correct",
-     "url": "https://en.wikipedia.org/wiki/Roux",
+     "url": "https://workforce.libretexts.org/Bookshelves/Food_Production_Service_and_Culinary_Arts/Flavors_of_the_Saucier%3A_Stocks_Sauces_and_Soups_(Zeringue_and_Thibodeaux)",
      "proposed_claim": "",
      "code_matches": "yes",
      "code_note": "",
-     "ruling": "Matches. Cooking times were not in the article."
+     "ruling": "\"Cooking the flour with an equal weight of butter.\" Escoffier uses nearly equal weights, 8 oz butter to 9 oz flour. Cooking times are not given."
     },
     {
      "kind": "data",
      "claim": "BOUQUET GARNI and SACHET contents",
-     "source": "Wikipedia, Bouquet garni",
+     "source": "Escoffier, A Guide to Modern Cookery (Project Gutenberg), recipe 176, for the bouquet garni; Wikipedia, Bouquet garni, for the sachet",
      "evidence": "visuals/pantry.py",
-     "checked": "2026-12-30",
+     "checked": "2026-12-31",
      "verdict": "correct",
-     "url": "https://en.wikipedia.org/wiki/Bouquet_garni",
+     "url": "https://www.gutenberg.org/ebooks/71395",
      "proposed_claim": "",
      "code_matches": "yes",
      "code_note": "",
-     "ruling": "Contents match. The article gives no fixed amounts."
+     "ruling": "Escoffier: parsley stalks, bay and thyme. Amounts vary by cook."
     },
     {
      "kind": "data",
@@ -2953,13 +2992,13 @@
      "claim": "Live lunar phase",
      "source": "Meeus, Astronomical Algorithms, ch. 48 terms (from memory), checked by computation against PyEphem 2025-2033",
      "evidence": "visuals/moon.py",
-     "checked": "2026-12-30",
+     "checked": "2026-12-31",
      "verdict": "correct",
-     "url": "",
+     "url": "https://rhodesmill.org/pyephem/",
      "proposed_claim": "",
      "code_matches": "yes",
      "code_note": "Within 0.82 h at every new, quarter and full moon.",
-     "ruling": ""
+     "ruling": "Recomputed with PyEphem 4.2.1 every 37 hours from 2026 to 2040: never more than 0.53 degrees, about an hour, off."
     }
    ]
   },
@@ -2970,15 +3009,15 @@
     {
      "kind": "credit",
      "claim": "Watts & Strogatz 1998; Barabasi & Albert 1999",
-     "source": "Wikipedia, Watts-Strogatz model and Barabasi-Albert model",
+     "source": "Watts & Strogatz, Collective dynamics of 'small-world' networks, Nature, 1998; Barabasi & Albert, Emergence of Scaling in Random Networks, Science, 1999 (Crossref records)",
      "evidence": "visuals/network.py",
-     "checked": "2026-12-30",
+     "checked": "2026-12-31",
      "verdict": "correct",
-     "url": "https://en.wikipedia.org/wiki/Watts%E2%80%93Strogatz_model",
+     "url": "https://doi.org/10.1126/science.286.5439.509",
      "proposed_claim": "",
      "code_matches": "yes",
      "code_note": "",
-     "ruling": "Names and years match."
+     "ruling": "Authors, titles and years match."
     }
    ]
   },
@@ -3034,15 +3073,15 @@
     {
      "kind": "data",
      "claim": "Discovered 1858",
-     "source": "Search excerpts, Wikipedia and MacTutor",
+     "source": "MacTutor (University of St Andrews), biographies of Mobius and Listing",
      "evidence": "visuals/mobius.py",
-     "checked": "2026-12-30",
+     "checked": "2026-12-31",
      "verdict": "correct",
-     "url": "https://en.wikipedia.org/wiki/M%C3%B6bius_strip",
+     "url": "https://mathshistory.st-andrews.ac.uk/Biographies/Mobius/",
      "proposed_claim": "",
      "code_matches": "yes",
      "code_note": "",
-     "ruling": "Page opened 2026-12-30: found independently by Listing and Mobius in 1858; Roman mosaics show the shape earlier."
+     "ruling": "Both found it independently in 1858; MacTutor notes Mobius was not the first to describe it."
     }
    ]
   },
@@ -3053,15 +3092,15 @@
     {
      "kind": "data",
      "claim": "Comanche-style voxel space",
-     "source": "Search excerpt",
+     "source": "S. Macke, VoxelSpace (reimplementation and explanation)",
      "evidence": "visuals/drift3d.py",
-     "checked": "2026-12-30",
+     "checked": "2026-12-31",
      "verdict": "correct",
-     "url": "https://en.wikipedia.org/wiki/Voxel_Space",
+     "url": "https://github.com/s-macke/VoxelSpace",
      "proposed_claim": "",
      "code_matches": "yes",
      "code_note": "",
-     "ruling": "Page opened 2026-12-30; it says this."
+     "ruling": "It names Comanche, by NovaLogic, 1992, as the game that used the technique."
     }
    ]
   },
@@ -3072,15 +3111,15 @@
     {
      "kind": "data",
      "claim": "Water cycle stages",
-     "source": "Wikipedia, Water cycle",
+     "source": "US Geological Survey, Water Science School; Wikipedia, Water cycle, for the stage names",
      "evidence": "visuals/watercycle.py",
-     "checked": "2026-12-30",
+     "checked": "2026-12-31",
      "verdict": "correct",
-     "url": "https://en.wikipedia.org/wiki/Water_cycle",
+     "url": "https://www.usgs.gov/water-science-school/science/water-cycle",
      "proposed_claim": "",
      "code_matches": "yes",
      "code_note": "",
-     "ruling": "Evaporation, condensation, precipitation, infiltration and runoff all match."
+     "ruling": "Matches."
     }
    ]
   },
@@ -3091,15 +3130,15 @@
     {
      "kind": "data",
      "claim": "Cells and atom positions from published structures",
-     "source": "Per-entry source fields in visuals/lattice_data.py (ASE, AFLOW prototypes via pymatgen, xraylib, COD numbers)",
+     "source": "ASE reference states; AFLOW prototypes in pymatgen; per-entry source fields in visuals/lattice_data.py",
      "evidence": "visuals/lattice.py",
-     "checked": "2026-12-30",
+     "checked": "2026-12-31",
      "verdict": "imprecise",
-     "url": "",
+     "url": "https://github.com/materialsproject/pymatgen",
      "proposed_claim": "",
      "code_matches": "yes",
      "code_note": "Jadeite positions, one malachite O and mullite O sites were not re-read in the source; checked by bond lengths.",
-     "ruling": ""
+     "ruling": "Elements match ASE, every AFLOW-sourced cell matches its prototype, and computed densities are sensible. The Crystallography Open Database did not answer, so jadeite, one malachite O and the mullite O sites are still checked only by bond lengths and density."
     }
    ]
   },
@@ -3119,6 +3158,19 @@
      "code_matches": "yes",
      "code_note": "",
      "ruling": ""
+    },
+    {
+     "kind": "data",
+     "claim": "Sequences, disulfide bridges and descriptions of 42 peptides",
+     "source": "RCSB Protein Data Bank files for structures; one PubMed abstract per caption; Jordan 2009 for the hepcidin bridges",
+     "evidence": "OXYTOCIN: Jurek 2018, PMID 29897293; VASOPRESSIN: Christ-Crain 2021, PMID 34718110; GLUCAGON: Bansal 2008, PMID 18647881; SOMATOSTATIN: Brazeau 1973, PMID 4682131; CALCITONIN: Plosker 1996, PMID 8935399; GnRH: White 2023, PMID 36542769; GASTRIN: Schubert 2016, PMID 27607343; MOTILIN: Kitazawa 2021, PMID 34497583; MET-ENKEPHALIN: Shenoy 2023, PMID 30422494; SUBSTANCE P: MacDonald 2024, PMID 38076807; NEUROPEPTIDE Y: Tanaka 2021, PMID 34298907; BETA-ENDORPHIN: Boecker 2008, PMID 18296435; DYNORPHIN A: Holland 2026, PMID 41578733; NEUROTENSIN: Kitabgi 1989, PMID 2545433; OREXIN-A: Falup-Pecurariu 2021, PMID 33603879; OREXIN-B: Sakurai 1998, PMID 9491897; BRADYKININ: Dray 1993, PMID 7681240; ANGIOTENSIN II: Bader 2024, PMID 38362781; ANP: McMurray 1993, PMID 8485332; ENDOTHELIN-1: Yanagisawa 1988, PMID 2451132; MAGAININ 2: Zasloff 1987, PMID 3299384; MELITTIN: Sun 2024, PMID 38844421; DEFENSIN: Fu 2023, PMID 37574471; LL-37: Svensson 2025, PMID 40063262; GRAMICIDIN S: Tikhomirov 2026, PMID 41082496; NISIN: Hansen 1994, PMID 8142045; TACHYPLESIN: Shigenaga 1990, PMID 2250028; CONOTOXIN: McIntosh 1994, PMID 8206995; ZICONOTIDE: Smith 2009, PMID 19707262; CHLOROTOXIN: NLM 2004, PMID 20641519; APAMIN: Gu 2020, PMID 32204567; SHK TOXIN: Beeton 2011, PMID 21824083; EXENDIN-4: Bray 2006, PMID 16484515; ACTH: Hill 2008, PMID 18787373; SECRETIN: Tirkes 2009, PMID 19687722; GLUTATHIONE: Polonikov 2026, PMID 42899816; HEPCIDIN: Weiss 2019, PMID 30401705; VIP: Siddappa 2019, PMID 31609932; KALATA B1: Colgrave 2004, PMID 15147180; AMYLOID: Hardy 2002, PMID 12130773; CRAMBIN: Schrader-Fischer 1994, PMID 7816048",
+     "checked": "2026-12-31",
+     "verdict": "correct",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/19553669/",
+     "proposed_claim": "",
+     "code_matches": "yes",
+     "code_note": "",
+     "ruling": "Each structure was compared with its PDB file. Captions were matched to PubMed abstracts, not full papers. The insulin caption (pig, B chain) follows its PDB file."
     }
    ]
   },
@@ -3138,6 +3190,19 @@
      "code_matches": "yes",
      "code_note": "Every Ca matched its file.",
      "ruling": ""
+    },
+    {
+     "kind": "data",
+     "claim": "Structures, names and captions of 24 proteins",
+     "source": "RCSB Protein Data Bank files for structures; one PubMed abstract per caption; Nobel Prize in Chemistry 2004 for ubiquitin",
+     "evidence": "MYOGLOBIN: Vanek 2023, PMID 31334976; LYSOZYME: Nawaz 2022, PMID 36234848; GFP: Chalfie 1994, PMID 8303295; HEMOGLOBIN: Faggiano 2022, PMID 34776270; CYTOCHROME C: Waltz 2025, PMID 40112058; COLLAGEN: Leitinger 2011, PMID 21568710; RIBOSOMAL: Nomura 2003, PMID 12705832; HYDROPHOBIN: Grunér 2012, PMID 22315927; ATP SYNTHASE: Frasch 2022, PMID 36081786; K CHANNEL: Doyle 1998, PMID 9525859; FERREDOXIN: Mrnjavac 2024, PMID 39083571; PRION: Zahn 2000, PMID 10618385; THIOREDOXIN: Lu 2014, PMID 23899494; PLASTOCYANIN: Malone 2021, PMID 33460588; THAUMATIN: Zemanek 1995, PMID 8573283; RHODOPSIN: Palczewski 2000, PMID 10926528; P53: Lane 1992, PMID 1614522; SYNUCLEIN: Mehra 2019, PMID 30853581; HISTONE: Luger 1997, PMID 9305837; CRAMBIN: Schrader-Fischer 1994, PMID 7816048; AMYLOID: Hardy 2002, PMID 12130773; RUBISCO: Flamholz 2019, PMID 31259528; INSULIN: Bansal 2008, PMID 18647881; UBIQUITIN: nobelprize.org/prizes/chemistry/2004",
+     "checked": "2026-12-31",
+     "verdict": "correct",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/31259528/",
+     "proposed_claim": "",
+     "code_matches": "yes",
+     "code_note": "",
+     "ruling": "Each structure was compared with its PDB file. Captions were matched to PubMed abstracts, not full papers. Rubisco as the most abundant enzyme in the biosphere is from Flamholz 2019."
     }
    ]
   },
@@ -3148,15 +3213,15 @@
     {
      "kind": "data",
      "claim": "PubChem 3D conformers; salts and SOAP built with RDKit; solids cut from crystal cells",
-     "source": "RDKit, Shannon radii; per-entry source strings",
+     "source": "chemicals Python package, whose structures and names come largely from PubChem; Wikipedia for nicotine and theanine; RDKit",
      "evidence": "visuals/molecule.py",
-     "checked": "2026-12-30",
+     "checked": "2026-12-31",
      "verdict": "correct",
-     "url": "",
+     "url": "https://github.com/CalebBell/chemicals",
      "proposed_claim": "",
      "code_matches": "yes",
      "code_note": "PubChem was not reopened this time.",
-     "ruling": ""
+     "ruling": "PubChem itself was busy, so structures were compared with a package built from it. All 112 formulas match their atoms. Atom-by-atom links match for every molecule that has a like-for-like record; salts, crystal pieces and ring forms of the sugars are written differently there. Handedness read from the coordinates: MSG and cream of tartar were mirror images and are now fixed."
     }
    ]
   },
@@ -3167,15 +3232,15 @@
     {
      "kind": "data",
      "claim": "Line positions",
-     "source": "NIST line lists shipped with rascal and PypeIt",
+     "source": "NIST Atomic Spectra Database, neutral and once-ionized spectra, 370-790 nm, air wavelengths",
      "evidence": "visuals/spectroscope.py",
-     "checked": "2026-12-30",
-     "verdict": "imprecise",
-     "url": "",
+     "checked": "2026-12-31",
+     "verdict": "correct",
+     "url": "https://physics.nist.gov/PhysRefData/ASD/lines_form.html",
      "proposed_claim": "",
      "code_matches": "yes",
      "code_note": "Eight lines not found there are named in the code. Intensities by eye.",
-     "ruling": ""
+     "ruling": "Every line is within 0.11 nm of a NIST line. Xenon 597.0 became 597.6 and nitrogen 567.0 became 568.0. Intensities are set by eye, as the guide says."
     }
    ]
   },
@@ -3188,13 +3253,13 @@
      "claim": "Shells of all 118 elements",
      "source": "mendeleev Python package",
      "evidence": "visuals/periodic.py",
-     "checked": "2026-12-30",
-     "verdict": "imprecise",
-     "url": "https://pypi.org/project/mendeleev/",
+     "checked": "2026-12-31",
+     "verdict": "correct",
+     "url": "https://github.com/lmmentel/mendeleev",
      "proposed_claim": "",
      "code_matches": "yes",
      "code_note": "Ds and Rg differ; 104 and up are labelled PREDICTED.",
-     "ruling": ""
+     "ruling": "Names, symbols and shells compared with mendeleev 1.4.0. Only darmstadtium and roentgenium differ, where both sides are predictions; 104 and up are labelled PREDICTED."
     }
    ]
   },
@@ -3243,15 +3308,28 @@
     {
      "kind": "data",
      "claim": "Orbital shapes and molecular-orbital captions",
-     "source": "Wikipedia, Atomic orbital, Molecular orbital and Orbital hybridisation",
+     "source": "OpenStax, Chemistry 2e, 6.3, 8.2 and 8.4",
      "evidence": "visuals/orbitals.py",
-     "checked": "2026-12-30",
+     "checked": "2026-12-31",
      "verdict": "correct",
-     "url": "https://en.wikipedia.org/wiki/Orbital_hybridisation",
+     "url": "https://openstax.org/books/chemistry-2e/pages/8-4-molecular-orbital-theory",
      "proposed_claim": "",
      "code_matches": "",
      "code_note": "",
-     "ruling": "Nodes, hybrid shapes and angles match. The shapes are computed from wave functions in the code."
+     "ruling": "Shapes, bonding and antibonding orbitals, paramagnetic O2, no stable He2, and metal bands all match."
+    },
+    {
+     "kind": "data",
+     "claim": "Node counts, bond examples and hybrid shapes",
+     "source": "OpenStax, Chemistry 2e, 6.3 and 8.2; Wikipedia, Orbital hybridisation, for d orbitals being an old model",
+     "evidence": "",
+     "checked": "2026-12-31",
+     "verdict": "correct",
+     "url": "https://openstax.org/books/chemistry-2e/pages/8-2-hybrid-atomic-orbitals",
+     "proposed_claim": "",
+     "code_matches": "yes",
+     "code_note": "",
+     "ruling": "Radial nodes n-l-1, sp2, sp3 and sp3d match. This textbook still teaches sp3d; that chemists have largely dropped it rests on Wikipedia."
     }
    ]
   },
@@ -3262,15 +3340,15 @@
     {
      "kind": "data",
      "claim": "Wavelengths, transitions and captions of the scenes",
-     "source": "Wikipedia, one article per scene",
+     "source": "NIST Atomic Spectra Database; OpenStax, University Physics 3, sections 6.2, 6.4, 7.6, 8.5, 9.6 and 9.7",
      "evidence": "visuals/electrons.py",
-     "checked": "2026-12-30",
-     "verdict": "imprecise",
-     "url": "https://en.wikipedia.org/wiki/Hydrogen_spectral_series",
+     "checked": "2026-12-31",
+     "verdict": "correct",
+     "url": "https://physics.nist.gov/PhysRefData/ASD/lines_form.html",
      "proposed_claim": "",
      "code_matches": "",
      "code_note": "",
-     "ruling": "Hydrogen lines, sodium 589 nm, silicon gap, dopants, beta decay, photoelectric effect and the SEM detector match. The neon lines were not found in a page."
+     "ruling": "Lines match NIST, including neon 640.2, 585.2 and 540.1 nm. Photoelectric, hydrogen, sodium, tunnelling, doping and diode scenes match the textbook. Finer wording was checked on Wikipedia."
     }
    ]
   },
@@ -3281,15 +3359,28 @@
     {
      "kind": "data",
      "claim": "Specimen names and what each scene shows",
-     "source": "Wikipedia, one article per specimen",
-     "evidence": "visuals/microscope.py",
-     "checked": "2026-12-30",
+     "source": "OpenStax, Biology 2e 23.3, 30.4 and 40.2; Anatomy and Physiology 2e 18.3; PubMed abstracts for the organisms",
+     "evidence": "SICKLE: Kato 2018, PMID 29542687; DIATOM: Parikh 2025, PMID 40976062; PARAMECIUM: Watanabe 2016, PMID 27079173; BACILLUS: Baron 1996, PMID 21413260; POLLEN: Ahmad 2022, PMID 35411990",
+     "checked": "2026-12-31",
      "verdict": "correct",
-     "url": "https://en.wikipedia.org/wiki/Diatom",
+     "url": "https://openstax.org/books/biology-2e/pages/23-3-groups-of-protists",
      "proposed_claim": "",
      "code_matches": "",
      "code_note": "",
-     "ruling": "Names and main features match for the cells and microbes read. The pictures are our own drawings."
+     "ruling": "Names and what each scene shows match. The scenes are drawings, not micrographs."
+    },
+    {
+     "kind": "data",
+     "claim": "Drawings are our own, not images",
+     "source": "Our own drawings",
+     "evidence": "",
+     "checked": "2026-12-31",
+     "verdict": "not_an_attribution",
+     "url": "",
+     "proposed_claim": "",
+     "code_matches": "yes",
+     "code_note": "",
+     "ruling": "The guide says they are drawn scenes."
     }
    ]
   },
@@ -3300,15 +3391,28 @@
     {
      "kind": "data",
      "claim": "Codon table and amino-acid names",
-     "source": "Wikipedia, DNA and RNA codon tables",
+     "source": "OpenStax, Biology 2e, 15.1 The Genetic Code; the full table compared with Wikipedia, DNA and RNA codon tables",
      "evidence": "visuals/dna.py",
-     "checked": "2026-12-30",
+     "checked": "2026-12-31",
      "verdict": "correct",
-     "url": "https://en.wikipedia.org/wiki/DNA_and_RNA_codon_tables",
+     "url": "https://openstax.org/books/biology-2e/pages/15-1-the-genetic-code",
      "proposed_claim": "",
      "code_matches": "",
      "code_note": "",
-     "ruling": "Standard code, translation table 1; all 64 codons compared."
+     "ruling": "The textbook gives 64 triplets, three stops and AUG for methionine and start. Its table is a picture, so the 64 entries were compared with the Wikipedia table."
+    },
+    {
+     "kind": "data",
+     "claim": "Scrolling facts about DNA, chromatin, the genetic code and CRISPR",
+     "source": "OpenStax, Biology 2e, 14.2; Watson & Crick 1953; Nurk 2022 (genome size); Piovesan 2019 (DNA length); Watson 2024 (11 nm fiber); Jinek 2012 (Cas9)",
+     "evidence": "Watson & Crick 1953, PMID 13054692; GENOME: Nurk 2022, PMID 35357919; PIO: Piovesan 2019, PMID 30813969; 11NM: Watson 2024, PMID 39116133; CRISPR: Jinek 2012, PMID 22745249; HISTONE: Luger 1997, PMID 9305837; BASE EDIT: Mardenborough 2025, PMID 41197728",
+     "checked": "2026-12-31",
+     "verdict": "correct",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/30813969/",
+     "proposed_claim": "",
+     "code_matches": "yes",
+     "code_note": "",
+     "ruling": "2 nm helix: textbook. 3 billion base pairs: 3.055 billion per genome. 2 meters: 205 to 208 cm per cell. Finer wording was checked on Wikipedia."
     }
    ]
   },
@@ -3319,15 +3423,15 @@
     {
      "kind": "data",
      "claim": "BACKBEAT, ROCK and BLAST BEAT",
-     "source": "Wikipedia, Drum beat (printed notation)",
+     "source": "Open Music Theory (university textbook), Drumbeats, for the backbeat and rock beat; Wikipedia, Drum beat (printed notation), for BLAST BEAT and the hits",
      "evidence": "visuals/drummachine.py",
-     "checked": "2026-12-30",
+     "checked": "2026-12-31",
      "verdict": "correct",
-     "url": "https://en.wikipedia.org/wiki/Drum_beat",
+     "url": "https://viva.pressbooks.pub/openmusictheory/chapter/drumbeats/",
      "proposed_claim": "",
      "code_matches": "yes",
      "code_note": "",
-     "ruling": "Kick, snare and cymbal match the notation hit for hit."
+     "ruling": "The textbook: accents on beats two and four, usually on the snare, with cymbals in regular pulses. The hits were matched one by one to the Wikipedia notation."
     },
     {
      "kind": "data",
@@ -3358,28 +3462,28 @@
     {
      "kind": "data",
      "claim": "HALF TIME: snare on 3",
-     "source": "Wikipedia, Half-time (music)",
+     "source": "Open Music Theory (university textbook), Drumbeats, example 6; Wikipedia, Half-time (music)",
      "evidence": "visuals/drummachine.py",
-     "checked": "2026-12-30",
+     "checked": "2026-12-31",
      "verdict": "correct",
-     "url": "https://en.wikipedia.org/wiki/Half-time_(music)",
+     "url": "https://viva.pressbooks.pub/openmusictheory/chapter/drumbeats/",
      "proposed_claim": "",
      "code_matches": "yes",
      "code_note": "",
-     "ruling": "The second kick is our own."
+     "ruling": "The textbook describes half-time as a backbeat at half the pace. The snare on 3 and the count match Wikipedia. The second kick is our own."
     },
     {
      "kind": "data",
      "claim": "4 ON FLOOR and HOUSE",
-     "source": "Wikipedia, Four on the floor and House music",
+     "source": "Open Music Theory (university textbook), Drumbeats; Attack Magazine, Beat Dissected: Big House; Wikipedia, House music",
      "evidence": "visuals/drummachine.py",
-     "checked": "2026-12-30",
+     "checked": "2026-12-31",
      "verdict": "correct",
-     "url": "https://en.wikipedia.org/wiki/House_music",
+     "url": "https://www.attackmagazine.com/technique/beat-dissected/big-house/",
      "proposed_claim": "",
      "code_matches": "yes",
      "code_note": "",
-     "ruling": "Kick on every beat, clap on 2 and 4, hats off the beat, 115 to 130 BPM. The 16th-note hats are our own."
+     "ruling": "Attack builds house on a four-to-the-floor kick at 123 to 128 BPM. Clap, off-beat hats and the wider 115 to 130 range are from Wikipedia. The 16th-note hats are our own."
     },
     {
      "kind": "data",
@@ -3526,15 +3630,15 @@
     {
      "kind": "data",
      "claim": "Name meanings and home regions of 20 shapes",
-     "source": "Wikipedia, the article on each shape",
+     "source": "Treccani, Vocabolario (Italian dictionary), for 14 shapes; Wikipedia, the article on each shape, for the rest and for most regions",
      "evidence": "visuals/pasta.py",
-     "checked": "2026-12-30",
+     "checked": "2026-12-31",
      "verdict": "correct",
-     "url": "https://en.wikipedia.org/wiki/List_of_pasta",
+     "url": "https://www.treccani.it/vocabolario/orecchietta/",
      "proposed_claim": "",
      "code_matches": "yes",
      "code_note": "",
-     "ruling": "All 20 articles opened; the url is the index to them. Disputed name origins are marked on screen. CAVATAPPI corrected from the 1960s to the 1970s and CONCHIGLIE from Campania to southern Italy."
+     "ruling": "Treccani backs the name meanings of BUCATINI, FETTUCCINE, LINGUINE, FUSILLI, ORECCHIETTE, CAVATAPPI, STROZZAPRETI, PAPPARDELLE, RIGATONI, PENNE, FARFALLE and TORTELLINI, and calls the origins of MACARONI and RAVIOLI uncertain. It places ORECCHIETTE in Puglia, RAVIOLI in Genoa, and TORTELLINI and LASAGNA in Emilia-Romagna. It uses the name strozzapreti for Tuscany; the Romagna shape rests on Wikipedia."
     },
     {
      "kind": "data",
@@ -3558,15 +3662,15 @@
     {
      "kind": "data",
      "claim": "Origins, name meanings and typical spices of 20 blends",
-     "source": "Wikipedia, the article on each blend",
+     "source": "America's Test Kitchen, Spice Blends, for seven blends; Wikipedia, the article on each blend, for all 20",
      "evidence": "visuals/spices.py",
-     "checked": "2026-12-30",
+     "checked": "2026-12-31",
      "verdict": "correct",
-     "url": "https://en.wikipedia.org/wiki/Ras_el_hanout",
+     "url": "https://www.americastestkitchen.com/lessons/articles/1160-spice-blends",
      "proposed_claim": "",
      "code_matches": "yes",
      "code_note": "",
-     "ruling": "All 20 articles opened; the url is the first of them. BERBERE, ADVIEH, CHILI POWDER, ADOBO and MADRAS CURRY now list the spices their articles give; lavender was dropped from HERBES DE PROVENCE as a North American addition. Cooks vary all of them."
+     "ruling": "The test kitchen backs HERBES DE PROVENCE, curry powder, ZA'ATAR, FIVE SPICE, RAS EL HANOUT, GARAM MASALA and CHILI POWDER. It includes lavender in herbes de Provence; we leave it out because the French blend traditionally had none. Cooks vary all of them."
     },
     {
      "kind": "data",
@@ -3648,28 +3752,28 @@
     {
      "kind": "data",
      "claim": "Pentatonic, blues, Hungarian minor, in and whole-tone scales",
-     "source": "Wikipedia, one article per scale",
+     "source": "Open Music Theory (university textbook), Pentatonic Harmony, Blues Melodies and the Blues Scale, and Collections; Wikipedia for the Hungarian minor and in scales",
      "evidence": "visuals/scales.py",
-     "checked": "2026-12-30",
+     "checked": "2026-12-31",
      "verdict": "correct",
-     "url": "https://en.wikipedia.org/wiki/Pentatonic_scale",
+     "url": "https://viva.pressbooks.pub/openmusictheory/chapter/blues-melodies-and-the-blues-scale/",
      "proposed_claim": "",
      "code_matches": "yes",
      "code_note": "",
-     "ruling": "Notes match the Pentatonic scale, Blues scale, Hungarian minor scale, In scale and Whole-tone scale articles."
+     "ruling": "Pentatonic, blues and whole-tone notes match the textbook. Hungarian minor and the in scale rest on Wikipedia."
     },
     {
      "kind": "data",
      "claim": "Major, minor and modes",
-     "source": "Wikipedia, Mode (music) and Minor scale",
+     "source": "Open Music Theory (university textbook), Minor Scales and Diatonic Modes",
      "evidence": "visuals/scales.py",
-     "checked": "2026-12-30",
+     "checked": "2026-12-31",
      "verdict": "correct",
-     "url": "https://en.wikipedia.org/wiki/Mode_(music)",
+     "url": "https://viva.pressbooks.pub/openmusictheory/chapter/minor-scales/",
      "proposed_claim": "",
      "code_matches": "yes",
      "code_note": "",
-     "ruling": "Notes match."
+     "ruling": "The step patterns match the textbook, as do the changes that make each mode."
     },
     {
      "kind": "data",
@@ -3693,15 +3797,15 @@
     {
      "kind": "data",
      "claim": "Key signatures and relative minors",
-     "source": "Wikipedia, Relative key",
+     "source": "Open Music Theory (university textbook), Minor Scales; all 12 pairs compared with Wikipedia, Relative key",
      "evidence": "visuals/circle5ths.py",
-     "checked": "2026-12-30",
+     "checked": "2026-12-31",
      "verdict": "correct",
-     "url": "https://en.wikipedia.org/wiki/Relative_key",
+     "url": "https://viva.pressbooks.pub/openmusictheory/chapter/minor-scales/",
      "proposed_claim": "",
      "code_matches": "yes",
      "code_note": "",
-     "ruling": "All 12 pairs match the table."
+     "ruling": "The textbook rule, three half steps below the major tonic with the same key signature, gives all 12 of our pairs."
     }
    ]
   },
@@ -3905,15 +4009,15 @@
     {
      "kind": "data",
      "claim": "Record speeds 33 1/3, 45 and 78 rpm",
-     "source": "Wikipedia, Phonograph record",
+     "source": "US National Archives, Recording Speed authority list",
      "evidence": "visuals/turntable.py",
-     "checked": "2026-12-30",
+     "checked": "2026-12-31",
      "verdict": "correct",
-     "url": "https://en.wikipedia.org/wiki/Phonograph_record",
+     "url": "https://www.archives.gov/research/catalog/lcdrg/authority-lists/recording-speed",
      "proposed_claim": "",
      "code_matches": "yes",
      "code_note": "",
-     "ruling": "All three speeds match."
+     "ruling": "33 1/3, 45 and 78 rpm are all listed as audio disk speeds."
     }
    ]
   },
@@ -3924,15 +4028,15 @@
     {
      "kind": "data",
      "claim": "Mechanical metronomes run from 40 to 208 BPM",
-     "source": "Wikipedia, Metronome",
+     "source": "Hickeys Music, Wittner Maelzel 816K product page; Wikipedia, Metronome",
      "evidence": "visuals/metronome.py",
-     "checked": "2026-12-30",
+     "checked": "2026-12-31",
      "verdict": "correct",
-     "url": "https://en.wikipedia.org/wiki/Metronome",
+     "url": "https://www.hickeys.com/music/brass/horn/accessories/metronomes/products/sku022085-wittner-pyramid-maelzel-816k-metronomeplastic-caseblack-wbell-.php",
      "proposed_claim": "",
      "code_matches": "yes",
      "code_note": "",
-     "ruling": "The visual now keeps to this range; it used to run from 20 to 240."
+     "ruling": "A German-made mechanical metronome sold as sounding from 40 to 208 beats per minute."
     }
    ]
   },
@@ -3943,15 +4047,15 @@
     {
      "kind": "data",
      "claim": "Rosined wheel, tangents and drones; medieval origin",
-     "source": "Wikipedia, Hurdy-gurdy",
+     "source": "Case Western Reserve University, Hurdy-gurdy (Medieval); Wikipedia, Hurdy-gurdy, for the tangents",
      "evidence": "visuals/hurdygurdy.py",
-     "checked": "2026-12-30",
+     "checked": "2026-12-31",
      "verdict": "correct",
-     "url": "https://en.wikipedia.org/wiki/Hurdy-gurdy",
+     "url": "https://caslabs.case.edu/medren/medieval-instruments/hurdy-gurdy-medieval/",
      "proposed_claim": "",
      "code_matches": "yes",
      "code_note": "",
-     "ruling": "All match. The melody is our own, not a traditional tune."
+     "ruling": "A rosined wooden wheel, turned by a crank, sounds drones and a melody string stopped by keys. The melody is our own, not a traditional tune."
     }
    ]
   },
@@ -3984,6 +4088,196 @@
      "code_matches": "yes",
      "code_note": "",
      "ruling": "Matches."
+    }
+   ]
+  },
+  "visuals/cell.py::Cell": {
+   "name": "CELL",
+   "category": "science_micro",
+   "claims": [
+    {
+     "kind": "data",
+     "claim": "Captions, states and counts in all 14 pathways",
+     "source": "OpenStax, Biology 2e, sections 5.3, 7.2-7.4, 8.2, 9.1-9.2, 14.3, 14.5, 15.2-15.5, 16.6, 35.2 and 38.4; Jinek 2012 for CRISPR; Gaur 1995, PMID 7493318, for the splicing lariat",
+     "evidence": "CRISPR: Jinek 2012, PMID 22745249; LARIAT: Gaur 1995, PMID 7493318",
+     "checked": "2026-12-31",
+     "verdict": "correct",
+     "url": "https://openstax.org/books/biology-2e/pages/7-4-oxidative-phosphorylation",
+     "proposed_claim": "",
+     "code_matches": "yes",
+     "code_note": "",
+     "ruling": "The main steps of all 14 pathways are in the textbook or the two papers. Finer wording was checked on Wikipedia."
+    }
+   ]
+  },
+  "visuals/orbits.py::OrbitsMulti": {
+   "name": "3 BODY PROBLEM",
+   "category": "science_macro",
+   "claims": [
+    {
+     "kind": "data",
+     "claim": "Three or more bodies follow no simple formula",
+     "source": "Stone & Leigh, A statistical solution to the chaotic, non-hierarchical three-body problem, Nature, abstract",
+     "evidence": "",
+     "checked": "2026-12-31",
+     "verdict": "correct",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/31853085/",
+     "proposed_claim": "",
+     "code_matches": "yes",
+     "code_note": "",
+     "ruling": "The abstract says it has resisted a general analytic solution for centuries."
+    }
+   ]
+  },
+  "visuals/emfield.py::Coulomb": {
+   "name": "COULOMB",
+   "category": "science_bench",
+   "claims": [
+    {
+     "kind": "data",
+     "claim": "Coulomb's law, 1785; field lines cross equipotentials at right angles",
+     "source": "OpenStax, University Physics 2, 5.3 and 7.5, for the law and the right angles; Wikipedia, Coulomb's law, for the year 1785",
+     "evidence": "",
+     "checked": "2026-12-31",
+     "verdict": "correct",
+     "url": "https://openstax.org/books/university-physics-volume-2/pages/7-5-equipotential-surfaces-and-conductors",
+     "proposed_claim": "",
+     "code_matches": "yes",
+     "code_note": "",
+     "ruling": "The physics matches the textbook, which does not give the year."
+    }
+   ]
+  },
+  "visuals/wavetank.py::WaveTank": {
+   "name": "WAVE TANK",
+   "category": "science_bench",
+   "claims": [
+    {
+     "kind": "data",
+     "claim": "Huygens, wave theory of light 1678, printed 1690",
+     "source": "Huygens, Treatise on Light, preface (Project Gutenberg)",
+     "evidence": "",
+     "checked": "2026-12-31",
+     "verdict": "correct",
+     "url": "https://www.gutenberg.org/ebooks/14725",
+     "proposed_claim": "",
+     "code_matches": "yes",
+     "code_note": "",
+     "ruling": "Huygens writes that he communicated it in 1678, and dates the preface 8 January 1690."
+    }
+   ]
+  },
+  "visuals/oscilloscope.py::Oscilloscope": {
+   "name": "OSCILLOSCOPE",
+   "category": "science_bench",
+   "claims": [
+    {
+     "kind": "data",
+     "claim": "Lissajous figures compare two signals’ frequency and phase",
+     "source": "Wikipedia, Lissajous curve",
+     "evidence": "",
+     "checked": "2026-12-31",
+     "verdict": "correct",
+     "url": "https://en.wikipedia.org/wiki/Lissajous_curve",
+     "proposed_claim": "",
+     "code_matches": "yes",
+     "code_note": "",
+     "ruling": "The article shows them on an oscilloscope and ties shape to frequency ratio and phase."
+    }
+   ]
+  },
+  "visuals/colortheory.py::ColorTheory": {
+   "name": "COLOR THEORY",
+   "category": "science_bench",
+   "claims": [
+    {
+     "kind": "data",
+     "claim": "Color wheel, additive and subtractive mixing",
+     "source": "Wikipedia, Color wheel and RYB color model",
+     "evidence": "",
+     "checked": "2026-12-31",
+     "verdict": "correct",
+     "url": "https://en.wikipedia.org/wiki/Color_wheel",
+     "proposed_claim": "",
+     "code_matches": "yes",
+     "code_note": "",
+     "ruling": "The guide says this is the red-green-blue wheel, which differs from a painter’s."
+    }
+   ]
+  },
+  "visuals/matter.py::MatterPhases": {
+   "name": "MATTER",
+   "category": "science_micro",
+   "claims": [
+    {
+     "kind": "data",
+     "claim": "A toy model of solid, liquid and gas",
+     "source": "Our own model",
+     "evidence": "",
+     "checked": "2026-12-31",
+     "verdict": "not_an_attribution",
+     "url": "",
+     "proposed_claim": "",
+     "code_matches": "yes",
+     "code_note": "",
+     "ruling": "The guide says it is a toy model and that labels follow the temperature setting."
+    }
+   ]
+  },
+  "visuals/walk.py::Walk": {
+   "name": "MOVEMENT",
+   "category": "science_macro",
+   "claims": [
+    {
+     "kind": "data",
+     "claim": "Eight heads tall",
+     "source": "Vitruvius, The Ten Books on Architecture, book 3 (Project Gutenberg)",
+     "evidence": "",
+     "checked": "2026-12-31",
+     "verdict": "correct",
+     "url": "https://www.gutenberg.org/ebooks/20239",
+     "proposed_claim": "",
+     "code_matches": "yes",
+     "code_note": "",
+     "ruling": "\"The head from the chin to the crown is an eighth\" of the whole height."
+    }
+   ]
+  },
+  "visuals/ecosystem.py::Ecosystem": {
+   "name": "ECOSYSTEM",
+   "category": "science_macro",
+   "claims": [
+    {
+     "kind": "data",
+     "claim": "A food web with four levels",
+     "source": "Our own model; terms from OpenStax, Biology 2e, 46.1",
+     "evidence": "",
+     "checked": "2026-12-31",
+     "verdict": "not_an_attribution",
+     "url": "https://openstax.org/books/biology-2e/pages/46-1-ecology-of-ecosystems",
+     "proposed_claim": "",
+     "code_matches": "yes",
+     "code_note": "",
+     "ruling": "The food web is ours; trophic levels, producers and apex consumers are used as the textbook uses them."
+    }
+   ]
+  },
+  "visuals/evolution.py::Evolution": {
+   "name": "EVOLUTION",
+   "category": "science_macro",
+   "claims": [
+    {
+     "kind": "data",
+     "claim": "Populations climb a fitness landscape",
+     "source": "Catalan, Adaptive multiscapes, abstract (on Sewall Wright)",
+     "evidence": "",
+     "checked": "2026-12-31",
+     "verdict": "correct",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/28245845/",
+     "proposed_claim": "",
+     "code_matches": "yes",
+     "code_note": "",
+     "ruling": "The abstract describes Wright's fitness landscape as the lasting picture of how populations adapt."
     }
    ]
   }

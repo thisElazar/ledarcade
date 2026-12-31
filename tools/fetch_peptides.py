@@ -85,7 +85,7 @@ PEPTIDE_SOURCES = [
     ('ACTH',            '8GY7', 'M', 'SYSMEHFRWGKPVGKKRR', False, [], 'Stress hormone, first 18 of 39'),
     ('SECRETIN',        '6WZG', 'P', 'HSDGTFTSELSRLREGARLQRLLQGLV', False, [], 'Digestive hormone'),
     ('GLUTATHIONE',     '1AQW', 'A', 'ECG',           False, [],       'Master antioxidant tripeptide'),
-    ('HEPCIDIN',        '1M4F', 'A', 'DTHFPICIFCCGCCHRSKCGMCCKT', False, [(6,22),(9,21),(10,18),(12,13)], 'Iron metabolism master regulator'),
+    ('HEPCIDIN',        '2KEF', 'A', 'DTHFPICIFCCGCCHRSKCGMCCKT', False, [(6,22),(9,12),(10,18),(13,21)], 'Iron metabolism master regulator'),
     ('VIP',             '2RRH', 'A', 'HSDAVFTDNYTRLRKQMAVKKYLNSILN', False, [], 'Vasoactive intestinal peptide'),
     ('KALATA B1',       '1NB1', 'A', 'CGETCVGGTCNTPGCTCSWPVCTRNGLPV', True, [(0,14),(4,16),(9,21)], 'Cyclotide - knotted ring'),
 
