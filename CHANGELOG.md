@@ -4,6 +4,44 @@ Changes to the Wonder Cabinet software, newest first. Your cabinet shows
 "update available" in the menu when a new version is out; install it from the
 UPDATE menu.
 
+## v1.4 — December 31, 2026
+
+### New
+- **WEAVING** is now a working loom. The heddles lift the threads, the shuttle
+  crosses, and the cloth grows row by row in eleven real weaves, from PLAIN to
+  HOUNDSTOOTH. Left/Right sets the speed, Up/Down the colors, and the button
+  the weave. It replaces LOOM.
+- **FLAVORS** shows the five flavors that set each of 20 cuisines apart, three
+  that go together, and how often its recipes are sweet, sour, hot, umami,
+  herby or spiced, measured from 43,936 recipes.
+- **SAFETY** has a REFRESH setting that locks the panel's refresh rate so
+  cameras film it without bands, with a test pattern to film.
+
+### Improved
+- The facts the visuals state have been checked against sources, from painting
+  captions to crystal shapes, and hundreds of details were corrected. Claims
+  that nothing supported are gone. SOURCES.md lists each source and the few
+  points still open.
+- **KNOTS** is redrawn with nine correctly tied knots and safety advice. The
+  trucker's hitch has been removed.
+- **LATTICES**, **PEPTIDES**, **MOLECULE**, **ORBITALS** and **SOLIDS** are
+  rebuilt from real structures.
+- **LATIN GROOVES**, **LATIN DNA**, **RUDIMENTS** and **DRUM MACHINE** play
+  parts that match published patterns.
+- **FLAGS** has 56 flags with lost colors restored.
+- The POOL demo aims better and pots more balls.
+
+### Fixed
+- UPDATE no longer gets stuck on an old version after a power cut in the
+  middle of an update.
+- UPDATE > RLBK now properly returns to the previous version and stays there
+  until a newer one is out. A failed update says why, and stays on screen
+  until you press the button.
+- GO counts the score correctly, CHESS refuses illegal castling, BOWLING
+  scores the tenth frame properly, and the LITE OUT demo solves its puzzles
+  instead of looping.
+- Captions in AUDUBON, MERIAN and GOULD match the pictures.
+
 ## v1.3 — October 23, 2026
 
 ### New
