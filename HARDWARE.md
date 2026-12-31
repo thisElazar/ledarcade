@@ -61,7 +61,7 @@ Use the `rpi-rgb-led-matrix` library's built-in "regular" hardware mapping. No l
 | OE | Output enable | GPIO 18 | Pin 12 |
 | GND | Ground | GND | Pin 6, 9, 14, 20, 25, 30, 34, 39 |
 
-In `hardware.py`, use: `options.hardware_mapping = 'regular'`
+In `cabinet_config.json`, set `"hardware_mapping": "regular"`.
 
 ---
 
@@ -87,7 +87,7 @@ The prototype uses a custom "led-arcade" mapping. Requires patching the library 
 | OE | Output enable | GPIO 18 | Pin 12 |
 | GND | Ground | GND | Pin 6, 9, 14, 20, 25, 30, 34, 39 |
 
-In `hardware.py`, use: `options.hardware_mapping = 'led-arcade'`
+In `cabinet_config.json`, set `"hardware_mapping": "led-arcade"` (the default).
 
 **To add the custom mapping to the library:**
 
@@ -125,15 +125,20 @@ In `hardware.py`, use: `options.hardware_mapping = 'led-arcade'`
 
 Active-low configuration: buttons connect GPIO to GND when pressed. Internal pull-ups enabled in software.
 
-| Input | Function | Pi GPIO | Physical Pin |
-|-------|----------|---------|--------------|
-| UP | Joystick up | GPIO 19 | Pin 35 |
-| DOWN | Joystick down | GPIO 25 | Pin 22 |
-| LEFT | Joystick left | GPIO 24 | Pin 18 |
-| RIGHT | Joystick right | GPIO 8 | Pin 24 |
-| BTN_L | Left action (Space) | GPIO 7 | Pin 26 |
-| BTN_R | Right action (Z) | GPIO 9 | Pin 21 |
-| GND | Common ground | GND | Any GND pin |
+The pins depend on the panel wiring, because the standard wiring already uses
+some of the prototype's button pins. They are set in `cabinet_config.json`;
+`provision.sh` writes the standard set, and with no file the prototype's pins
+are used.
+
+| Input | Function | Standard wiring | Custom wiring (prototype) |
+|-------|----------|-----------------|---------------------------|
+| UP | Joystick up | GPIO 5 (pin 29) | GPIO 19 (pin 35) |
+| DOWN | Joystick down | GPIO 6 (pin 31) | GPIO 25 (pin 22) |
+| LEFT | Joystick left | GPIO 12 (pin 32) | GPIO 24 (pin 18) |
+| RIGHT | Joystick right | GPIO 13 (pin 33) | GPIO 8 (pin 24) |
+| BTN_L | Left action | GPIO 16 (pin 36) | GPIO 9 (pin 21) |
+| BTN_R | Right action | GPIO 26 (pin 37) | GPIO 7 (pin 26) |
+| GND | Common ground | Any GND pin | Any GND pin |
 
 ### Power Connections
 
@@ -148,6 +153,11 @@ The LED panel requires separate power from its own supply:
 ---
 
 ## Pi 3 Setup (Prototyping Platform)
+
+> For a normal cabinet, do the initial OS setup below and then run
+> `provision.sh`, which does everything after it: packages, audio, the matrix
+> library, the latest release, the pin settings and starting at boot. The
+> manual steps are for a prototype or for finding a fault.
 
 ### Initial OS Setup
 
@@ -247,7 +257,7 @@ cd ~/led-arcade
 pip3 install -r requirements.txt --break-system-packages
 ```
 
-**Note:** PyGame is only needed for desktop emulation. The hardware version will use the LED matrix library directly.
+**Note:** The cabinet draws with the LED matrix library, not PyGame, but `provision.sh` installs both.
 
 ---
 
@@ -274,21 +284,11 @@ These automata have the highest computational load and may need tuning on Pi Zer
 
 ### LED Matrix Performance Flags
 
-The `rpi-rgb-led-matrix` library accepts flags that affect performance:
+The launcher takes no matrix flags. The settings live here instead:
 
-```bash
-# Example invocation with common flags
-sudo python3 arcade_hardware.py \
-  --led-rows=64 \
-  --led-cols=64 \
-  --led-gpio-mapping=regular \
-  --led-slowdown-gpio=2
-```
-
-Key flags:
-- `--led-slowdown-gpio`: Increase if you see flickering (try 1-4)
-- `--led-pwm-bits`: Lower for faster refresh, higher for color depth (default 11)
-- `--led-brightness`: Reduce to lower power consumption
+- **GPIO slowdown:** `gpio_slowdown` in `cabinet_config.json`. Raise it if the panel flickers (try 1-4).
+- **Brightness:** the settings menu on the cabinet.
+- **Refresh rate:** SAFETY > REFRESH on the cabinet, for filming without bands.
 
 ---
 
@@ -319,8 +319,7 @@ Before first power-on:
 - [ ] Pi powered separately via USB
 - [ ] Panel GND connected to Pi GND
 - [ ] All 14 HUB75 signal wires connected (R1, G1, B1, R2, G2, B2, A, B, C, D, E, CLK, LAT, OE)
-- [ ] Joystick 4 directions wired to GPIO 19, 25, 24, 8
-- [ ] 2 buttons wired to GPIO 7, 9
+- [ ] Joystick and 2 buttons wired to the pins listed for your panel wiring, above
 - [ ] All button/joystick commons connected to GND
 - [ ] Double-check no shorts between adjacent pins
 
@@ -332,10 +331,10 @@ Before first power-on:
 - Verify all 14 signal wires are connected
 - Check panel power supply is on
 - Ensure GND is shared between Pi and panel
-- Try `--led-slowdown-gpio=4` (some panels need slower timing)
+- Try `"gpio_slowdown": 4` in `cabinet_config.json` (some panels need slower timing)
 
 ### Flickering or sparkles
-- Increase `--led-slowdown-gpio` value
+- Increase `gpio_slowdown` in `cabinet_config.json`
 - Check for loose Dupont connections
 - Some panels are sensitive to 3.3V logic levels (may need level shifter)
 
@@ -361,13 +360,3 @@ Once benchmarking confirms acceptable performance:
 5. Verify operation before permanent installation
 
 The Zero 2 W uses the same 40-pin GPIO header as the Pi 3, so all wiring transfers directly.
-
----
-
-## Future Enhancements
-
-- [x] Hardware driver layer (`hardware.py`)
-- [x] GPIO input handler (integrated in `hardware.py`)
-- [x] Enclosure design (`miniArcade.3dm` in project root)
-- [ ] Auto-start on boot (systemd service)
-- [ ] Gamma correction LUT for LED color accuracy

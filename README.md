@@ -1,6 +1,6 @@
 # LED Arcade
 
-A self-contained **64×64 RGB LED arcade cabinet** — **60+ playable games** and **590+ visual scenes** running on a Raspberry Pi, with a full desktop emulator for development.
+A self-contained **64×64 RGB LED arcade cabinet** — **60+ playable games** and **560+ visual scenes** running on a Raspberry Pi, with a full desktop emulator for development.
 
 ![resolution 64x64](https://img.shields.io/badge/resolution-64%C3%9764-blue)
 ![python 3.11–3.13](https://img.shields.io/badge/python-3.11–3.13-green)
@@ -43,7 +43,7 @@ The cabinet has a **4-way joystick** and **two action buttons**. By convention t
 
 ## What's inside
 
-Content is organized into categories you page through in the menu. **The in-app menu is the source of truth** — the counts below are a snapshot as of **v1.0**.
+Content is organized into categories you page through in the menu. **The in-app menu is the source of truth** — a test keeps the counts below in step with it.
 
 ### Games — 60+ across 7 categories
 
@@ -51,7 +51,7 @@ In-app names are lightly genericized takes on the classics (no trademarked title
 
 | Category | Count | Examples (as shown in the menu) |
 |----------|-------|----------|
-| Arcade   | 20 | SNAKE, PING, BREAK OUT, INVADERS, TETROMINOS, ASTROIDS, PAK-MAN, GALAXA, FROGGY, MONKEY KONG, DIG DIG, CENTIPEED |
+| Arcade   | 21 | SNAKE, PING, BREAK OUT, INVADERS, TETROMINOS, ASTROIDS, PAK-MAN, GALAXA, FROGGY, MONKEY KONG, DIG DIG, CENTIPEED |
 | Modern   | 10 | 2048, FLAPPY BIRD, GEODASH, STACK, AGAR.IO, PORTAL, BLOONS, BLOONS TD, POWDER GAME |
 | Retro    | 9  | ARCANOID, INDIE 500, JAZZBALL, PIPE MAZE, SPACE CRUISE, 3D MONSTR MAZE, SKI RUN, DND |
 | 2-Player | 6  | CHESS, CHECKERS, CONNECT FOUR, GO, REVERSI, MANCALA |
@@ -61,22 +61,22 @@ In-app names are lightly genericized takes on the classics (no trademarked title
 
 Plus curated **playlists** (All Games, Arcade Mix, Quick Play, …) that shuffle through a themed set.
 
-### Visuals — 590+ scenes across 20+ categories
+### Visuals — 560+ scenes across 19 categories
 
 Ambient art, simulations, and demos. Many "visuals" are whole collections of scenes, which is why the scene count is large. Headline categories:
 
 | Category | Scenes | What it is |
 |----------|--------|------------|
 | Art | 235 | Painting and generative-art galleries |
-| Titles | 71 | Wonder-cabinet title screens |
+| Titles | 70 | Wonder-cabinet title screens |
 | Demos | 48 | Demoscene-style effects |
-| Automata | 26 | Cellular automata, flocking, slime mold |
-| Mechanics | 20 | Machines, engines, linkages |
+| Automata | 27 | Cellular automata, flocking, slime mold |
+| Mechanics | 19 | Machines, engines, linkages |
 | Digital | 18 | Plasma, Matrix rain, attractors, moiré |
-| Science (micro/macro/bench) | ~40 | Cells, DNA, orbits, tectonics, lab instruments |
-| Math · Music · Nature · Household · Gallery · Culture · Cooking · Sprites · Superheroes · … | the rest | |
+| Science (micro/macro/bench) | 36 | Cells, DNA, orbits, tectonics, lab instruments |
+| Math · Music · Nature · Household · Gallery · Culture · Cooking · Road+Rail · Visual Mix · Utility | the rest | |
 
-Utility screens live here too — including **SYSTEM INFO**, which shows the cabinet's IP, temperature, Python version, and deployed release (e.g. `VER: v1.0`), and **MIRROR**, which puts the panel on a bigger screen (below).
+Utility screens live here too — including **SYSTEM INFO**, which shows the cabinet's IP, temperature, Python version, and deployed release (e.g. `VER: v1.4`), and **MIRROR**, which puts the panel on a bigger screen (below).
 
 ---
 
@@ -218,9 +218,13 @@ led-arcade/
 ├── requirements.txt     # runtime deps   ·  requirements-dev.txt  # + test/build deps
 ├── DEPLOYMENT.md        # branch/release/deploy workflow
 ├── HARDWARE.md          # wiring + Pi build guide
+├── CHANGELOG.md         # what each release changed
+├── ROADMAP.md           # what is still open
+├── SOURCES.md           # where every stated fact comes from (generated)
+├── docs/archive/        # dated plans, research and reviews
 ├── tests/               # headless smoke + interface-parity tests
 ├── games/               # 60+ game implementations + playlists
-└── visuals/             # 590+ visual scenes
+└── visuals/             # 560+ visual scenes
 ```
 
 ---

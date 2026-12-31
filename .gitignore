@@ -60,8 +60,9 @@ tools/*_preview.png
 tools/*_test*
 tools/pottery_*.png
 
-# Research/experiment docs (not part of runtime)
-docs/
+# Local research and experiment files; only docs/archive is tracked
+docs/*
+!docs/archive/
 tools/basin_experiment.py
 
 # Session transcripts
