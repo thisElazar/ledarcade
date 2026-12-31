@@ -1,6 +1,6 @@
 # LED Arcade
 
-A self-contained **64×64 RGB LED arcade cabinet** — **60+ playable games** and **560+ visual scenes** running on a Raspberry Pi, with a full desktop emulator for development.
+A self-contained **64×64 RGB LED arcade cabinet** — **60+ playable games** and **550+ visual scenes** running on a Raspberry Pi, with a full desktop emulator for development.
 
 ![resolution 64x64](https://img.shields.io/badge/resolution-64%C3%9764-blue)
 ![python 3.11–3.13](https://img.shields.io/badge/python-3.11–3.13-green)
@@ -63,7 +63,7 @@ In-app names are lightly genericized takes on the classics (no trademarked title
 
 Plus curated **playlists** (All Games, Arcade Mix, Quick Play, …) that shuffle through a themed set.
 
-### Visuals — 560+ scenes across 19 categories
+### Visuals — 550+ scenes across 19 categories
 
 Ambient art, simulations, and demos. Many "visuals" are whole collections of scenes, which is why the scene count is large. Headline categories:
 
@@ -73,7 +73,7 @@ Ambient art, simulations, and demos. Many "visuals" are whole collections of sce
 | Titles | 70 | Wonder-cabinet title screens |
 | Demos | 48 | Demoscene-style effects |
 | Automata | 27 | Cellular automata, flocking, slime mold |
-| Mechanics | 18 | Machines, engines, linkages |
+| Mechanics | 17 | Machines, engines, linkages |
 | Digital | 18 | Plasma, Matrix rain, attractors, moiré |
 | Science (micro/macro/bench) | 36 | Cells, DNA, orbits, tectonics, lab instruments |
 | Math · Music · Nature · Household · Gallery · Culture · Cooking · Road+Rail · Visual Mix · Utility | the rest | |
@@ -227,7 +227,7 @@ led-arcade/
 ├── docs/archive/        # dated plans, research and reviews
 ├── tests/               # headless smoke + interface-parity tests
 ├── games/               # 60+ game implementations + playlists
-└── visuals/             # 560+ visual scenes
+└── visuals/             # 550+ visual scenes
 ```
 
 ---

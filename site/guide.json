@@ -1,7 +1,7 @@
 {
  "meta": {
   "games": 61,
-  "visuals": 177,
+  "visuals": 175,
   "paintings": 235,
   "demos": 48,
   "titles": 70
@@ -4322,17 +4322,6 @@
      }
     },
     {
-     "name": "PI",
-     "cls": "Pi",
-     "module": "visuals/pi.py",
-     "desc": "Two arms rotating at rates 1 and \u03c0. Because \u03c0 is irrational the tip never retraces its path \u2014 the trail slowly fills a dense, ever-shifting rosette.",
-     "controls": {
-      "Up/Down": "Cycle palette",
-      "Left/Right": "Rotation speed",
-      "Button": "Show / hide arms"
-     }
-    },
-    {
      "name": "PRIMES",
      "cls": "Primes",
      "module": "visuals/primes.py",
@@ -4377,7 +4366,7 @@
      "name": "SPIROGRAPH",
      "cls": "Spirograph",
      "module": "visuals/spirograph.py",
-     "desc": "Hypotrochoid and epitrochoid curves from rolling circles. The plastic drawing toy that taught a generation about roulette curves.",
+     "desc": "Hypotrochoid and epitrochoid curves from rolling circles. The plastic drawing toy that taught a generation about roulette curves. Twelve of them close, because their circles are in whole-number ratios. The last uses \u03c0, which is irrational, so its line never meets its own beginning.",
      "credit": "Denys Fisher, 1965",
      "controls": {
       "Up/Down": "Cycle preset",
@@ -4454,15 +4443,6 @@
      },
      "controls": {
       "Left/Right": "Adjust engine speed (slower/faster)"
-     }
-    },
-    {
-     "name": "CAMSHAFT",
-     "cls": "Camshaft",
-     "module": "visuals/camshaft.py",
-     "desc": "A rotating camshaft with eccentric lobes operating valve followers. Converts rotation into precisely timed reciprocating motion \u2014 the basis of internal combustion valve timing.",
-     "controls": {
-      "Left/Right": "Adjust RPM"
      }
     },
     {
@@ -4615,15 +4595,15 @@
      "name": "4-STROKE",
      "cls": "ModelT",
      "module": "visuals/modelt.py",
-     "desc": "Cutaway of one cylinder of a four-stroke engine: intake, compression, power, exhaust. Two turns of the crank for every spark.",
+     "desc": "Cutaway of one cylinder of a four-stroke engine: intake, compression, power, exhaust. Two cams above it turn at half the speed of the crank and push the valves open, once each for every two turns. That is why there are two turns of the crank for every spark.",
      "credit": "Nicolaus Otto, 1876",
      "legend": {
       "INTK": "The intake stroke phase of the 4-stroke engine cycle.",
       "COMP": "The compression stroke phase of the 4-stroke engine cycle.",
       "POWR": "The power stroke phase of the 4-stroke engine cycle.",
       "EXHT": "The exhaust stroke phase of the 4-stroke engine cycle.",
-      "I": "The intake valve above the cylinder head.",
-      "E": "The exhaust valve above the cylinder head."
+      "I": "The intake cam and the valve it pushes open.",
+      "E": "The exhaust cam and the valve it pushes open."
      },
      "controls": {
       "Left/Right": "Adjust RPM (6 speed levels)"
@@ -6355,7 +6335,6 @@
       "ARCHIMEDES",
       "ASTROLABE",
       "BEAM ENGINE",
-      "CAMSHAFT",
       "CURTA",
       "GRANDFATHER",
       "GUTENBERG",
@@ -6398,7 +6377,6 @@
       "MOBIUS",
       "NETWORK",
       "PERCOLATION",
-      "PI",
       "PRIMES",
       "SOLIDS",
       "SORTING",

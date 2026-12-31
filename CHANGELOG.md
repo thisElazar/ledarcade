@@ -11,6 +11,10 @@ UPDATE menu.
   loom, with a hole over every thread that lifts, and the finished cloth fills the
   panel. After the eleven weaves the cards weave four pictures: a heart, a bird, a
   tree and an alien.
+- **4-STROKE** and CAMSHAFT are one visual. Two cams above the engine push its valves
+  open, and it runs slowly enough to follow.
+- **SPIROGRAPH** and PI are one visual. After twelve curves that close comes PI, which
+  never does.
 
 ## v1.4 — December 31, 2026
 

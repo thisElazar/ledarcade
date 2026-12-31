@@ -577,6 +577,20 @@
      "code_note": "visuals/spirograph.py:88 credit; `_curve_point` (line 140) is the textbook hypotrochoid x=(R-r)cos t + d cos((R-r)/r t) and epitrochoid x=(R+r)cos t - d cos((R+r)/r t), and `_draw_mechanism` draws the rolling circle and pen offset. These are exactly the curves the Fisher toy produces — the V&A's own object text names them \"hypotrochoids or epitrochoids\". Implementation matches what is credited.",
      "ruling": "UPHELD. I fetched both sources myself. The V&A object record spells the designer \"Denys Fisher\" and states he first exhibited it at the Nuremberg International Toy Fair in 1965; it also describes the output as \"a hypotrochoid (when drawn inside a circle) or epitrochoid (drawn around the outside)\". Google Patents US3230624A independently prints the inventor as \"Denys Fisher\", title \"Designs Instruments or Apparatus\", filed 1964-07-24, priority 1963-07-25, granted 1966-01-25. So the ledger's \"Fischer\" is a genuine misspelling. One detail to note that the researcher did not: the V&A record's own date field is 1967 (manufacture of that object); 1965 comes from the object text about the Nuremberg debut, which is what the corrected line rests on. Code re-read: `_curve_point` (visuals/spirograph.py:140) is the hypotrochoid/epitrochoid pair, matching what the toy draws. The credit claims the TOY's inventor, not the originator of roulette curves, which is the right choice given the desc says \"the plastic drawing toy\"; the earlier instruments the researcher declined to cite were correctly left out.",
      "researcher_note": "THE NAME IS MISSPELLED: Fisher, not Fischer. Confirmed twice, independently, this session: the V&A's own object record (museum primary) and the patent text on Google Patents (https://patents.google.com/patent/US3230624A/en), which prints the inventor as Denys Fisher. This is the kind of error that makes a whole ledger look invented, so it is worth fixing even though it is one letter. Year: 1965 is right for the toy's public debut (V&A: first shown at Nuremberg 1965); the patent priority is 1963 and grant 1966, so if the owner prefers the invention date over the debut date, \"Denys Fisher, 1963\" is also defensible — I would keep 1965 since the desc frames it as \"the plastic drawing toy\". WHICH CREDIT IS BEING CLAIMED: this line credits the toy's inventor, not the originator of the curves — roulette curves long predate him, and there are reported earlier drawing instruments (Desvignes' \"Speiragraph\" 1827, Abakanowicz's device c. 1881, a Bataille patent 1887) that I saw referenced in search results but did NOT verify against any primary source, so I am not citing them. The desc already says \"the plastic drawing toy\", so claiming the toy is the right call here."
+    },
+    {
+     "kind": "credit",
+     "claim": "Pi is irrational, so the last curve never closes",
+     "source": "MacTutor, University of St Andrews: Johann Lambert",
+     "evidence": "visuals/spirograph.py PRESETS (PI)",
+     "checked": "2026-12-31",
+     "verdict": "correct",
+     "url": "https://mathshistory.st-andrews.ac.uk/Biographies/Lambert/",
+     "proposed_claim": "",
+     "code_matches": "yes",
+     "code_note": "An epitrochoid with circle ratio pi - 1: two equal arms turning at rates 1 and pi. Moved from the retired PI visual.",
+     "ruling": "\"Johann Lambert was the first to provide a rigorous proof that pi is irrational.\"",
+     "researcher_note": "THE NAME IS MISSPELLED: Fisher, not Fischer. Confirmed twice, independently, this session: the V&A's own object record (museum primary) and the patent text on Google Patents (https://patents.google.com/patent/US3230624A/en), which prints the inventor as Denys Fisher. This is the kind of error that makes a whole ledger look invented, so it is worth fixing even though it is one letter. Year: 1965 is right for the toy's public debut (V&A: first shown at Nuremberg 1965); the patent priority is 1963 and grant 1966, so if the owner prefers the invention date over the debut date, \"Denys Fisher, 1963\" is also defensible — I would keep 1965 since the desc frames it as \"the plastic drawing toy\". WHICH CREDIT IS BEING CLAIMED: this line credits the toy's inventor, not the originator of the curves — roulette curves long predate him, and there are reported earlier drawing instruments (Desvignes' \"Speiragraph\" 1827, Abakanowicz's device c. 1881, a Bataille patent 1887) that I saw referenced in search results but did NOT verify against any primary source, so I am not citing them. The desc already says \"the plastic drawing toy\", so claiming the toy is the right call here."
     }
    ]
   },
@@ -815,6 +829,20 @@
      "code_matches": "yes",
      "code_note": "Since 2026-12-30 the text describes what is drawn: one cylinder of a generic four-stroke engine, with no Ford claim.",
      "ruling": "The 1876 date and Otto were confirmed on 2026-09-22; the \"wrong\" verdict was for an earlier Ford Model T credit.",
+     "researcher_note": "Two separate problems. (1) Attribution: Ford did not originate the four-stroke cycle the visual animates - the Science Museum Group's own object record credits Nikolaus August Otto with the first four-stroke engine in 1876. (Search results also mention an earlier patent by French engineer Alphonse Beau de Rochas, usually dated 1862; I did NOT open a primary source for that, so I left it out of the corrected line - if the owner wants it, someone should verify the patent before it goes on the panel.) (2) Code: even read as a Model T item, the drawing is a single-cylinder engine, so the 1908 credit does not describe what is on screen. The GUIDE 'desc' has a third issue, outside this claim: it says the car \"introduced mass production\", but the moving assembly line came in 1913, five years after the 1908 car - I did not verify that date from a primary source this session, so treat it as a flag to check, not a finding. Owner decision: either recredit to Otto 1876 (matches the item name and the drawing) or redraw as a four-cylinder Model T engine and keep the Ford line."
+    },
+    {
+     "kind": "credit",
+     "claim": "The cams turn at half the speed of the crank, so each valve opens once every two turns",
+     "source": "Wikipedia, Camshaft",
+     "evidence": "visuals/modelt.py cam_lift, _draw_valve",
+     "checked": "2026-12-31",
+     "verdict": "correct",
+     "url": "https://en.wikipedia.org/wiki/Camshaft",
+     "proposed_claim": "",
+     "code_matches": "yes",
+     "code_note": "Cams take theta/2. Lobe shape and timing are simplified: real valves open early and close late. The other page read, Four-stroke engine, agrees.",
+     "ruling": "\"In a four-stroke engine, the valves are opened only half as often, therefore the camshaft is geared to rotate at half the speed of the crankshaft.\"",
      "researcher_note": "Two separate problems. (1) Attribution: Ford did not originate the four-stroke cycle the visual animates - the Science Museum Group's own object record credits Nikolaus August Otto with the first four-stroke engine in 1876. (Search results also mention an earlier patent by French engineer Alphonse Beau de Rochas, usually dated 1862; I did NOT open a primary source for that, so I left it out of the corrected line - if the owner wants it, someone should verify the patent before it goes on the panel.) (2) Code: even read as a Model T item, the drawing is a single-cylinder engine, so the 1908 credit does not describe what is on screen. The GUIDE 'desc' has a third issue, outside this claim: it says the car \"introduced mass production\", but the moving assembly line came in 1913, five years after the 1908 car - I did not verify that date from a primary source this session, so treat it as a flag to check, not a finding. Owner decision: either recredit to Otto 1876 (matches the item name and the drawing) or redraw as a four-cylinder Model T engine and keep the Ford line."
     }
    ]

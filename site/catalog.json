@@ -3893,12 +3893,6 @@
           "is_game": false
         },
         {
-          "name": "PI",
-          "cls": "Pi",
-          "module": "visuals/pi.py",
-          "is_game": false
-        },
-        {
           "name": "PRIMES",
           "cls": "Primes",
           "module": "visuals/primes.py",
@@ -3964,12 +3958,6 @@
           "name": "BEAM ENGINE",
           "cls": "BeamEngine",
           "module": "visuals/beamengine.py",
-          "is_game": false
-        },
-        {
-          "name": "CAMSHAFT",
-          "cls": "Camshaft",
-          "module": "visuals/camshaft.py",
           "is_game": false
         },
         {
@@ -5605,11 +5593,6 @@
               "module": "visuals/beamengine.py"
             },
             {
-              "name": "CAMSHAFT",
-              "cls": "Camshaft",
-              "module": "visuals/camshaft.py"
-            },
-            {
               "name": "CURTA",
               "cls": "Curta",
               "module": "visuals/curta.py"
@@ -5819,11 +5802,6 @@
               "name": "PERCOLATION",
               "cls": "Percolation",
               "module": "visuals/percolation.py"
-            },
-            {
-              "name": "PI",
-              "cls": "Pi",
-              "module": "visuals/pi.py"
             },
             {
               "name": "PRIMES",

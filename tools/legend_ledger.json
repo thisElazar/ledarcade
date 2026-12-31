@@ -2267,13 +2267,6 @@
    "confidence": "high",
    "notes": "All primal/retail cut names (CHUCK, RIB, SHORT LOIN, LEG/HAM, etc.) are real butchery terms, which is the point of the visual, not codes needing a legend. The two '#/#' position indicators (animal count top-right, cut count bottom-left) are spatially separated and each single-purpose, so — unlike the other cooking visuals in this batch — they aren't ambiguous with each other."
   },
-  "visuals/camshaft.py::Camshaft": {
-   "found": "2026-09-20",
-   "labels": {},
-   "other_encodings": [],
-   "confidence": "high",
-   "notes": "'# RPM' (visuals/camshaft.py:126) uses RPM, treated as a standard/universal unit per rubric (like BPM) — not recorded as a label."
-  },
   "visuals/cell.py::Cell": {
    "found": "2026-09-20",
    "labels": {
@@ -4146,10 +4139,10 @@
     },
     "I": {
      "as_drawn": "I",
-     "meaning": "marks the intake valve position above the cylinder head",
+     "meaning": "marks the intake cam and the valve it pushes open",
      "kind": "abbreviation",
-     "where": "above the left (intake) valve, always visible",
-     "evidence": "visuals/modelt.py:291",
+     "where": "beside the intake cam, always visible",
+     "evidence": "visuals/modelt.py _draw_valve",
      "explained_same_screen": false,
      "spelled_out_elsewhere": "",
      "on_site": false,
@@ -4158,10 +4151,10 @@
     },
     "E": {
      "as_drawn": "E",
-     "meaning": "marks the exhaust valve position above the cylinder head",
+     "meaning": "marks the exhaust cam and the valve it pushes open",
      "kind": "abbreviation",
-     "where": "above the right (exhaust) valve, always visible",
-     "evidence": "visuals/modelt.py:292",
+     "where": "beside the exhaust cam, always visible",
+     "evidence": "visuals/modelt.py _draw_valve",
      "explained_same_screen": false,
      "spelled_out_elsewhere": "",
      "on_site": false,
@@ -4170,7 +4163,7 @@
     }
    },
    "other_encodings": [
-    "4-dot row at the bottom: brightened/colored dot marks the active stroke phase, colors matching each phase's color (redundant with the INTK/COMP/POWR/EXHT text but unlabeled on its own)"
+    "4-dot column at lower right: brightened/colored dot marks the active stroke phase, colors matching each phase's color (redundant with the INTK/COMP/POWR/EXHT text but unlabeled on its own)"
    ],
    "confidence": "high",
    "notes": "RPM ('{n}RPM' at top-left) is used in its ordinary universal sense (engine RPM), so it's skipped. I and E are colored to match INTK/EXHT's phase colors but that pairing is never spelled out in text."
@@ -4610,16 +4603,6 @@
    ],
    "confidence": "high",
    "notes": "The 'symbol - number' phase never appeared in the 20s recording (only full element names and group names were captured), but it is clearly reachable in normal auto-cycling."
-  },
-  "visuals/pi.py::Pi": {
-   "found": "2026-09-20",
-   "labels": {},
-   "other_encodings": [
-    "trail hue advances along the trail's length (a fixed cycling pattern, not tied to the arm angle) purely for visual variety",
-    "trail brightness = age of that point (dim = oldest, bright = newest), forming a fading comet tail"
-   ],
-   "confidence": "high",
-   "notes": "Only text drawn is 'PI' and palette names (RAINBOW, FIRE, OCEAN, VIOLET, ICE, MONO) - proper names, no abbreviations."
   },
   "visuals/pianoroll.py::PianoRoll": {
    "found": "2026-09-20",

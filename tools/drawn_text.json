@@ -2891,9 +2891,6 @@
    "THIGH",
    "WHOLE BREAST / SPLIT BREAST / CUTLET"
   ],
-  "visuals/camshaft.py::Camshaft": [
-   "# RPM"
-  ],
   "visuals/cat.py::Cat": [],
   "visuals/cell.py::Cell": [
    "  --  ",
@@ -3519,10 +3516,6 @@
    "#",
    "DEMO"
   ],
-  "visuals/jacquard.py::Jacquard": [
-   "#",
-   "#ROW/MIN"
-  ],
   "visuals/jezzballdemo.py::JezzBallDemo": [
    "#",
    "#%",
@@ -4093,12 +4086,6 @@
    "PLATINUM",
    "PRECIOUS",
    "SILVER"
-  ],
-  "visuals/pi.py::Pi": [
-   "ICE",
-   "MONO",
-   "PI",
-   "RAINBOW"
   ],
   "visuals/pianoroll.py::PianoRoll": [
    "# BPM",
@@ -4814,7 +4801,9 @@
    "ASTROID",
    "CARDIOID",
    "DELTOID",
-   "LACE"
+   "LACE",
+   "PI",
+   "PI NEVER CLOSES"
   ],
   "visuals/stackdemo.py::StackDemo": [
    "DEMO",
@@ -5052,14 +5041,18 @@
    "THUNDER"
   ],
   "visuals/weaving.py::Weaving": [
+   "ALIEN",
    "BASKET",
+   "BIRD",
    "DIAMOND TWILL",
+   "HEART",
    "HOUNDSTOOTH",
    "PLAIN",
    "SATIN",
    "SPEED #.#X",
    "SPEED #X",
    "SPEED .#X",
+   "TREE",
    "WARP RIB"
   ],
   "visuals/wifi_config.py::WiFiConfig": [

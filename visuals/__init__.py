@@ -252,7 +252,6 @@ from .scales import Scales
 from .circle5ths import CircleOfFifths
 from .clouds import Clouds
 from .watchgears import WatchGears
-from .camshaft import Camshaft
 from .grandfather import GrandfatherClock
 from .locomotive import Locomotive
 from .modelt import ModelT
@@ -355,7 +354,6 @@ from .constellations import Constellations
 from .fractals import Fractals
 from .primes import Primes
 from .fibonacci import Fibonacci
-from .pi import Pi
 from .solids import Solids
 from .tessellations import Tessellations
 from .spirograph import Spirograph
@@ -541,7 +539,6 @@ ALL_VISUALS = [
     CircleOfFifths,
     Clouds,
     WatchGears,
-    Camshaft,
     GrandfatherClock,
     Locomotive,
     ModelT,
@@ -643,7 +640,6 @@ ALL_VISUALS = [
     Fractals,
     Primes,
     Fibonacci,
-    Pi,
     Solids,
     Tessellations,
     Spirograph,
@@ -874,7 +870,6 @@ __all__ = [
     'Spices',
     'Knife',
     'WatchGears',
-    'Camshaft',
     'GrandfatherClock',
     'Locomotive',
     'ModelT',
@@ -907,7 +902,6 @@ __all__ = [
     'Fractals',
     'Primes',
     'Fibonacci',
-    'Pi',
     'Solids',
     'Tessellations',
     'Spirograph',
