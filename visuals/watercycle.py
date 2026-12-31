@@ -291,4 +291,4 @@ class WaterCycle(Visual):
         if self.overlay_timer > 0:
             alpha = min(1.0, self.overlay_timer / 0.5)
             c = (int(200 * alpha), int(200 * alpha), int(200 * alpha))
-            d.draw_text_small(2, 2, f"SPEED {self.speed:.1f}X", c)
+            d.draw_text_small(2, 2, f"SPEED {self.speed:g}X", c)

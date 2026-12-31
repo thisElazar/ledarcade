@@ -120,6 +120,7 @@ class Oscilloscope(Visual):
 
         if input_state.action_l or input_state.action_r:
             self.auto_cycle = not self.auto_cycle
+            self.show_label("AUTO ON" if self.auto_cycle else "AUTO OFF")
             consumed = True
 
         return consumed
@@ -305,3 +306,4 @@ class Oscilloscope(Visual):
             alpha = min(1.0, self.overlay_timer / 0.5)
             oc = (0, int(255 * alpha), int(80 * alpha))
             d.draw_text_small(2, 2, mode, oc)
+        self.draw_label()

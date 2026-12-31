@@ -126,11 +126,11 @@ class PianoRoll(Visual):
             self.tempo_shown = TEMPO_SECONDS
             consumed = True
         if input_state.up_pressed:
-            self.roll_index = (self.roll_index + 1) % len(ROLLS)
+            self.roll_index = (self.roll_index - 1) % len(ROLLS)
             self._load_roll()
             consumed = True
         elif input_state.down_pressed:
-            self.roll_index = (self.roll_index - 1) % len(ROLLS)
+            self.roll_index = (self.roll_index + 1) % len(ROLLS)
             self._load_roll()
             consumed = True
         return consumed

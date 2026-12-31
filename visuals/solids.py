@@ -68,11 +68,7 @@ class Solids(Visual):
             self.solid_idx = (self.solid_idx + 1) % len(solids)
             self._build_solid()
             consumed = True
-        if input_state.left:
-            self.rotation_speed = max(-2.0, self.rotation_speed - 0.1)
-            consumed = True
-        if input_state.right:
-            self.rotation_speed = min(2.0, self.rotation_speed + 0.1)
+        if self.speed_input(input_state, 'rotation_speed', 0.15, -2.0, 2.0, base=0.6):
             consumed = True
         if input_state.action_l or input_state.action_r:
             self.family_idx = (self.family_idx + 1) % len(FAMILIES)
@@ -165,3 +161,4 @@ class Solids(Visual):
             d.draw_text_small(2, 2, family_name, c)
             info = f"V{self._nv} E{self._ne} F{self._nf}"
             d.draw_text_small(2, 8, info, c)
+        self.draw_label()

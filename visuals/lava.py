@@ -65,11 +65,7 @@ class Lava(Visual):
 
     def handle_input(self, input_state) -> bool:
         consumed = False
-        if input_state.right:
-            self.speed = min(3.0, self.speed + 0.1)
-            consumed = True
-        if input_state.left:
-            self.speed = max(0.2, self.speed - 0.1)
+        if self.speed_input(input_state, 'speed', 0.1, 0.2, 3.0):
             consumed = True
         if input_state.up_pressed:
             self.scheme_idx = (self.scheme_idx + 1) % len(COLOR_SCHEMES)
@@ -209,3 +205,4 @@ class Lava(Visual):
                     # Blend with background
                     bg = self.display.pixels[y * GRID_SIZE + x] if hasattr(self.display, 'pixels') else bg_color
                     self.display.set_pixel(x, y, (r, g, b))
+        self.draw_label()

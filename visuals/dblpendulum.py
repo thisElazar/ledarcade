@@ -88,11 +88,7 @@ class DblPendulum(Visual):
             self.palette_idx = (self.palette_idx - 1) % len(PALETTES)
             consumed = True
         # Left/Right: adjust simulation speed
-        if input_state.left:
-            self.speed = max(0.2, self.speed - 0.1)
-            consumed = True
-        elif input_state.right:
-            self.speed = min(3.0, self.speed + 0.1)
+        if self.speed_input(input_state, 'speed', 0.1, 0.2, 3.0):
             consumed = True
         if input_state.action_l or input_state.action_r:
             self.a1 = random.uniform(0.5, math.pi * 1.5)
@@ -229,3 +225,4 @@ class DblPendulum(Visual):
         self.display.draw_circle(ix2, iy2, BOB2_RADIUS, palette[0], filled=True)
         if 0 <= ix2 - 1 < GRID_SIZE and 0 <= iy2 - 1 < GRID_SIZE:
             self.display.set_pixel(ix2 - 1, iy2 - 1, Colors.WHITE)
+        self.draw_label()

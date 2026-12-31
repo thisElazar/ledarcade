@@ -307,11 +307,11 @@ class WaveTank(Visual):
 
         # Up/Down: cycle visual style (view mode + palette)
         if input_state.up_pressed:
-            self.style_idx = (self.style_idx + 1) % num_styles
+            self.style_idx = (self.style_idx - 1) % num_styles
             self._apply_style()
             consumed = True
         if input_state.down_pressed:
-            self.style_idx = (self.style_idx - 1) % num_styles
+            self.style_idx = (self.style_idx + 1) % num_styles
             self._apply_style()
             consumed = True
 

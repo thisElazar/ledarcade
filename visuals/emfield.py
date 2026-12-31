@@ -265,11 +265,7 @@ class EMMotor(Visual):
         if input_state.down_pressed:
             self.palette_idx = (self.palette_idx - 1) % len(PALETTES)
             consumed = True
-        if input_state.left:
-            self.speed = max(0.1, self.speed - 0.1)
-            consumed = True
-        if input_state.right:
-            self.speed = min(3.0, self.speed + 0.1)
+        if self.speed_input(input_state, 'speed', 0.1, 0.1, 3.0):
             consumed = True
         if input_state.action_l or input_state.action_r:
             self.field_line_mode = not self.field_line_mode
@@ -305,6 +301,7 @@ class EMMotor(Visual):
             _draw_equipotential(self.display, self.charges, self.palette_idx)
 
         _draw_charges(self.display, self.charges, pal)
+        self.draw_label()
 
 
 # ── EMCircuit ────────────────────────────────────────────────────
@@ -403,11 +400,7 @@ class EMCircuit(Visual):
         if input_state.down_pressed:
             self.palette_idx = (self.palette_idx - 1) % len(PALETTES)
             consumed = True
-        if input_state.left:
-            self.speed = max(0.1, self.speed - 0.1)
-            consumed = True
-        if input_state.right:
-            self.speed = min(3.0, self.speed + 0.1)
+        if self.speed_input(input_state, 'speed', 0.1, 0.1, 3.0):
             consumed = True
         if input_state.action_l or input_state.action_r:
             self.field_line_mode = not self.field_line_mode
@@ -500,6 +493,7 @@ class EMCircuit(Visual):
             _draw_charges(self.display, self._charges, pal)
         else:
             self._draw_circuit_view(pal)
+        self.draw_label()
 
 
 # ── EMFreeAir ────────────────────────────────────────────────────
@@ -567,11 +561,7 @@ class EMFreeAir(Visual):
         if input_state.down_pressed:
             self.palette_idx = (self.palette_idx - 1) % len(PALETTES)
             consumed = True
-        if input_state.left:
-            self.speed = max(0.1, self.speed - 0.1)
-            consumed = True
-        if input_state.right:
-            self.speed = min(3.0, self.speed + 0.1)
+        if self.speed_input(input_state, 'speed', 0.1, 0.1, 3.0):
             consumed = True
         if input_state.action_l or input_state.action_r:
             self.field_line_mode = not self.field_line_mode
@@ -609,6 +599,7 @@ class EMFreeAir(Visual):
             _draw_equipotential(self.display, self.charges, self.palette_idx)
 
         _draw_charges(self.display, self.charges, pal)
+        self.draw_label()
 
 
 # ── Coulomb (unified EM visual) ──────────────────────────────────

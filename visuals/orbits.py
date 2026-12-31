@@ -355,11 +355,7 @@ class OrbitsSolar(Visual):
         if input_state.down_pressed:
             self.palette_idx = (self.palette_idx - 1) % self._N_PALETTES
             consumed = True
-        if input_state.left:
-            self.speed = max(0.2, self.speed - 0.1)
-            consumed = True
-        if input_state.right:
-            self.speed = min(3.0, self.speed + 0.1)
+        if self.speed_input(input_state, 'speed', 0.1, 0.2, 3.0):
             consumed = True
         if input_state.action_l or input_state.action_r:
             self._advance_view()
@@ -468,6 +464,7 @@ class OrbitsSolar(Visual):
         self._draw_comet()
         if self.view_mode == _VIEW_FOLLOW:
             self._draw_planet_label()
+        self.draw_label()
 
     def _draw_stars(self):
         """Background star field at fixed screen positions (no camera)."""
@@ -818,11 +815,7 @@ class OrbitsMulti(Visual):
         if input_state.down_pressed:
             self.palette_idx = (self.palette_idx - 1) % len(PALETTES)
             consumed = True
-        if input_state.left:
-            self.speed = max(0.2, self.speed - 0.1)
-            consumed = True
-        if input_state.right:
-            self.speed = min(3.0, self.speed + 0.1)
+        if self.speed_input(input_state, 'speed', 0.1, 0.2, 3.0):
             consumed = True
         if input_state.action_l or input_state.action_r:
             self._init_bodies()
@@ -863,4 +856,5 @@ class OrbitsMulti(Visual):
                 c = d[4]
                 color = (int(c[0] * t), int(c[1] * t), int(c[2] * t))
                 self.display.set_pixel(ix, iy, color)
+        self.draw_label()
 

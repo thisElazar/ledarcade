@@ -1357,6 +1357,7 @@ class Cell(Visual):
             consumed = True
         if input_state.action_l or input_state.action_r:
             self.auto_cycle = not self.auto_cycle
+            self.show_label("AUTO ON" if self.auto_cycle else "AUTO OFF")
             consumed = True
         return consumed
 
@@ -1471,6 +1472,7 @@ class Cell(Visual):
     # -------------------------------------------------------------------
     # Regions: colored bands for non-membrane layouts
     # -------------------------------------------------------------------
+        self.draw_label()
     def _render_regions(self, pw):
         d = self.display
         for reg in pw.get('regions', []):

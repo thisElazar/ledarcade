@@ -66,6 +66,7 @@ snapshots/
 # Local research and experiment files; only docs/archive is tracked
 docs/*
 !docs/archive/
+!docs/CONTROLS.md
 tools/basin_experiment.py
 
 # Session transcripts

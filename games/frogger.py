@@ -429,6 +429,9 @@ class Frogger(Game):
         self.setup_lady()
         self.respawn()
 
+    def game_over_stat(self):
+        return f"LEVEL:{self.level}"
+
     def draw(self):
         self.display.clear(Colors.BLACK)
 
@@ -585,7 +588,7 @@ class Frogger(Game):
         self.display.draw_text_small(1, 1, f"{self.score}", Colors.WHITE)
 
         # Lives
-        for i in range(self.lives):
+        for i in range(self.lives - 1):     # spares, not the one in play
             self.display.set_pixel(40 + i * 4, 2, Colors.GREEN)
             self.display.set_pixel(41 + i * 4, 2, Colors.GREEN)
             self.display.set_pixel(40 + i * 4, 3, Colors.GREEN)

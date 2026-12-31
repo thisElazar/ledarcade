@@ -98,11 +98,7 @@ class Fibonacci(Visual):
             self.palette_idx = (self.palette_idx + 1) % len(PALETTES)
             self.overlay_timer = 2.0
             consumed = True
-        if input_state.left:
-            self.speed = max(0.2, self.speed - 0.1)
-            consumed = True
-        if input_state.right:
-            self.speed = min(4.0, self.speed + 0.1)
+        if self.speed_input(input_state, 'speed', 0.1, 0.2, 4.0):
             consumed = True
         if input_state.action_l or input_state.action_r:
             self.scale = 1.4 + random.random() * 0.5
@@ -180,3 +176,4 @@ class Fibonacci(Visual):
             alpha = min(1.0, self.overlay_timer / 0.5)
             c = (int(200 * alpha), int(200 * alpha), int(200 * alpha))
             d.draw_text_small(2, 2, PALETTE_NAMES[self.palette_idx], c)
+        self.draw_label()

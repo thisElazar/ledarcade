@@ -150,11 +150,7 @@ class StarWarsCA(Visual):
             self.palette_index = (self.palette_index - 1) % len(self.PALETTES)
             consumed = True
 
-        if input_state.left:
-            self.speed = max(0.2, self.speed - 0.2)
-            consumed = True
-        if input_state.right:
-            self.speed = min(3.0, self.speed + 0.2)
+        if self.speed_input(input_state, 'speed', 0.2, 0.2, 3.0):
             consumed = True
 
         return consumed
@@ -210,3 +206,4 @@ class StarWarsCA(Visual):
                     )
                     if color[0] > 0 or color[1] > 0 or color[2] > 0:
                         display.set_pixel(x, y, color)
+        self.draw_label()

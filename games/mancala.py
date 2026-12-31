@@ -402,10 +402,4 @@ class Mancala(Game):
             self.display.draw_text_small(24, 6, "TIE!", Colors.YELLOW)
 
         self.display.draw_text_small(8, 18, f"P1:{self.store1} P2:{self.store2}", Colors.GRAY)
-
-        if selection == 0:
-            self.display.draw_text_small(4, 38, ">PLAY AGAIN", Colors.YELLOW)
-            self.display.draw_text_small(4, 48, " MENU", Colors.GRAY)
-        else:
-            self.display.draw_text_small(4, 38, " PLAY AGAIN", Colors.GRAY)
-            self.display.draw_text_small(4, 48, ">MENU", Colors.YELLOW)
+        # The shell draws AGAIN / MENU below this.

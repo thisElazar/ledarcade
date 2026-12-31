@@ -252,7 +252,7 @@ class Evolution(Visual):
 
         # Up/Down: cycle landscape (single press)
         if input_state.up_pressed:
-            self.landscape_idx = (self.landscape_idx + 1) % len(LANDSCAPE_NAMES)
+            self.landscape_idx = (self.landscape_idx - 1) % len(LANDSCAPE_NAMES)
             if self.landscape_idx == 2:
                 self._rugged.regenerate()
             self._build_landscape_heights()
@@ -260,7 +260,7 @@ class Evolution(Visual):
             self.overlay_timer = 1.5
             consumed = True
         if input_state.down_pressed:
-            self.landscape_idx = (self.landscape_idx - 1) % len(LANDSCAPE_NAMES)
+            self.landscape_idx = (self.landscape_idx + 1) % len(LANDSCAPE_NAMES)
             if self.landscape_idx == 2:
                 self._rugged.regenerate()
             self._build_landscape_heights()

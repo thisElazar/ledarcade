@@ -177,11 +177,7 @@ class Rotozoom(Visual):
         consumed = False
 
         # Left/Right adjust rotation speed
-        if input_state.right:
-            self.rotation_speed = min(2.0, self.rotation_speed + 0.1)
-            consumed = True
-        if input_state.left:
-            self.rotation_speed = max(-2.0, self.rotation_speed - 0.1)
+        if self.speed_input(input_state, 'rotation_speed', 0.1, -2.0, 2.0, base=0.5):
             consumed = True
 
         # Up/Down cycle color palette
@@ -237,3 +233,4 @@ class Rotozoom(Visual):
                 color = palette_func(tex_value)
 
                 self.display.set_pixel(x, y, color)
+        self.draw_label()

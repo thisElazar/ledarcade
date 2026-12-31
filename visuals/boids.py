@@ -131,12 +131,7 @@ class Boids(Visual):
             consumed = True
 
         # Left/Right to adjust speed
-        if input_state.right:
-            self.speed_multiplier = min(2.0, self.speed_multiplier + 0.1)
-            consumed = True
-
-        if input_state.left:
-            self.speed_multiplier = max(0.3, self.speed_multiplier - 0.1)
+        if self.speed_input(input_state, 'speed_multiplier', 0.1, 0.3, 2.0):
             consumed = True
 
         return consumed
@@ -384,3 +379,4 @@ class Boids(Visual):
                                    int(color[2] * fade * 0.5))
                     if 0 <= trail_x < GRID_SIZE and 0 <= trail_y < GRID_SIZE:
                         self.display.set_pixel(trail_x, trail_y, trail_color)
+        self.draw_label()

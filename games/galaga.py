@@ -475,6 +475,9 @@ class Galaga(Game):
         self.dive_interval = max(1.0, 2.0 - self.level * 0.1)
         self._setup_wave()
 
+    def game_over_stat(self):
+        return f"LEVEL:{self.level}"
+
     def draw(self):
         self.display.clear(Colors.BLACK)
 

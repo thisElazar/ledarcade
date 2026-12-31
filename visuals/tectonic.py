@@ -290,12 +290,12 @@ class Tectonic(Visual):
         # Up/Down: adjust speed
         if input_state.up_pressed:
             self.sim_speed = min(4.0, self.sim_speed + 0.25)
-            spd = f"{self.sim_speed:.1f}" if self.sim_speed != int(self.sim_speed) else f"{int(self.sim_speed)}"
+            spd = f"{self.sim_speed:g}"
             self._show_overlay(f"SPEED {spd}X")
             consumed = True
         if input_state.down_pressed:
             self.sim_speed = max(0.25, self.sim_speed - 0.25)
-            spd = f"{self.sim_speed:.1f}" if self.sim_speed != int(self.sim_speed) else f"{int(self.sim_speed)}"
+            spd = f"{self.sim_speed:g}"
             self._show_overlay(f"SPEED {spd}X")
             consumed = True
 

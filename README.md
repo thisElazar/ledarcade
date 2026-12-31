@@ -221,6 +221,7 @@ led-arcade/
 ├── CHANGELOG.md         # what each release changed
 ├── ROADMAP.md           # what is still open
 ├── SOURCES.md           # where every stated fact comes from (generated)
+├── docs/CONTROLS.md     # how every item should use the stick and buttons
 ├── docs/archive/        # dated plans, research and reviews
 ├── tests/               # headless smoke + interface-parity tests
 ├── games/               # 60+ game implementations + playlists

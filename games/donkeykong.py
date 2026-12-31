@@ -804,6 +804,9 @@ class DonkeyKong(Game):
         self.barrel_spawn_timer = self.barrel_spawn_rate
         self.build_level()
 
+    def game_over_stat(self):
+        return f"LEVEL:{self.level}"
+
     def draw(self):
         self.display.clear(Colors.BLACK)
 

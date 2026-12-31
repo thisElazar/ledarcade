@@ -37053,8 +37053,8 @@ class Scripts(Visual):
             return False
         up = input_state.up_pressed
         down = input_state.down_pressed
-        left = input_state.left_pressed
-        right = input_state.right_pressed
+        left = self.pressed(input_state, 'left')
+        right = self.pressed(input_state, 'right')
         action = input_state.action_l or input_state.action_r
 
         if up or down:

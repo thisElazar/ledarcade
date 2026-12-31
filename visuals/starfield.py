@@ -45,11 +45,7 @@ class Starfield(Visual):
 
     def handle_input(self, input_state) -> bool:
         consumed = False
-        if input_state.right:
-            self.speed = min(2.0, self.speed + 0.05)
-            consumed = True
-        if input_state.left:
-            self.speed = max(0.1, self.speed - 0.05)
+        if self.speed_input(input_state, 'speed', 0.05, 0.1, 2.0, base=0.5):
             consumed = True
         if (input_state.action_l or input_state.action_r):
             self.warp = not self.warp
@@ -116,3 +112,4 @@ class Starfield(Visual):
                         if size == 2:
                             self.display.set_pixel(screen_x + 1, screen_y, color)
                             self.display.set_pixel(screen_x, screen_y + 1, color)
+        self.draw_label()

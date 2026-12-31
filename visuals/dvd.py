@@ -70,12 +70,7 @@ class DVD(Visual):
             self.reset()
             consumed = True
 
-        if input_state.right:
-            self.speed = min(60.0, self.speed + 2.0)
-            consumed = True
-
-        if input_state.left:
-            self.speed = max(10.0, self.speed - 2.0)
+        if self.speed_input(input_state, 'speed', 5.0, 10.0, 60.0, base=25.0):
             consumed = True
 
         if input_state.up_pressed:
@@ -147,3 +142,4 @@ class DVD(Visual):
                 screen_y = iy + py
                 if 0 <= screen_x < GRID_SIZE and 0 <= screen_y < GRID_SIZE:
                     self.display.set_pixel(screen_x, screen_y, color)
+        self.draw_label()

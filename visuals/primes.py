@@ -97,11 +97,7 @@ class Primes(Visual):
             self._grid_scroll = 0.0
             self.overlay_timer = 2.0
             consumed = True
-        if input_state.left:
-            self.build_speed = max(20, self.build_speed - 20)
-            consumed = True
-        if input_state.right:
-            self.build_speed = min(1000, self.build_speed + 20)
+        if self.speed_input(input_state, 'build_speed', 20, 20, 1000, base=200):
             consumed = True
         if input_state.action_l or input_state.action_r:
             self.build_progress = 0.0
@@ -136,6 +132,7 @@ class Primes(Visual):
             alpha = min(1.0, self.overlay_timer / 0.5)
             c = (int(200 * alpha), int(200 * alpha), int(200 * alpha))
             d.draw_text_small(2, 2, MODE_NAMES[self.mode], c)
+        self.draw_label()
 
     def _draw_ulam(self, d):
         cx, cy = 32, 32

@@ -105,11 +105,7 @@ class SineScroller(Visual):
         consumed = False
 
         # Speed control
-        if input_state.right:
-            self.speed = min(3.0, self.speed + 0.1)
-            consumed = True
-        if input_state.left:
-            self.speed = max(0.2, self.speed - 0.1)
+        if self.speed_input(input_state, 'speed', 0.1, 0.2, 3.0):
             consumed = True
 
         # Palette cycling
@@ -246,3 +242,4 @@ class SineScroller(Visual):
             self._draw_gradient_band()
         elif self.pattern_index == self.PATTERN_MULTIBAND:
             self._draw_multiband()
+        self.draw_label()

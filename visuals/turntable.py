@@ -6,7 +6,7 @@ Concentric grooves rotate with light reflections sweeping across
 the surface. Center label rotates with the disc.
 
 Controls:
-  Left/Right - Cycle RPM (33, 45, 78)
+  Left/Right - Slower / faster (33, 45, 78 RPM)
   Up/Down    - Cycle label color
 """
 
@@ -78,10 +78,10 @@ class Turntable(Visual):
     def handle_input(self, input_state) -> bool:
         consumed = False
         if input_state.right_pressed:
-            self.rpm_idx = (self.rpm_idx + 1) % len(RPM_OPTIONS)
+            self.rpm_idx = min(len(RPM_OPTIONS) - 1, self.rpm_idx + 1)
             consumed = True
         if input_state.left_pressed:
-            self.rpm_idx = (self.rpm_idx - 1) % len(RPM_OPTIONS)
+            self.rpm_idx = max(0, self.rpm_idx - 1)
             consumed = True
         if input_state.up_pressed:
             self.label_idx = (self.label_idx + 1) % len(LABEL_PALETTES)

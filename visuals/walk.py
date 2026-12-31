@@ -1851,7 +1851,7 @@ class Walk(Visual):
         if self._overlay_timer > 0:
             alpha = min(1.0, self._overlay_timer / 0.5)
             motion_name = self._motion()[0]
-            spd = f'{self._speed:.1f}x' if self._speed != int(self._speed) else f'{int(self._speed)}x'
+            spd = f'{round(self._speed, 2):g}x'
             oc = (int(200 * alpha), int(200 * alpha), int(200 * alpha))
             d.draw_text_small(2, 2, f"{motion_name} {spd}", oc)
             d.draw_text_small(2, 59, CATEGORIES[self._cat_idx][0], oc)

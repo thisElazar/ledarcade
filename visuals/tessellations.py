@@ -226,11 +226,7 @@ class Tessellations(Visual):
             self.overlay_timer = 2.0
             consumed = True
         # Left/Right adjust scroll speed
-        if input_state.left:
-            self.scroll_speed = max(-20, self.scroll_speed - 1)
-            consumed = True
-        if input_state.right:
-            self.scroll_speed = min(20, self.scroll_speed + 1)
+        if self.speed_input(input_state, 'scroll_speed', 2, -20, 20, base=8):
             consumed = True
         # Button cycles tiling pattern
         if input_state.action_l or input_state.action_r:
@@ -272,3 +268,4 @@ class Tessellations(Visual):
             d.draw_text_small(2, 2, MODE_NAMES[self.mode], c)
             d.draw_text_small(2, 9, PALETTE_NAMES[self.palette_idx],
                               (int(160 * alpha), int(160 * alpha), int(160 * alpha)))
+        self.draw_label()

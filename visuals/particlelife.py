@@ -126,11 +126,7 @@ class ParticleLife(Visual):
             consumed = True
 
         # Left/Right: adjust speed
-        if input_state.left:
-            self.speed = max(0.2, self.speed - 0.2)
-            consumed = True
-        if input_state.right:
-            self.speed = min(3.0, self.speed + 0.2)
+        if self.speed_input(input_state, 'speed', 0.2, 0.2, 3.0):
             consumed = True
 
         return consumed
@@ -256,3 +252,4 @@ class ParticleLife(Visual):
                 trail_x = int(p.x - p.vx * 0.8) % GRID_SIZE
                 trail_y = int(p.y - p.vy * 0.8) % GRID_SIZE
                 self.display.set_pixel(trail_x, trail_y, glow)
+        self.draw_label()

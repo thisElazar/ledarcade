@@ -109,12 +109,7 @@ class Slime(Visual):
             self.reset()
             consumed = True
 
-        if input_state.right:
-            self.growth_speed = min(3.0, self.growth_speed + 0.2)
-            consumed = True
-
-        if input_state.left:
-            self.growth_speed = max(0.2, self.growth_speed - 0.2)
+        if self.speed_input(input_state, 'growth_speed', 0.2, 0.2, 3.0):
             consumed = True
 
         return consumed
@@ -346,3 +341,4 @@ class Slime(Visual):
                     b = int(base_color[2] * brightness)
 
                     self.display.set_pixel(x, y, (r, g, b))
+        self.draw_label()

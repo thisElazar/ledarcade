@@ -10,7 +10,25 @@ UPDATE menu.
 - `tools/snapshots.py` runs every visual and game, takes pictures as they go,
   flags what looks wrong and can compare with an earlier release.
 
+**More consistent controls** (the standard is in docs/CONTROLS.md)
+- Speed moves one step per press, repeats when held, and shows on screen, in
+  every visual where it used to race while the stick was held.
+- Holding Left or Right runs through ELEMENTS, FLAGS, SIGNS, SCRIPTS, LANGUAGE
+  and the plate books.
+- Visuals that cycle by themselves say AUTO ON or AUTO OFF.
+- Down is always the next item in a named list. Right is always more: INK DROPS
+  and WIND TUNNEL had viscosity backwards.
+- The button plays and pauses DRUM MACHINE and LATIN GROOVES. ROAD's speed is on
+  Left/Right. TURNTABLE stops at 33 and 78. Nudging the stick no longer leaves
+  CLOCK.
+- Two-player game over takes Left/Right as well as Up/Down. Life counters show
+  spares in every game, and twelve more games name the level you reached.
+
 **Fixed**
+- GOLD RUNNER never puts gold where you can't get it, and guards leave you room
+  when you come back to life.
+- ARCANOID frees a ball stuck among gold bricks.
+- BOMBMAN gives you two safe seconds after losing a life.
 - PLASMA no longer strobes through its palettes while Up or Down is held.
 - MATTER's solid holds together at the cabinet's frame rate.
 - EARTH spins on its poles, and opens on the northern half as intended.

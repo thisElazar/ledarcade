@@ -91,19 +91,15 @@ class Rainbow(Visual):
         consumed = False
 
         # Speed control
-        if input_state.right:
-            self.speed = min(3.0, self.speed + 0.1)
-            consumed = True
-        if input_state.left:
-            self.speed = max(0.1, self.speed - 0.1)
+        if self.speed_input(input_state, 'speed', 0.1, 0.1, 3.0):
             consumed = True
 
         # Mode cycling
         if input_state.up_pressed:
-            self.mode = (self.mode + 1) % self.num_modes
+            self.mode = (self.mode - 1) % self.num_modes
             consumed = True
         if input_state.down_pressed:
-            self.mode = (self.mode - 1) % self.num_modes
+            self.mode = (self.mode + 1) % self.num_modes
             consumed = True
 
         # Direction reversal
@@ -185,3 +181,4 @@ class Rainbow(Visual):
                     hue = base_hue + normalized_angle + (normalized_dist * 2)
                     color = self.hsv_to_rgb(hue)
                     self.display.set_pixel(x, y, color)
+        self.draw_label()

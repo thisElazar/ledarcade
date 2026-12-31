@@ -998,7 +998,8 @@ def run(display, input_handler):
 
                                 elif game_over_state == GameOverState.CHOOSE_ACTION:
                                     if game_over_lockout <= 0:
-                                        if input_state.up_pressed or input_state.down_pressed:
+                                        if (input_state.up_pressed or input_state.down_pressed
+                                                or input_state.left_pressed or input_state.right_pressed):
                                             game_over_selection = 1 - game_over_selection
                                         elif input_state.action_l or input_state.action_r:
                                             if game_over_selection == 0:

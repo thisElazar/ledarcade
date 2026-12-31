@@ -323,12 +323,12 @@ class Crystallize(Visual):
         consumed = False
 
         if input_state.up_pressed:
-            self.palette_idx = (self.palette_idx + 1) % len(PALETTES)
+            self.palette_idx = (self.palette_idx - 1) % len(PALETTES)
             self.overlay_text = PALETTES[self.palette_idx]["name"]
             self.overlay_timer = 1.5
             consumed = True
         if input_state.down_pressed:
-            self.palette_idx = (self.palette_idx - 1) % len(PALETTES)
+            self.palette_idx = (self.palette_idx + 1) % len(PALETTES)
             self.overlay_text = PALETTES[self.palette_idx]["name"]
             self.overlay_timer = 1.5
             self._needs_full_rebuild = True
@@ -336,12 +336,12 @@ class Crystallize(Visual):
 
         if input_state.right_pressed:
             self.speed_mult = min(3.0, self.speed_mult + 0.25)
-            self.overlay_text = "SPEED %.1fX" % self.speed_mult
+            self.overlay_text = "SPEED %gX" % self.speed_mult
             self.overlay_timer = 1.5
             consumed = True
         if input_state.left_pressed:
             self.speed_mult = max(0.25, self.speed_mult - 0.25)
-            self.overlay_text = "SPEED %.1fX" % self.speed_mult
+            self.overlay_text = "SPEED %gX" % self.speed_mult
             self.overlay_timer = 1.5
             consumed = True
 

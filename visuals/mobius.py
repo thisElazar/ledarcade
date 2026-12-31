@@ -104,11 +104,7 @@ class Mobius(Visual):
             consumed = True
 
         # Left/Right adjusts rotation speed (time-based)
-        if input_state.left:
-            self.rotation_speed = max(-2.0, self.rotation_speed - 0.1)
-            consumed = True
-        if input_state.right:
-            self.rotation_speed = min(2.0, self.rotation_speed + 0.1)
+        if self.speed_input(input_state, 'rotation_speed', 0.1, -2.0, 2.0, base=0.5):
             consumed = True
 
         # Space cycles color scheme
@@ -189,6 +185,7 @@ class Mobius(Visual):
         # Draw quads
         for quad in quads:
             self.draw_quad(quad)
+        self.draw_label()
 
     def draw_quad(self, quad):
         """Draw a filled quadrilateral."""

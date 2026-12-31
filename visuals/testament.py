@@ -523,11 +523,7 @@ class Testament(Visual):
             self.scene = (self.scene + 1) % NUM_SCENES
             consumed = True
 
-        if input_state.left:
-            self.speed = max(0.3, self.speed - 0.2)
-            consumed = True
-        if input_state.right:
-            self.speed = min(3.0, self.speed + 0.2)
+        if self.speed_input(input_state, 'speed', 0.2, 0.3, 3.0):
             consumed = True
 
         if input_state.action_l or input_state.action_r:
@@ -617,6 +613,7 @@ class Testament(Visual):
     # ═════════════════════════════════════════════════════════════════
     # SCENE 0: BURNING BUSH
     # ═════════════════════════════════════════════════════════════════
+        self.draw_label()
 
     def _draw_bush(self, display, t):
         # Night sky

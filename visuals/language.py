@@ -1412,10 +1412,10 @@ class Language(Visual):
             return False
         consumed = False
 
-        if input_state.left_pressed:
+        if self.pressed(input_state, 'left'):
             self._go(-1)
             consumed = True
-        if input_state.right_pressed:
+        if self.pressed(input_state, 'right'):
             self._go(1)
             consumed = True
         if input_state.up_pressed:

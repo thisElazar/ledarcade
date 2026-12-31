@@ -50,6 +50,46 @@ class Visual(ABC):
         """
         return False
 
+    # Shared controls: every visual steps, repeats, stops and labels alike.
+    REPEAT_AFTER = 12       # frames held before it repeats (0.4 s)
+    REPEAT_EVERY = 4
+    LABEL_FRAMES = 60       # how long a label stays (2 s)
+
+    def pressed(self, input_state, direction):
+        """True on a press, then repeatedly while the direction is held."""
+        held = self.__dict__.setdefault('_held_frames', {})
+        if not getattr(input_state, direction):
+            held[direction] = 0
+            return False
+        n = 0 if getattr(input_state, direction + '_pressed') else held.get(direction, 0)
+        held[direction] = n + 1
+        return n == 0 or (n >= self.REPEAT_AFTER and n % self.REPEAT_EVERY == 0)
+
+    def speed_input(self, input_state, attr, step, low, high, base=1.0):
+        """Left/Right changes self.<attr> a step at a time, stopping at the
+        ends, and shows it; `base` is the value shown as 1X. Returns True if
+        it used the input. Pair with draw_label()."""
+        right, left = self.pressed(input_state, 'right'), self.pressed(input_state, 'left')
+        if right or left:
+            value = (round(getattr(self, attr) / step) + (1 if right else -1)) * step
+            value = round(max(low, min(high, value)), 4)
+            setattr(self, attr, value)
+            self.show_label(f"SPEED {round(value / base, 2):g}X")
+        return bool(input_state.left or input_state.right)
+
+    def show_label(self, text):
+        """Put a short label top left for two seconds. Pair with draw_label()."""
+        self._label_text, self._label_frames = text, self.LABEL_FRAMES
+
+    def draw_label(self):
+        """Call last in draw()."""
+        frames = getattr(self, '_label_frames', 0)
+        if frames <= 0:
+            return
+        self._label_frames = frames - 1
+        self.display.draw_rect(0, 0, 4 * len(self._label_text) + 3, 9, Colors.BLACK)
+        self.display.draw_text_small(2, 2, self._label_text, Colors.WHITE)
+
     def close(self):
         """Optional: release what reset() acquired (DOOM's attract mode runs an
         engine process). The shells and slideshows call it when they drop a visual."""

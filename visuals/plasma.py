@@ -80,11 +80,7 @@ class Plasma(Visual):
 
     def handle_input(self, input_state) -> bool:
         consumed = False
-        if input_state.right:
-            self.speed = min(3.0, self.speed + 0.1)
-            consumed = True
-        if input_state.left:
-            self.speed = max(0.2, self.speed - 0.1)
+        if self.speed_input(input_state, 'speed', 0.1, 0.2, 3.0):
             consumed = True
         if input_state.up_pressed:
             self.palette_index = (self.palette_index + 1) % len(self.palettes)
@@ -116,3 +112,4 @@ class Plasma(Visual):
 
                 color = palette_func(v)
                 self.display.set_pixel(x, y, color)
+        self.draw_label()

@@ -953,7 +953,7 @@ class WindowWasher(Game):
         self.display.draw_text_small(6, 12, "WASHER", Colors.CYAN)
 
         if int(self.time * 3) % 2 == 0:
-            self.display.draw_text_small(6, 22, "PRESS START", Colors.ORANGE)
+            self.display.draw_text_small(6, 22, "BTN:START", Colors.ORANGE)
 
     def _draw_fired(self):
         """Game over — YOU'RE FIRED."""
