@@ -592,7 +592,7 @@ class Orbitals(Visual):
         'desc': 'The shapes electrons take around atoms. Hydrogen-like s, p, d, and f orbitals, sigma and pi bonds, sp/sp²/sp³ hybrids, and the delocalized clouds of benzene and metals. Each is computed from hydrogen-like wavefunctions and shown as a flat slice; bonds and hybrids are built by adding those functions together. Dots fall where the electron is likely to be (psi squared). The smooth view brightens faint parts so nodes and outer rings show.',
         'legend': {
             'N=/L=/ML=': 'Quantum numbers: N is shell, L is orbital type (0=s, 1=p, 2=d, 3=f), ML is orientation.',
-            'SP/SP#': 'Orbital hybridization: mixing of s, p, and d atomic orbitals. Lobes are laid flat, one colour each.',
+            'SP/SP#': 'Orbital hybridization: mixing of s, p, and d atomic orbitals. Lobes lie flat, one colour each. The d mixes are an old textbook model.',
         },
     }
 

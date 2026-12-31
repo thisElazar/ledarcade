@@ -56,7 +56,7 @@ META = {
     'Lep': ('LEPUS',           'WINTER', False),
     'Col': ('COLUMBA',         'WINTER', False),
     'Cae': ('CAELUM',          'WINTER', False),
-    'Car': ('CARINA',          'WINTER', False),
+    'Car': ('CARINA',          'SPRING', False),
     'Pup': ('PUPPIS',          'WINTER', False),
     'Pic': ('PICTOR',          'WINTER', False),
     'Dor': ('DORADO',          'WINTER', False),
@@ -102,14 +102,14 @@ META = {
     'Ara': ('ARA',             'SUMMER', False),
     'TrA': ('TRIANGULUM AUSTRALE', 'SUMMER', False),
     'Cir': ('CIRCINUS',        'SUMMER', False),
-    'Cep': ('CEPHEUS',         'SUMMER', False),
+    'Cep': ('CEPHEUS',         'AUTUMN', False),
     'Del': ('DELPHINUS',       'SUMMER', False),
-    'Equ': ('EQUULEUS',        'SUMMER', False),
+    'Equ': ('EQUULEUS',        'AUTUMN', False),
     'Vul': ('VULPECULA',       'SUMMER', False),
     'Tel': ('TELESCOPIUM',     'SUMMER', False),
     'Pav': ('PAVO',            'SUMMER', False),
     'Aps': ('APUS',            'SUMMER', False),
-    'Lac': ('LACERTA',         'SUMMER', False),
+    'Lac': ('LACERTA',         'AUTUMN', False),
     # AUTUMN (RA ~20h-4h)
     'Cas': ('CASSIOPEIA',      'AUTUMN', False),
     'Peg': ('PEGASUS',         'AUTUMN', False),
@@ -165,6 +165,10 @@ GREEK = dict(zip('αβγδεζηθικλμνξοπρστυφχψω', (
 
 # Names in Stellarium's list that the IAU has not adopted
 UNOFFICIAL_NAMES = {'Regor'}
+
+# Hipparcos ties Alpha and Beta Arae, and Stellarium's Microscopium figure
+# leaves out its brightest star. Checked on each constellation's Wikipedia page.
+BRIGHTEST = {'Ara': 'BETA ARAE', 'Mic': 'GAMMA MICROSCOPII'}
 
 ZODIAC_ORDER = [
     'Ari', 'Tau', 'Gem', 'Cnc', 'Leo', 'Vir',
@@ -273,6 +277,8 @@ def parse_designations(data):
 
 def bright_star_label(abbrev, hips, star_data, star_names, designations):
     """Brightest star of the figure that belongs to the constellation itself."""
+    if abbrev in BRIGHTEST:
+        return BRIGHTEST[abbrev]
     own = [h for h in hips if h in designations and designations[h][0] == abbrev]
     best = min(own, key=lambda h: star_data[h][2])
     name = star_names.get(best)

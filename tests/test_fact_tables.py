@@ -25,11 +25,7 @@ NOT_FACTS = {
     'visuals/slideshow.py::AllVisuals': 'menu categories',
     'visuals/paint.py::Paint': 'tool names',
     'visuals/paint_gif.py::PaintGif': 'tool names',
-    'visuals/orbits.py::OrbitsMulti': 'the planet table belongs to OrbitsSolar, which has an entry',
-    'visuals/oscilloscope.py::Oscilloscope': 'names of its own modes',
-    'visuals/colortheory.py::ColorTheory': 'page titles',
     'visuals/wondercabinet.py::WonderN64': 'pixel shapes',
-    'visuals/walk.py::Walk': 'hand-drawn poses named for what they show',
 }
 
 

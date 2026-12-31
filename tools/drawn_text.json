@@ -3027,12 +3027,12 @@
   ],
   "visuals/constellations.py::Constellations": [
    "ALL",
+   "APUS",
    "AQUARIUS",
    "ARIES",
    "AUTUMN",
    "CAPRICORNUS",
    "HYDRUS",
-   "LACERTA",
    "SAGITTARIUS",
    "SCORPIUS",
    "SUMMER",
