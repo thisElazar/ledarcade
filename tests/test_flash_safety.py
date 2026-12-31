@@ -178,3 +178,19 @@ def test_sleep_goes_black_with_epilepsy_mode_on(monkeypatch):
         shell.run(display, Hands())
     assert max(map(max, shown[:200])) > 0
     assert max(shown[-1]) == 0
+
+
+def test_the_loom_does_not_strobe_at_any_speed():
+    from visuals.weaving import SPEEDS, Weaving
+    display = make_hw_display()
+    for weave in ("PLAIN", "HEART"):
+        for speed in range(2, len(SPEEDS)):
+            loom, meter = Weaving(display), FlashMeter()
+            while loom.weave["name"] != weave:
+                loom._next_weave()
+            loom.speed_idx = speed
+            for _ in range(60):
+                loom.update(1 / 30)
+                loom.draw()
+                meter.step(display._fb)
+            assert meter.worst() <= LIMIT

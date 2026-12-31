@@ -3716,40 +3716,6 @@
    "confidence": "high",
    "notes": "The 8-char row truncation (name[:8]) also cuts ROAD+RAIL, HOUSEHOLD and MECHANICS by one letter, but those weren't reached in the 20s recording so aren't listed as separate keys. Truncated visual/art titles on page 2 (e.g. 'A BAR AT ', 'WONDER AU') are proper names and intentionally skipped per rubric."
   },
-  "visuals/jacquard.py::Jacquard": {
-   "found": "2026-09-20",
-   "labels": {
-    "<bare number: total punch-card rows read>": {
-     "as_drawn": "{n}",
-     "meaning": "running count of card rows read since start",
-     "kind": "bare-number",
-     "where": "top-right, always, next to the RPM readout",
-     "evidence": "visuals/jacquard.py:407",
-     "explained_same_screen": false,
-     "spelled_out_elsewhere": "",
-     "on_site": false,
-     "in_recording": true,
-     "checked": true
-    },
-    "{n}ROW/MIN": {
-     "as_drawn": "120ROW/MIN",
-     "meaning": "punch-card rows read per minute (the current loom speed)",
-     "kind": "abbreviation",
-     "where": "top-left, always",
-     "evidence": "visuals/jacquard.py:403-404",
-     "explained_same_screen": false,
-     "spelled_out_elsewhere": "",
-     "on_site": false,
-     "in_recording": true,
-     "checked": true
-    }
-   },
-   "other_encodings": [
-    "bottom binary readout: green digit = hole/thread raised (1), red digit = solid card/blocked (0), for the row currently under the reader"
-   ],
-   "confidence": "high",
-   "notes": "RPM would normally be a skippable universal unit, but here it's repurposed to mean 'rows per minute' rather than revolutions, so it reads as a mislabel to anyone who assumes the usual meaning."
-  },
   "visuals/knife.py::Knife": {
    "found": "2026-09-20",
    "labels": {
@@ -6627,7 +6593,6 @@
  ],
  "_fixed": [
   "visuals/convection.py:127 — overlay is labelled dT but shows the Rayleigh number (temp_gradient*10).",
-  "visuals/jacquard.py:403 — HUD says RPM; the number is punch-card rows per minute.",
   "visuals/colortheory.py:253 — the Y primary marker sits at hue index 4 (120°, green) on an HSV wheel and is drawn in green; yellow is at 60°.",
   "games/spacecruise.py:346,646 — the MISS! floating text only ever draws the '!': the renderer skips every character that isn't a digit, operator or '!'.",
   "site guide — SPACE CRUISE's description (asteroid fields, shields, lasers) describes a different game; the code is a math-combo shooter.",

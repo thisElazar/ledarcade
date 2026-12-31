@@ -4,6 +4,14 @@ Changes to the Wonder Cabinet software, newest first. Your cabinet shows
 "update available" in the menu when a new version is out; install it from the
 UPDATE menu.
 
+## Unreleased
+
+**New**
+- **WEAVING** and JACQUARD are one visual. A chain of punched cards runs above the
+  loom, with a hole over every thread that lifts, and the finished cloth fills the
+  panel. After the eleven weaves the cards weave four pictures: a heart, a bird, a
+  tree and an alien.
+
 ## v1.4 — December 31, 2026
 
 ### New

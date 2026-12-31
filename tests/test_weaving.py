@@ -4,7 +4,8 @@ import pytest
 
 from arcade import InputState
 from visuals.weaving import (
-    CLOTH_TOP, CLOTH_X, NUM_ENDS, SCHEMES, THREAD_PX, TOTAL_ROWS, WEAVES, Weaving)
+    BEAM_Y, CARD_H, CLOTH_TOP, CLOTH_X, HOLE_LIT, PICTURE_ROWS, SCHEMES, TOTAL_ROWS, WEAVES,
+    Weaving)
 from _harness import get_sim_display, make_input
 
 DRAFTS = {w['name']: w['draft'] for w in WEAVES}
@@ -71,11 +72,11 @@ def test_cloth_grows_and_matches_the_draft(sandbox):
     assert seen == set(range(10))
     v.draw()
     for i in range(9):
-        for end in range(NUM_ENDS):
+        for end in range(v.ends):
             pick = 8 - i
             want = v._warp_color(end) if v._raised(pick, end) else v._weft_color(pick)
             assert v.display.get_pixel(
-                CLOTH_X + end * THREAD_PX, CLOTH_TOP + i * THREAD_PX) == want
+                CLOTH_X + end * v.thread_px, CLOTH_TOP + i * v.thread_px) == want
 
 
 def test_moves_on_after_the_cloth_is_finished(sandbox):
@@ -108,3 +109,53 @@ def test_controls(sandbox):
     assert (v.weave_idx, v.rows_woven) == (1, 0)
     press(action_r=True)
     assert v.weave_idx == 2
+
+
+PICTURES = [w['name'] for w in WEAVES if len(w['draft']) == PICTURE_ROWS]
+
+
+def on_the_loom(name):
+    v = Weaving(get_sim_display())
+    v.weave_idx = list(DRAFTS).index(name)
+    v._start_weave()
+    return v
+
+
+def test_pictures_come_after_the_weaves():
+    assert PICTURES == list(DRAFTS)[11:] == ["HEART", "BIRD", "TREE", "ALIEN"]
+
+
+@pytest.mark.parametrize("name", PICTURES)
+def test_pictures_are_real_cloth(name):
+    """No thread may float so long that the cloth would fall apart: eight-end
+    satin crosses every eight, and a figure's edge can at most double that."""
+    draft = DRAFTS[name]
+    for line in draft + [column(draft, e) for e in range(60)]:
+        longest = run = 1
+        for a, b in zip(line, line[1:]):
+            run = run + 1 if a == b else 1
+            longest = max(longest, run)
+        assert longest <= 15
+
+
+@pytest.mark.parametrize("name", ["DIAMOND TWILL", "HEART"])
+def test_a_hole_over_every_thread_that_lifts(name):
+    v = on_the_loom(name)
+    while not (v.rows_woven == 5 and 0.3 < v.phase < 0.6):
+        v.update(1 / 60)
+    v.draw()
+    for end in range(v.ends):
+        x = CLOTH_X + end * v.thread_px
+        lit = v.display.get_pixel(x, BEAM_Y - CARD_H + 1) == HOLE_LIT
+        assert lit == v._raised(5, end)
+
+
+def test_finished_picture_fills_the_panel_the_right_way_up():
+    v = on_the_loom("TREE")
+    while v.hold < 2:
+        v.update(1 / 30)
+    v.draw()
+    warp = SCHEMES[v.scheme_idx][0]
+    width = lambda rows: sum(v.display.get_pixel(x, y) == warp for y in rows for x in range(64))
+    assert width(range(8, 14)) < width(range(38, 44))       # narrow at the top
+    assert v.display.get_pixel(CLOTH_X, 0) in SCHEMES[v.scheme_idx]

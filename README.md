@@ -73,7 +73,7 @@ Ambient art, simulations, and demos. Many "visuals" are whole collections of sce
 | Titles | 70 | Wonder-cabinet title screens |
 | Demos | 48 | Demoscene-style effects |
 | Automata | 27 | Cellular automata, flocking, slime mold |
-| Mechanics | 19 | Machines, engines, linkages |
+| Mechanics | 18 | Machines, engines, linkages |
 | Digital | 18 | Plasma, Matrix rain, attractors, moiré |
 | Science (micro/macro/bench) | 36 | Cells, DNA, orbits, tectonics, lab instruments |
 | Math · Music · Nature · Household · Gallery · Culture · Cooking · Road+Rail · Visual Mix · Utility | the rest | |

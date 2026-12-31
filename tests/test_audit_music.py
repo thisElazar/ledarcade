@@ -9,7 +9,7 @@ import _harness
 
 from visuals import antikythera, astrolabe, chordchart, curta, gramophone  # noqa: E402
 from visuals import grandfather, gutenberg, gyroscope, highway, interchange  # noqa: E402
-from visuals import intersection, jacquard, latindna, latingrooves, orrery  # noqa: E402
+from visuals import intersection, latindna, latingrooves, orrery  # noqa: E402
 from visuals import metronome, rudiments, scales, signs, singer, theremin, turingmachine  # noqa: E402
 from visuals import turntable, watchgears  # noqa: E402
 
@@ -272,18 +272,6 @@ def test_orrery_gears_mesh():
 
 
 # ── MACHINES ─────────────────────────────────────────────────────────
-
-def test_jacquard_reads_one_card_per_row():
-    assert all(len(card) == jacquard.HOLES_PER_CARD for card in jacquard.CARDS)
-    v = make(jacquard.Jacquard)
-    rate = jacquard.SPEED_RPS[v.speed_level - 1]
-    seen = []
-    for _ in range(len(jacquard.CARDS)):
-        seen.append(jacquard.CARDS[v.card_idx])
-        run(v, 1 / rate, dt=1 / rate / 50)
-    assert seen == jacquard.CARDS
-    assert v.cards_read in (len(seen) - 1, len(seen))
-
 
 def test_curta_adds_the_set_number_each_turn():
     v = make(curta.Curta)

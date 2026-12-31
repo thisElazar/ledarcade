@@ -266,7 +266,6 @@ from .gutenberg import GutenbergPress
 from .orrery import Orrery
 from .gyroscope import Gyroscope
 from .curta import Curta
-from .jacquard import Jacquard
 from .gramophone import Gramophone
 from .hurdygurdy import HurdyGurdy
 from .antikythera import Antikythera
@@ -556,7 +555,6 @@ ALL_VISUALS = [
     Orrery,
     Gyroscope,
     Curta,
-    Jacquard,
     Gramophone,
     HurdyGurdy,
     Antikythera,
@@ -890,7 +888,6 @@ __all__ = [
     'Orrery',
     'Gyroscope',
     'Curta',
-    'Jacquard',
     'Gramophone',
     'HurdyGurdy',
     'Antikythera',

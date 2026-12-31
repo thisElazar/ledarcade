@@ -1,7 +1,7 @@
 {
  "meta": {
   "games": 61,
-  "visuals": 178,
+  "visuals": 177,
   "paintings": 235,
   "demos": 48,
   "titles": 70
@@ -3356,7 +3356,8 @@
      "name": "WEAVING",
      "cls": "Weaving",
      "module": "visuals/weaving.py",
-     "desc": "How cloth is actually made. The heddles lift a chosen set of warp threads, the shuttle carries the weft through the gap, and the reed beats it tight. Which threads lift on each pass is the whole pattern: change that and plain cloth becomes twill, herringbone, or satin. Eleven real weave structures.",
+     "desc": "How cloth is made, and how a machine was told what to make. Each punched card is one row: a hole over a thread lets it lift, and no hole leaves it down. The shuttle carries the weft through the gap and the reed beats it tight. Eleven real weave structures, then four pictures. Joseph-Marie Jacquard patented the card machine in 1804, and Charles Babbage planned to run his Analytical Engine on cards like these.",
+     "credit": "Joseph-Marie Jacquard, 1804",
      "controls": {
       "Left/Right": "Adjust weaving speed",
       "Up/Down": "Change color scheme",
@@ -4515,21 +4516,6 @@
      "controls": {
       "Left/Right": "Adjust the push that causes precession",
       "Up/Down": "Adjust spin speed"
-     }
-    },
-    {
-     "name": "JACQUARD",
-     "cls": "Jacquard",
-     "module": "visuals/jacquard.py",
-     "desc": "Punch cards controlling a weaving loom. One whole card sets one row of cloth: a hole lets a warp thread rise, solid card keeps it down. Babbage later borrowed the cards to control his Analytical Engine.",
-     "credit": "Joseph-Marie Jacquard, 1804",
-     "legend": {
-      "top right number": "Cards read so far, which is also rows woven.",
-      "#ROW/MIN": "Rows of cloth woven per minute, one card each.",
-      "1 / 0": "The card being read: 1 is a hole (thread raised), 0 is solid."
-     },
-     "controls": {
-      "Left/Right": "Adjust speed (6 levels)"
      }
     },
     {
@@ -6374,7 +6360,6 @@
       "GRANDFATHER",
       "GUTENBERG",
       "GYROSCOPE",
-      "JACQUARD",
       "LOCOMOTIVE",
       "4-STROKE",
       "NEWTON",

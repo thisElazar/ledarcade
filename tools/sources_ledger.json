@@ -746,39 +746,6 @@
     }
    ]
   },
-  "visuals/jacquard.py::Jacquard": {
-   "name": "JACQUARD",
-   "category": "mechanics",
-   "claims": [
-    {
-     "kind": "credit",
-     "claim": "Joseph-Marie Jacquard, 1804",
-     "source": "Science and Industry Museum (Science Museum Group), \"Programming patterns: the story of the Jacquard loom\": \"When Joseph-Marie Jacquard, a French weaver and merchant, patented his invention in 1804, he revolutionised how patterned cloth could be woven.\"; contrast Musée des Arts et Métiers, \"Modèle : Métier original de Jacquard\" (model dated 1808): \"Le 23 décembre 1801, Joseph Marie Jacquard prend un brevet pour une machine destinée à suppléer le tireur de lacs.\"",
-     "evidence": "visuals/jacquard.py:102",
-     "checked": "2026-09-22",
-     "verdict": "imprecise",
-     "url": "https://www.scienceandindustrymuseum.org.uk/objects-and-stories/jacquard-loom",
-     "proposed_claim": "",
-     "code_matches": "yes",
-     "code_note": "visuals/jacquard.py:102 credit; the module draws the Jacquard head correctly — a chained loop of punch cards feeding through a reader, a needle array that passes through holes or is blocked by card, and hooks raised or not according to needle position, advancing one row at a time. That is the mechanism being credited, not something else wearing its name.",
-     "ruling": "UPHELD. I fetched both institutional pages myself and they say exactly what the researcher quoted: the Science Museum Group asserts a patent in 1804 and does not mention 1801 or 1805; the Musée des Arts et Métiers, which holds the loom, gives the brevet as 23 December 1801, dates its model 1808, and never mentions 1804. So the year is genuinely contested and no primary 1804 document was seen — \"medium confidence\" on the year is the honest call. The real defect is upheld: \"1804\" names nobody and is the only claim in the batch with no person in it. I considered overturning to \"not_an_attribution\", since a bare year attributes to no one, but the rubric reserves that for a description in the credit field; a name-less but real attribution is incomplete, so \"imprecise\" stands. Code re-read rather than trusted: the module header and layout constants (CARD_*, READER_Y, NEEDLE_*, HOOK_*) and the credit at line 102 do describe a chained punch-card reader with a needle array and hooks — the Jacquard head, not something else wearing the name. The desc's Babbage/Lovelace sentence remains an unsourced claim with no ledger entry.",
-     "researcher_note": "THE REAL PROBLEM IS NOT THE YEAR, IT IS THAT THE CREDIT NAMES NOBODY. \"1804\" alone is a bare date sitting in a credit field; every other entry in this batch names a person. Minimum fix is to add Joseph-Marie Jacquard. ON THE YEAR, the institutions disagree and the owner should pick knowingly: Science Museum Group says \"patented his invention in 1804\" (fetched, quoted above); the Musée des Arts et Métiers — which holds the original loom — gives the patent as 23 December 1801 and dates its own model 1808, and does not mention 1804 (https://www.arts-et-metiers.net/musee/modele-metier-original-de-jacquard); BnF Passerelles dates the mechanism to 1801 and the invention to 1805 (https://passerelles.essentiels.bnf.fr/fr/chronologie/article/06fe304e-561f-4b9d-bf32-24339fae5877-metier-tisser-jacquard); napoleon.org's biography has the 1801 patent, the 1803 posting to the Conservatoire where he rebuilt Vaucanson's 1745 loom, a gold medal on 2 February 1804 with perforated card in use by then, and the 1805 imperial decree. The honest short forms are \"Joseph-Marie Jacquard, 1804\" (follows one museum) or \"Joseph-Marie Jacquard, 1801-05\" (spans the disagreement). I did not find a primary document dated 1804 itself, hence medium confidence on the year; high confidence on the missing name. Also note the desc's Babbage/Lovelace sentence is an unsourced historical claim in its own right and is not covered by any claim in this entry."
-    },
-    {
-     "kind": "data",
-     "claim": "One card, one row of cloth",
-     "source": "Wikipedia, Jacquard machine",
-     "evidence": "visuals/jacquard.py",
-     "checked": "2026-12-30",
-     "verdict": "correct",
-     "url": "https://en.wikipedia.org/wiki/Jacquard_machine",
-     "proposed_claim": "",
-     "code_matches": "yes",
-     "code_note": "",
-     "ruling": "\"One complete card corresponding to one row of the design.\""
-    }
-   ]
-  },
   "visuals/orrery.py::Orrery": {
    "name": "ORRERY",
    "category": "mechanics",
@@ -2590,6 +2557,59 @@
      "code_matches": "yes",
      "code_note": "SATIN is warp-faced, over four and under one; SATEEN is weft-faced. The old SATIN draft was weft-faced.",
      "ruling": "A regular five-end satin needs a step that shares no factor with 5 and is not 1 or 4, which leaves 2 and 3."
+    },
+    {
+     "kind": "credit",
+     "claim": "Joseph-Marie Jacquard, 1804",
+     "source": "Science and Industry Museum (Science Museum Group), \"Programming patterns: the story of the Jacquard loom\": \"When Joseph-Marie Jacquard, a French weaver and merchant, patented his invention in 1804, he revolutionised how patterned cloth could be woven.\"; contrast Musée des Arts et Métiers, \"Modèle : Métier original de Jacquard\" (model dated 1808): \"Le 23 décembre 1801, Joseph Marie Jacquard prend un brevet pour une machine destinée à suppléer le tireur de lacs.\"",
+     "evidence": "visuals/weaving.py",
+     "checked": "2026-09-22",
+     "verdict": "imprecise",
+     "url": "https://www.scienceandindustrymuseum.org.uk/objects-and-stories/jacquard-loom",
+     "proposed_claim": "",
+     "code_matches": "yes",
+     "code_note": "Credit on WEAVING, which draws the chain of cards and the threads each one lifts, not the needles and hooks. Moved from the retired JACQUARD visual.",
+     "ruling": "UPHELD. I fetched both institutional pages myself and they say exactly what the researcher quoted: the Science Museum Group asserts a patent in 1804 and does not mention 1801 or 1805; the Musée des Arts et Métiers, which holds the loom, gives the brevet as 23 December 1801, dates its model 1808, and never mentions 1804. So the year is genuinely contested and no primary 1804 document was seen — \"medium confidence\" on the year is the honest call. The real defect is upheld: \"1804\" names nobody and is the only claim in the batch with no person in it. I considered overturning to \"not_an_attribution\", since a bare year attributes to no one, but the rubric reserves that for a description in the credit field; a name-less but real attribution is incomplete, so \"imprecise\" stands. Code re-read rather than trusted: the module header and layout constants (CARD_*, READER_Y, NEEDLE_*, HOOK_*) and the credit at line 102 do describe a chained punch-card reader with a needle array and hooks — the Jacquard head, not something else wearing the name. The desc's Babbage/Lovelace sentence remains an unsourced claim with no ledger entry.",
+     "researcher_note": "THE REAL PROBLEM IS NOT THE YEAR, IT IS THAT THE CREDIT NAMES NOBODY. \"1804\" alone is a bare date sitting in a credit field; every other entry in this batch names a person. Minimum fix is to add Joseph-Marie Jacquard. ON THE YEAR, the institutions disagree and the owner should pick knowingly: Science Museum Group says \"patented his invention in 1804\" (fetched, quoted above); the Musée des Arts et Métiers — which holds the original loom — gives the patent as 23 December 1801 and dates its own model 1808, and does not mention 1804 (https://www.arts-et-metiers.net/musee/modele-metier-original-de-jacquard); BnF Passerelles dates the mechanism to 1801 and the invention to 1805 (https://passerelles.essentiels.bnf.fr/fr/chronologie/article/06fe304e-561f-4b9d-bf32-24339fae5877-metier-tisser-jacquard); napoleon.org's biography has the 1801 patent, the 1803 posting to the Conservatoire where he rebuilt Vaucanson's 1745 loom, a gold medal on 2 February 1804 with perforated card in use by then, and the 1805 imperial decree. The honest short forms are \"Joseph-Marie Jacquard, 1804\" (follows one museum) or \"Joseph-Marie Jacquard, 1801-05\" (spans the disagreement). I did not find a primary document dated 1804 itself, hence medium confidence on the year; high confidence on the missing name. Also note the desc's Babbage/Lovelace sentence is an unsourced historical claim in its own right and is not covered by any claim in this entry."
+    },
+    {
+     "kind": "data",
+     "claim": "One card, one row of cloth; a hole lets its thread lift",
+     "source": "Wikipedia, Jacquard machine",
+     "evidence": "visuals/weaving.py",
+     "checked": "2026-12-30",
+     "verdict": "correct",
+     "url": "https://en.wikipedia.org/wiki/Jacquard_machine",
+     "proposed_claim": "",
+     "code_matches": "yes",
+     "code_note": "Each card is one row of the draft and advances once per pass.",
+     "ruling": "\"One complete card corresponding to one row of the design.\" For each hole a rod passes through and its hook stays in place to be raised; with no hole the hook is pushed aside."
+    },
+    {
+     "kind": "data",
+     "claim": "Babbage planned to run his Analytical Engine on punched cards like these",
+     "source": "Wikipedia, Jacquard machine",
+     "evidence": "visuals/weaving.py",
+     "checked": "2026-12-31",
+     "verdict": "correct",
+     "url": "https://en.wikipedia.org/wiki/Jacquard_machine",
+     "proposed_claim": "",
+     "code_matches": "yes",
+     "code_note": "Field Guide text only.",
+     "ruling": "\"Charles Babbage knew of Jacquard machines and planned to use cards to store programs in his analytical engine.\""
+    },
+    {
+     "kind": "data",
+     "claim": "Pictures woven as damask: warp-faced satin figure on a weft-faced sateen ground",
+     "source": "Wikipedia, Damask",
+     "evidence": "visuals/weaving.py _damask",
+     "checked": "2026-12-31",
+     "verdict": "correct",
+     "url": "https://en.wikipedia.org/wiki/Damask",
+     "proposed_claim": "",
+     "code_matches": "yes",
+     "code_note": "Eight-end satin with counters 3 and 5. The heart, bird, tree and alien are our own drawings.",
+     "ruling": "\"The pattern is most commonly created with a warp-faced satin weave and the ground with a weft-faced or sateen weave.\""
     }
    ]
   },

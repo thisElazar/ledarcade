@@ -3997,12 +3997,6 @@
           "is_game": false
         },
         {
-          "name": "JACQUARD",
-          "cls": "Jacquard",
-          "module": "visuals/jacquard.py",
-          "is_game": false
-        },
-        {
           "name": "LOCOMOTIVE",
           "cls": "Locomotive",
           "module": "visuals/locomotive.py",
@@ -5634,11 +5628,6 @@
               "name": "GYROSCOPE",
               "cls": "Gyroscope",
               "module": "visuals/gyroscope.py"
-            },
-            {
-              "name": "JACQUARD",
-              "cls": "Jacquard",
-              "module": "visuals/jacquard.py"
             },
             {
               "name": "LOCOMOTIVE",
