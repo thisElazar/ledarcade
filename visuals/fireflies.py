@@ -214,11 +214,7 @@ class Fireflies(Visual):
             consumed = True
 
         # Left/Right: speed
-        if input_state.left:
-            self.speed = max(0.2, self.speed - 0.2)
-            consumed = True
-        if input_state.right:
-            self.speed = min(3.0, self.speed + 0.2)
+        if self.speed_input(input_state, 'speed', 0.2, 0.2, 3.0):
             consumed = True
 
         return consumed
@@ -343,6 +339,7 @@ class Fireflies(Visual):
                 if fy < GRID_SIZE - 1:
                     display.set_pixel(fx, fy + 1, self._add_color(
                         bg[fy + 1][fx], halo_color))
+        self.draw_label()
 
     @staticmethod
     def _add_color(base, add):

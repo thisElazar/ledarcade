@@ -165,11 +165,7 @@ class Aurora(Visual):
             self.colors = self.palettes[self.current_palette]
             consumed = True
 
-        if input_state.left:
-            self.speed = max(0.2, self.speed - 0.2)
-            consumed = True
-        if input_state.right:
-            self.speed = min(3.0, self.speed + 0.2)
+        if self.speed_input(input_state, 'speed', 0.2, 0.2, 3.0):
             consumed = True
 
         if (input_state.action_l or input_state.action_r):
@@ -248,3 +244,4 @@ class Aurora(Visual):
                 state = self.grid[y][x]
                 color = self.colors[state]
                 self.display.set_pixel(x, y, color)
+        self.draw_label()

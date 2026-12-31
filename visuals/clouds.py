@@ -561,10 +561,12 @@ class Clouds(Visual):
         # Left/Right: adjust time speed
         if input_state.left_pressed:
             self._speed_idx = max(0, self._speed_idx - 1)
+            self.show_label(f"SPEED {self.TIME_SPEEDS[self._speed_idx]:g}X")
             self.overlay_timer = 1.2
             consumed = True
         elif input_state.right_pressed:
             self._speed_idx = min(len(self.TIME_SPEEDS) - 1, self._speed_idx + 1)
+            self.show_label(f"SPEED {self.TIME_SPEEDS[self._speed_idx]:g}X")
             self.overlay_timer = 1.2
             consumed = True
 
@@ -603,6 +605,7 @@ class Clouds(Visual):
             self._draw_chart()
         else:
             self._draw_detail()
+        self.draw_label()
 
     # ── Sky View (drifting clouds) ──────────────────────────────────
 

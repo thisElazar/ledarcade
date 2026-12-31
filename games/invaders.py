@@ -413,6 +413,9 @@ class Invaders(Game):
             # Fallback to center
             return GRID_SIZE // 2
     
+    def game_over_stat(self):
+        return f"LEVEL:{self.level}"
+
     def draw(self):
         self.display.clear(Colors.BLACK)
         
@@ -420,7 +423,7 @@ class Invaders(Game):
         self.display.draw_text_small(1, 1, f"{self.score}", Colors.WHITE)
         
         # Draw lives
-        for i in range(self.lives):
+        for i in range(self.lives - 1):     # spares, not the one in play
             self.display.set_pixel(55 + i * 3, 2, Colors.GREEN)
             self.display.set_pixel(55 + i * 3, 3, Colors.GREEN)
         

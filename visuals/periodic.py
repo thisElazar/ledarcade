@@ -311,14 +311,14 @@ class Periodic(Visual):
             self.overlay_timer = 2.5
             self._prepare_element()
             consumed = True
-        if input_state.left_pressed:
+        if self.pressed(input_state, 'left'):
             elem_list = self._current_elem_list()
             if elem_list:
                 self.elem_pos = (self.elem_pos - 1) % len(elem_list)
             self.cycle_timer = 0.0
             self._prepare_element()
             consumed = True
-        if input_state.right_pressed:
+        if self.pressed(input_state, 'right'):
             elem_list = self._current_elem_list()
             if elem_list:
                 self.elem_pos = (self.elem_pos + 1) % len(elem_list)
@@ -327,6 +327,7 @@ class Periodic(Visual):
             consumed = True
         if input_state.action_l or input_state.action_r:
             self.auto_cycle = not self.auto_cycle
+            self.show_label("AUTO ON" if self.auto_cycle else "AUTO OFF")
             consumed = True
 
         return consumed
@@ -423,3 +424,4 @@ class Periodic(Visual):
             oc = (int(gcolor[0] * alpha), int(gcolor[1] * alpha),
                   int(gcolor[2] * alpha))
             d.draw_text_small(2, 2, gname, oc)
+        self.draw_label()

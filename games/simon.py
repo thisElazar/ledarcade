@@ -251,8 +251,8 @@ class Simon(Game):
             # Bright-to-dim sweep
             return tuple(int(d + (l - d) * (1.0 - frac))
                          for d, l in zip(dim, lit))
-        # Yellow: rapid flicker
-        return lit if int(self.lit_time * 16) % 2 == 0 else dim
+        # Yellow: slow blink, 2.5 a second (more than 3 risks photosensitive players)
+        return lit if int(self.lit_time * 5) % 2 == 0 else dim
 
     def draw(self):
         self.display.clear(Colors.BLACK)

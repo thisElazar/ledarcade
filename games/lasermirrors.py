@@ -1582,7 +1582,7 @@ class LaserMirrors(Game):
         self.display.draw_text_small(2, 38, "ROTATE MIRRORS", (100, 120, 140))
         self.display.draw_text_small(2, 46, "REDIRECT BEAM", (100, 120, 140))
         if int(self.time * 3) % 2 == 0:
-            self.display.draw_text_small(6, 57, "PRESS START", Colors.ORANGE)
+            self.display.draw_text_small(6, 57, "BTN:START", Colors.ORANGE)
 
     def _draw_level_clear(self):
         self.display.clear((10, 15, 10))

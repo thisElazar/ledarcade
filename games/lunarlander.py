@@ -359,7 +359,7 @@ class LunarLander(Game):
                 self.display.draw_text_small(35, 24, f"{self.landing_multiplier}X", Colors.CYAN)
             self.display.draw_text_small(4, 34, f"FUEL+{self.landing_fuel_gain}", self.FUEL_COLOR)
             self.display.draw_text_small(4, 44, f"NEXT:LV{self.level + 1}", Colors.GRAY)
-            self.display.draw_text_small(8, 54, "PRESS BTN", Colors.GRAY)
+            self.display.draw_text_small(8, 54, "BTN:START", Colors.GRAY)
 
         # Brief crash message (the fuel penalty, then a fresh terrain)
         elif self.crashed and self.state != GameState.GAME_OVER:

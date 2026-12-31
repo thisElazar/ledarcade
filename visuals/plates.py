@@ -92,8 +92,6 @@ class _PlatesBase(Visual):
         self._overlay_time = 0.0
 
         # Edge detection
-        self._prev_left = False
-        self._prev_right = False
 
         self._load_manifest()
         if self._plates:
@@ -178,11 +176,9 @@ class _PlatesBase(Visual):
         self._pause_timer = _PAUSE_DURATION
 
     def handle_input(self, input_state):
-        # Left/Right: cycle plates (edge-triggered)
-        left_edge = input_state.left and not self._prev_left
-        right_edge = input_state.right and not self._prev_right
-        self._prev_left = input_state.left
-        self._prev_right = input_state.right
+        # Left/Right: cycle plates (repeats when held)
+        left_edge = self.pressed(input_state, 'left')
+        right_edge = self.pressed(input_state, 'right')
 
         if left_edge or right_edge:
             if self._plates:

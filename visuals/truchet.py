@@ -238,11 +238,7 @@ class Truchet(Visual):
             consumed = True
 
         # Left/Right: adjust speed
-        if input_state.left:
-            self.speed = max(0.2, self.speed - 0.2)
-            consumed = True
-        if input_state.right:
-            self.speed = min(3.0, self.speed + 0.2)
+        if self.speed_input(input_state, 'speed', 0.2, 0.2, 3.0):
             consumed = True
 
         # Space: regenerate pattern and cycle tile size
@@ -327,3 +323,4 @@ class Truchet(Visual):
                             color = self._lerp_color(bg, base_color, intensity)
 
                         self.display.set_pixel(px, py, color)
+        self.draw_label()

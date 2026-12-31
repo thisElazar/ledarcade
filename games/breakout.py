@@ -284,7 +284,7 @@ class Breakout(Game):
         self.display.draw_text_small(1, 1, f"{self.score}", Colors.WHITE)
 
         # Draw lives as dots
-        for i in range(self.lives):
+        for i in range(self.lives - 1):     # spares, not the one in play
             self.display.set_pixel(50 + i * 4, 2, Colors.WHITE)
             self.display.set_pixel(51 + i * 4, 2, Colors.WHITE)
             self.display.set_pixel(50 + i * 4, 3, Colors.WHITE)

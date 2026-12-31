@@ -336,14 +336,14 @@ class Flags(Visual):
             self.cycle_timer = 0.0
             self.overlay_timer = 2.5
             consumed = True
-        if input_state.left_pressed:
+        if self.pressed(input_state, 'left'):
             lst = self._current_list()
             if lst:
                 self.flag_pos = (self.flag_pos - 1) % len(lst)
             self.cycle_timer = 0.0
             self.scroll_offset = 0.0
             consumed = True
-        if input_state.right_pressed:
+        if self.pressed(input_state, 'right'):
             lst = self._current_list()
             if lst:
                 self.flag_pos = (self.flag_pos + 1) % len(lst)
@@ -352,6 +352,7 @@ class Flags(Visual):
             consumed = True
         if input_state.action_l or input_state.action_r:
             self.auto_cycle = not self.auto_cycle
+            self.show_label("AUTO ON" if self.auto_cycle else "AUTO OFF")
             consumed = True
         return consumed
 
@@ -471,3 +472,4 @@ class Flags(Visual):
             alpha = min(1.0, self.overlay_timer / 0.5)
             c = (int(200 * alpha), int(200 * alpha), int(200 * alpha))
             d.draw_text_small(2, 2, gname, c)
+        self.draw_label()

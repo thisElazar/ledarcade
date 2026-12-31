@@ -60,9 +60,13 @@ tools/*_preview.png
 tools/*_test*
 tools/pottery_*.png
 
+# Picture sheets from tools/snapshots.py
+snapshots/
+
 # Local research and experiment files; only docs/archive is tracked
 docs/*
 !docs/archive/
+!docs/CONTROLS.md
 tools/basin_experiment.py
 
 # Session transcripts

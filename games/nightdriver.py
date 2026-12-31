@@ -432,7 +432,7 @@ class NightDriver(Game):
             course = self.COURSES[self.course]
             cx = (GRID_SIZE - (len(course) * 4 + 15)) // 2
             self.display.draw_text_small(cx, 34, f"< {course} >", Colors.CYAN)
-            self.display.draw_text_small(6, 50, "BTN: START", Colors.GRAY)
+            self.display.draw_text_small(6, 50, "BTN:START", Colors.GRAY)
             return
 
         # Draw score

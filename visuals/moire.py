@@ -44,11 +44,7 @@ class Moire(Visual):
 
     def handle_input(self, input_state) -> bool:
         consumed = False
-        if input_state.right:
-            self.speed = min(3.0, self.speed + 0.1)
-            consumed = True
-        if input_state.left:
-            self.speed = max(0.2, self.speed - 0.1)
+        if self.speed_input(input_state, 'speed', 0.1, 0.2, 3.0):
             consumed = True
         # Up/Down cycle color palette
         if input_state.up_pressed:
@@ -229,3 +225,4 @@ class Moire(Visual):
         # Call the current pattern's draw function
         _, draw_func = self.patterns[self.pattern_index]
         draw_func()
+        self.draw_label()

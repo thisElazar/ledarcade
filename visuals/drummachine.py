@@ -9,6 +9,7 @@ rather than specific songs.
 Controls:
   Left/Right - Adjust BPM (40-230)
   Up/Down    - Cycle beat / style
+  Button     - Play / pause
 """
 
 import math
@@ -170,6 +171,7 @@ class DrumMachine(Visual):
         super().__init__(display)
 
     def reset(self):
+        self.playing = True
         self.time = 0.0
         self.bpm = 120
         self.genre_index = 0
@@ -211,6 +213,11 @@ class DrumMachine(Visual):
             self._load_pattern()
             consumed = True
 
+        if input_state.action_l or input_state.action_r:
+            self.playing = not self.playing
+            self.show_label("PLAY" if self.playing else "PAUSED")
+            consumed = True
+
         return consumed
 
     def update(self, dt):
@@ -218,7 +225,8 @@ class DrumMachine(Visual):
 
         # Advance step sequencer
         interval = self._step_interval()
-        self.step_time += dt
+        if self.playing:
+            self.step_time += dt
         while self.step_time >= interval:
             self.step_time -= interval
             self.current_step = (self.current_step + 1) % self.PAD_COLS
@@ -311,6 +319,7 @@ class DrumMachine(Visual):
             if 0 <= mx < GRID_SIZE:
                 brightness = 120 if step == self.current_step else 40
                 self.display.set_pixel(mx, marker_y, (brightness, brightness, brightness))
+        self.draw_label()
 
     def _get_pad_at(self, x, y):
         """Return the color of any pad at pixel (x, y), or None."""

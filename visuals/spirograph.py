@@ -92,7 +92,7 @@ class Spirograph(Visual):
         self.time = 0.0
         self.preset_idx = 0
         self.overlay_timer = 0.0
-        self.draw_speed = 1.0
+        self.pen_speed = 1.0
         self.show_mechanism = False
         self._t = 0.0
         self._trail = []
@@ -126,11 +126,7 @@ class Spirograph(Visual):
             self._setup_preset()
             self.overlay_timer = 2.0
             consumed = True
-        if input_state.left:
-            self.draw_speed = max(0.2, self.draw_speed - 0.1)
-            consumed = True
-        if input_state.right:
-            self.draw_speed = min(5.0, self.draw_speed + 0.1)
+        if self.speed_input(input_state, 'pen_speed', 0.1, 0.2, 5.0):
             consumed = True
         if input_state.action_l or input_state.action_r:
             self.show_mechanism = not self.show_mechanism
@@ -154,7 +150,7 @@ class Spirograph(Visual):
 
         if not self._complete:
             # Advance parameter
-            speed = self.draw_speed * 3.0
+            speed = self.pen_speed * 3.0
             steps = max(1, int(speed * 50 * dt))
             step_size = speed * dt / steps
             for _ in range(steps):
@@ -198,6 +194,7 @@ class Spirograph(Visual):
             alpha = min(1.0, self.overlay_timer / 0.5)
             c = (int(200 * alpha), int(200 * alpha), int(200 * alpha))
             d.draw_text_small(2, 2, name, c)
+        self.draw_label()
 
     def _draw_mechanism(self, d):
         """Draw the rolling circle and pen point."""

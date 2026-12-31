@@ -7,8 +7,8 @@ A beautiful desert road trip with two views:
 
 Controls:
   Space      - Toggle between views
-  Up/Down    - Adjust speed
-  Left/Right - (Window view) Look left/right
+  Left/Right - Adjust speed
+  Up/Down    - (Window view) Look ahead/back
 """
 
 import math
@@ -167,20 +167,16 @@ class Road(Visual):
                 self.generate_cacti()
             consumed = True
 
-        if input_state.up:
-            self.speed = min(80.0, self.speed + 2.0)
-            consumed = True
-        if input_state.down:
-            self.speed = max(15.0, self.speed - 2.0)
+        if self.speed_input(input_state, 'speed', 5.0, 15.0, 80.0, base=40.0):
             consumed = True
 
-        # Look left/right in side view
+        # Look along the road in the side view
         if self.view_mode == 1:
-            if input_state.left:
-                self.look_offset = max(-20, self.look_offset - 1)
-                consumed = True
-            if input_state.right:
+            if input_state.up:
                 self.look_offset = min(20, self.look_offset + 1)
+                consumed = True
+            if input_state.down:
+                self.look_offset = max(-20, self.look_offset - 1)
                 consumed = True
 
         return consumed
@@ -257,6 +253,7 @@ class Road(Visual):
             self.draw_driver_view()
         else:
             self.draw_side_view()
+        self.draw_label()
 
     def draw_driver_view(self):
         """Draw the driver's forward view of the road."""

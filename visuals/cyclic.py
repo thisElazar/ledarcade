@@ -61,8 +61,7 @@ class Cyclic(Visual):
 
         # Staleness detection
         self.generation = 0
-        self.stale_check_interval = 200
-        self.prev_state_hash = None
+        self.still_steps = 0
 
         self._randomize()
 
@@ -153,16 +152,7 @@ class Cyclic(Visual):
             for x in range(GRID_SIZE):
                 self.grid[y][x] = random.randint(0, n - 1)
         self.generation = 0
-        self.prev_state_hash = None
-
-    def _compute_state_hash(self):
-        """Compute a fast hash of the grid for staleness detection."""
-        h = 0
-        step = max(1, GRID_SIZE // 16)
-        for y in range(0, GRID_SIZE, step):
-            for x in range(0, GRID_SIZE, step):
-                h = (h * 31 + self.grid[y][x]) & 0xFFFFFFFF
-        return h
+        self.still_steps = 0
 
     def handle_input(self, input_state) -> bool:
         consumed = False
@@ -177,12 +167,7 @@ class Cyclic(Visual):
             self._build_color_table()
             consumed = True
 
-        if input_state.left:
-            self.speed = max(0.2, self.speed - 0.2)
-            consumed = True
-
-        if input_state.right:
-            self.speed = min(3.0, self.speed + 0.2)
+        if self.speed_input(input_state, 'speed', 0.2, 0.2, 3.0):
             consumed = True
 
         if (input_state.action_l or input_state.action_r):
@@ -237,13 +222,11 @@ class Cyclic(Visual):
         self.grid, self.next_grid = self.next_grid, self.grid
         self.generation += 1
 
-        # Periodic staleness detection
-        if self.generation % self.stale_check_interval == 0:
-            current_hash = self._compute_state_hash()
-            if current_hash == self.prev_state_hash:
-                self._randomize()
-            else:
-                self.prev_state_hash = current_hash
+        # Some settings settle into a still picture: hold it 3 s, then start over
+        self.still_steps = self.still_steps + 1 if self.grid == self.prev_grid else 0
+        if self.still_steps * self.base_interval >= 3.0:
+            self.still_steps = 0
+            self._randomize()
 
     def draw(self):
         colors = self.color_table
@@ -268,3 +251,4 @@ class Cyclic(Visual):
                         int(prev_color[2] + (curr_color[2] - prev_color[2]) * t),
                     )
                     set_pixel(x, y, color)
+        self.draw_label()

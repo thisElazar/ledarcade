@@ -15,22 +15,35 @@ import random
 from . import Visual, Display, GRID_SIZE
 import settings
 
-# Named regions
+# Named regions, all at one neighbor needed
 _REGIONS = [
-    ('DEMONS',       10, 14, 1, 1),
-    ('BOLD SPIRALS',  4,  6, 1, 1),
-    ('FINE SPIRALS', 18, 24, 1, 1),
-    ('DEFECTS',       8, 16, 2, 3),
-    ('FROZEN',       16, 28, 4, 5),
-    ('MINIMAL',       3,  4, 1, 1),
+    ('MINIMAL',       3,  3),
+    ('BOLD SPIRALS',  4,  6),
+    ('DEMONS',       10, 14),
+    ('FINE SPIRALS', 18, 19),
 ]
+
+# Most states that still move, by neighbors needed: every one of three random
+# starts, or at least one of them, was moving after 700 steps. Anything beyond
+# settles into a still picture.
+_ALWAYS_MOVES = {1: 19, 2: 5, 3: 3}
+_CAN_MOVE = {1: 23, 2: 9, 3: 5}
+
+
+def _freezes(states, threshold):
+    return states > _CAN_MOVE.get(threshold, 0)
+
 
 PALETTE_NAMES = ["rainbow", "fire", "ocean", "forest", "neon", "ice"]
 
 
 def _nearest_region(states, threshold):
-    for name, s_lo, s_hi, t_lo, t_hi in _REGIONS:
-        if s_lo <= states <= s_hi and t_lo <= threshold <= t_hi:
+    if _freezes(states, threshold):
+        return 'FREEZES'
+    if states > _ALWAYS_MOVES[threshold]:
+        return 'MAY FREEZE'
+    for name, lo, hi in _REGIONS:
+        if threshold == 1 and lo <= states <= hi:
             return name
     return ''
 
@@ -192,7 +205,12 @@ class CyclicLab(Visual):
             self.confirm_timer = 3.0
             consumed = True
         elif self.confirm_timer > 0 and not both_held:
-            if input_state.action_r:
+            if input_state.action_r and _freezes(self.num_states, self.threshold):
+                # CYCLIC would sit still on these; show why instead of saving.
+                self.param_overlay_timer = 2.0
+                self.confirm_timer = 0.0
+                consumed = True
+            elif input_state.action_r:
                 settings.set('cyclic_lab_states', self.num_states)
                 settings.set('cyclic_lab_threshold', self.threshold)
                 settings.set('cyclic_lab_palette', self.palette_idx)

@@ -87,8 +87,10 @@ AXES = (UP, DOWN, LEFT, RIGHT, BUTTON)
 _READS = {
     UP: r"\.up\b|\bup_pressed\b|\.dy\b|\bany_direction\b",
     DOWN: r"\.down\b|\bdown_pressed\b|\.dy\b|\bany_direction\b",
-    LEFT: r"\.left\b|\bleft_pressed\b|\.dx\b|\bany_direction\b",
-    RIGHT: r"\.right\b|\bright_pressed\b|\.dx\b|\bany_direction\b",
+    LEFT: r"\.left\b|\bleft_pressed\b|\.dx\b|\bany_direction\b|"
+          r"\bspeed_input\(|\bpressed\(\w+, 'left'\)",
+    RIGHT: r"\.right\b|\bright_pressed\b|\.dx\b|\bany_direction\b|"
+           r"\bspeed_input\(|\bpressed\(\w+, 'right'\)",
     BUTTON: r"\baction_[lr](_held)?\b",
 }
 

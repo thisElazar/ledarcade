@@ -292,11 +292,7 @@ class Aquarium(Visual):
 
     def handle_input(self, input_state) -> bool:
         consumed = False
-        if input_state.right:
-            self.sway_speed = min(3.0, self.sway_speed + 0.05)
-            consumed = True
-        if input_state.left:
-            self.sway_speed = max(0.2, self.sway_speed - 0.05)
+        if self.speed_input(input_state, 'sway_speed', 0.05, 0.2, 3.0):
             consumed = True
         if input_state.up_pressed:
             self.scheme_idx = (self.scheme_idx + 1) % len(COLOR_SCHEMES)
@@ -539,3 +535,4 @@ class Aquarium(Visual):
                               min(255, bright[1] + 60),
                               min(255, bright[2] + 60))
                 self.display.set_pixel(x, y, bright)
+        self.draw_label()

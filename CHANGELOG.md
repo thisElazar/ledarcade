@@ -4,6 +4,49 @@ Changes to the Wonder Cabinet software, newest first. Your cabinet shows
 "update available" in the menu when a new version is out; install it from the
 UPDATE menu.
 
+## Unreleased
+
+**New**
+- `tools/snapshots.py` runs every visual and game, takes pictures as they go,
+  flags what looks wrong and can compare with an earlier release.
+
+**More consistent controls** (the standard is in docs/CONTROLS.md)
+- Speed moves one step per press, repeats when held, and shows on screen, in
+  every visual where it used to race while the stick was held.
+- Holding Left or Right runs through ELEMENTS, FLAGS, SIGNS, SCRIPTS, LANGUAGE
+  and the plate books.
+- Visuals that cycle by themselves say AUTO ON or AUTO OFF.
+- Down is always the next item in a named list. Right is always more: INK DROPS
+  and WIND TUNNEL had viscosity backwards.
+- The button plays and pauses DRUM MACHINE and LATIN GROOVES. ROAD's speed is on
+  Left/Right. TURNTABLE stops at 33 and 78. Nudging the stick no longer leaves
+  CLOCK.
+- Two-player game over takes Left/Right as well as Up/Down. Life counters show
+  spares in every game, and twelve more games name the level you reached.
+
+**Flash safety**
+- EPILEPSY mode is rebuilt. It used to watch only the panel's average brightness,
+  so flashing over part of the screen, swapping patterns and gradual flashes got
+  through. It now follows every pixel and acts wherever a large patch flashes more
+  than three times a second. It is still off by default: SAFETY > EPILEPSY.
+- FIRE, SAIMON's yellow button and WAVE TANK no longer strobe, in any mode.
+- The sleep timer blanks the panel with EPILEPSY on.
+- The README warns about flashing images.
+
+**Fixed**
+- GOLD RUNNER never puts gold where you can't get it, and guards leave you room
+  when you come back to life.
+- ARCANOID frees a ball stuck among gold bricks.
+- BOMBMAN gives you two safe seconds after losing a life.
+- PLASMA no longer strobes through its palettes while Up or Down is held.
+- MATTER's solid holds together at the cabinet's frame rate.
+- EARTH spins on its poles, and opens on the northern half as intended.
+- STARWARS starts a new battle once the last one has burned out.
+- LENIA no longer flickers when its settings kill everything. LENIA LAB and
+  CYCLIC LAB refuse to save settings that die or freeze.
+- CYCLIC LAB's labels say which settings freeze, from a measured map.
+- MOLECULES and LATTICES list the controls they really have.
+
 ## v1.4 — December 31, 2026
 
 ### New

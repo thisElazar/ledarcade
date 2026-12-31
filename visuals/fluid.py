@@ -431,21 +431,21 @@ class FluidTunnel(Visual):
     def handle_input(self, input_state) -> bool:
         consumed = False
         if input_state.up_pressed:
-            self.viz_mode = (self.viz_mode + 1) % self._N_VIZ_MODES
-            self.overlay_text = self._viz_mode_name()
-            self.overlay_timer = 2.0
-            consumed = True
-        if input_state.down_pressed:
             self.viz_mode = (self.viz_mode - 1) % self._N_VIZ_MODES
             self.overlay_text = self._viz_mode_name()
             self.overlay_timer = 2.0
             consumed = True
-        if input_state.left:
+        if input_state.down_pressed:
+            self.viz_mode = (self.viz_mode + 1) % self._N_VIZ_MODES
+            self.overlay_text = self._viz_mode_name()
+            self.overlay_timer = 2.0
+            consumed = True
+        if self.pressed(input_state, 'right'):
             self.viscosity = min(self._VISC_MAX, self.viscosity * 1.25)
             self.overlay_text = self._viscosity_label()
             self.overlay_timer = 2.0
             consumed = True
-        if input_state.right:
+        if self.pressed(input_state, 'left'):
             self.viscosity = max(self._VISC_MIN, self.viscosity * 0.8)
             self.overlay_text = self._viscosity_label()
             self.overlay_timer = 2.0
@@ -557,15 +557,15 @@ class FluidInk(Visual):
     def handle_input(self, input_state) -> bool:
         consumed = False
         if input_state.up_pressed:
-            self.viz_mode = (self.viz_mode + 1) % self._N_VIZ_MODES
-            consumed = True
-        if input_state.down_pressed:
             self.viz_mode = (self.viz_mode - 1) % self._N_VIZ_MODES
             consumed = True
-        if input_state.left:
+        if input_state.down_pressed:
+            self.viz_mode = (self.viz_mode + 1) % self._N_VIZ_MODES
+            consumed = True
+        if self.pressed(input_state, 'right'):
             self.viscosity = min(0.01, self.viscosity * 1.25)
             consumed = True
-        if input_state.right:
+        if self.pressed(input_state, 'left'):
             self.viscosity = max(0.00001, self.viscosity * 0.8)
             consumed = True
         if input_state.action_l or input_state.action_r:
@@ -713,11 +713,7 @@ class FluidMixing(Visual):
         if input_state.down_pressed:
             self.viscosity = max(0.0003, self.viscosity / 1.4)
             consumed = True
-        if input_state.left:
-            self.stir_speed = max(0.25, self.stir_speed - 0.25)
-            consumed = True
-        if input_state.right:
-            self.stir_speed = min(3.0, self.stir_speed + 0.25)
+        if self.speed_input(input_state, 'stir_speed', 0.25, 0.25, 3.0):
             consumed = True
         if input_state.action_l or input_state.action_r:
             self.pattern_idx += 1
@@ -852,6 +848,7 @@ class FluidMixing(Visual):
             for j in range(N):
                 p = col[j]
                 self.display.set_pixel(i, j, (int(p[0]), int(p[1]), int(p[2])))
+        self.draw_label()
 
 
 # ── FluidPlay ────────────────────────────────────────────────────

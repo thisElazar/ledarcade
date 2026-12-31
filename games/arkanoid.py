@@ -218,6 +218,18 @@ class Arkanoid(Game):
             ball['launched'] = True
             ball['caught'] = False
 
+    STUCK_AFTER = 8.0       # seconds without the paddle or a breakable brick
+    FREE_AFTER = 18.0
+
+    def nudge(self, ball):
+        """Turn a looping ball by up to a radian, never to near level."""
+        heading = math.atan2(ball["dy"], ball["dx"]) + random.uniform(-1.0, 1.0)
+        if abs(math.sin(heading)) < 0.35:
+            heading = math.copysign(0.36, math.sin(heading)) if math.cos(heading) > 0 \
+                else math.copysign(math.pi - 0.36, math.sin(heading))
+        ball['dx'] = math.cos(heading) * ball['speed']
+        ball['dy'] = math.sin(heading) * ball['speed']
+
     def spawn_powerup(self, x, y):
         """Spawn a falling power-up."""
         powerup_type = random.choice([
@@ -333,6 +345,14 @@ class Arkanoid(Game):
                 ball['y'] = self.paddle_y - 2
                 continue
 
+            # Gold bricks can hold a ball in a loop for good. After a while
+            # with no paddle or breakable brick, turn it once a second; if that
+            # doesn't free it, let it drop through the gold.
+            before = ball.get('idle', 0.0)
+            ball['idle'] = before + dt
+            if ball['idle'] > self.STUCK_AFTER and int(before) != int(ball['idle']):
+                self.nudge(ball)
+
             # Move ball (remember previous x for brick collision axis)
             ball['prev_x'] = ball['x']
             ball['x'] += ball['dx'] * dt
@@ -360,6 +380,7 @@ class Arkanoid(Game):
                 self.paddle_y <= ball_iy + 1 <= self.paddle_y + 2 and
                 self.paddle_x - 1 <= ball_ix <= self.paddle_x + self.paddle_width):
 
+                ball['idle'] = 0.0
                 if self.active_powerup == self.POWERUP_CATCH:
                     # Catch: ball sticks to the paddle, release with fire
                     ball['launched'] = False
@@ -378,10 +399,13 @@ class Arkanoid(Game):
 
             # Brick collisions
             for brick in self.bricks[:]:
+                if brick['type'] == self.BRICK_INDESTRUCTIBLE and ball['idle'] > self.FREE_AFTER:
+                    continue
                 if self.ball_brick_collision(ball, brick):
                     brick['hits'] -= 1
                     # Increase ball speed slightly on each hit (like original Arkanoid)
                     if brick['type'] != self.BRICK_INDESTRUCTIBLE:
+                        ball['idle'] = 0.0
                         ball['speed'] = min(ball['speed'] + self.SPEED_INCREMENT_PER_HIT, self.MAX_BALL_SPEED)
                         # Update velocity direction to use new speed
                         current_speed = math.sqrt(ball['dx']**2 + ball['dy']**2)
@@ -484,6 +508,9 @@ class Arkanoid(Game):
                     return True
         return False
 
+    def game_over_stat(self):
+        return f"ROUND:{self.level + 1}"
+
     def draw(self):
         self.display.clear(Colors.BLACK)
 
@@ -564,6 +591,6 @@ class Arkanoid(Game):
 
         # HUD on top of everything (overlaps play area slightly)
         self.display.draw_text_small(1, 1, f"{self.score}", Colors.WHITE)
-        for i in range(min(self.lives, 6)):
+        for i in range(min(self.lives - 1, 6)):
             self.display.set_pixel(46 + i * 3, 2, Colors.CYAN)
             self.display.set_pixel(47 + i * 3, 2, Colors.CYAN)

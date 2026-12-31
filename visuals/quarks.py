@@ -184,11 +184,7 @@ class Quarks(Visual):
     def handle_input(self, input_state) -> bool:
         consumed = False
 
-        if input_state.right:
-            self.speed = min(5.0, self.speed + 0.2)
-            consumed = True
-        if input_state.left:
-            self.speed = max(0.1, self.speed - 0.2)
+        if self.speed_input(input_state, 'speed', 0.2, 0.1, 5.0):
             consumed = True
 
         if input_state.up_pressed:
@@ -304,3 +300,4 @@ class Quarks(Visual):
                     int(prev_color[2] + (curr_color[2] - prev_color[2]) * t),
                 )
                 self.display.set_pixel(x, y, color)
+        self.draw_label()

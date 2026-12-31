@@ -52,11 +52,7 @@ class Matrix(Visual):
 
     def handle_input(self, input_state) -> bool:
         consumed = False
-        if input_state.right:
-            self.speed_mult = min(3.0, self.speed_mult + 0.1)
-            consumed = True
-        if input_state.left:
-            self.speed_mult = max(0.3, self.speed_mult - 0.1)
+        if self.speed_input(input_state, 'speed_mult', 0.1, 0.3, 3.0):
             consumed = True
         if (input_state.action_l or input_state.action_r):
             self.rainbow = not self.rainbow
@@ -132,3 +128,4 @@ class Matrix(Visual):
                     # 2px wide drops
                     if drop.x + 1 < GRID_SIZE:
                         self.display.set_pixel(drop.x + 1, y, color)
+        self.draw_label()

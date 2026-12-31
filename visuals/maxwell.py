@@ -183,15 +183,7 @@ class MaxwellDemon(Visual):
             consumed = True
 
         # Left / right: sim speed
-        if inp.left:
-            self.speed_mult = max(0.3, self.speed_mult - 0.04)
-            self.overlay_timer = 1.5
-            self.overlay_lines = [f"SPEED {self.speed_mult:.1f}X"]
-            consumed = True
-        if inp.right:
-            self.speed_mult = min(2.5, self.speed_mult + 0.04)
-            self.overlay_timer = 1.5
-            self.overlay_lines = [f"SPEED {self.speed_mult:.1f}X"]
+        if self.speed_input(inp, 'speed_mult', 0.1, 0.3, 2.5):
             consumed = True
 
         # Up / down: selectivity
@@ -449,6 +441,7 @@ class MaxwellDemon(Visual):
             c = int(255 * alpha)
             for idx, line in enumerate(self.overlay_lines):
                 d.draw_text_small(2, 2 + idx * 8, line, (c, c, int(200 * alpha)))
+        self.draw_label()
 
     def _draw_demon(self, set_pixel):
         """Draw the 5×5 demon sprite at the gate centre."""

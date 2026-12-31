@@ -551,6 +551,9 @@ class DigDug(Game):
         self.rocks_dropped = 0
         self.vegetable = None
 
+    def game_over_stat(self):
+        return f"LEVEL:{self.level}"
+
     def draw(self):
         self.display.clear(self.DIRT_COLOR)
 

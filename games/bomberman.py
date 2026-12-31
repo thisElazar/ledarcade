@@ -639,6 +639,7 @@ class Bomberman(Game):
             # Reset position
             self.player_x = 1
             self.player_y = 1
+            self.spawn_invuln = 2.0
             self.active_bombs.clear()
             self.explosions.clear()
 
@@ -787,6 +788,8 @@ class Bomberman(Game):
 
     def draw_player(self):
         """Draw the player."""
+        if self.spawn_invuln > 0 and int(self.spawn_invuln * 6) % 2:
+            return      # blink while nothing can touch us
         px = self.OFFSET_X + self.player_x * self.TILE_SIZE
         py = self.OFFSET_Y + self.player_y * self.TILE_SIZE
 

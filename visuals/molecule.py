@@ -5,9 +5,11 @@ Rotating 3D models of real molecules with CPK coloring.
 Auto-cycles through building blocks of life, organized by group.
 
 Controls:
-  Up/Down    - Cycle through groups (ALL, BASICS, DNA, etc.)
-  Left/Right - Browse molecules in current group
-  Space      - Toggle auto-cycle on/off
+  Left/Right   - Rotate (pauses auto-cycle)
+  Up/Down      - Tilt; with a button held, zoom
+  Left button  - Previous molecule
+  Right button - Next molecule
+  Both         - Next group (ALL, BASICS, DNA, etc.)
 """
 
 import math

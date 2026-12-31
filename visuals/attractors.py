@@ -260,11 +260,7 @@ class Attractors(Visual):
             consumed = True
 
         # Left/Right adjust simulation speed
-        if input_state.left:
-            self.speed_multiplier = max(0.2, self.speed_multiplier - 0.1)
-            consumed = True
-        if input_state.right:
-            self.speed_multiplier = min(3.0, self.speed_multiplier + 0.1)
+        if self.speed_input(input_state, 'speed_multiplier', 0.1, 0.2, 3.0):
             consumed = True
 
         # Space changes attractor type (auto-resets particles)
@@ -396,3 +392,4 @@ class Attractors(Visual):
                                     min(255, int(current[2] + point['color'][2] * glow_intensity)),
                                 )
                                 self.display.set_pixel(nx, ny, glow)
+        self.draw_label()

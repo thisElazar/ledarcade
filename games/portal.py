@@ -1109,7 +1109,7 @@ class Portal(Game):
         self.display.draw_text_small(14, 35, "PORTAL", Colors.WHITE)
         self.display.draw_text_small(2, 44, "APERTURE SCI", (150, 150, 160))
         if int(self.time * 3) % 2 == 0:
-            self.display.draw_text_small(6, 55, "PRESS START", Colors.ORANGE)
+            self.display.draw_text_small(6, 55, "BTN:START", Colors.ORANGE)
 
     def _draw_transition(self):
         self.display.clear((10, 10, 15))

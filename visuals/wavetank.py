@@ -24,7 +24,8 @@ N = GRID_SIZE  # 64
 # ── Wave equation parameters ─────────────────────────────────────
 C = 0.25           # Wave speed (must keep c*dt/dx < 1 for stability)
 DAMPING = 0.9995   # Per-substep damping to prevent blowup
-SUB_STEPS = 16     # Physics substeps per frame
+SUB_STEPS = 7      # Physics substeps per frame: a point brightens under 3 times a
+MAX_SPEED = 1.4    # second even at top speed, troughs included, so it never strobes
 DT_SUB = 0.25      # Substep dt (unitless, tuned with C)
 
 # ── Scenarios ────────────────────────────────────────────────────
@@ -173,6 +174,7 @@ class WaveTank(Visual):
         # Wave arrays
         self.u = np.zeros((N, N), dtype=np.float64)
         self.u_prev = np.zeros((N, N), dtype=np.float64)
+        self.energy = np.zeros((N, N), dtype=np.float64)
         self.u_next = np.zeros((N, N), dtype=np.float64)
 
         # Wall mask
@@ -205,6 +207,7 @@ class WaveTank(Visual):
         """Configure walls and sources for the current scenario."""
         self.u[:] = 0.0
         self.u_prev[:] = 0.0
+        self.energy[:] = 0.0
         self.u_next[:] = 0.0
         self.walls[:] = False
         self.sources = []
@@ -227,7 +230,7 @@ class WaveTank(Visual):
     def _setup_single_source(self):
         """One oscillating point source at center-left."""
         self.sources.append({
-            'x': 16, 'y': 32, 'freq': 0.025, 'phase': 0.0,
+            'x': 16, 'y': 32, 'freq': 0.018, 'phase': 0.0,
             'type': 'point', 'amp': 1.0,
         })
 
@@ -235,7 +238,7 @@ class WaveTank(Visual):
         """Plane wave from left hits a vertical barrier with two slits."""
         # Plane wave source along left edge
         self.sources.append({
-            'x': 3, 'y': 32, 'freq': 0.03, 'phase': 0.0,
+            'x': 3, 'y': 32, 'freq': 0.02, 'phase': 0.0,
             'type': 'plane_left', 'amp': 0.8,
         })
         # Vertical barrier at x=24 with two slits
@@ -252,11 +255,11 @@ class WaveTank(Visual):
     def _setup_interference(self):
         """Two point sources oscillating in phase."""
         self.sources.append({
-            'x': 32, 'y': 20, 'freq': 0.028, 'phase': 0.0,
+            'x': 32, 'y': 20, 'freq': 0.018, 'phase': 0.0,
             'type': 'point', 'amp': 1.0,
         })
         self.sources.append({
-            'x': 32, 'y': 44, 'freq': 0.028, 'phase': 0.0,
+            'x': 32, 'y': 44, 'freq': 0.018, 'phase': 0.0,
             'type': 'point', 'amp': 1.0,
         })
 
@@ -268,7 +271,7 @@ class WaveTank(Visual):
     def _setup_reflection(self):
         """Point source with angled barrier walls."""
         self.sources.append({
-            'x': 16, 'y': 16, 'freq': 0.025, 'phase': 0.0,
+            'x': 16, 'y': 16, 'freq': 0.018, 'phase': 0.0,
             'type': 'point', 'amp': 1.0,
         })
         # Angled barrier: diagonal from (40, 10) to (55, 50)
@@ -301,17 +304,17 @@ class WaveTank(Visual):
             self._show_overlay(f'{self.speed:.1f}X')
             consumed = True
         if input_state.right_pressed:
-            self.speed = min(3.0, round(self.speed + 0.2, 1))
+            self.speed = min(MAX_SPEED, round(self.speed + 0.2, 1))
             self._show_overlay(f'{self.speed:.1f}X')
             consumed = True
 
         # Up/Down: cycle visual style (view mode + palette)
         if input_state.up_pressed:
-            self.style_idx = (self.style_idx + 1) % num_styles
+            self.style_idx = (self.style_idx - 1) % num_styles
             self._apply_style()
             consumed = True
         if input_state.down_pressed:
-            self.style_idx = (self.style_idx - 1) % num_styles
+            self.style_idx = (self.style_idx + 1) % num_styles
             self._apply_style()
             consumed = True
 
@@ -420,6 +423,8 @@ class WaveTank(Visual):
             # Clamp per-substep to prevent overflow
             np.clip(self.u, -2.0, 2.0, out=self.u)
             np.clip(self.u_prev, -2.0, 2.0, out=self.u_prev)
+            # Intensity is energy averaged over the wave, not its pulsing
+            self.energy += 0.015 * (self.u * self.u - self.energy)
 
         # Overlay timer
         if self.overlay_timer > 0:
@@ -462,13 +467,11 @@ class WaveTank(Visual):
                 d.set_pixel(x, y, color)
 
     def _draw_energy(self, d, pal):
-        """Render energy density (u^2), single-sided color ramp."""
-        energy = self.u * self.u
-
+        """Render wave intensity (mean u^2), single-sided color ramp."""
         for y in range(N):
             for x in range(N):
                 if self.walls[y, x]:
                     continue
-                val = float(energy[y, x]) * 4.0
+                val = float(self.energy[y, x]) * 5.0
                 color = _energy_color(val, pal)
                 d.set_pixel(x, y, color)

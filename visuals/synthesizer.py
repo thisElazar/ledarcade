@@ -156,10 +156,10 @@ class Synthesizer(Visual):
 
         # Up/Down - cycle patch preset
         if input_state.up_pressed:
-            self.patch_preset = (self.patch_preset + 1) % len(CABLE_PRESETS)
+            self.patch_preset = (self.patch_preset - 1) % len(CABLE_PRESETS)
             consumed = True
         if input_state.down_pressed:
-            self.patch_preset = (self.patch_preset - 1) % len(CABLE_PRESETS)
+            self.patch_preset = (self.patch_preset + 1) % len(CABLE_PRESETS)
             consumed = True
 
         return consumed

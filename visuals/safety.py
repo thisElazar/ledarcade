@@ -212,6 +212,8 @@ class Safety(Visual):
             if i == 0:
                 val = "ON" if self.epilepsy else "OFF"
                 val_color = Colors.GREEN if self.epilepsy else Colors.RED
+                if not hasattr(d, 'set_safety'):    # the web emulator can't filter
+                    val, val_color = "N/A", Colors.GRAY
             elif i == 1:
                 val = _CB_LABELS.get(self.cb_mode, "NONE")
                 val_color = Colors.GREEN if self.cb_mode != "none" else prefix_color

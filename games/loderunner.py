@@ -152,7 +152,17 @@ class LodeRunner(Game):
                 if self.tiles[ry][x] == self.EMPTY:
                     self.tiles[ry][x] = self.ROPE
 
-        # --- Place gold on reachable surfaces ---
+        # --- Place player on ground floor ---
+        self.player_x = 2
+        self.player_y = self.LEVEL_HEIGHT - 2
+        # Ensure player start area is clear
+        self.tiles[self.player_y][self.player_x] = self.EMPTY
+        # Ensure ground under player
+        self.tiles[self.LEVEL_HEIGHT - 1][self.player_x] = self.SOLID
+
+        # --- Place gold where the player can get to it ---
+        # Gaps cut upper floors into pieces, and some have no ladder.
+        self.reachable = self.find_reachable()
         self.gold_remaining = 4 + self.level
         # Collect valid spots: empty tile with solid/brick/ladder below
         valid_spots = []
@@ -163,7 +173,9 @@ class LodeRunner(Game):
             for x in range(1, self.LEVEL_WIDTH - 1):
                 if self.tiles[surface_y][x] == self.EMPTY:
                     below = self.tiles[surface_y + 1][x]
-                    if below in (self.BRICK, self.SOLID, self.LADDER):
+                    if (below in (self.BRICK, self.SOLID, self.LADDER)
+                            and (x, surface_y) in self.reachable
+                            and (x, surface_y) != (self.player_x, self.player_y)):
                         valid_spots.append((x, surface_y))
 
         random.shuffle(valid_spots)
@@ -174,14 +186,6 @@ class LodeRunner(Game):
             self.tiles[gy][gx] = self.GOLD
             placed += 1
         self.gold_remaining = placed
-
-        # --- Place player on ground floor ---
-        self.player_x = 2
-        self.player_y = self.LEVEL_HEIGHT - 2
-        # Ensure player start area is clear
-        self.tiles[self.player_y][self.player_x] = self.EMPTY
-        # Ensure ground under player
-        self.tiles[self.LEVEL_HEIGHT - 1][self.player_x] = self.SOLID
 
         # --- Place enemies on reachable surfaces, far from player ---
         # 1 guard on level 1, one more every 2 levels up to 5 (gentler than the
@@ -207,7 +211,7 @@ class LodeRunner(Game):
             if self.tiles[ey][ex] == self.GOLD:
                 continue
             self.enemies.append({
-                'x': ex, 'y': ey,
+                'x': ex, 'y': ey, 'home': (ex, ey),
                 'falling': False, 'trapped': False,
                 'trap_timer': 0, 'move_timer': 0,
                 'fall_timer': 0.0, 'gold': False,
@@ -216,6 +220,42 @@ class LodeRunner(Game):
         # --- Exit ladder at top ---
         self.exit_x = self.LEVEL_WIDTH // 2
         self.exit_open = False
+
+    def find_reachable(self):
+        """Every cell the player can get to from the start without digging.
+
+        Strict on purpose: someone who steps off an edge is taken to fall
+        straight down, so anything listed here really can be reached.
+        """
+        seen, todo = set(), [(self.player_x, self.player_y)]
+        while todo:
+            x, y = todo.pop()
+            if (x, y) in seen:
+                continue
+            seen.add((x, y))
+            if not self.is_supported(x, y):
+                todo.append((x, y + 1))
+                continue
+            for step in (-1, 1):
+                if not self.is_solid(x + step, y):
+                    todo.append((x + step, y))
+            here = self.tiles[y][x] == self.LADDER
+            if y > 0 and (here or self.tiles[y - 1][x] == self.LADDER) and not self.is_solid(x, y - 1):
+                todo.append((x, y - 1))
+            if y + 1 < self.LEVEL_HEIGHT and (here or self.tiles[y + 1][x] == self.LADDER) \
+                    and not self.is_solid(x, y + 1):
+                todo.append((x, y + 1))
+        return seen
+
+    def return_gold(self):
+        """Put a crushed guard's gold back where the player can get it."""
+        spots = [(x, y) for x, y in self.reachable
+                 if self.tiles[y][x] == self.EMPTY and self.is_supported(x, y)]
+        if spots:
+            x, y = random.choice(spots)
+            self.tiles[y][x] = self.GOLD
+        else:
+            self.gold_remaining -= 1
 
     def is_solid(self, x: int, y: int) -> bool:
         """Check if a tile blocks movement."""
@@ -281,6 +321,10 @@ class LodeRunner(Game):
                 # (before the player check, so a shared hole can't entomb a guard)
                 for enemy in self.enemies:
                     if (enemy['x'], enemy['y']) == pos:
+                        if enemy['gold']:
+                            # It may land where the player can never follow
+                            enemy['gold'] = False
+                            self.return_gold()
                         enemy['trapped'] = False
                         enemy['fall_timer'] = 0.0
                         enemy['y'] = 0
@@ -438,7 +482,7 @@ class LodeRunner(Game):
                         enemy['gold'] = True
                         self.tiles[ny][nx] = self.EMPTY
                     # Small chance to drop carried gold on the cell just left
-                    elif (enemy['gold'] and
+                    elif (enemy['gold'] and (old_x, old_y) in self.reachable and
                           self.tiles[old_y][old_x] == self.EMPTY and
                           random.random() < 0.05):
                         enemy['gold'] = False
@@ -552,9 +596,13 @@ class LodeRunner(Game):
             self.player_y = self.LEVEL_HEIGHT - 2
             self.fall_timer = 0.0
             self.enemy_start_delay = 1.5  # Brief reprieve on respawn
-            # Reset enemies
+            # Send guards home: one waiting on the start tile took the next
+            # life at once
+            self.holes = {}
             for enemy in self.enemies:
+                enemy['x'], enemy['y'] = enemy['home']
                 enemy['trapped'] = False
+                enemy['fall_timer'] = 0.0
 
     def next_level(self):
         """Advance to next level."""
@@ -562,6 +610,9 @@ class LodeRunner(Game):
         self.score += 500
         self.enemy_start_delay = 1.5
         self.generate_level()
+
+    def game_over_stat(self):
+        return f"LEVEL:{self.level}"
 
     def draw(self):
         self.display.clear(Colors.BLACK)

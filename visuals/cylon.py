@@ -109,11 +109,7 @@ class Cylon(Visual):
         consumed = False
 
         # Left/Right - adjust speed
-        if input_state.right:
-            self.speed = min(self.max_speed, self.speed + 5.0)
-            consumed = True
-        if input_state.left:
-            self.speed = max(self.min_speed, self.speed - 5.0)
+        if self.speed_input(input_state, 'speed', 10.0, self.min_speed, self.max_speed, base=40.0):
             consumed = True
 
         # Up/Down - cycle color palette
@@ -192,3 +188,4 @@ class Cylon(Visual):
                 if brightness > 0.01:  # Skip very dim pixels
                     color = self._get_color(brightness, y)
                     self.display.set_pixel(x, y, color)
+        self.draw_label()

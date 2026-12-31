@@ -40,6 +40,11 @@ class Fire(Visual):
 
         # Heat buffer - values 0-255
         self.heat = [[0] * GRID_SIZE for _ in range(GRID_SIZE)]
+        # What is drawn eases toward the heat, and the source wavers instead of
+        # sparkling: raw noise here strobes most of the panel in saturated red.
+        self.shown = [[0.0] * GRID_SIZE for _ in range(GRID_SIZE)]
+        self.source = [random.uniform(0, 255) for _ in range(GRID_SIZE)]
+        self.target = list(self.source)
 
     def _get_color(self, heat_val):
         """Convert heat value to color based on current palette."""
@@ -88,11 +93,7 @@ class Fire(Visual):
     def handle_input(self, input_state) -> bool:
         consumed = False
         # Left/Right - fire speed
-        if input_state.right:
-            self.speed = min(3.0, self.speed + 0.2)
-            consumed = True
-        if input_state.left:
-            self.speed = max(0.2, self.speed - 0.2)
+        if self.speed_input(input_state, 'speed', 0.2, 0.2, 3.0):
             consumed = True
         # Up/Down - flame height
         if input_state.up:
@@ -112,7 +113,7 @@ class Fire(Visual):
         self.update_timer += dt * self.speed
 
         # Cap to prevent death spiral
-        step_interval = 0.02
+        step_interval = 0.04
         if self.update_timer > step_interval * 3:
             self.update_timer = step_interval
 
@@ -121,14 +122,21 @@ class Fire(Visual):
             self.update_timer -= step_interval
             self._step_fire()
 
+        for shown, heat in zip(self.shown, self.heat):
+            for x in range(GRID_SIZE):
+                shown[x] += (heat[x] - shown[x]) * 0.35
+
     def _step_fire(self):
         """Single step of fire simulation."""
         # Generate heat at the bottom row
         for x in range(GRID_SIZE):
-            if random.random() < self.intensity:
-                self.heat[GRID_SIZE - 1][x] = random.randint(160, 255)
-            else:
-                self.heat[GRID_SIZE - 1][x] = random.randint(0, 100)
+            if random.random() < 0.08:
+                if random.random() < self.intensity:
+                    self.target[x] = random.randint(170, 255)
+                else:
+                    self.target[x] = random.randint(0, 90)
+            self.source[x] += (self.target[x] - self.source[x]) * 0.25
+            self.heat[GRID_SIZE - 1][x] = int(self.source[x])
 
         # Cooling based on flame_height (0=max cooling/short, 1=min cooling/tall)
         max_cooling = int(self.base_cooling * (1.5 - self.flame_height))
@@ -153,7 +161,8 @@ class Fire(Visual):
 
         for y in range(GRID_SIZE):
             for x in range(GRID_SIZE):
-                heat_val = self.heat[y][x]
+                heat_val = int(self.shown[y][x])
                 if heat_val > 0:
                     color = self._get_color(heat_val)
                     self.display.set_pixel(x, y, color)
+        self.draw_label()

@@ -8,6 +8,7 @@ practice-style parts, not transcriptions.
 Controls:
   Left/Right - Adjust BPM (40-240)
   Up/Down    - Cycle genre pattern
+  Button     - Play / pause
 """
 
 import math
@@ -196,6 +197,7 @@ class LatinGrooves(Visual):
         super().__init__(display)
 
     def reset(self):
+        self.playing = True
         self.time = 0.0
         self.bpm = 95
         self.genre_index = 0
@@ -236,13 +238,19 @@ class LatinGrooves(Visual):
             self._load_pattern()
             consumed = True
 
+        if input_state.action_l or input_state.action_r:
+            self.playing = not self.playing
+            self.show_label("PLAY" if self.playing else "PAUSED")
+            consumed = True
+
         return consumed
 
     def update(self, dt):
         self.time += dt
 
         interval = self._step_interval()
-        self.step_time += dt
+        if self.playing:
+            self.step_time += dt
         while self.step_time >= interval:
             self.step_time -= interval
             self.current_step = (self.current_step + 1) % self.cols
@@ -323,6 +331,7 @@ class LatinGrooves(Visual):
             if 0 <= mx < GRID_SIZE:
                 brightness = 120 if step == self.current_step else 40
                 self.display.set_pixel(mx, marker_y, (brightness, brightness, brightness))
+        self.draw_label()
 
     def _get_pad_at(self, x, y):
         col = x // self.pitch

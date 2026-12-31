@@ -459,6 +459,9 @@ class Asteroids(Game):
             self.level += 1
             self.spawn_asteroids(3 + self.level)
     
+    def game_over_stat(self):
+        return f"LEVEL:{self.level}"
+
     def draw(self):
         self.display.clear(Colors.BLACK)
         
@@ -466,7 +469,7 @@ class Asteroids(Game):
         self.display.draw_text_small(1, 1, f"{self.score}", Colors.WHITE)
         
         # Draw lives
-        for i in range(self.lives):
+        for i in range(self.lives - 1):     # spares, not the one in play
             lx = 55 + i * 4
             ly = 2
             # Tiny ship icon

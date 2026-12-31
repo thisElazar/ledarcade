@@ -396,8 +396,8 @@ def test_solid_keeps_its_lattice(display):
     v = MatterPhases(display)
     v.reset()
     start = [tuple(p[:2]) for p in v.particles]
-    for _ in range(600):
-        v.update(1 / 60)
+    for _ in range(300):
+        v.update(1 / 30)      # the cabinet's rate
     assert max(math.dist(p[:2], q) for p, q in zip(v.particles, start)) < 2.0
     for p in v.particles:
         near = min(math.dist(p[:2], q[:2]) for q in v.particles if q is not p)
@@ -411,8 +411,8 @@ def test_liquid_pools_and_gas_fills(display):
         v = MatterPhases(display)
         v.reset()
         v.temp = temp
-        for _ in range(900):
-            v.update(1 / 60)
+        for _ in range(450):
+            v.update(1 / 30)      # the cabinet's rate
         spread[temp] = sum(p[1] for p in v.particles) / len(v.particles)
     assert spread[0.45] > 48 and spread[0.95] < 45
 

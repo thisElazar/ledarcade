@@ -5,7 +5,6 @@ Shows current time with animated effects.
 
 Controls:
   Space - Toggle between digital and analog mode
-  Joystick - Back to menu
 """
 
 import math
@@ -32,10 +31,6 @@ class Clock(Visual):
     def handle_input(self, input_state) -> bool:
         if (input_state.action_l or input_state.action_r):
             self.analog_mode = not self.analog_mode
-            return True
-        if (input_state.up_pressed or input_state.down_pressed or
-                input_state.left_pressed or input_state.right_pressed):
-            self.wants_exit = True
             return True
         return False
 

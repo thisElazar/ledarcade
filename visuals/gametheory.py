@@ -203,14 +203,14 @@ class GameTheory(Visual):
 
         # Up/Down: cycle mix
         if input_state.up_pressed:
-            self.mix_index = (self.mix_index + 1) % len(MIXES)
+            self.mix_index = (self.mix_index - 1) % len(MIXES)
             self._seed()
             name = MIXES[self.mix_index][0]
             self.overlay_text = name
             self.overlay_timer = 2.0
             consumed = True
         if input_state.down_pressed:
-            self.mix_index = (self.mix_index - 1) % len(MIXES)
+            self.mix_index = (self.mix_index + 1) % len(MIXES)
             self._seed()
             name = MIXES[self.mix_index][0]
             self.overlay_text = name

@@ -633,6 +633,9 @@ class Defender(Game):
             self.py = 28
             self.vx = 0
 
+    def game_over_stat(self):
+        return f"WAVE:{self.wave}"
+
     def draw(self):
         self.display.clear(Colors.BLACK)
 

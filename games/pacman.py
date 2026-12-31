@@ -746,6 +746,9 @@ class PacMan(Game):
         # Apply level-based difficulty scaling
         self._apply_level_difficulty()
 
+    def game_over_stat(self):
+        return f"LEVEL:{self.level}"
+
     def draw(self):
         self.display.clear(Colors.BLACK)
 

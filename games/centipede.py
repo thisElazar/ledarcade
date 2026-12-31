@@ -509,6 +509,9 @@ class Centipede(Game):
         self.spawn_centipede()
         # Don't reset mushrooms - they persist
 
+    def game_over_stat(self):
+        return f"LEVEL:{self.level}"
+
     def draw(self):
         self.display.clear(Colors.BLACK)
 

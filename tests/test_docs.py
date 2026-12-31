@@ -62,7 +62,7 @@ def test_hardware_guide_lists_the_button_pins_in_use():
 
 
 def test_doc_links_lead_somewhere():
-    docs = [f for f in os.listdir(ROOT) if f.endswith('.md')] + ['docs/archive/README.md']
+    docs = [f for f in os.listdir(ROOT) if f.endswith('.md')] + ['docs/archive/README.md', 'docs/CONTROLS.md']
     for doc in docs:
         for link in re.findall(r'\]\((?!https?:|#|mailto:)([^)#]+)', _read(doc)):
             target = os.path.normpath(os.path.join(ROOT, os.path.dirname(doc), link))

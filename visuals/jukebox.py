@@ -119,11 +119,7 @@ class Jukebox(Visual):
 
     def handle_input(self, input_state) -> bool:
         consumed = False
-        if input_state.right:
-            self.speed = min(3.0, self.speed + 0.1)
-            consumed = True
-        if input_state.left:
-            self.speed = max(0.2, self.speed - 0.1)
+        if self.speed_input(input_state, 'speed', 0.1, 0.2, 3.0):
             consumed = True
         if input_state.up_pressed:
             self.theme_idx = (self.theme_idx + 1) % len(THEME_NAMES)
@@ -435,3 +431,4 @@ class Jukebox(Visual):
         # Theme name at very bottom
         theme_name = THEME_NAMES[self.theme_idx]
         self.display.draw_text_small(2, 58, theme_name, (120, 100, 80))
+        self.draw_label()
