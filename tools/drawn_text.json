@@ -5536,6 +5536,32 @@
    "SPEED #.#X",
    "TRAFFIC #/#",
    "TURBINE"
+  ],
+  "visuals/modsmenu.py::ModsMenu": [
+   "> NO",
+   "> YES",
+   "ADD FROM USB",
+   "ADDED #",
+   "ALREADY #",
+   "BAD #",
+   "BTN:OK",
+   "BTN:TURN OFF",
+   "BTN:TURN ON",
+   "COPYING",
+   "DONT UNPLUG",
+   "MADE THEM?",
+   "MODS",
+   "MODS CONTROL",
+   "NO",
+   "NO MODS",
+   "NONE YET",
+   "RESTART",
+   "RESTARTING",
+   "SAFE TO",
+   "THE CABINET.",
+   "TRUST WHO",
+   "UNPLUG",
+   "YES"
   ]
  }
 }

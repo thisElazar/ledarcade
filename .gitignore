@@ -67,13 +67,16 @@ snapshots/
 docs/*
 !docs/archive/
 !docs/CONTROLS.md
+!docs/MAKE_YOUR_OWN.md
 tools/basin_experiment.py
 
 # Session transcripts
 2026-*.txt
 
-# Local/personal visuals (not shipped with product)
-visuals/local/*.py
+# Owners' own games and visuals (docs/MAKE_YOUR_OWN.md)
+games/local/*
+!games/local/__init__.py
+visuals/local/*
 !visuals/local/__init__.py
 
 # Copyrighted character sprite assets (personal use only)

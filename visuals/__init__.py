@@ -192,6 +192,7 @@ from .stats import Stats
 from .controls import Controls
 from .shutdown import Shutdown
 from .usb_share import UsbShare
+from .modsmenu import ModsMenu
 from .wifi_config import WiFiConfig
 from .refresh import Refresh
 from .idlemix import IdleMix
@@ -472,6 +473,7 @@ ALL_VISUALS = [
     Controls,
     Shutdown,
     UsbShare,
+    ModsMenu,
     WiFiConfig,
     Refresh,
     IdleMix,
@@ -809,6 +811,7 @@ __all__ = [
     'Controls',
     'Shutdown',
     'UsbShare',
+    'ModsMenu',
     'Refresh',
     'IdleMix',
     'NewtonCradle',

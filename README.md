@@ -127,6 +127,8 @@ The full workflow — branching, cutting a release, how cabinets update, and rol
 
 ## Adding content
 
+**Made for your own cabinet?** Put one file in `games/local/` or `visuals/local/`; no registering needed. [docs/MAKE_YOUR_OWN.md](docs/MAKE_YOUR_OWN.md) has templates, a checker and how to copy it over. The steps below are for adding to this repo.
+
 ### A game
 
 ```python
@@ -223,6 +225,9 @@ led-arcade/
 ├── CHANGELOG.md         # what each release changed
 ├── ROADMAP.md           # what is still open
 ├── SOURCES.md           # where every stated fact comes from (generated)
+├── mods.py              # loads owners' own files from games/local and visuals/local
+├── templates/           # a starter game and visual
+├── docs/MAKE_YOUR_OWN.md # how to make a game or visual for your cabinet
 ├── docs/CONTROLS.md     # how every item should use the stick and buttons
 ├── docs/archive/        # dated plans, research and reviews
 ├── tests/               # headless smoke + interface-parity tests

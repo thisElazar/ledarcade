@@ -10099,6 +10099,15 @@
           "is_game": false
         },
         {
+          "name": "MODS",
+          "cls": "ModsMenu",
+          "module": "visuals/modsmenu.py",
+          "is_game": false,
+          "deps": [
+            "visuals/usb_share.py"
+          ]
+        },
+        {
           "name": "PAINT",
           "cls": "Paint",
           "module": "visuals/paint.py",

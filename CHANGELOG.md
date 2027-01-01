@@ -24,6 +24,13 @@ UPDATE menu.
 - **TWISTER** is a solid column that winds and unwinds, in place of flat stripes. The
   button changes it from square to triangle to round.
 
+- **Make your own games and visuals.** One Python file in `games/local/` or
+  `visuals/local/` joins the menu, and updates leave it alone.
+  [docs/MAKE_YOUR_OWN.md](docs/MAKE_YOUR_OWN.md) has a template of each, a checker to
+  run on a laptop and the steps. **UTILITY > MODS** copies them from a USB stick and
+  switches them on and off. A mod that freezes the cabinet while starting is switched
+  off on the next start.
+
 **Games**
 - **TAP IT** and **SAIMON** end the run when you miss, so your score reaches the
   leaderboard. **LITE OUT** is now a run of 10 puzzles, and **LASER MIRRORS** has two

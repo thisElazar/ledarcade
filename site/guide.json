@@ -7232,6 +7232,24 @@
      }
     },
     {
+     "name": "MODS",
+     "cls": "ModsMenu",
+     "module": "visuals/modsmenu.py",
+     "desc": "Games and visuals you or someone else made. Switch each one on or off, or copy new ones from a USB stick. Mods have full control of the cabinet, so only add ones you trust.",
+     "legend": {
+      "G / V": "Game or visual.",
+      "green / gray / red name": "On, off, or on but it failed. Pick a red one to see why at the bottom.",
+      "RESTART": "Start the arcade again so your changes take effect.",
+      "NO MODS": "The stick has no .py files in WONDER_CABINET/games or WONDER_CABINET/visuals.",
+      "BAD": "Files on the stick that are not working Python, so were not copied."
+     },
+     "controls": {
+      "Up/Down": "Pick a line",
+      "Button": "Switch it on or off, or confirm",
+      "Left/Right": "Back to menu"
+     }
+    },
+    {
      "name": "PAINT",
      "cls": "Paint",
      "module": "visuals/paint.py",
