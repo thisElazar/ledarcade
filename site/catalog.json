@@ -4249,13 +4249,6 @@
       "key": "road_rail",
       "items": [
         {
-          "name": "ATLAS",
-          "cls": "Atlas",
-          "module": "visuals/atlas.py",
-          "is_game": false,
-          "needs_numpy": true
-        },
-        {
           "name": "CLOVERLEAF",
           "cls": "Interchange",
           "module": "visuals/interchange.py",
@@ -5708,52 +5701,6 @@
               "module": "visuals/yoga.py"
             },
             {
-              "name": "ATLAS",
-              "cls": "Atlas",
-              "module": "visuals/atlas.py",
-              "needs_numpy": true
-            },
-            {
-              "name": "GRIDLOCK",
-              "cls": "BML",
-              "module": "visuals/bml.py"
-            },
-            {
-              "name": "GREENWAVE",
-              "cls": "GreenWave",
-              "module": "visuals/greenwave.py"
-            },
-            {
-              "name": "HIGHWAY",
-              "cls": "Highway",
-              "module": "visuals/highway.py"
-            },
-            {
-              "name": "CLOVERLEAF",
-              "cls": "Interchange",
-              "module": "visuals/interchange.py"
-            },
-            {
-              "name": "SIGNALS",
-              "cls": "Intersection",
-              "module": "visuals/intersection.py"
-            },
-            {
-              "name": "ROAD",
-              "cls": "Road",
-              "module": "visuals/road.py"
-            },
-            {
-              "name": "ROTARY",
-              "cls": "Roundabout",
-              "module": "visuals/roundabout.py"
-            },
-            {
-              "name": "SIGNS",
-              "cls": "Signs",
-              "module": "visuals/signs.py"
-            },
-            {
               "name": "ATTRACTORS",
               "cls": "Attractors",
               "module": "visuals/attractors.py"
@@ -6024,6 +5971,46 @@
               "name": "SPICES",
               "cls": "Spices",
               "module": "visuals/spices.py"
+            },
+            {
+              "name": "GRIDLOCK",
+              "cls": "BML",
+              "module": "visuals/bml.py"
+            },
+            {
+              "name": "GREENWAVE",
+              "cls": "GreenWave",
+              "module": "visuals/greenwave.py"
+            },
+            {
+              "name": "HIGHWAY",
+              "cls": "Highway",
+              "module": "visuals/highway.py"
+            },
+            {
+              "name": "CLOVERLEAF",
+              "cls": "Interchange",
+              "module": "visuals/interchange.py"
+            },
+            {
+              "name": "SIGNALS",
+              "cls": "Intersection",
+              "module": "visuals/intersection.py"
+            },
+            {
+              "name": "ROAD",
+              "cls": "Road",
+              "module": "visuals/road.py"
+            },
+            {
+              "name": "ROTARY",
+              "cls": "Roundabout",
+              "module": "visuals/roundabout.py"
+            },
+            {
+              "name": "SIGNS",
+              "cls": "Signs",
+              "module": "visuals/signs.py"
             },
             {
               "name": "CHLADNI",

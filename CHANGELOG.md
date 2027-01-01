@@ -15,6 +15,8 @@ UPDATE menu.
   open, and it runs slowly enough to follow.
 - **SPIROGRAPH** and PI are one visual. After twelve curves that close comes PI, which
   never does.
+- **EARTH** and ATLAS are one visual. Zoom from the whole globe down to roads and
+  railroads without a break. Left alone, it flies down to a city now and then.
 
 ## v1.4 — December 31, 2026
 

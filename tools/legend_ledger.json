@@ -3469,10 +3469,11 @@
    "other_encodings": [
     "loading screen: green progress-bar fill shows atlas download/load percentage; no numeric percentage is drawn",
     "'live'/'night' modes: warm orange glow marks city lights / population centers, sourced from a nightlights layer; not explained on screen",
-    "day/night shading across the sphere marks the terminator (sun angle); this one is named in guide_desc so not listed as a gap"
+    "day/night shading across the sphere marks the terminator (sun angle); this one is named in guide_desc so not listed as a gap",
+    "close in: pale lines are roads, red lines are railroads; explained in guide_desc"
    ],
    "confidence": "high",
-   "notes": "The recorded 'LOADING' label doesn't come from globe.py itself — it's drawn via a shared progress callback for atlas residency loading (visuals/atlas.py:626-636), reached through globe.py's _load()/_draw_loading (visuals/globe.py:205-246, visuals/__init__.py:53-70). All recorded strings (mode names, SPIN ON/OFF, THE WORLD, READY, LOADING, GLOBE, NO DATA) are plain English words or full mode names; no abbreviations, coded values, or bare numbers found anywhere in the class or its rendering helper."
+   "notes": "Loading labels come from visuals/atlas.py through the shared progress screen. City names and mode names are plain words."
   },
   "visuals/gramophone.py::Gramophone": {
    "found": "2026-09-20",

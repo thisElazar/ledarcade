@@ -376,8 +376,6 @@ from .turingmachine import TuringMachine
 from .evolution import Evolution
 from .gametheory import GameTheory
 from .erosion import Erosion
-from .atlas import Atlas
-# globe.py class renamed to Earth (old GIF-based earth.py deleted)
 from .convection import Convection
 from .entropy import Entropy
 from .maxwell import MaxwellDemon
@@ -661,7 +659,6 @@ ALL_VISUALS = [
     Evolution,
     GameTheory,
     Erosion,
-    Atlas,
     Convection,
     Entropy,
     MaxwellDemon,
@@ -920,7 +917,6 @@ __all__ = [
     'Evolution',
     'GameTheory',
     'Erosion',
-    'Atlas',
     'Convection',
     'Entropy',
     'MaxwellDemon',

@@ -2745,13 +2745,6 @@
    "DEMO"
   ],
   "visuals/astrolabe.py::Astrolabe": [],
-  "visuals/atlas.py::Atlas": [
-   "ELEVATION",
-   "LIVE",
-   "NIGHT",
-   "SATELLITE",
-   "TERRAIN"
-  ],
   "visuals/attractors.py::Attractors": [],
   "visuals/aurora.py::Aurora": [],
   "visuals/baking.py::Baking": [
@@ -3416,17 +3409,27 @@
    "DEMO"
   ],
   "visuals/globe.py::Earth": [
+   "CAIRO",
+   "CHICAGO",
    "EARTH",
    "ELEVATION",
+   "FAR SIDE",
+   "ISTANBUL",
    "LIVE",
    "LOADING",
+   "LONDON",
+   "MUMBAI",
    "NIGHT",
    "READY",
+   "RIO",
    "SATELLITE",
+   "SPIN #.#X",
    "SPIN OFF",
    "SPIN ON",
+   "STOCKTON",
    "TERRAIN",
-   "THE WORLD"
+   "THE WORLD",
+   "TOKYO"
   ],
   "visuals/gramophone.py::Gramophone": [
    "# RPM",

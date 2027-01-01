@@ -1,7 +1,7 @@
 {
  "meta": {
   "games": 61,
-  "visuals": 175,
+  "visuals": 174,
   "paintings": 235,
   "demos": 48,
   "titles": 70
@@ -5029,19 +5029,6 @@
    "group": "visuals",
    "items": [
     {
-     "name": "ATLAS",
-     "cls": "Atlas",
-     "module": "visuals/atlas.py",
-     "desc": "A browsable world atlas on the LED grid. Pan across terrain, satellite imagery, live day and night, city lights and elevation, with roads and rails when zoomed in close. Map data is resampled to fit the cabinet.",
-     "credit": "NASA Blue Marble and Black Marble; NOAA ETOPO 2022; ESA WorldCover 2021; Natural Earth",
-     "controls": {
-      "Joystick": "Pan the map",
-      "Action L": "Cycle visual mode",
-      "Action R + \u2191/\u2193": "Zoom in / out",
-      "Both buttons": "Jump to the antipode"
-     }
-    },
-    {
      "name": "CLOVERLEAF",
      "cls": "Interchange",
      "module": "visuals/interchange.py",
@@ -5563,12 +5550,15 @@
      "name": "EARTH",
      "cls": "Earth",
      "module": "visuals/globe.py",
-     "desc": "A rotating globe of continents and oceans, rendered on a 64\u00d764 pixel sphere. Cycle the view for terrain, night lights, elevation, or LIVE, which shows where it is day and night right now. Map data is resampled to fit the cabinet.",
-     "credit": "NASA Blue Marble and Black Marble; NOAA ETOPO 2022; ESA WorldCover 2021",
+     "desc": "The whole Earth, from space down to its roads and railroads, without a break. Spin the globe, then hold the right button and push up to dive in. Close up, roads are pale and railroads are red. Views show terrain, night lights, elevation, or LIVE, which shows where it is day and night right now. Left alone, it flies down to a city now and then. Map data is resampled to fit the cabinet.",
+     "credit": "NASA Blue Marble and Black Marble; NOAA ETOPO 2022; ESA WorldCover 2021; Natural Earth",
      "controls": {
-      "Joystick": "Rotate the globe (overrides auto-rotation)",
-      "Action L": "Cycle visual mode",
-      "Action R + \u2191/\u2193": "Zoom in / out"
+      "Joystick": "Look around",
+      "Action L": "Next view: satellite, terrain, live, night, elevation",
+      "Action R + \u2191/\u2193": "Zoom in / out",
+      "Action R + \u2190/\u2192": "Spin speed",
+      "Action R": "Spin on / off",
+      "Both buttons": "Jump to the far side of the world"
      }
     },
     {
@@ -6358,15 +6348,6 @@
       "POLAROID",
       "SOLITAIRE",
       "YOGA",
-      "ATLAS",
-      "GRIDLOCK",
-      "GREENWAVE",
-      "HIGHWAY",
-      "CLOVERLEAF",
-      "SIGNALS",
-      "ROAD",
-      "ROTARY",
-      "SIGNS",
       "ATTRACTORS",
       "DBL PENDULUM",
       "ENTROPY",
@@ -6417,6 +6398,14 @@
       "PASTA",
       "SAUCES",
       "SPICES",
+      "GRIDLOCK",
+      "GREENWAVE",
+      "HIGHWAY",
+      "CLOVERLEAF",
+      "SIGNALS",
+      "ROAD",
+      "ROTARY",
+      "SIGNS",
       "CHLADNI",
       "COLOR THEORY",
       "CONVECTION",
