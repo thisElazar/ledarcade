@@ -12,7 +12,7 @@ AI Strategy (Chase the Lights):
 """
 
 from . import Visual, Display, Colors, GRID_SIZE
-from arcade import InputState
+from arcade import GameState, InputState
 
 import sys
 import os
@@ -94,6 +94,10 @@ class LightsOutDemo(Visual):
 
     def update(self, dt):
         self.time += dt
+
+        if self.game.state != GameState.PLAYING:
+            self.reset()    # all ten done: start over
+            return
 
         # Puzzle cleared: let it show, then press the button for the next level
         if self.game.solved:

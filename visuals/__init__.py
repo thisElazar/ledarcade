@@ -133,9 +133,7 @@ from .polaroid import Polaroid
 from .road import Road
 from .bml import BML
 from .highway import Highway
-from .intersection import Intersection
-from .roundabout import Roundabout
-from .interchange import Interchange
+from .junctions import Junctions
 from .greenwave import GreenWave
 from .painting import PAINTING_VISUALS
 from .plates import Haeckel, Audubon, Merian, Redoute, Gould
@@ -194,6 +192,7 @@ from .stats import Stats
 from .controls import Controls
 from .shutdown import Shutdown
 from .usb_share import UsbShare
+from .modsmenu import ModsMenu
 from .wifi_config import WiFiConfig
 from .refresh import Refresh
 from .idlemix import IdleMix
@@ -252,7 +251,6 @@ from .scales import Scales
 from .circle5ths import CircleOfFifths
 from .clouds import Clouds
 from .watchgears import WatchGears
-from .camshaft import Camshaft
 from .grandfather import GrandfatherClock
 from .locomotive import Locomotive
 from .modelt import ModelT
@@ -266,7 +264,6 @@ from .gutenberg import GutenbergPress
 from .orrery import Orrery
 from .gyroscope import Gyroscope
 from .curta import Curta
-from .jacquard import Jacquard
 from .gramophone import Gramophone
 from .hurdygurdy import HurdyGurdy
 from .antikythera import Antikythera
@@ -356,7 +353,6 @@ from .constellations import Constellations
 from .fractals import Fractals
 from .primes import Primes
 from .fibonacci import Fibonacci
-from .pi import Pi
 from .solids import Solids
 from .tessellations import Tessellations
 from .spirograph import Spirograph
@@ -379,8 +375,6 @@ from .turingmachine import TuringMachine
 from .evolution import Evolution
 from .gametheory import GameTheory
 from .erosion import Erosion
-from .atlas import Atlas
-# globe.py class renamed to Earth (old GIF-based earth.py deleted)
 from .convection import Convection
 from .entropy import Entropy
 from .maxwell import MaxwellDemon
@@ -479,6 +473,7 @@ ALL_VISUALS = [
     Controls,
     Shutdown,
     UsbShare,
+    ModsMenu,
     WiFiConfig,
     Refresh,
     IdleMix,
@@ -542,7 +537,6 @@ ALL_VISUALS = [
     CircleOfFifths,
     Clouds,
     WatchGears,
-    Camshaft,
     GrandfatherClock,
     Locomotive,
     ModelT,
@@ -556,7 +550,6 @@ ALL_VISUALS = [
     Orrery,
     Gyroscope,
     Curta,
-    Jacquard,
     Gramophone,
     HurdyGurdy,
     Antikythera,
@@ -636,16 +629,13 @@ ALL_VISUALS = [
     WonderGhostbusters,
     BML,
     Highway,
-    Intersection,
-    Roundabout,
-    Interchange,
+    Junctions,
     GreenWave,
     MoonPhases,
     Constellations,
     Fractals,
     Primes,
     Fibonacci,
-    Pi,
     Solids,
     Tessellations,
     Spirograph,
@@ -667,7 +657,6 @@ ALL_VISUALS = [
     Evolution,
     GameTheory,
     Erosion,
-    Atlas,
     Convection,
     Entropy,
     MaxwellDemon,
@@ -822,6 +811,7 @@ __all__ = [
     'Controls',
     'Shutdown',
     'UsbShare',
+    'ModsMenu',
     'Refresh',
     'IdleMix',
     'NewtonCradle',
@@ -876,7 +866,6 @@ __all__ = [
     'Spices',
     'Knife',
     'WatchGears',
-    'Camshaft',
     'GrandfatherClock',
     'Locomotive',
     'ModelT',
@@ -890,7 +879,6 @@ __all__ = [
     'Orrery',
     'Gyroscope',
     'Curta',
-    'Jacquard',
     'Gramophone',
     'HurdyGurdy',
     'Antikythera',
@@ -901,16 +889,13 @@ __all__ = [
     'Testament',
     'BML',
     'Highway',
-    'Intersection',
-    'Roundabout',
-    'Interchange',
+    'Junctions',
     'GreenWave',
     'MoonPhases',
     'Constellations',
     'Fractals',
     'Primes',
     'Fibonacci',
-    'Pi',
     'Solids',
     'Tessellations',
     'Spirograph',
@@ -929,7 +914,6 @@ __all__ = [
     'Evolution',
     'GameTheory',
     'Erosion',
-    'Atlas',
     'Convection',
     'Entropy',
     'MaxwellDemon',

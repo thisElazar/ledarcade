@@ -8,6 +8,9 @@ start.sh execs this under the led-arcade systemd service.
 
 import subprocess
 
+import mods
+mods.watch_start()    # before shell, which imports every game and visual
+
 import settings
 import shell
 from cabinet_config import get_gpio_slowdown

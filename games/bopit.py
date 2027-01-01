@@ -26,7 +26,7 @@ class BopIt(Game):
             'Left/Right': 'Twist It (L→R or R→L)',
             'Up/Down': 'Pull It (U→D or D→U)',
         },
-        'how': 'Each correct command scores one point, and your best run is kept as a high score. Responding wrong, or not fast enough, ends the run immediately - there are no extra lives. The response window starts at 2 seconds and shrinks to 0.8 seconds as you keep succeeding.',
+        'how': 'Each correct command scores one point, and your best runs go on the leaderboard. Responding wrong, or not fast enough, ends the run immediately - there are no extra lives. The response window starts at 2 seconds and shrinks to 0.8 seconds as you keep succeeding.',
         'legend': {
             'L-R': 'Shorthand for the twist motion: press Left then Right, or Right then Left.',
             'U-D': 'Shorthand for the pull motion: press Up then Down, or Down then Up.',
@@ -184,7 +184,7 @@ class BopIt(Game):
 
         elif self.phase == self.PHASE_FAIL:
             if self.timer <= 0:
-                self.phase = self.PHASE_IDLE
+                self.state = GameState.GAME_OVER    # the shell records the score
 
         # Track input state
         self.last_left = input_state.left

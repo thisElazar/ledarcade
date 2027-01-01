@@ -17,7 +17,7 @@
 {"date": "1785", "name": "Coulomb's Law", "cat": "Physics", "item": "visuals/emfield.py::Coulomb"},
 {"date": "1787", "name": "Chladni Plates", "cat": "Physics", "item": "visuals/chladni.py::Chladni"},
 {"date": "~1796", "name": "Music Box", "cat": "Music", "item": "visuals/musicbox.py::MusicBox", "date_source": "The date is for the music box itself, not the score the ledger credit covers: Antoine Favre-Salomon's comb mechanism, Geneva 1796: https://en.wikipedia.org/wiki/Antoine_Favre-Salomon (search excerpt, page not opened)"},
-{"date": "1804", "name": "Jacquard Loom", "cat": "Machines", "item": "visuals/jacquard.py::Jacquard"},
+{"date": "1804", "name": "Jacquard Loom", "cat": "Machines", "item": "visuals/weaving.py::Weaving"},
 {"date": "1815", "name": "Metronome", "cat": "Music", "item": "visuals/metronome.py::Metronome"},
 {"date": "~1829", "name": "Locomotive", "cat": "Machines", "item": "visuals/locomotive.py::Locomotive"},
 {"date": "1831", "name": "Great Wave", "cat": "Art", "painting": "great_wave"},

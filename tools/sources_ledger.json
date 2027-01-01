@@ -2,7 +2,7 @@
  "_about": "Audited record of where the catalog's factual claims come from. Keyed by 'module::cls', one entry per item, one record per claim. Fields: kind (credit = the attribution line the cabinet and the Field Guide show; data = figures or tables typed or generated from somewhere else; experiment = a result of our own); claim (what the cabinet asserts TODAY); verdict (correct | imprecise | wrong | not_an_attribution | unverifiable); source + url (the citation that was actually fetched, not recalled); proposed_claim (what the line should read — a PROPOSAL, not applied to the code); code_matches + code_note (whether the implementation is the thing being credited); ruling (the adversarial checker's reasoning); checked (ISO date a source was read against what ships; null = still unverified). Edit this file, then run tools/build_sources.py to regenerate SOURCES.md. tools/build_credits.py renders the credit claims into the cabinet's CREDITS roll, and tools/build_history.py checks tools/history.json (the public timeline) against them.",
  "_coverage": "Seeded 2026-09-22 from the 56 catalog entries that carry a 'credit', plus 6 items whose data comes from outside the repo and which carry no credit at all. Extended 2026-09-24 with 5 data-provenance entries for items that assert nothing checkable in a credit field but whose data tables come from identifiable traditions. Not covered: the 235 paintings and 70 wondercabinet titles (their provenance is in the gallery data, not in code), the 48 demos (they replay their game's own claims), and every item that asserts nothing checkable. Extended 2026-09-25 with 19 entries for attributions the CREDITS roll made that no module's credit field carried (checked null: not verified). Extended 2026-12-30 with WEAVING's eleven drafts (checked null: matched to search excerpts only). Extended 2026-12-30 with the corrections made after the full catalog audit, and with an entry for every visible visual that ships a table of facts (tests/test_fact_tables.py fails on a new one without an entry).",
  "_map_data": [
-  "EARTH and ATLAS read `world_atlas_pi.npz`, from this repository's `atlas-data` release. The layers were resampled or filtered to fit the cabinet. The file also holds layers that nothing draws; they are credited here because they are distributed with it.",
+  "EARTH reads `world_atlas_pi.npz`, from this repository's `atlas-data` release. The layers were resampled or filtered to fit the cabinet. The file also holds layers that nothing draws; they are credited here because they are distributed with it.",
   "**CC BY 4.0, resampled from the originals.** ESA WorldCover 10 m 2021 v200: © ESA WorldCover project, Zanaga et al. 2022, [doi:10.5281/zenodo.7254221](https://doi.org/10.5281/zenodo.7254221). HydroLAKES v1.0 (not drawn): Messager et al. 2016, [doi:10.1038/ncomms13603](https://doi.org/10.1038/ncomms13603). GeoNames, places of 10,000 people or more (not drawn): [geonames.org](https://www.geonames.org/). Licence: [creativecommons.org/licenses/by/4.0](https://creativecommons.org/licenses/by/4.0/).",
   "**Other sources.** NASA Blue Marble: Next Generation (images by Reto Stöckli) and Black Marble 2016. NOAA NCEI ETOPO 2022, CC0. Natural Earth 1:10m roads, railroads and countries (countries not drawn), public domain. OurAirports (not drawn), public domain.",
   "**HydroSHEDS.** The undrawn water layers use HydroRIVERS v1.0 (Lehner & Grill 2013, [doi:10.1002/hyp.9740](https://doi.org/10.1002/hyp.9740)). This product LED Arcade incorporates data from the HydroSHEDS version 1 database which is © World Wildlife Fund, Inc. (2006-2022) and has been used herein under license. WWF has not evaluated the data as altered and incorporated within LED Arcade, and therefore gives no warranty regarding its accuracy, completeness, currency or suitability for any particular purpose. Portions of the HydroSHEDS v1 database incorporate data which are the intellectual property rights of © USGS (2006-2008), NASA (2000-2005), ESRI (1992-1998), CIAT (2004-2006), UNEP-WCMC (1993), WWF (2004), Commonwealth of Australia (2007), and Her Royal Majesty and the British Crown and are used under license. The HydroSHEDS v1 database and more information are available at https://www.hydrosheds.org."
@@ -577,6 +577,20 @@
      "code_note": "visuals/spirograph.py:88 credit; `_curve_point` (line 140) is the textbook hypotrochoid x=(R-r)cos t + d cos((R-r)/r t) and epitrochoid x=(R+r)cos t - d cos((R+r)/r t), and `_draw_mechanism` draws the rolling circle and pen offset. These are exactly the curves the Fisher toy produces — the V&A's own object text names them \"hypotrochoids or epitrochoids\". Implementation matches what is credited.",
      "ruling": "UPHELD. I fetched both sources myself. The V&A object record spells the designer \"Denys Fisher\" and states he first exhibited it at the Nuremberg International Toy Fair in 1965; it also describes the output as \"a hypotrochoid (when drawn inside a circle) or epitrochoid (drawn around the outside)\". Google Patents US3230624A independently prints the inventor as \"Denys Fisher\", title \"Designs Instruments or Apparatus\", filed 1964-07-24, priority 1963-07-25, granted 1966-01-25. So the ledger's \"Fischer\" is a genuine misspelling. One detail to note that the researcher did not: the V&A record's own date field is 1967 (manufacture of that object); 1965 comes from the object text about the Nuremberg debut, which is what the corrected line rests on. Code re-read: `_curve_point` (visuals/spirograph.py:140) is the hypotrochoid/epitrochoid pair, matching what the toy draws. The credit claims the TOY's inventor, not the originator of roulette curves, which is the right choice given the desc says \"the plastic drawing toy\"; the earlier instruments the researcher declined to cite were correctly left out.",
      "researcher_note": "THE NAME IS MISSPELLED: Fisher, not Fischer. Confirmed twice, independently, this session: the V&A's own object record (museum primary) and the patent text on Google Patents (https://patents.google.com/patent/US3230624A/en), which prints the inventor as Denys Fisher. This is the kind of error that makes a whole ledger look invented, so it is worth fixing even though it is one letter. Year: 1965 is right for the toy's public debut (V&A: first shown at Nuremberg 1965); the patent priority is 1963 and grant 1966, so if the owner prefers the invention date over the debut date, \"Denys Fisher, 1963\" is also defensible — I would keep 1965 since the desc frames it as \"the plastic drawing toy\". WHICH CREDIT IS BEING CLAIMED: this line credits the toy's inventor, not the originator of the curves — roulette curves long predate him, and there are reported earlier drawing instruments (Desvignes' \"Speiragraph\" 1827, Abakanowicz's device c. 1881, a Bataille patent 1887) that I saw referenced in search results but did NOT verify against any primary source, so I am not citing them. The desc already says \"the plastic drawing toy\", so claiming the toy is the right call here."
+    },
+    {
+     "kind": "credit",
+     "claim": "Pi is irrational, so the last curve never closes",
+     "source": "MacTutor, University of St Andrews: Johann Lambert",
+     "evidence": "visuals/spirograph.py PRESETS (PI)",
+     "checked": "2026-12-31",
+     "verdict": "correct",
+     "url": "https://mathshistory.st-andrews.ac.uk/Biographies/Lambert/",
+     "proposed_claim": "",
+     "code_matches": "yes",
+     "code_note": "An epitrochoid with circle ratio pi - 1: two equal arms turning at rates 1 and pi. Moved from the retired PI visual.",
+     "ruling": "\"Johann Lambert was the first to provide a rigorous proof that pi is irrational.\"",
+     "researcher_note": "THE NAME IS MISSPELLED: Fisher, not Fischer. Confirmed twice, independently, this session: the V&A's own object record (museum primary) and the patent text on Google Patents (https://patents.google.com/patent/US3230624A/en), which prints the inventor as Denys Fisher. This is the kind of error that makes a whole ledger look invented, so it is worth fixing even though it is one letter. Year: 1965 is right for the toy's public debut (V&A: first shown at Nuremberg 1965); the patent priority is 1963 and grant 1966, so if the owner prefers the invention date over the debut date, \"Denys Fisher, 1963\" is also defensible — I would keep 1965 since the desc frames it as \"the plastic drawing toy\". WHICH CREDIT IS BEING CLAIMED: this line credits the toy's inventor, not the originator of the curves — roulette curves long predate him, and there are reported earlier drawing instruments (Desvignes' \"Speiragraph\" 1827, Abakanowicz's device c. 1881, a Bataille patent 1887) that I saw referenced in search results but did NOT verify against any primary source, so I am not citing them. The desc already says \"the plastic drawing toy\", so claiming the toy is the right call here."
     }
    ]
   },
@@ -746,39 +760,6 @@
     }
    ]
   },
-  "visuals/jacquard.py::Jacquard": {
-   "name": "JACQUARD",
-   "category": "mechanics",
-   "claims": [
-    {
-     "kind": "credit",
-     "claim": "Joseph-Marie Jacquard, 1804",
-     "source": "Science and Industry Museum (Science Museum Group), \"Programming patterns: the story of the Jacquard loom\": \"When Joseph-Marie Jacquard, a French weaver and merchant, patented his invention in 1804, he revolutionised how patterned cloth could be woven.\"; contrast Musée des Arts et Métiers, \"Modèle : Métier original de Jacquard\" (model dated 1808): \"Le 23 décembre 1801, Joseph Marie Jacquard prend un brevet pour une machine destinée à suppléer le tireur de lacs.\"",
-     "evidence": "visuals/jacquard.py:102",
-     "checked": "2026-09-22",
-     "verdict": "imprecise",
-     "url": "https://www.scienceandindustrymuseum.org.uk/objects-and-stories/jacquard-loom",
-     "proposed_claim": "",
-     "code_matches": "yes",
-     "code_note": "visuals/jacquard.py:102 credit; the module draws the Jacquard head correctly — a chained loop of punch cards feeding through a reader, a needle array that passes through holes or is blocked by card, and hooks raised or not according to needle position, advancing one row at a time. That is the mechanism being credited, not something else wearing its name.",
-     "ruling": "UPHELD. I fetched both institutional pages myself and they say exactly what the researcher quoted: the Science Museum Group asserts a patent in 1804 and does not mention 1801 or 1805; the Musée des Arts et Métiers, which holds the loom, gives the brevet as 23 December 1801, dates its model 1808, and never mentions 1804. So the year is genuinely contested and no primary 1804 document was seen — \"medium confidence\" on the year is the honest call. The real defect is upheld: \"1804\" names nobody and is the only claim in the batch with no person in it. I considered overturning to \"not_an_attribution\", since a bare year attributes to no one, but the rubric reserves that for a description in the credit field; a name-less but real attribution is incomplete, so \"imprecise\" stands. Code re-read rather than trusted: the module header and layout constants (CARD_*, READER_Y, NEEDLE_*, HOOK_*) and the credit at line 102 do describe a chained punch-card reader with a needle array and hooks — the Jacquard head, not something else wearing the name. The desc's Babbage/Lovelace sentence remains an unsourced claim with no ledger entry.",
-     "researcher_note": "THE REAL PROBLEM IS NOT THE YEAR, IT IS THAT THE CREDIT NAMES NOBODY. \"1804\" alone is a bare date sitting in a credit field; every other entry in this batch names a person. Minimum fix is to add Joseph-Marie Jacquard. ON THE YEAR, the institutions disagree and the owner should pick knowingly: Science Museum Group says \"patented his invention in 1804\" (fetched, quoted above); the Musée des Arts et Métiers — which holds the original loom — gives the patent as 23 December 1801 and dates its own model 1808, and does not mention 1804 (https://www.arts-et-metiers.net/musee/modele-metier-original-de-jacquard); BnF Passerelles dates the mechanism to 1801 and the invention to 1805 (https://passerelles.essentiels.bnf.fr/fr/chronologie/article/06fe304e-561f-4b9d-bf32-24339fae5877-metier-tisser-jacquard); napoleon.org's biography has the 1801 patent, the 1803 posting to the Conservatoire where he rebuilt Vaucanson's 1745 loom, a gold medal on 2 February 1804 with perforated card in use by then, and the 1805 imperial decree. The honest short forms are \"Joseph-Marie Jacquard, 1804\" (follows one museum) or \"Joseph-Marie Jacquard, 1801-05\" (spans the disagreement). I did not find a primary document dated 1804 itself, hence medium confidence on the year; high confidence on the missing name. Also note the desc's Babbage/Lovelace sentence is an unsourced historical claim in its own right and is not covered by any claim in this entry."
-    },
-    {
-     "kind": "data",
-     "claim": "One card, one row of cloth",
-     "source": "Wikipedia, Jacquard machine",
-     "evidence": "visuals/jacquard.py",
-     "checked": "2026-12-30",
-     "verdict": "correct",
-     "url": "https://en.wikipedia.org/wiki/Jacquard_machine",
-     "proposed_claim": "",
-     "code_matches": "yes",
-     "code_note": "",
-     "ruling": "\"One complete card corresponding to one row of the design.\""
-    }
-   ]
-  },
   "visuals/orrery.py::Orrery": {
    "name": "ORRERY",
    "category": "mechanics",
@@ -848,6 +829,20 @@
      "code_matches": "yes",
      "code_note": "Since 2026-12-30 the text describes what is drawn: one cylinder of a generic four-stroke engine, with no Ford claim.",
      "ruling": "The 1876 date and Otto were confirmed on 2026-09-22; the \"wrong\" verdict was for an earlier Ford Model T credit.",
+     "researcher_note": "Two separate problems. (1) Attribution: Ford did not originate the four-stroke cycle the visual animates - the Science Museum Group's own object record credits Nikolaus August Otto with the first four-stroke engine in 1876. (Search results also mention an earlier patent by French engineer Alphonse Beau de Rochas, usually dated 1862; I did NOT open a primary source for that, so I left it out of the corrected line - if the owner wants it, someone should verify the patent before it goes on the panel.) (2) Code: even read as a Model T item, the drawing is a single-cylinder engine, so the 1908 credit does not describe what is on screen. The GUIDE 'desc' has a third issue, outside this claim: it says the car \"introduced mass production\", but the moving assembly line came in 1913, five years after the 1908 car - I did not verify that date from a primary source this session, so treat it as a flag to check, not a finding. Owner decision: either recredit to Otto 1876 (matches the item name and the drawing) or redraw as a four-cylinder Model T engine and keep the Ford line."
+    },
+    {
+     "kind": "credit",
+     "claim": "The cams turn at half the speed of the crank, so each valve opens once every two turns",
+     "source": "Wikipedia, Camshaft",
+     "evidence": "visuals/modelt.py cam_lift, _draw_valve",
+     "checked": "2026-12-31",
+     "verdict": "correct",
+     "url": "https://en.wikipedia.org/wiki/Camshaft",
+     "proposed_claim": "",
+     "code_matches": "yes",
+     "code_note": "Cams take theta/2. Lobe shape and timing are simplified: real valves open early and close late. The other page read, Four-stroke engine, agrees.",
+     "ruling": "\"In a four-stroke engine, the valves are opened only half as often, therefore the camshaft is geared to rotate at half the speed of the crankshaft.\"",
      "researcher_note": "Two separate problems. (1) Attribution: Ford did not originate the four-stroke cycle the visual animates - the Science Museum Group's own object record credits Nikolaus August Otto with the first four-stroke engine in 1876. (Search results also mention an earlier patent by French engineer Alphonse Beau de Rochas, usually dated 1862; I did NOT open a primary source for that, so I left it out of the corrected line - if the owner wants it, someone should verify the patent before it goes on the panel.) (2) Code: even read as a Model T item, the drawing is a single-cylinder engine, so the 1908 credit does not describe what is on screen. The GUIDE 'desc' has a third issue, outside this claim: it says the car \"introduced mass production\", but the moving assembly line came in 1913, five years after the 1908 car - I did not verify that date from a primary source this session, so treat it as a flag to check, not a finding. Owner decision: either recredit to Otto 1876 (matches the item name and the drawing) or redraw as a four-cylinder Model T engine and keep the Ford line."
     }
    ]
@@ -2590,6 +2585,59 @@
      "code_matches": "yes",
      "code_note": "SATIN is warp-faced, over four and under one; SATEEN is weft-faced. The old SATIN draft was weft-faced.",
      "ruling": "A regular five-end satin needs a step that shares no factor with 5 and is not 1 or 4, which leaves 2 and 3."
+    },
+    {
+     "kind": "credit",
+     "claim": "Joseph-Marie Jacquard, 1804",
+     "source": "Science and Industry Museum (Science Museum Group), \"Programming patterns: the story of the Jacquard loom\": \"When Joseph-Marie Jacquard, a French weaver and merchant, patented his invention in 1804, he revolutionised how patterned cloth could be woven.\"; contrast Musée des Arts et Métiers, \"Modèle : Métier original de Jacquard\" (model dated 1808): \"Le 23 décembre 1801, Joseph Marie Jacquard prend un brevet pour une machine destinée à suppléer le tireur de lacs.\"",
+     "evidence": "visuals/weaving.py",
+     "checked": "2026-09-22",
+     "verdict": "imprecise",
+     "url": "https://www.scienceandindustrymuseum.org.uk/objects-and-stories/jacquard-loom",
+     "proposed_claim": "",
+     "code_matches": "yes",
+     "code_note": "Credit on WEAVING, which draws the chain of cards and the threads each one lifts, not the needles and hooks. Moved from the retired JACQUARD visual.",
+     "ruling": "UPHELD. I fetched both institutional pages myself and they say exactly what the researcher quoted: the Science Museum Group asserts a patent in 1804 and does not mention 1801 or 1805; the Musée des Arts et Métiers, which holds the loom, gives the brevet as 23 December 1801, dates its model 1808, and never mentions 1804. So the year is genuinely contested and no primary 1804 document was seen — \"medium confidence\" on the year is the honest call. The real defect is upheld: \"1804\" names nobody and is the only claim in the batch with no person in it. I considered overturning to \"not_an_attribution\", since a bare year attributes to no one, but the rubric reserves that for a description in the credit field; a name-less but real attribution is incomplete, so \"imprecise\" stands. Code re-read rather than trusted: the module header and layout constants (CARD_*, READER_Y, NEEDLE_*, HOOK_*) and the credit at line 102 do describe a chained punch-card reader with a needle array and hooks — the Jacquard head, not something else wearing the name. The desc's Babbage/Lovelace sentence remains an unsourced claim with no ledger entry.",
+     "researcher_note": "THE REAL PROBLEM IS NOT THE YEAR, IT IS THAT THE CREDIT NAMES NOBODY. \"1804\" alone is a bare date sitting in a credit field; every other entry in this batch names a person. Minimum fix is to add Joseph-Marie Jacquard. ON THE YEAR, the institutions disagree and the owner should pick knowingly: Science Museum Group says \"patented his invention in 1804\" (fetched, quoted above); the Musée des Arts et Métiers — which holds the original loom — gives the patent as 23 December 1801 and dates its own model 1808, and does not mention 1804 (https://www.arts-et-metiers.net/musee/modele-metier-original-de-jacquard); BnF Passerelles dates the mechanism to 1801 and the invention to 1805 (https://passerelles.essentiels.bnf.fr/fr/chronologie/article/06fe304e-561f-4b9d-bf32-24339fae5877-metier-tisser-jacquard); napoleon.org's biography has the 1801 patent, the 1803 posting to the Conservatoire where he rebuilt Vaucanson's 1745 loom, a gold medal on 2 February 1804 with perforated card in use by then, and the 1805 imperial decree. The honest short forms are \"Joseph-Marie Jacquard, 1804\" (follows one museum) or \"Joseph-Marie Jacquard, 1801-05\" (spans the disagreement). I did not find a primary document dated 1804 itself, hence medium confidence on the year; high confidence on the missing name. Also note the desc's Babbage/Lovelace sentence is an unsourced historical claim in its own right and is not covered by any claim in this entry."
+    },
+    {
+     "kind": "data",
+     "claim": "One card, one row of cloth; a hole lets its thread lift",
+     "source": "Wikipedia, Jacquard machine",
+     "evidence": "visuals/weaving.py",
+     "checked": "2026-12-30",
+     "verdict": "correct",
+     "url": "https://en.wikipedia.org/wiki/Jacquard_machine",
+     "proposed_claim": "",
+     "code_matches": "yes",
+     "code_note": "Each card is one row of the draft and advances once per pass.",
+     "ruling": "\"One complete card corresponding to one row of the design.\" For each hole a rod passes through and its hook stays in place to be raised; with no hole the hook is pushed aside."
+    },
+    {
+     "kind": "data",
+     "claim": "Babbage planned to run his Analytical Engine on punched cards like these",
+     "source": "Wikipedia, Jacquard machine",
+     "evidence": "visuals/weaving.py",
+     "checked": "2026-12-31",
+     "verdict": "correct",
+     "url": "https://en.wikipedia.org/wiki/Jacquard_machine",
+     "proposed_claim": "",
+     "code_matches": "yes",
+     "code_note": "Field Guide text only.",
+     "ruling": "\"Charles Babbage knew of Jacquard machines and planned to use cards to store programs in his analytical engine.\""
+    },
+    {
+     "kind": "data",
+     "claim": "Pictures woven as damask: warp-faced satin figure on a weft-faced sateen ground",
+     "source": "Wikipedia, Damask",
+     "evidence": "visuals/weaving.py _damask",
+     "checked": "2026-12-31",
+     "verdict": "correct",
+     "url": "https://en.wikipedia.org/wiki/Damask",
+     "proposed_claim": "",
+     "code_matches": "yes",
+     "code_note": "Eight-end satin with counters 3 and 5. The heart, bird, tree and alien are our own drawings.",
+     "ruling": "\"The pattern is most commonly created with a warp-faced satin weave and the ground with a weft-faced or sateen weave.\""
     }
    ]
   },
@@ -3853,80 +3901,9 @@
    "claims": [
     {
      "kind": "credit",
-     "claim": "NASA Blue Marble and Black Marble; NOAA ETOPO 2022; ESA WorldCover 2021",
-     "source": "Bake and download scripts of world_atlas_pi.npz, kept outside this repo",
-     "evidence": "visuals/globe.py",
-     "checked": "2026-12-30",
-     "verdict": "correct",
-     "url": "https://github.com/thisElazar/ledarcade/pull/33#issuecomment-8230897356",
-     "proposed_claim": "",
-     "code_matches": "yes",
-     "code_note": "",
-     "ruling": "Layer by layer below; named by the owner from the scripts that baked the file (PR #33)."
-    },
-    {
-     "kind": "data",
-     "claim": "Satellite color: Blue Marble Next Generation, July 2004",
-     "source": "NASA Blue Marble: Next Generation; images by Reto Stockli",
-     "evidence": "visuals/globe.py",
-     "checked": "2026-12-30",
-     "verdict": "correct",
-     "url": "https://science.nasa.gov/earth/earth-observatory/blue-marble-next-generation/",
-     "proposed_claim": "",
-     "code_matches": "yes",
-     "code_note": "Resampled.",
-     "ruling": "Owner re-derived the layer from the source file: correlation 0.99996. Recorded on PR #33."
-    },
-    {
-     "kind": "data",
-     "claim": "Night lights: Black Marble 2016, in greyscale",
-     "source": "NASA Black Marble 2016",
-     "evidence": "visuals/globe.py",
-     "checked": "2026-12-30",
-     "verdict": "correct",
-     "url": "https://science.nasa.gov/earth/earth-observatory/earth-at-night/maps/",
-     "proposed_claim": "",
-     "code_matches": "yes",
-     "code_note": "Resampled.",
-     "ruling": "Owner re-derived the layer from the source file: correlation 0.9999. Recorded on PR #33."
-    },
-    {
-     "kind": "data",
-     "claim": "Land cover: ESA WorldCover 10 m 2021 v200",
-     "source": "Zanaga et al. 2022, ESA WorldCover 10 m 2021 v200 (CC BY 4.0)",
-     "evidence": "visuals/globe.py",
-     "checked": "2026-12-30",
-     "verdict": "correct",
-     "url": "https://doi.org/10.5281/zenodo.7254221",
-     "proposed_claim": "",
-     "code_matches": "yes",
-     "code_note": "Resampled.",
-     "ruling": "Owner found a 100% match with the intermediate raster. Recorded on PR #33."
-    },
-    {
-     "kind": "data",
-     "claim": "Elevation and ocean depth: ETOPO 2022, 30 arc-second ice surface",
-     "source": "NOAA NCEI, ETOPO 2022 (CC0)",
-     "evidence": "visuals/globe.py",
-     "checked": "2026-12-30",
-     "verdict": "correct",
-     "url": "https://doi.org/10.25921/fd45-gt74",
-     "proposed_claim": "",
-     "code_matches": "",
-     "code_note": "",
-     "ruling": "Named by the bake script. Heights and depths agree with the independent AWS terrain tiles (correlation 0.99)."
-    }
-   ]
-  },
-  "visuals/atlas.py::Atlas": {
-   "name": "ATLAS",
-   "category": "road_rail",
-   "claims": [
-    {
-     "kind": "credit",
      "claim": "NASA Blue Marble and Black Marble; NOAA ETOPO 2022; ESA WorldCover 2021; Natural Earth",
      "source": "Bake and download scripts of world_atlas_pi.npz, kept outside this repo",
-     "evidence": "visuals/atlas.py",
+     "evidence": "visuals/globe.py",
      "checked": "2026-12-30",
      "verdict": "correct",
      "url": "https://github.com/thisElazar/ledarcade/pull/33#issuecomment-8230897356",
@@ -3939,7 +3916,7 @@
      "kind": "data",
      "claim": "Satellite color: Blue Marble Next Generation, July 2004",
      "source": "NASA Blue Marble: Next Generation; images by Reto Stockli",
-     "evidence": "visuals/atlas.py",
+     "evidence": "visuals/globe.py",
      "checked": "2026-12-30",
      "verdict": "correct",
      "url": "https://science.nasa.gov/earth/earth-observatory/blue-marble-next-generation/",
@@ -3952,7 +3929,7 @@
      "kind": "data",
      "claim": "Night lights: Black Marble 2016, in greyscale",
      "source": "NASA Black Marble 2016",
-     "evidence": "visuals/atlas.py",
+     "evidence": "visuals/globe.py",
      "checked": "2026-12-30",
      "verdict": "correct",
      "url": "https://science.nasa.gov/earth/earth-observatory/earth-at-night/maps/",
@@ -3965,7 +3942,7 @@
      "kind": "data",
      "claim": "Land cover: ESA WorldCover 10 m 2021 v200",
      "source": "Zanaga et al. 2022, ESA WorldCover 10 m 2021 v200 (CC BY 4.0)",
-     "evidence": "visuals/atlas.py",
+     "evidence": "visuals/globe.py",
      "checked": "2026-12-30",
      "verdict": "correct",
      "url": "https://doi.org/10.5281/zenodo.7254221",
@@ -3978,7 +3955,7 @@
      "kind": "data",
      "claim": "Elevation and ocean depth: ETOPO 2022, 30 arc-second ice surface",
      "source": "NOAA NCEI, ETOPO 2022 (CC0)",
-     "evidence": "visuals/atlas.py",
+     "evidence": "visuals/globe.py",
      "checked": "2026-12-30",
      "verdict": "correct",
      "url": "https://doi.org/10.25921/fd45-gt74",
@@ -3991,7 +3968,7 @@
      "kind": "data",
      "claim": "Roads and rails: Natural Earth 1:10m",
      "source": "Natural Earth, ne_10m_roads and ne_10m_railroads (public domain)",
-     "evidence": "visuals/atlas.py",
+     "evidence": "visuals/globe.py",
      "checked": "2026-12-30",
      "verdict": "correct",
      "url": "https://www.naturalearthdata.com/about/terms-of-use/",
@@ -3999,6 +3976,19 @@
      "code_matches": "",
      "code_note": "",
      "ruling": "Compared with the source files: all of our roads lie on theirs, and all of their railroads on ours. Minor roads are left out."
+    },
+    {
+     "kind": "data",
+     "claim": "City positions for the automatic dives",
+     "source": "Wikipedia coordinates (API)",
+     "evidence": "visuals/globe.py",
+     "checked": "2027-01-01",
+     "verdict": "correct",
+     "url": "https://en.wikipedia.org/wiki/Tokyo",
+     "proposed_claim": "",
+     "code_matches": "yes",
+     "code_note": "TOUR: seven of eight compared and within 0.03 degrees; Chicago returned no coordinates, and was checked by eye against Lake Michigan. They match the place list in the map file.",
+     "ruling": "For example Tokyo 35.690, 139.692; Cairo 30.044, 31.236; Stockton 37.958, -121.293."
     }
    ]
   },

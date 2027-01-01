@@ -25,7 +25,7 @@ class Simon(Game):
     category = "toys"
     GUIDE = {
         'desc': 'Four colored quadrants flash in sequence - each color has its own flash signature. Repeat the pattern, but hesitate more than 3 seconds and you lose. Left/Right at idle picks the goal (8/14/20/31 signals); reach it for the victory salute. Playback tempo lurches faster at 6 and 14 signals, just like the original.',
-        'how': "There's no separate score — the sequence length itself is what you're chasing, growing by one color each round you repeat correctly.",
+        'how': "There's no separate score — the sequence length itself is what you're chasing, growing by one color each round you repeat correctly. One wrong or late press ends the run, and the longest sequence you repeated goes on the leaderboard.",
         'legend': {
             '</>: GOAL': 'Press Left/Right to change the goal length shown in cyan above (cycles through 8, 14, 20, 31).',
             'center number': 'How many colors are in the sequence this round; goes up by one each time you succeed.',
@@ -234,8 +234,7 @@ class Simon(Game):
         elif self.phase == self.PHASE_FAIL:
             # Game over display
             if self.timer <= 0:
-                if input_state.action_l or input_state.action_r:
-                    self.reset()
+                self.state = GameState.GAME_OVER    # the shell records the score
 
     def _lit_color(self, name):
         """Visual 'tone' — each color flashes with a distinct signature."""

@@ -205,10 +205,23 @@ def usb_present():
 
 
 def transfer(direction):
-    """Mount the stick, send ('send') or get ('get') art, unmount.
+    """Send ('send') or get ('get') art.
     Returns (ok, counts dict or error message)."""
     if not HAS_PIL:
         return False, "NO PIL"
+
+    def work(stick):
+        if direction == "send":
+            return True, merge(DATA_DIR, stick)
+        if os.path.isdir(stick):
+            return True, merge(stick, DATA_DIR)
+        return False, "NO ART"
+    return on_stick(work)
+
+
+def on_stick(work):
+    """Mount the stick, call work(path of our folder on it), sync and unmount.
+    Returns work's (ok, result), or (False, error message)."""
     device, mounted_at = _find_usb()
     if not device:
         return False, "NO USB"
@@ -224,12 +237,7 @@ def transfer(direction):
 
     stick = os.path.join(root, STICK_FOLDER)
     try:
-        if direction == "send":
-            result = (True, merge(DATA_DIR, stick))
-        elif os.path.isdir(stick):
-            result = (True, merge(stick, DATA_DIR))
-        else:
-            result = (False, "NO ART")
+        result = work(stick)
     except OSError:
         result = (False, "COPY FAIL")
 

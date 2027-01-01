@@ -20,6 +20,8 @@ from arcade import Game, GameState, InputState, Display, Colors, GRID_SIZE
 # =============================================================================
 
 MAZE_SIZE = 16  # 16x16 grid
+LOOPS = 12      # walls knocked through to make a second way round
+KIND_LEVELS = 3 # levels where Rex never starts on your way out
 VIEWPORT_H = 44  # 3D viewport height (y 0..43)
 STATUS_Y = 44  # Status message row
 HUD_Y = 52  # Bottom HUD row
@@ -130,7 +132,25 @@ def generate_maze():
                 carve(nx, ny)
 
     carve(13, 13)
+
+    # Knock through some walls between passages, so there is more than one way
+    # round and Rex can be given the slip
+    between = [(x, y) for y in range(1, MAZE_SIZE) for x in range(1, MAZE_SIZE)
+               if walls[y][x] and (x + y) % 2]
+    for x, y in random.sample(between, LOOPS):
+        walls[y][x] = False
     return walls
+
+
+def shortest_route(walls, start, end):
+    """The cells on a shortest way from start to end, both included."""
+    route = [start]
+    while route[-1] != end:
+        step = bfs_next_step(walls, *route[-1], *end)
+        if step is None:
+            break
+        route.append(step)
+    return route
 
 
 def bfs_distance(walls, sx, sy, tx, ty):
@@ -195,7 +215,7 @@ class MonsterMaze(Game):
     category = "retro"
     GUIDE = {
         'desc': 'Escape a T-Rex stalking you through a first-person 3D maze. Based on one of the earliest survival horror games.',
-        'how': "Find the exit before the Rex finds you. Reaching the exit scores 100 points times your level plus a bonus for taking fewer steps, then drops you into a new maze where the Rex moves faster and can start closer. Getting caught ends the game.",
+        'how': "Find the exit before the Rex finds you. Reaching the exit scores 100 points times your level plus a bonus for taking fewer steps, then drops you into a new maze where the Rex moves faster and can start closer. There is more than one way round, so you can give him the slip. Getting caught ends the game.",
         'legend': {
             'L#': "Current maze level.",
             'N, E, S, W': "Compass direction you are currently facing.",
@@ -255,6 +275,10 @@ class MonsterMaze(Game):
                 if not self.walls[y][x] and (x, y) != (self.exit_x, self.exit_y):
                     if manhattan(x, y, 13, 13) >= min_rex_dist:
                         rex_cells.append((x, y))
+        if self.level <= KIND_LEVELS:
+            route = set(shortest_route(self.walls, (self.px, self.py),
+                                       (self.exit_x, self.exit_y)))
+            rex_cells = [c for c in rex_cells if c not in route] or rex_cells
         if not rex_cells:
             rex_cells = [(1, 5)]
         self.rex_x, self.rex_y = random.choice(rex_cells)

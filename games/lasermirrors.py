@@ -20,6 +20,7 @@ from arcade import Game, GameState, InputState, Display, Colors, GRID_SIZE
 
 FOV = math.pi / 3  # 60 degree FOV
 HALF = GRID_SIZE // 2
+OVERTIME = 120.0        # seconds past par allowed in a whole run
 MOVE_SPEED = 2.5
 ROT_SPEED = 2.5
 MARGIN = 0.2
@@ -641,11 +642,12 @@ class LaserMirrors(Game):
     category = "unique"
     GUIDE = {
         'desc': 'Rotate the mirrors to redirect the laser beam to its target. A puzzle of angles and reflection — every level is generated solvable.',
-        'how': "Rotate the mirrors to steer the beam onto its target and clear the level; clearing scores 100 points plus 10 for every second still left on the par timer. Levels keep coming and grow harder, later ones adding switches and doors.",
+        'how': "Rotate the mirrors to steer the beam onto its target and clear the level; clearing scores 100 points plus 10 for every second still left on the par timer. Levels keep coming and grow harder, later ones adding switches and doors. Going past par eats into 2 minutes of overtime that has to last the whole run; when it is gone, the run ends and your score goes on the leaderboard.",
         'legend': {
             'L#': 'Current level (puzzle) number.',
             'top-right number': 'Your accumulated score across levels.',
-            'bottom-right number': "Seconds left to clear the level within its par time for a bonus; reaching zero just misses the bonus, it doesn't end the level.",
+            'bottom-right number': "Seconds left to clear the level within its par time for a bonus.",
+            'OVER #': 'You are past par: seconds of overtime left for the whole run.',
             'TIME:+#': 'Bonus points on the level-clear screen: 10 for every second left under par, added to the 100-point base.',
         },
     }
@@ -661,6 +663,7 @@ class LaserMirrors(Game):
         self.time = 0.0
         self.phase = 'title'
         self.phase_timer = 2.5
+        self.overtime = OVERTIME
         self.level_elapsed = 0.0
 
         # Ray offsets for rendering
@@ -989,6 +992,12 @@ class LaserMirrors(Game):
 
         # Playing
         self.level_elapsed += dt
+        if self.level_elapsed > self.level_par:
+            self.overtime -= dt
+            if self.overtime <= 0:
+                self.overtime = 0.0
+                self.state = GameState.GAME_OVER    # the shell records the score
+                return
         if self.hint_timer > 0:
             self.hint_timer -= dt
 
@@ -1287,6 +1296,8 @@ class LaserMirrors(Game):
         remaining = max(0, self.level_par - secs)
         timer_color = Colors.GREEN if remaining > 10 else (Colors.ORANGE if remaining > 5 else Colors.RED)
         timer_txt = str(remaining)
+        if self.level_elapsed > self.level_par:
+            timer_txt = f"OVER {math.ceil(self.overtime)}"
         tx = 63 - len(timer_txt) * 4
         self.display.draw_text_small(tx, 58, timer_txt, timer_color)
 

@@ -210,7 +210,7 @@ class TrashBlaster(Game):
         # Spawn control
         self.spawn_timer = 0.0
         self.spawn_interval = 1.5
-        self.difficulty_timer = 0.0
+        self.pace = 1.0
 
         # Cockpit viewport area (where trash can appear)
         self.viewport_margin = 8
@@ -256,6 +256,8 @@ class TrashBlaster(Game):
         # Points based on size (smaller = harder to hit = more points)
         t.points = {1: 30, 2: 20, 3: 10}[t.size]
 
+        t.vx *= self.pace
+        t.vy *= self.pace
         self.trash.append(t)
 
     def _fire_at_crosshair(self):
@@ -314,12 +316,10 @@ class TrashBlaster(Game):
             self.state = GameState.GAME_OVER
             return
 
-        self.difficulty_timer += dt
-
-        # Increase difficulty over time
-        if self.difficulty_timer > 30:
-            self.spawn_interval = max(0.5, self.spawn_interval - 0.1)
-            self.difficulty_timer = 0
+        # Trash comes thicker and faster as the clock runs down
+        gone = min(1.0, self.time / (self.time + self.time_remaining))
+        self.spawn_interval = 1.5 - 0.9 * gone
+        self.pace = 1.0 + 0.8 * gone
 
         # Handle crosshair movement (smooth)
         move_x = 0.0

@@ -868,17 +868,19 @@ class FluidPlay(Visual):
     description = "Drag through fluid"
     category = "science_bench"
     GUIDE = {
-        'desc': "Stir a real fluid with the joystick. Jos Stam's Stable Fluids solver runs live — drag the cursor and colored density swirls, folds, and diffuses behind it.",
+        'desc': "Stir a real fluid with the joystick. Jos Stam's Stable Fluids solver runs live — drag the cursor and it trails colored dye that swirls, folds and spreads with the flow. Left alone, drops of dye are pushed in by themselves. The button swaps the dye for pictures of the flow itself.",
         'credit': 'Jos Stam, SIGGRAPH 1999',
         'legend': {
+            'DYE': 'Colored dye carried along by the fluid. The color you lay down changes as you go.',
             'VEL + palette name': 'Colour shows how fast the fluid is moving; the second word is the colour palette in use.',
             'DIR + palette name': 'Colour shows which way the fluid is flowing, brightness how fast.',
             'VORT + palette name': 'Colour shows spin (vorticity): one colour for clockwise swirl, the other for counter-clockwise.',
         },
     }
 
-    # Viz modes: 3 velocity, 3 direction, 3 vorticity
+    # Viz modes: the dye, then 3 velocity, 3 direction, 3 vorticity
     _VIZ_MODES = (
+        [('dye', '')] +
         [('vel', name) for name in VEL_PALETTE_NAMES] +
         [('dir', name) for name in DIR_PALETTE_NAMES] +
         [('vort', name) for name in VORT_PALETTE_NAMES]
@@ -888,6 +890,8 @@ class FluidPlay(Visual):
     _FORCE_RADIUS = 4.5
     _FORCE_STRENGTH = 8.0
     _IDLE_THRESHOLD = 3.0
+    _IDLE_DROP_EVERY = 1.6  # seconds
+    _DYE_KEPT = 0.9985      # each frame
 
     _NOTES = [
         ("NAVIER-STOKES EQUATIONS", (255, 200, 100)),
@@ -905,13 +909,16 @@ class FluidPlay(Visual):
 
     def reset(self):
         self.time = 0.0
-        self.viz_mode = 0  # VEL RAINBOW default
+        self.viz_mode = 0  # the dye
         self.viscosity = 0.0002
         self.diffusion = 0.00005
         self.cx = float(N // 2)
         self.cy = float(N // 2)
         self.hue_idx = 0.0
-        self.idle_timer = 0.0
+        self.idle_timer = self._IDLE_THRESHOLD      # start with a drop
+        self._next_drop = 0.0
+        self._drop = None
+        self._drop_time = 0.0
         self._input_dx = 0
         self._input_dy = 0
         self.overlay_text = ""
@@ -930,8 +937,8 @@ class FluidPlay(Visual):
         self.v = _new_field()
         self.u_prev = _new_field()
         self.v_prev = _new_field()
-        self.dens = _new_field()
-        self.dens_prev = _new_field()
+        self.dye = np.zeros((3, S, S), dtype=np.float64)    # red, green, blue
+        self.dye_prev = np.zeros((3, S, S), dtype=np.float64)
 
     def _build_notes_segments(self):
         sep = '  --  '
@@ -962,7 +969,9 @@ class FluidPlay(Visual):
 
     def _viz_mode_name(self):
         kind, name = self._VIZ_MODES[self.viz_mode]
-        if kind == 'vel':
+        if kind == 'dye':
+            return 'DYE'
+        elif kind == 'vel':
             return 'VEL ' + name
         elif kind == 'dir':
             return 'DIR ' + name
@@ -995,6 +1004,18 @@ class FluidPlay(Visual):
 
         return consumed
 
+    def _dye_color(self):
+        """The dye in hand now: an even blend from one hue to the next."""
+        at = self.hue_idx % len(_PLAY_HUES)
+        a, b = _PLAY_HUES[int(at)], _PLAY_HUES[(int(at) + 1) % len(_PLAY_HUES)]
+        f = at % 1.0
+        return np.array([p + (q - p) * f for p, q in zip(a, b)])
+
+    def _lay_dye(self, rows, cols, amount):
+        """Blend the dye in hand into a patch, so it never overfills."""
+        patch = self.dye[:, rows, cols]
+        patch += (self._dye_color()[:, None, None] - patch) * np.clip(amount, 0.0, 1.0)
+
     def _inject_force_and_dye(self, dx, dy, dt):
         """Inject force + dye at cursor position along motion direction."""
         ci = int(self.cx)
@@ -1020,17 +1041,15 @@ class FluidPlay(Visual):
             self.u[i_lo:i_hi, j_lo:j_hi] += dx / speed * strength * mask
             self.v[i_lo:i_hi, j_lo:j_hi] += dy / speed * strength * mask
 
-        # Dye injection (rainbow cycling)
-        hue = _PLAY_HUES[int(self.hue_idx) % len(_PLAY_HUES)]
-        # Use density as brightness
-        self.dens[i_lo:i_hi, j_lo:j_hi] += 4.0 * mask
+        self._lay_dye(slice(i_lo, i_hi), slice(j_lo, j_hi), 0.6 * mask)
 
     def _auto_perturb(self):
-        """Gentle random perturbation when idle."""
-        cx = random.randint(N // 4, 3 * N // 4)
-        cy = random.randint(N // 4, 3 * N // 4)
-        angle = random.uniform(0, 2 * math.pi)
-        r = 5
+        """A drop of dye with a push and a spin, when nobody is stirring."""
+        cx = random.randint(N // 5, 4 * N // 5)
+        cy = random.randint(N // 5, 4 * N // 5)
+        # Push it roughly toward the middle, so the dye stays in view
+        angle = math.atan2(N / 2 - cy, N / 2 - cx) + random.uniform(-1.0, 1.0)
+        r = 6
         i_lo = max(1, cx - r)
         i_hi = min(N, cx + r) + 1
         j_lo = max(1, cy - r)
@@ -1046,8 +1065,11 @@ class FluidPlay(Visual):
         strength = random.uniform(1.5, 3.0)
         self.u[i_lo:i_hi, j_lo:j_hi] += -dj * strength * mask / (d2 + 2.0)
         self.v[i_lo:i_hi, j_lo:j_hi] += di * strength * mask / (d2 + 2.0)
-        # Small dye drop
-        self.dens[i_lo:i_hi, j_lo:j_hi] += 2.0 * mask
+        push = random.uniform(2.0, 4.0)
+        self.u[i_lo:i_hi, j_lo:j_hi] += math.cos(angle) * push * mask
+        self.v[i_lo:i_hi, j_lo:j_hi] += math.sin(angle) * push * mask
+        self._drop = (slice(i_lo, i_hi), slice(j_lo, j_hi), mask)
+        self._drop_time = 0.7
 
     def update(self, dt: float):
         self.time += dt
@@ -1072,22 +1094,39 @@ class FluidPlay(Visual):
         # Idle auto-activity
         self.idle_timer += dt
         if self.idle_timer > self._IDLE_THRESHOLD:
-            if random.random() < dt * 0.8:
+            self._next_drop -= dt
+            if self._next_drop <= 0:
+                self._next_drop = self._IDLE_DROP_EVERY * random.uniform(0.6, 1.4)
+                self.hue_idx += random.uniform(0.8, 2.0)    # not the last color again
                 self._auto_perturb()
+        # The drop runs out over a moment rather than popping in
+        if self._drop_time > 0:
+            self._drop_time -= dt
+            rows, cols, mask = self._drop
+            self._lay_dye(rows, cols, 0.45 * mask)
 
         self.u_prev[:] = 0.0
         self.v_prev[:] = 0.0
-        self.dens_prev[:] = 0.0
 
         _velocity_step(self.u, self.v, self.u_prev, self.v_prev,
                        self.viscosity, sim_dt)
-        _density_step(self.dens, self.dens_prev, self.u, self.v,
-                      self.diffusion, sim_dt)
-        self.dens *= 0.997
+        for dye, dye_prev in zip(self.dye, self.dye_prev):
+            _density_step(dye, dye_prev, self.u, self.v, self.diffusion, sim_dt)
+        self.dye *= self._DYE_KEPT
+
+    def _draw_dye(self):
+        # A little lift, so thinned-out dye still shows
+        level = np.clip(self.dye[:, 1:N+1, 1:N+1] / 255.0, 0.0, 1.0) ** 0.8
+        pixels = (level * 255).astype(np.uint8).transpose(2, 1, 0)     # rows first
+        for y, row in enumerate(pixels.tolist()):
+            for x, color in enumerate(row):
+                self.display.set_pixel(x, y, tuple(color))
 
     def draw(self):
         kind, name = self._VIZ_MODES[self.viz_mode]
-        if kind == 'vel':
+        if kind == 'dye':
+            self._draw_dye()
+        elif kind == 'vel':
             _draw_velocity(self.display, self.u, self.v,
                            VEL_PALETTES[name], scale=0.8)
         elif kind == 'dir':

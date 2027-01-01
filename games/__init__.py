@@ -4,6 +4,8 @@ LED Arcade Games Package
 Collection of classic arcade games for the 64x64 LED matrix.
 """
 
+from arcade import Game
+
 from .snake import Snake
 from .breakout import Breakout
 from .pong import Pong
@@ -141,6 +143,13 @@ ALL_GAMES = [
     Puzzle,
     Classics,
 ]
+
+# Owners' own games, from games/local/. See docs/MAKE_YOUR_OWN.md.
+try:
+    import mods as _mods
+    ALL_GAMES.extend(_mods.load('games', Game, taken={g.name for g in ALL_GAMES}))
+except Exception as _e:
+    print(f"[mods] games/local not loaded: {_e}")
 
 # AllGames.games is populated by catalog.register_games() after dev_only
 # filtering, so dev_only games don't leak into the shuffle playlist.

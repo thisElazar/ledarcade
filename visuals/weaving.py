@@ -1,11 +1,13 @@
 """
 WEAVING — A loom making real weave structures, thread by thread.
 ========================================================
-The loom fills the top of the panel and its cloth hangs below. On every pass
-the heddles lift exactly the warp threads that row of the draft calls for, the
-shuttle carries the weft through the gap (the shed), and the reed beats the new
-row against the cloth. Once the cloth reaches the bottom it scrolls; then the
-loom is cleared and the next weave begins.
+A chain of punched cards runs across the top, as on Joseph-Marie Jacquard's
+machine: one card for each pass, with a hole over every warp thread it lifts.
+The shuttle carries the weft through the gap (the shed), the reed beats the new
+row against the cloth, and the next card drops into place. The finished cloth
+fills the panel, then the next weave begins.
+
+After the eleven weaves the cards weave pictures, which is what they were for.
 
 Controls:
   Left/Right - Adjust weaving speed
@@ -39,6 +41,23 @@ def _satin(n, counter, warp_faced):
             for p in range(n)]
 
 
+def _damask(*picture):
+    """A picture as single damask: the figure in warp-faced satin, the ground in
+    weft-faced sateen, both eight-end. One character is two threads by two picks;
+    rows are given top first and woven bottom first."""
+    ends, picks = CLOTH_W, PICTURE_ROWS
+    satin, sateen = _satin(8, 3, True), _satin(8, 5, False)
+    above = (picks // 2 - len(picture)) // 2
+    rows = [''] * above + list(picture) + [''] * picks
+    rows = [row.center(ends // 2) for row in rows[:picks // 2]]
+    return [[(satin if rows[(picks - 1 - p) // 2][e // 2] == '#' else sateen)[p % 8][e % 8]
+             for e in range(ends)] for p in range(picks)]
+
+
+CLOTH_W = 60
+PICTURE_ROWS = 64       # fills the panel when finished
+
+
 # --- Color schemes: (warp, weft). Up/Down steps through them. ---
 SCHEMES = [
     ((225, 205, 160), (140, 80, 35)),    # cream, brown
@@ -52,6 +71,7 @@ SCHEMES = [
     ((45, 45, 60), (225, 220, 205)),     # charcoal, white
     ((130, 35, 100), (215, 165, 40)),    # plum, gold
     ((30, 110, 70), (215, 165, 40)),     # green, gold
+    ((175, 30, 25), (225, 205, 160)),    # red, cream
 ]
 
 # 'scheme' is the color scheme a weave starts in. Warp is the scheme's first
@@ -92,6 +112,99 @@ WEAVES = [
     # Its weft-faced counterpart
     {'name': 'SATEEN', 'scheme': 10,
      'draft': _satin(5, 3, warp_faced=False)},
+    # Pictures, one card per row
+    {'name': 'HEART', 'scheme': 11, 'draft': _damask(
+        '   #####     #####   ',
+        '  #######   #######  ',
+        ' ######### ######### ',
+        '#####################',
+        '#####################',
+        '#####################',
+        '#####################',
+        ' ################### ',
+        ' ################### ',
+        '  #################  ',
+        '   ###############   ',
+        '    #############    ',
+        '     ###########     ',
+        '      #########      ',
+        '       #######       ',
+        '        #####        ',
+        '         ###         ',
+        '          #          ',)},
+    {'name': 'BIRD', 'scheme': 7, 'draft': _damask(
+        '               #####     ',
+        '              #######    ',
+        '             ###  #####  ',
+        '             ###  #######',
+        '             #########   ',
+        '             ########    ',
+        '            #########    ',
+        ' ##        ##########    ',
+        ' ####     ###########    ',
+        '  #####  ############    ',
+        '  ###################    ',
+        '   ##################    ',
+        '   ##################    ',
+        '    #################    ',
+        '     ################    ',
+        '      ##############     ',
+        '       ############      ',
+        '         ########        ',
+        '           # #           ',
+        '           # #           ',
+        '           # #           ',
+        '          ## ##          ',)},
+    {'name': 'TREE', 'scheme': 10, 'draft': _damask(
+        '            ##            ',
+        '           ####           ',
+        '          ######          ',
+        '         ########         ',
+        '        ##########        ',
+        '          ######          ',
+        '         ########         ',
+        '        ##########        ',
+        '       ############       ',
+        '      ##############      ',
+        '        ##########        ',
+        '       ############       ',
+        '      ##############      ',
+        '     ################     ',
+        '    ##################    ',
+        '      ##############      ',
+        '     ################     ',
+        '    ##################    ',
+        '   ####################   ',
+        '  ######################  ',
+        ' ######################## ',
+        '           ####           ',
+        '           ####           ',
+        '           ####           ',
+        '         ########         ',
+        '         ########         ',)},
+    {'name': 'ALIEN', 'scheme': 2, 'draft': _damask(
+        '     ##            ##     ',
+        '     ##            ##     ',
+        '      ##          ##      ',
+        '       ##        ##       ',
+        '    ##################    ',
+        '   ####################   ',
+        '  ######################  ',
+        ' ####   ##########   #### ',
+        ' ####   ##########   #### ',
+        ' ####   ##########   #### ',
+        '##########################',
+        '##########################',
+        '##########################',
+        '##########################',
+        ' ######################## ',
+        '  ######################  ',
+        '   ##  ###  ##  ###  ##   ',
+        '  ##   ##        ##   ##  ',
+        ' ##    ##        ##    ## ',
+        '##      ##      ##      ##',
+        '##       ##    ##       ##',
+        ' ##                    ## ',)},
 ]
 
 # --- Speed ---
@@ -99,21 +212,22 @@ SPEEDS = [0.25, 0.5, 1.0, 1.5, 2.0, 3.0]
 SPEED_LABELS = ['.25X', '.5X', '1X', '1.5X', '2X', '3X']
 DEFAULT_SPEED_IDX = 2
 PASSES_PER_SEC = 2.0
+PICTURE_PASSES_PER_SEC = 4.0                  # finer thread, twice as many rows
 
 # --- Layout ---
-THREAD_PX = 2
-NUM_ENDS = 30
 CLOTH_X = 2
-CLOTH_TOP = 28                                # the fell: where new rows join
-CLOTH_ROWS = (64 - CLOTH_TOP) // THREAD_PX    # rows in view
+CARD_TOP = 7                                  # the card chain, above the beam
+CARD_H = 3
+CLOTH_TOP = 36                                # the fell: where new rows join
 TOTAL_ROWS = 48                               # woven before the next weave
-FINISH_HOLD = 2.0                             # seconds on the finished cloth
-BEAM_Y = 7
-EYE_UP = 10
-EYE_DOWN = 15
-REED_BACK = 18
+UNROLL = 0.8                                  # finished cloth rises to fill the panel
+FINISH_HOLD = 4.0                             # seconds from the last row to the next weave
+BEAM_Y = 15
+EYE_UP = 18
+EYE_DOWN = 23
+REED_BACK = 26
 REED_FRONT = CLOTH_TOP - 2
-SHUTTLE_Y = 22
+SHUTTLE_Y = 30
 SHUTTLE_W = 7
 
 # --- One pass, as fractions of its duration ---
@@ -123,11 +237,15 @@ BEAT = 0.88           # reed reaches the cloth and the row is added
 
 IRON = (80, 80, 90)
 IRON_LIGHT = (105, 105, 115)
-STEEL = (180, 180, 190)
-STEEL_DARK = (105, 105, 115)
+STEEL = (88, 88, 98)          # the reed swings every pass: brighter would strobe
+STEEL_DARK = (58, 58, 68)
 COPPER = (200, 120, 60)
 COPPER_BRIGHT = (230, 145, 80)
 BRASS = (200, 170, 50)
+CARD = (205, 190, 150)
+CARD_WAITING = (125, 116, 92)
+HOLE = (25, 20, 15)
+HOLE_LIT = (255, 190, 40)
 
 
 def _dim(c, f):
@@ -139,7 +257,8 @@ class Weaving(Visual):
     description = "A loom weaving real cloth"
     category = "culture"
     GUIDE = {
-        'desc': 'How cloth is actually made. The heddles lift a chosen set of warp threads, the shuttle carries the weft through the gap, and the reed beats it tight. Which threads lift on each pass is the whole pattern: change that and plain cloth becomes twill, herringbone, or satin. Eleven real weave structures.',
+        'desc': 'How cloth is made, and how a machine was told what to make. Each punched card is one row: a hole over a thread lets it lift, and no hole leaves it down. The shuttle carries the weft through the gap and the reed beats it tight. Eleven real weave structures, then four pictures. Joseph-Marie Jacquard patented the card machine in 1804, and Charles Babbage planned to run his Analytical Engine on cards like these.',
+        'credit': 'Joseph-Marie Jacquard, 1804',
     }
 
     def reset(self):
@@ -153,6 +272,11 @@ class Weaving(Visual):
         """Clear the loom and thread it for the current weave."""
         self.weave = WEAVES[self.weave_idx]
         self.scheme_idx = self.weave['scheme']
+        picture = len(self.weave['draft']) == PICTURE_ROWS
+        self.thread_px = 1 if picture else 2
+        self.ends = CLOTH_W // self.thread_px
+        self.total_rows = PICTURE_ROWS if picture else TOTAL_ROWS
+        self.rate = PICTURE_PASSES_PER_SEC if picture else PASSES_PER_SEC
         self.rows_woven = 0
         self.phase = 0.0
         self.hold = 0.0
@@ -187,19 +311,19 @@ class Weaving(Visual):
         if self.overlay_timer > 0:
             self.overlay_timer = max(0.0, self.overlay_timer - dt)
 
-        if self.rows_woven >= TOTAL_ROWS and self.phase >= 1.0:
+        if self.rows_woven >= self.total_rows and self.phase >= 1.0:
             self.hold += dt
             if self.hold >= FINISH_HOLD:
                 self._next_weave()
             return
 
         before = self.phase
-        self.phase += dt * PASSES_PER_SEC * SPEEDS[self.speed_idx]
+        self.phase += dt * self.rate * SPEEDS[self.speed_idx]
         if before < BEAT <= self.phase:
             self.rows_woven += 1
         if self.phase >= 1.0:
             # The last pass stays finished; any other rolls into the next
-            self.phase = 1.0 if self.rows_woven >= TOTAL_ROWS else 0.0
+            self.phase = 1.0 if self.rows_woven >= self.total_rows else 0.0
 
     # --- Draft lookups ---
 
@@ -236,12 +360,41 @@ class Weaving(Visual):
         d.draw_rect(0, BEAM_Y, 64, 2, IRON)
         d.draw_line(0, BEAM_Y, 63, BEAM_Y, IRON_LIGHT)
         self._draw_warp(d, pick, raised=False)
+        self._draw_cards(d, pick)
         self._draw_weft(d, pick, reed_y)
         self._draw_warp(d, pick, raised=True)
         self._draw_reed(d, reed_y)
         self._draw_shuttle(d, pick)
-        self._draw_cloth(d)
-        self._draw_text(d)
+        # Off the loom, the cloth rises to fill the panel
+        top = CLOTH_TOP - int(CLOTH_TOP * min(1.0, self.hold / UNROLL))
+        if self.hold >= UNROLL:
+            d.clear()
+        self._draw_cloth(d, top)
+        if top > CARD_TOP or self.overlay_timer > 0:
+            self._draw_text(d)
+
+    def _draw_cards(self, d, pick):
+        """The card being read, with the next ones waiting above it. After the
+        beat the chain moves down one card."""
+        moved = max(0.0, (self.phase - BEAT) / (1.0 - BEAT))
+        slide = int(moved * CARD_H)
+        reading = self.phase < BEAT
+        for ahead in range(4):
+            if pick + ahead >= self.total_rows:
+                break
+            y = BEAM_Y - CARD_H * (ahead + 1) + slide
+            for row in range(CARD_H):
+                if not CARD_TOP <= y + row < BEAM_Y:
+                    continue
+                # Lit by place, not by card: a card that brightened as it was
+                # read would blink with every pass
+                paper = CARD if y + row >= BEAM_Y - CARD_H else CARD_WAITING
+                d.draw_line(1, y + row, 62, y + row, _dim(paper, 0.6) if row == 0 else paper)
+                if row == 1:
+                    for end in range(self.ends):
+                        if self._raised(pick + ahead, end):
+                            d.set_pixel(CLOTH_X + end * self.thread_px, y + row,
+                                        HOLE_LIT if ahead == 0 and reading else HOLE)
 
     def _reed_y(self):
         if self.phase <= FLIGHT_END or self.phase >= 1.0:
@@ -255,13 +408,13 @@ class Weaving(Visual):
     def _draw_warp(self, d, pick, raised):
         """Warp threads of one layer of the shed, with their heddle eyes."""
         t = min(1.0, self.phase / SHED_OPEN)
-        for end in range(NUM_ENDS):
+        for end in range(self.ends):
             up = self._raised(pick, end)
             if up != raised:
                 continue
             was_up = self._raised(pick - 1, end) if pick > 0 else False
             lift = was_up + (up - was_up) * t
-            x = CLOTH_X + end * THREAD_PX
+            x = CLOTH_X + end * self.thread_px
             color = _dim(self._warp_color(end), 0.4 + 0.6 * lift)
             d.draw_line(x, BEAM_Y + 2, x, CLOTH_TOP - 1, color)
             eye = EYE_DOWN - int(round(lift * (EYE_DOWN - EYE_UP)))
@@ -281,7 +434,7 @@ class Weaving(Visual):
         if self.phase < SHED_OPEN or self.phase >= BEAT:
             return
         sx = self._shuttle_x(pick)
-        left, right = CLOTH_X, CLOTH_X + NUM_ENDS * THREAD_PX - 1
+        left, right = CLOTH_X, CLOTH_X + CLOTH_W - 1
         if pick % 2:
             left = max(left, sx + SHUTTLE_W)
         else:
@@ -308,15 +461,15 @@ class Weaving(Visual):
             if 0 <= x + dx < 64:
                 d.set_pixel(x + dx, SHUTTLE_Y, self._weft_color(pick))
 
-    def _draw_cloth(self, d):
+    def _draw_cloth(self, d, top):
         """The newest row is at the fell; older rows hang below it."""
-        for i in range(min(self.rows_woven, CLOTH_ROWS)):
+        for i in range(min(self.rows_woven, (64 - top + self.thread_px - 1) // self.thread_px)):
             pick = self.rows_woven - 1 - i
             weft = self._weft_color(pick)
-            y = CLOTH_TOP + i * THREAD_PX
-            for end in range(NUM_ENDS):
+            y = top + i * self.thread_px
+            for end in range(self.ends):
                 color = self._warp_color(end) if self._raised(pick, end) else weft
-                d.draw_rect(CLOTH_X + end * THREAD_PX, y, THREAD_PX, THREAD_PX, color)
+                d.draw_rect(CLOTH_X + end * self.thread_px, y, self.thread_px, self.thread_px, color)
 
     def _draw_text(self, d):
         if self.overlay_timer > 0:

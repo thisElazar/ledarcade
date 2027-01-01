@@ -6,51 +6,12 @@ import pytest
 
 import settings
 import shell
+from _flashmeter import LIMIT, N, FlashMeter
 from _harness import get_sim_display, make_hw_display
 from arcade import InputState
-from safety import EpilepsyGuard, _box_sums
+from safety import EpilepsyGuard
 
-N = 64
 Y, X = np.mgrid[:N, :N]
-LIMIT = 240         # 25% of a 10 degree field, in pixels, from about 0.6 m
-
-
-class FlashMeter:
-    """The most pixels of any 32x32 patch that flash more than 3 times in a second.
-
-    Counts peaks and valleys itself, a pixel's whole second at a time, so it does
-    not share the guard's bookkeeping.
-    """
-
-    def __init__(self):
-        self.frames = []
-
-    def step(self, fb):
-        self.frames.append(np.frombuffer(bytes(fb), np.uint8).reshape(N * N, 3))
-
-    @staticmethod
-    def flashes(values, change):
-        low = high = values[0]
-        rising, falling = np.zeros(N * N, bool), np.zeros(N * N, bool)
-        count = np.zeros(N * N, int)
-        for v in values[1:]:
-            low, high = np.minimum(low, v), np.maximum(high, v)
-            up = (v - low >= change) & ~rising & (low < 0.8)
-            down = (high - v >= change) & ~falling & (v < 0.8)
-            count += up | down
-            rising, falling = (rising | up) & ~down, (falling | down) & ~up
-            low, high = np.where(up | down, v, low), np.where(up | down, v, high)
-        return count // 2
-
-    def worst(self):
-        signals = [EpilepsyGuard.signals(f) for f in self.frames]
-        worst = 0
-        for start in range(0, max(1, len(signals) - 29), 5):
-            second = signals[start:start + 30]
-            for i, change in ((0, 0.1), (1, 0.0625)):
-                over = self.flashes([s[i] for s in second], change) > 3
-                worst = max(worst, int(_box_sums(over.reshape(N, N), 32).max()))
-        return worst
 
 
 def picture(mask, color=(255, 255, 255)):
@@ -178,3 +139,19 @@ def test_sleep_goes_black_with_epilepsy_mode_on(monkeypatch):
         shell.run(display, Hands())
     assert max(map(max, shown[:200])) > 0
     assert max(shown[-1]) == 0
+
+
+def test_the_loom_does_not_strobe_at_any_speed():
+    from visuals.weaving import SPEEDS, Weaving
+    display = make_hw_display()
+    for weave in ("PLAIN", "HEART"):
+        for speed in range(2, len(SPEEDS)):
+            loom, meter = Weaving(display), FlashMeter()
+            while loom.weave["name"] != weave:
+                loom._next_weave()
+            loom.speed_idx = speed
+            for _ in range(60):
+                loom.update(1 / 30)
+                loom.draw()
+                meter.step(display._fb)
+            assert meter.worst() <= LIMIT

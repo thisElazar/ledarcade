@@ -136,8 +136,14 @@ def mask_npz(tmp_path):
     return path, roads
 
 
+def _window(lat, lon, degrees):
+    step = np.linspace(-degrees / 2, degrees / 2, 64)
+    lons, lats = np.meshgrid(lon + step, lat - step)
+    return lats, lons
+
+
 def test_bitmask_sampling_matches_dense(mask_npz):
-    from visuals.atlas import _BitMask, _sample, _sample_at
+    from visuals.atlas import _BitMask, _sample_at
 
     path, roads = mask_npz
     atlas = _load_atlas_arrays(path)
@@ -150,8 +156,9 @@ def test_bitmask_sampling_matches_dense(mask_npz):
     expected = (roads != 0).astype(np.uint8)
     for clat, clon, vdeg in [(0, 0, 4.0), (37.9, -121.3, 1.0),
                              (-33.9, 151.2, 0.5), (0, 179.5, 3.0)]:
-        got = _sample(atlas["roads"], bounds, clat, clon, vdeg)
-        ref = _sample(expected, bounds, clat, clon, vdeg)
+        lats, lons = _window(clat, clon, vdeg)
+        got = _sample_at(atlas["roads"], bounds, lats, lons)
+        ref = _sample_at(expected, bounds, lats, lons)
         assert np.array_equal(got, ref), (clat, clon, vdeg)
 
     lats = np.linspace(-80, 80, 64).reshape(-1, 1) * np.ones((1, 64))
@@ -161,7 +168,7 @@ def test_bitmask_sampling_matches_dense(mask_npz):
 
 
 def test_bitmask_cache_is_reused_and_self_heals(mask_npz):
-    from visuals.atlas import _bitmask_cache_path, _sample
+    from visuals.atlas import _bitmask_cache_path, _sample_at
 
     path, roads = mask_npz
     _load_atlas_arrays(path)
@@ -177,6 +184,6 @@ def test_bitmask_cache_is_reused_and_self_heals(mask_npz):
         f.truncate(12)
     atlas = _load_atlas_arrays(path)
     bounds = (-90, 90, -180, 180)
-    assert np.array_equal(_sample(atlas["roads"], bounds, 0, 0, 4.0),
-                          _sample((roads != 0).astype(np.uint8),
-                                  bounds, 0, 0, 4.0))
+    lats, lons = _window(0, 0, 4.0)
+    assert np.array_equal(_sample_at(atlas["roads"], bounds, lats, lons),
+                          _sample_at((roads != 0).astype(np.uint8), bounds, lats, lons))
