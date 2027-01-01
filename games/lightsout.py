@@ -19,14 +19,16 @@ class LightsOut(Game):
     category = "toys"
     GUIDE = {
         'desc': 'Press a light and its neighbors toggle. Turn all lights off to win. Solvable with linear algebra over GF(2), but trial and error works too.',
-        'how': 'Clearing a puzzle scores bonus points based on how few moves it took, then starts a new puzzle scrambled with more toggles. There is no life count or time limit - you keep leveling up until you stop playing.',
+        'how': 'Clearing a puzzle scores bonus points based on how few moves it took, then starts a new puzzle scrambled with more toggles. A run is 10 puzzles, with no lives and no time limit. Clear all 10 and your total goes on the leaderboard.',
         'legend': {
-            'L#': 'Current level; each level is scrambled with 2 more random toggles. Puzzles get harder over about the first 10 levels, then level off.',
+            'L#': 'Current level; each level is scrambled with 2 more random toggles. A run has 10.',
             'M:#': 'Moves made on this puzzle.',
             'top-right number': 'Lights still lit; the goal is to get this to zero.',
             'BEST:L#': 'Highest level cleared since the cabinet was last powered on.',
         },
     }
+
+    PUZZLES = 10        # in one run
 
     # Grid layout
     GRID_CELLS = 5
@@ -144,13 +146,18 @@ class LightsOut(Game):
             if self.toggle_flash <= 0:
                 self.flash_cells = []
 
+        if self.state != GameState.PLAYING:
+            return
+
         if self.solved:
-            # Won - press a button for the next level. Kept internal (not
-            # GameState.GAME_OVER) so the shell doesn't end the run on a win.
+            # Press a button for the next level; only the last one ends the run
             if self.solved_lockout > 0:
                 self.solved_lockout -= dt
             elif input_state.action_l or input_state.action_r:
-                self.next_level()
+                if self.level >= self.PUZZLES:
+                    self.state = GameState.WIN      # the shell records the score
+                else:
+                    self.next_level()
             return
 
         # Cursor movement

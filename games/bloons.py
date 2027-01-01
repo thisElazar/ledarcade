@@ -374,7 +374,7 @@ class Bloons(Game):
             self.level += 1
             if self.level >= len(LEVELS):
                 # Beat all levels!
-                self.state = GameState.GAME_OVER
+                self.state = GameState.WIN
             else:
                 self._load_level()
 

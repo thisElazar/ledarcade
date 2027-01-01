@@ -21,14 +21,15 @@ class NightDriver(Game):
     description = "Night Racing"
     category = "arcade"
     GUIDE = {
-        'desc': 'A 90-second timed run inspired by one of the earliest first-person driving games: only white posts and oncoming headlights pierce the dark. Pick NOVICE, PRO, or EXPERT - each is a fixed curve script, not random. Shift up through 4 gears to build speed; the road visibly swings in turns and drifting off it costs a 2-second stall. Score is distance; 4000 earns +15 seconds. The run ends only at 0:00.',
-        'how': 'The 4000-distance bonus is awarded only once per run, not every time you cross it again. Each gear raises the top speed you can reach, from 30 up to 120 in top gear, so shifting up is needed to keep accelerating.',
+        'desc': 'A 90-second timed run inspired by one of the earliest first-person driving games: only white posts and oncoming headlights pierce the dark. Pick NOVICE, PRO, or EXPERT - each is a fixed curve script, not random. Shift up through 4 gears to build speed; the road visibly swings in turns and drifting off it costs a 2-second stall. Score is distance, times 1.25 on PRO and 1.5 on EXPERT. Covering 7000 earns +15 seconds. The run ends only at 0:00.',
+        'how': 'The bonus time is awarded only once per run, not every 7000. Each gear raises the top speed you can reach, from 30 up to 120 in top gear, so shifting up is needed to keep accelerating.',
         'legend': {
-            'top-left number': 'Distance traveled so far - this is your score.',
+            'top-left number': 'Your score: distance traveled, times the pay for your course.',
             'top-center number': 'Seconds left in the 90-second run; turns red under 10 seconds and flashes green when bonus time is awarded.',
             'number left of gear': 'Current speed, in game units.',
             'G#': 'Current gear (1-4); shifting up raises your speed cap.',
-            'DIST:#': 'Total distance traveled, shown briefly on the game-over screen.',
+            'X#': 'On the course screen: what each unit of distance is worth.',
+            'SCORE:#': 'Your score, shown briefly on the game-over screen.',
         },
     }
 
@@ -75,7 +76,7 @@ class NightDriver(Game):
     # Timed-run structure
     RUN_TIME = 90.0         # Seconds on the clock
     CRASH_STALL = 2.0       # Seconds lost standing still after a crash
-    EXTEND_SCORE = 4000     # Distance that earns bonus time (once)
+    EXTEND_DISTANCE = 7000  # Distance that earns bonus time (once)
     EXTEND_BONUS = 15.0
 
     # Gearbox: top speed per gear
@@ -83,7 +84,9 @@ class NightDriver(Game):
 
     # Courses: fixed curve scripts as (straight_secs, base_curve, duration).
     # The script loops; harder courses have sharper turns and shorter breathers.
+    # Each pays more per unit of distance: one leaderboard covers all three.
     COURSES = ['NOVICE', 'PRO', 'EXPERT']
+    COURSE_PAY = [1.0, 1.25, 1.5]
     CURVE_SCRIPTS = {
         'NOVICE': [
             (2.5, -1.0, 2.0), (2.0, 1.2, 2.2), (2.5, -1.5, 2.0),
@@ -278,11 +281,11 @@ class NightDriver(Game):
         if self.post_offset >= self.POST_SPACING:
             self.post_offset -= self.POST_SPACING
 
-        # Score based on distance
-        self.score = int(self.distance)
+        # Score is distance, worth more on a harder course
+        self.score = int(self.distance * self.COURSE_PAY[self.course])
 
         # Extended play: big distance earns bonus time, once
-        if not self.extend_awarded and self.score >= self.EXTEND_SCORE:
+        if not self.extend_awarded and self.distance >= self.EXTEND_DISTANCE:
             self.extend_awarded = True
             self.time_left += self.EXTEND_BONUS
             self.extend_flash = 2.0
@@ -432,7 +435,9 @@ class NightDriver(Game):
             course = self.COURSES[self.course]
             cx = (GRID_SIZE - (len(course) * 4 + 15)) // 2
             self.display.draw_text_small(cx, 34, f"< {course} >", Colors.CYAN)
-            self.display.draw_text_small(6, 50, "BTN:START", Colors.GRAY)
+            pay = f"X{self.COURSE_PAY[self.course]:g}"
+            self.display.draw_text_small(32 - len(pay) * 2, 42, pay, Colors.YELLOW)
+            self.display.draw_text_small(6, 52, "BTN:START", Colors.GRAY)
             return
 
         # Draw score
@@ -469,7 +474,7 @@ class NightDriver(Game):
         # Draw game over
         if self.state == GameState.GAME_OVER:
             self.display.draw_text_small(12, 25, "TIME UP", Colors.RED)
-            self.display.draw_text_small(8, 35, f"DIST:{self.score}", Colors.WHITE)
+            self.display.draw_text_small(8, 35, f"SCORE:{self.score}", Colors.WHITE)
 
     def draw_posts(self):
         """Draw the road posts with perspective, scrolling toward player."""

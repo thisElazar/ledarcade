@@ -24,6 +24,21 @@ UPDATE menu.
 - **TWISTER** is a solid column that winds and unwinds, in place of flat stripes. The
   button changes it from square to triangle to round.
 
+**Games**
+- **TAP IT** and **SAIMON** end the run when you miss, so your score reaches the
+  leaderboard. **LITE OUT** is now a run of 10 puzzles, and **LASER MIRRORS** has two
+  minutes of overtime to spend past par, so those scores count too.
+- **SKI RUN**: the yeti tires if you stay ahead of him, then comes back stronger. Style
+  points are part of the score.
+- **BLOONS TD** can be lost: waves after the fifth are bigger than before. Lives left
+  at the end are worth points.
+- **3D MONSTR MAZE** has more than one way round, and Rex no longer starts on your way
+  out in the first three levels.
+- **NITE DRIVER** pays 1.25 times on PRO and 1.5 on EXPERT. Bonus time takes 7000, not
+  4000.
+- **AGAR.IO** starts you with clear space, **TRASHBLASTER** speeds up through its whole
+  minute, and clearing every level of **BLOONS** counts as a win.
+
 ## v1.4 — December 31, 2026
 
 ### New

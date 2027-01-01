@@ -2508,6 +2508,7 @@
    "BY BOUNCING",
    "L#",
    "LIGHT TARGET",
+   "OVER #",
    "PRESS:ROTATE",
    "THE BEAM"
   ],
@@ -2564,7 +2565,11 @@
    "BTN: START",
    "DRIVER",
    "G#",
-   "NIGHT"
+   "NIGHT",
+   "SCORE:#",
+   "X#",
+   "X#.#",
+   "X#.##"
   ],
   "games/othello.py::Othello": [
    "P#: #"

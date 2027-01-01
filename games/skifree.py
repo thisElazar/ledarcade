@@ -2,7 +2,7 @@
 SkiFree - Endless Downhill Skiing
 =================================
 Ski down the mountain, dodge trees and rocks!
-The Yeti appears at 750m — use boost to outrun him!
+The Yeti appears at 750m. Boost to hold him off until he tires!
 
 Controls:
   Left/Right - Steer (hold ~0.4s to carve into a hard turn)
@@ -21,11 +21,11 @@ class SkiFree(Game):
     description = "Ski the slopes!"
     category = "retro"
     GUIDE = {
-        'desc': 'Ski downhill, dodging trees, rocks, wandering dogs, and rival skiers. Hold a turn to carve hard. Slalom gates and ramp flips (press the button mid-air, land it clean) build STYLE points. The Abominable Snowman appears at 750m and sprints faster than plain skiing - boost is your only escape.',
-        'how': "Crashing into a tree, rock, dog, or rival skier just costs you speed and briefly stuns you — it doesn't end the run. Clearing a slalom gate cleanly is worth 10 style points, missing one nearby costs 5, and sticking a ramp flip is worth 25. The only way the run actually ends is getting caught by the yeti after it spawns at 750 meters.",
+        'desc': 'Ski downhill, dodging trees, rocks, wandering dogs, and rival skiers. Hold a turn to carve hard. Slalom gates and ramp flips (press the button mid-air, land it clean) build STYLE points. The Abominable Snowman appears at 750m and sprints faster than plain skiing - save your boost to hold him off until he tires. He always comes back.',
+        'how': "Crashing into a tree, rock, dog, or rival skier just costs you speed and briefly stuns you — it doesn't end the run. Clearing a slalom gate cleanly is worth 10 style points, missing one nearby costs 5, and sticking a ramp flip is worth 25. Your score is meters skied plus style points. The run ends when the yeti catches you. He first appears at 750 meters, gives up if you stay ahead long enough, and returns about 300 meters later, harder to shake each time.",
         'legend': {
             'S#': 'Style points earned from landing ramp flips and passing through slalom gates.',
-            'Y!': 'The Abominable Snowman is chasing you; only a boost can outrun him.',
+            'Y!': 'The Abominable Snowman is chasing you; only a boost can hold him off until he tires.',
         },
     }
 
@@ -58,7 +58,7 @@ class SkiFree(Game):
 
     # Boost
     BOOST_FUEL_MAX = 3.0       # Seconds of boost
-    BOOST_RECHARGE = 0.3       # Fuel per second recharge
+    BOOST_RECHARGE = 0.35      # Fuel per second recharge
 
     # Crash
     CRASH_DURATION = 0.8       # Seconds tumbling after crash
@@ -83,12 +83,17 @@ class SkiFree(Game):
     # _update_yeti adds a downhill drift of 0.7 * player speed ON TOP of
     # yeti_speed, so effective closure = yeti_speed - 0.3 * player_speed.
     # Plain skiing tops out at MAX_SPEED 80 -> 0.3*80 = 24 < 27 (caught);
-    # BOOST is 110 -> 0.3*110 = 33 > 30 (escapes).
+    # BOOST is 110 -> 0.3*110 = 33 > 30 (pulls away).
     YETI_SPAWN_DISTANCE = 750   # Meters
     YETI_SPEED_MIN = 27.0       # Slowest lope (still catches plain skiing)
     YETI_SPEED_MAX = 30.0       # Fastest burst (only BOOST pulls away)
     YETI_SPEED_CHANGE = 1.5     # Seconds between speed shifts
     YETI_CATCH_DIST = 4.0       # Pixels to catch player
+    # He tires: hold him off this long and he gives up, then comes back further
+    # down the hill with more puff.
+    YETI_STAMINA = 5.5          # Seconds of the first chase
+    YETI_STAMINA_GAIN = 1.0     # Added each time he comes back
+    YETI_REST = 300             # Meters before he comes back
 
     # Obstacle generation
     OBSTACLE_INTERVAL_START = 30.0  # Pixels between obstacle rows (sparse)
@@ -173,6 +178,10 @@ class SkiFree(Game):
         self.yeti_eat_timer = 0.0
         self.yeti_speed = self.YETI_SPEED_MAX
         self.yeti_speed_timer = 0.0
+        self.yeti_due = self.YETI_SPAWN_DISTANCE    # Meters
+        self.yeti_chase = 0.0       # Seconds into this chase
+        self.yeti_tired = False
+        self.yetis_escaped = 0
 
         # Obstacles: {type, x, y, w, h} — world-space coords (fixed after creation)
         self.obstacles = []
@@ -350,7 +359,7 @@ class SkiFree(Game):
             scroll_amount = self.speed * dt
             self.distance += scroll_amount
             self.distance_meters = self.distance / 3.0
-            self.score = int(self.distance_meters)
+            self.score = int(self.distance_meters) + self.style
             self._generate_chunks()
             self._cull_far()
             self._update_entities(dt)
@@ -436,7 +445,7 @@ class SkiFree(Game):
         scroll_amount = self.speed * dt
         self.distance += scroll_amount
         self.distance_meters = self.distance / 3.0
-        self.score = int(self.distance_meters)
+        self.score = int(self.distance_meters) + self.style
 
         # --- Jump timer / flip trick ---
         if self.airborne:
@@ -536,8 +545,10 @@ class SkiFree(Game):
         self._update_entities(dt)
 
         # --- Yeti ---
-        if not self.yeti_active and self.distance_meters >= self.YETI_SPAWN_DISTANCE:
+        if not self.yeti_active and self.distance_meters >= self.yeti_due:
             self.yeti_active = True
+            self.yeti_tired = False
+            self.yeti_chase = 0.0
             self.yeti_x = self.player_x
             self.yeti_y = self.distance - 10  # Above screen in world Y
 
@@ -547,6 +558,18 @@ class SkiFree(Game):
 
     def _update_yeti(self, dt: float):
         """Move Yeti toward player with variable speed."""
+        if self.yeti_tired:
+            # Standing there puffing until he slides out of sight
+            if self.yeti_y < self.distance - 8:
+                self.yeti_active = False
+            return
+        self.yeti_chase += dt
+        if self.yeti_chase >= self.YETI_STAMINA + self.YETI_STAMINA_GAIN * self.yetis_escaped:
+            self.yeti_tired = True
+            self.yetis_escaped += 1
+            self.yeti_due = self.distance_meters + self.YETI_REST
+            return
+
         self.yeti_speed_timer += dt
         if self.yeti_speed_timer >= self.YETI_SPEED_CHANGE:
             self.yeti_speed_timer = 0.0
@@ -569,6 +592,8 @@ class SkiFree(Game):
 
     def _check_yeti_catch(self) -> bool:
         """Check if Yeti caught the player (world-space)."""
+        if self.yeti_tired:
+            return False
         player_world_y = self.distance + self.player_y
 
         dx = self.player_x - self.yeti_x
@@ -938,7 +963,7 @@ class SkiFree(Game):
 
         self.display.draw_text_small(24, 1, f"S{self.style}", self.STYLE_COLOR)
 
-        if self.yeti_active and int(self.distance * 0.1) % 2 == 0:
+        if self.yeti_active and not self.yeti_tired and int(self.distance * 0.1) % 2 == 0:
             self.display.draw_text_small(42, 1, "Y!", Colors.RED)
 
         bar_x = 53
@@ -963,7 +988,7 @@ class SkiFree(Game):
         if self.yeti_active:
             self.display.draw_text_small(4, 28, "YETI GOT YOU", Colors.WHITE)
         else:
-            self.display.draw_text_small(8, 28, f"DIST:{self.score}M", Colors.WHITE)
+            self.display.draw_text_small(8, 28, f"DIST:{int(self.distance_meters)}M", Colors.WHITE)
 
         self.display.draw_text_small(8, 38, f"STYLE:{self.style}",
                                      self.STYLE_COLOR)

@@ -68,6 +68,7 @@ class Agario(Game):
 
     NUM_FOOD = 120
     NUM_AI = 12
+    CLEAR_START = 50        # pixels of clear space round a new player
 
     def __init__(self, display: Display):
         super().__init__(display)
@@ -142,8 +143,12 @@ class Agario(Game):
             x = (self.player.x + math.cos(angle) * dist) % WORLD_SIZE
             y = (self.player.y + math.sin(angle) * dist) % WORLD_SIZE
         else:
-            x = random.randint(0, WORLD_SIZE - 1)
-            y = random.randint(0, WORLD_SIZE - 1)
+            # Nobody starts within a screen of the player
+            while True:
+                x = random.randint(0, WORLD_SIZE - 1)
+                y = random.randint(0, WORLD_SIZE - 1)
+                if self._wrap_dist(x, y, self.player.x, self.player.y) >= self.CLEAR_START:
+                    break
         return Cell(x, y, mass, color)
 
     # --- Update ---
