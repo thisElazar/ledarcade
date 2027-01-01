@@ -6,7 +6,7 @@ UPDATE menu.
 
 ## Unreleased
 
-**New**
+### New
 - **WEAVING** and JACQUARD are one visual. A chain of punched cards runs above the
   loom, with a hole over every thread that lifts, and the finished cloth fills the
   panel. After the eleven weaves the cards weave four pictures: a heart, a bird, a
@@ -23,7 +23,6 @@ UPDATE menu.
   swirls with the fluid, and drops pour in by themselves when nobody is stirring.
 - **TWISTER** is a solid column that winds and unwinds, in place of flat stripes. The
   button changes it from square to triangle to round.
-
 - **Make your own games and visuals.** One Python file in `games/local/` or
   `visuals/local/` joins the menu, and updates leave it alone.
   [docs/MAKE_YOUR_OWN.md](docs/MAKE_YOUR_OWN.md) has a template of each, a checker to
@@ -31,7 +30,7 @@ UPDATE menu.
   switches them on and off. A mod that freezes the cabinet while starting is switched
   off on the next start.
 
-**Games**
+### Games
 - **TAP IT** and **SAIMON** end the run when you miss, so your score reaches the
   leaderboard. **LITE OUT** is now a run of 10 puzzles, and **LASER MIRRORS** has two
   minutes of overtime to spend past par, so those scores count too.
