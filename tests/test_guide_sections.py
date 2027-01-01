@@ -163,3 +163,66 @@ def test_every_item_the_ledger_flags_has_a_legend():
                for rec in entry["labels"].values())
         and key not in have and key not in _NO_LEGEND_NEEDED)
     assert not missing, f"ledger items with no GUIDE['legend']: {missing}"
+
+
+# ── new items cannot skip the legend ─────────────────────────────────
+#
+# The ledger test above only knows items a human already recorded. This one
+# starts from the code: any catalog item whose HUD draws a label-shaped string
+# ("SC:12", "C{n}") must either explain it in GUIDE['legend'] or have been
+# looked at and recorded in the ledger (a "clear" record is fine). Demos and
+# titles are listed by name only on the site and are exempt. The static scan
+# sees only those two shapes, so this is a floor, not the audit.
+
+_NAME_ONLY_CATEGORIES = {"demos", "titles", "game_mix", "visual_mix"}
+
+
+def _catalog_items():
+    import json
+    with open(os.path.join(ROOT, "site", "guide.json")) as f:
+        guide = json.load(f)
+    return [(cat["key"], item["module"], item["cls"])
+            for cat in guide["categories"] for item in cat["items"]
+            if item.get("module") and cat["key"] not in _NAME_ONLY_CATEGORIES]
+
+
+def _drawn_labels():
+    tools_dir = os.path.join(ROOT, "tools")
+    if tools_dir not in sys.path:
+        sys.path.insert(0, tools_dir)
+    from legend_audit import labels_in
+    return {(module, cls): labels_in(cls, module)
+            for _cat, module, cls in _catalog_items()}
+
+
+def test_every_item_that_draws_a_label_has_a_legend_or_a_ledger_record():
+    import json
+    with open(os.path.join(ROOT, "tools", "legend_ledger.json")) as f:
+        reviewed = set(json.load(f)["entries"])
+    have_legend = {(module, cls) for module, cls, guide in _GUIDES
+                   if guide.get("legend")}
+    missing = sorted(
+        f"{module}::{cls} draws {labels}"
+        for (module, cls), labels in _drawn_labels().items()
+        if labels and (module, cls) not in have_legend
+        and f"{module}::{cls}" not in reviewed
+        and f"{module}::{cls}" not in _NO_LEGEND_NEEDED)
+    assert not missing, (
+        "items drawing HUD labels with no GUIDE['legend'] and no ledger "
+        f"record: {missing}")
+
+
+def test_legend_keys_write_a_changing_number_as_hash():
+    """A HUD that draws f"C{n}" is documented as 'C#', never 'C2'."""
+    import re
+    guides = {(module, cls): guide for module, cls, guide in _GUIDES}
+    bad = []
+    for (module, cls), labels in _drawn_labels().items():
+        legend = (guides.get((module, cls)) or {}).get("legend") or {}
+        for label in labels:
+            if not label.endswith("#"):
+                continue
+            for key in legend:
+                if re.fullmatch(rf"{label[:-1]}:?\d+", key):
+                    bad.append(f"{module}::{cls} {key!r} -> {label!r}")
+    assert not bad, f"legend keys with a literal number for a value that changes: {bad}"
