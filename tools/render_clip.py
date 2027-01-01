@@ -137,13 +137,23 @@ def catalog_label(cls, paper=False):
             sub = f"{cat} - {year.group()}" if year else cat
         return f"{title.upper()} :: {sub.upper()}"
 
+    # An exact class match wins over any name match: NEWTON is both the
+    # cradle and a Blake painting, THE LAST SUPPER is Leonardo's and Tintoretto's.
+    # DEMOS is skipped so a demo keeps its game's category (PINBALL :: BAR GAMES).
+    for cat in g["categories"]:
+        if cat["name"] == "DEMOS":
+            continue
+        for it in cat.get("items", []):
+            if it.get("cls") == cls.__name__:
+                return label(it["name"], cat["name"], it.get("credit", ""))
+    desc = getattr(cls, "description", "")
     for cat in g["categories"]:
         for it in cat.get("items", []):
-            if it.get("cls") == cls.__name__ or it.get("name") == name:
+            if it.get("name") == name:
                 return label(it["name"], cat["name"], it.get("credit", ""))
         for p in cat.get("paintings", []):
             for w in p.get("works", []):
-                if w["title"].upper() == name.upper():
+                if w["title"].upper() == name.upper() and (not desc or p["artist"] in desc):
                     if paper:
                         return label(w["title"], cat["name"], f"{p['artist']}, {w['year']}").replace(
                             w["title"].upper(), w["title"], 1)
