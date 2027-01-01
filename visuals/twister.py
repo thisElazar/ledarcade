@@ -1,13 +1,14 @@
 """
-Twister - Classic rotating bars effect
-======================================
-Vertical color bars that appear to twist and rotate, creating
-a 3D barber pole illusion through per-row phase offsets.
+Twister - A solid column that twists
+=====================================
+A standing column turns on its axis while every row turns a little further than
+the one below, so it winds up like a wrung cloth, unwinds and winds the other
+way. The color bars are wrapped round it, and the far side is hidden.
 
 Controls:
   Left/Right - Adjust rotation speed
   Up/Down    - Cycle color palette
-  Space      - Toggle twist intensity
+  Button     - Next column: square, triangle or round
 """
 
 import math
@@ -15,12 +16,23 @@ from typing import Tuple
 from . import Visual, Display, Colors, GRID_SIZE
 
 
+RADIUS = 22.0           # from the middle of the column to its corners, in pixels
+
+# (name, flat sides or 0 for round, color bars all the way round)
+SHAPES = (("SQUARE", 4, 8), ("TRIANGLE", 3, 6), ("ROUND", 0, 4))
+
+
+def _light(facing):
+    """Brightness of a surface. 0 points at us and the lamp is up to our left."""
+    return 0.16 + 0.84 * max(0.0, math.cos(facing + 0.45)) ** 1.2
+
+
 class Twister(Visual):
     name = "TWISTER"
-    description = "Rotating bars"
+    description = "Twisting column"
     category = "digital"
     GUIDE = {
-        'desc': 'Vertical bars twist as if wrapped around a spinning cylinder. A demoscene staple creating depth from 2D math.',
+        'desc': 'Color bars wrapped around a spinning column that winds itself up, unwinds and winds the other way. A demoscene staple: each row is just one slice of the column, turned a little further than the row next to it. The button changes the column from square to triangle to round.',
     }
 
     def __init__(self, display: Display):
@@ -30,8 +42,7 @@ class Twister(Visual):
         self.time = 0.0
         self.speed = 1.0
         self.palette_index = 0
-        self.twist_mode = 0  # 0=normal, 1=intense, 2=wave
-        self.num_bars = 8  # Number of color bars
+        self.shape = 0
 
         # Available color palettes
         self.palettes = [
@@ -136,7 +147,7 @@ class Twister(Visual):
         consumed = False
 
         # Speed control
-        if self.speed_input(input_state, 'speed', 0.1, 0.2, 3.0):
+        if self.speed_input(input_state, 'speed', 0.1, 0.2, 2.0):
             consumed = True
 
         # Palette cycling
@@ -147,9 +158,9 @@ class Twister(Visual):
             self.palette_index = (self.palette_index - 1) % len(self.palettes)
             consumed = True
 
-        # Twist mode toggle
-        if (input_state.action_l or input_state.action_r):
-            self.twist_mode = (self.twist_mode + 1) % 3
+        if input_state.action_l or input_state.action_r:
+            self.shape = (self.shape + 1) % len(SHAPES)
+            self.show_label(SHAPES[self.shape][0])
             consumed = True
 
         return consumed
@@ -157,57 +168,65 @@ class Twister(Visual):
     def update(self, dt: float):
         self.time += dt * self.speed
 
+    def _angle(self, y):
+        """How far the column has turned at this row."""
+        t = self.time
+        up = (y - GRID_SIZE / 2) / GRID_SIZE
+        wind = 3.4 * math.sin(t * 0.45)             # wound one way, then the other
+        ripple = 0.5 * math.sin(t * 0.8 + up * 5)   # not all of it at once
+        return t * 0.9 + up * wind + ripple
+
+    def _slice(self, angle, sides, bars):
+        """One row of the column: [(left, right, bar, brightness)] edges in
+        pixels. Only the parts facing us."""
+        out = []
+        if sides:
+            per_face = bars // sides
+            step = 2 * math.pi / sides
+            corners = [RADIUS * math.sin(angle + k * step) for k in range(sides + 1)]
+            for k in range(sides):
+                left, right = corners[k], corners[k + 1]
+                if right <= left:
+                    continue                        # facing away
+                light = _light(angle + (k + 0.5) * step)
+                width = (right - left) / per_face
+                for b in range(per_face):
+                    out.append((left + b * width, left + (b + 1) * width,
+                                k * per_face + b, light))
+        else:
+            step = 2 * math.pi / bars
+            for k in range(bars):
+                # From edge to edge of the side we can see; None means the
+                # brightness follows the curve (see draw)
+                a = (angle + k * step + math.pi) % (2 * math.pi) - math.pi
+                for start in (a, a - 2 * math.pi):
+                    near = max(start, -math.pi / 2)
+                    far = min(start + step, math.pi / 2)
+                    if far > near:
+                        out.append((RADIUS * math.sin(near), RADIUS * math.sin(far),
+                                    k, None))
+        return out
+
     def draw(self):
-        self.display.clear(Colors.BLACK)
-        palette_func = self.palettes[self.palette_index]
-
-        # Bar width in radians (full circle / number of bars)
-        bar_width = (2 * math.pi) / self.num_bars
-
+        d = self.display
+        d.clear(Colors.BLACK)
+        _, sides, bars = SHAPES[self.shape]
+        palette = self.palettes[self.palette_index]
+        colors = [palette(b, bars) for b in range(bars)]
+        rounded = [_light(math.asin(max(-1.0, min(1.0, (x + 0.5 - GRID_SIZE / 2) / RADIUS))))
+                   for x in range(GRID_SIZE)]
         for y in range(GRID_SIZE):
-            # Calculate twist amount based on y position and mode
-            if self.twist_mode == 0:
-                # Normal twist - linear phase offset per row
-                twist_amount = 1.5
-            elif self.twist_mode == 1:
-                # Intense twist - more rotation per row
-                twist_amount = 3.0
-            else:
-                # Wave twist - sinusoidal variation
-                twist_amount = 1.5 + math.sin(self.time * 0.5) * 1.0
-
-            # Phase offset for this row creates the twist illusion
-            # The key: each row has a slightly different phase
-            row_phase = (y / GRID_SIZE) * twist_amount * math.pi
-
-            # Add time-based rotation
-            base_phase = self.time * 2.0 + row_phase
-
-            for x in range(GRID_SIZE):
-                # Map x to angle (0 to 2*pi across the width)
-                # This creates the "cylinder" effect
-                angle = (x / GRID_SIZE) * 2 * math.pi + base_phase
-
-                # Normalize angle to 0-2pi range
-                angle = angle % (2 * math.pi)
-
-                # Determine which bar this pixel belongs to
-                bar_index = int(angle / bar_width) % self.num_bars
-
-                # Get the base color for this bar
-                color = palette_func(bar_index, self.num_bars)
-
-                # Add shading based on angle to give 3D cylinder effect
-                # The "front" of the cylinder (angle near pi) is brightest
-                shade = (math.cos(angle - math.pi) + 1) / 2  # 0 to 1
-                shade = 0.4 + shade * 0.6  # Map to 0.4 - 1.0 range
-
-                # Apply shading
-                shaded_color = (
-                    int(color[0] * shade),
-                    int(color[1] * shade),
-                    int(color[2] * shade)
-                )
-
-                self.display.set_pixel(x, y, shaded_color)
+            row = {}
+            for left, right, bar, light in self._slice(self._angle(y), sides, bars):
+                left += GRID_SIZE / 2
+                right += GRID_SIZE / 2
+                r, g, b = colors[bar]
+                for x in range(int(left), int(math.ceil(right))):
+                    # Share a pixel between the two bars that meet in it
+                    cover = (min(right, x + 1) - max(left, x)) * (
+                        rounded[x] if light is None else light)
+                    pr, pg, pb = row.get(x, (0.0, 0.0, 0.0))
+                    row[x] = (pr + r * cover, pg + g * cover, pb + b * cover)
+            for x, color in row.items():
+                d.set_pixel(x, y, tuple(min(255, int(c)) for c in color))
         self.draw_label()

@@ -9,9 +9,8 @@ moves to [CHANGELOG.md](CHANGELOG.md); older plans and research are in
 1. **Reliable and consistent.** The picture run (`tools/snapshots.py`), checks
    on controls, game balance, flashing and overlapping visuals, and every lab
    mapped so a saved setting always gives a living picture.
-2. **Make your own.** A games folder beside `visuals/local/`, a template of each
-   kind, a guide, a checker to run on a laptop, and installing from a USB stick.
-   Visuals dropped into `visuals/local/` load today; games do not.
+2. **Make your own.** Done: [docs/MAKE_YOUR_OWN.md](docs/MAKE_YOUR_OWN.md). Next, pictures
+   and data files beside a mod, and a way to share them.
 3. **Better games.** The table below.
 4. **Reasons to come back.** Daily challenge, marathon and a livelier idle screen.
 

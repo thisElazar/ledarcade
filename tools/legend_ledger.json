@@ -2267,13 +2267,6 @@
    "confidence": "high",
    "notes": "All primal/retail cut names (CHUCK, RIB, SHORT LOIN, LEG/HAM, etc.) are real butchery terms, which is the point of the visual, not codes needing a legend. The two '#/#' position indicators (animal count top-right, cut count bottom-left) are spatially separated and each single-purpose, so — unlike the other cooking visuals in this batch — they aren't ambiguous with each other."
   },
-  "visuals/camshaft.py::Camshaft": {
-   "found": "2026-09-20",
-   "labels": {},
-   "other_encodings": [],
-   "confidence": "high",
-   "notes": "'# RPM' (visuals/camshaft.py:126) uses RPM, treated as a standard/universal unit per rubric (like BPM) — not recorded as a label."
-  },
   "visuals/cell.py::Cell": {
    "found": "2026-09-20",
    "labels": {
@@ -3476,10 +3469,11 @@
    "other_encodings": [
     "loading screen: green progress-bar fill shows atlas download/load percentage; no numeric percentage is drawn",
     "'live'/'night' modes: warm orange glow marks city lights / population centers, sourced from a nightlights layer; not explained on screen",
-    "day/night shading across the sphere marks the terminator (sun angle); this one is named in guide_desc so not listed as a gap"
+    "day/night shading across the sphere marks the terminator (sun angle); this one is named in guide_desc so not listed as a gap",
+    "close in: pale lines are roads, red lines are railroads; explained in guide_desc"
    ],
    "confidence": "high",
-   "notes": "The recorded 'LOADING' label doesn't come from globe.py itself — it's drawn via a shared progress callback for atlas residency loading (visuals/atlas.py:626-636), reached through globe.py's _load()/_draw_loading (visuals/globe.py:205-246, visuals/__init__.py:53-70). All recorded strings (mode names, SPIN ON/OFF, THE WORLD, READY, LOADING, GLOBE, NO DATA) are plain English words or full mode names; no abbreviations, coded values, or bare numbers found anywhere in the class or its rendering helper."
+   "notes": "Loading labels come from visuals/atlas.py through the shared progress screen. City names and mode names are plain words."
   },
   "visuals/gramophone.py::Gramophone": {
    "found": "2026-09-20",
@@ -3715,40 +3709,6 @@
    ],
    "confidence": "high",
    "notes": "The 8-char row truncation (name[:8]) also cuts ROAD+RAIL, HOUSEHOLD and MECHANICS by one letter, but those weren't reached in the 20s recording so aren't listed as separate keys. Truncated visual/art titles on page 2 (e.g. 'A BAR AT ', 'WONDER AU') are proper names and intentionally skipped per rubric."
-  },
-  "visuals/jacquard.py::Jacquard": {
-   "found": "2026-09-20",
-   "labels": {
-    "<bare number: total punch-card rows read>": {
-     "as_drawn": "{n}",
-     "meaning": "running count of card rows read since start",
-     "kind": "bare-number",
-     "where": "top-right, always, next to the RPM readout",
-     "evidence": "visuals/jacquard.py:407",
-     "explained_same_screen": false,
-     "spelled_out_elsewhere": "",
-     "on_site": false,
-     "in_recording": true,
-     "checked": true
-    },
-    "{n}ROW/MIN": {
-     "as_drawn": "120ROW/MIN",
-     "meaning": "punch-card rows read per minute (the current loom speed)",
-     "kind": "abbreviation",
-     "where": "top-left, always",
-     "evidence": "visuals/jacquard.py:403-404",
-     "explained_same_screen": false,
-     "spelled_out_elsewhere": "",
-     "on_site": false,
-     "in_recording": true,
-     "checked": true
-    }
-   },
-   "other_encodings": [
-    "bottom binary readout: green digit = hole/thread raised (1), red digit = solid card/blocked (0), for the row currently under the reader"
-   ],
-   "confidence": "high",
-   "notes": "RPM would normally be a skippable universal unit, but here it's repurposed to mean 'rows per minute' rather than revolutions, so it reads as a mislabel to anyone who assumes the usual meaning."
   },
   "visuals/knife.py::Knife": {
    "found": "2026-09-20",
@@ -4180,10 +4140,10 @@
     },
     "I": {
      "as_drawn": "I",
-     "meaning": "marks the intake valve position above the cylinder head",
+     "meaning": "marks the intake cam and the valve it pushes open",
      "kind": "abbreviation",
-     "where": "above the left (intake) valve, always visible",
-     "evidence": "visuals/modelt.py:291",
+     "where": "beside the intake cam, always visible",
+     "evidence": "visuals/modelt.py _draw_valve",
      "explained_same_screen": false,
      "spelled_out_elsewhere": "",
      "on_site": false,
@@ -4192,10 +4152,10 @@
     },
     "E": {
      "as_drawn": "E",
-     "meaning": "marks the exhaust valve position above the cylinder head",
+     "meaning": "marks the exhaust cam and the valve it pushes open",
      "kind": "abbreviation",
-     "where": "above the right (exhaust) valve, always visible",
-     "evidence": "visuals/modelt.py:292",
+     "where": "beside the exhaust cam, always visible",
+     "evidence": "visuals/modelt.py _draw_valve",
      "explained_same_screen": false,
      "spelled_out_elsewhere": "",
      "on_site": false,
@@ -4204,7 +4164,7 @@
     }
    },
    "other_encodings": [
-    "4-dot row at the bottom: brightened/colored dot marks the active stroke phase, colors matching each phase's color (redundant with the INTK/COMP/POWR/EXHT text but unlabeled on its own)"
+    "4-dot column at lower right: brightened/colored dot marks the active stroke phase, colors matching each phase's color (redundant with the INTK/COMP/POWR/EXHT text but unlabeled on its own)"
    ],
    "confidence": "high",
    "notes": "RPM ('{n}RPM' at top-left) is used in its ordinary universal sense (engine RPM), so it's skipped. I and E are colored to match INTK/EXHT's phase colors but that pairing is never spelled out in text."
@@ -4644,16 +4604,6 @@
    ],
    "confidence": "high",
    "notes": "The 'symbol - number' phase never appeared in the 20s recording (only full element names and group names were captured), but it is clearly reachable in normal auto-cycling."
-  },
-  "visuals/pi.py::Pi": {
-   "found": "2026-09-20",
-   "labels": {},
-   "other_encodings": [
-    "trail hue advances along the trail's length (a fixed cycling pattern, not tied to the arm angle) purely for visual variety",
-    "trail brightness = age of that point (dim = oldest, bright = newest), forming a fading comet tail"
-   ],
-   "confidence": "high",
-   "notes": "Only text drawn is 'PI' and palette names (RAINBOW, FIRE, OCEAN, VIOLET, ICE, MONO) - proper names, no abbreviations."
   },
   "visuals/pianoroll.py::PianoRoll": {
    "found": "2026-09-20",
@@ -6627,7 +6577,6 @@
  ],
  "_fixed": [
   "visuals/convection.py:127 — overlay is labelled dT but shows the Rayleigh number (temp_gradient*10).",
-  "visuals/jacquard.py:403 — HUD says RPM; the number is punch-card rows per minute.",
   "visuals/colortheory.py:253 — the Y primary marker sits at hue index 4 (120°, green) on an HSV wheel and is drawn in green; yellow is at 60°.",
   "games/spacecruise.py:346,646 — the MISS! floating text only ever draws the '!': the renderer skips every character that isn't a digit, operator or '!'.",
   "site guide — SPACE CRUISE's description (asteroid fields, shields, lasers) describes a different game; the code is a math-combo shooter.",

@@ -27,6 +27,7 @@ import traceback
 from enum import Enum, auto
 
 import levers
+import mods
 import settings as persistent
 import update_checker
 from arcade import Colors, GRID_SIZE, GameState, TERMINAL_STATES
@@ -1105,6 +1106,7 @@ def run(display, input_handler):
                 # down. Log for journald, drop back to the menu, and clear
                 # current_item so we don't just re-crash on it next frame.
                 traceback.print_exc()
+                mods.note_crash(idle_visual if in_idle else current_item)
                 try:
                     display.clear()
                 except Exception:

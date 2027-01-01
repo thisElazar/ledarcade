@@ -2508,6 +2508,7 @@
    "BY BOUNCING",
    "L#",
    "LIGHT TARGET",
+   "OVER #",
    "PRESS:ROTATE",
    "THE BEAM"
   ],
@@ -2564,7 +2565,11 @@
    "BTN: START",
    "DRIVER",
    "G#",
-   "NIGHT"
+   "NIGHT",
+   "SCORE:#",
+   "X#",
+   "X#.#",
+   "X#.##"
   ],
   "games/othello.py::Othello": [
    "P#: #"
@@ -2745,13 +2750,6 @@
    "DEMO"
   ],
   "visuals/astrolabe.py::Astrolabe": [],
-  "visuals/atlas.py::Atlas": [
-   "ELEVATION",
-   "LIVE",
-   "NIGHT",
-   "SATELLITE",
-   "TERRAIN"
-  ],
   "visuals/attractors.py::Attractors": [],
   "visuals/aurora.py::Aurora": [],
   "visuals/baking.py::Baking": [
@@ -2890,9 +2888,6 @@
    "SHOULDER ROAST / BLADE CHOP / STEW MEAT",
    "THIGH",
    "WHOLE BREAST / SPLIT BREAST / CUTLET"
-  ],
-  "visuals/camshaft.py::Camshaft": [
-   "# RPM"
   ],
   "visuals/cat.py::Cat": [],
   "visuals/cell.py::Cell": [
@@ -3331,6 +3326,7 @@
   "visuals/fluid.py::FluidInk": [],
   "visuals/fluid.py::FluidMixing": [],
   "visuals/fluid.py::FluidPlay": [
+   "DYE",
    "DIR NEON",
    "DIR RAINBOW",
    "DIR WARM-COOL",
@@ -3419,17 +3415,27 @@
    "DEMO"
   ],
   "visuals/globe.py::Earth": [
+   "CAIRO",
+   "CHICAGO",
    "EARTH",
    "ELEVATION",
+   "FAR SIDE",
+   "ISTANBUL",
    "LIVE",
    "LOADING",
+   "LONDON",
+   "MUMBAI",
    "NIGHT",
    "READY",
+   "RIO",
    "SATELLITE",
+   "SPIN #.#X",
    "SPIN OFF",
    "SPIN ON",
+   "STOCKTON",
    "TERRAIN",
-   "THE WORLD"
+   "THE WORLD",
+   "TOKYO"
   ],
   "visuals/gramophone.py::Gramophone": [
    "# RPM",
@@ -3509,19 +3515,9 @@
    "P#/#",
    "T#"
   ],
-  "visuals/interchange.py::Interchange": [
-   "CLOVERLEAF",
-   "DIAMOND",
-   "TURBINE"
-  ],
-  "visuals/intersection.py::Intersection": [],
   "visuals/invadersdemo.py::InvadersDemo": [
    "#",
    "DEMO"
-  ],
-  "visuals/jacquard.py::Jacquard": [
-   "#",
-   "#ROW/MIN"
   ],
   "visuals/jezzballdemo.py::JezzBallDemo": [
    "#",
@@ -4094,12 +4090,6 @@
    "PRECIOUS",
    "SILVER"
   ],
-  "visuals/pi.py::Pi": [
-   "ICE",
-   "MONO",
-   "PI",
-   "RAINBOW"
-  ],
   "visuals/pianoroll.py::PianoRoll": [
    "# BPM",
    "BACH",
@@ -4256,7 +4246,6 @@
   "visuals/ripples.py::Ripples": [],
   "visuals/road.py::Road": [],
   "visuals/rotozoom.py::Rotozoom": [],
-  "visuals/roundabout.py::Roundabout": [],
   "visuals/rudiments.py::DrumRudiments": [
    "#",
    "#/#",
@@ -4814,7 +4803,9 @@
    "ASTROID",
    "CARDIOID",
    "DELTOID",
-   "LACE"
+   "LACE",
+   "PI",
+   "PI NEVER CLOSES"
   ],
   "visuals/stackdemo.py::StackDemo": [
    "DEMO",
@@ -4974,7 +4965,12 @@
   "visuals/turntable.py::Turntable": [
    "# RPM"
   ],
-  "visuals/twister.py::Twister": [],
+  "visuals/twister.py::Twister": [
+   "ROUND",
+   "SPEED #.#X",
+   "SQUARE",
+   "TRIANGLE"
+  ],
   "visuals/typewriter.py::Typewriter": [
    "# CPM",
    "A",
@@ -5052,14 +5048,18 @@
    "THUNDER"
   ],
   "visuals/weaving.py::Weaving": [
+   "ALIEN",
    "BASKET",
+   "BIRD",
    "DIAMOND TWILL",
+   "HEART",
    "HOUNDSTOOTH",
    "PLAIN",
    "SATIN",
    "SPEED #.#X",
    "SPEED #X",
    "SPEED .#X",
+   "TREE",
    "WARP RIB"
   ],
   "visuals/wifi_config.py::WiFiConfig": [
@@ -5523,6 +5523,45 @@
    "SUN SALUTE #x",
    "WARRIOR #.#x",
    "WARRIOR #x"
+  ],
+  "visuals/junctions.py::Junctions": [
+   "#.#",
+   "#.#S",
+   "ARROWS",
+   "AVERAGE WAIT",
+   "CLOVERLEAF",
+   "DIAMOND",
+   "ROTARY",
+   "SIGNALS",
+   "SPEED #.#X",
+   "TRAFFIC #/#",
+   "TURBINE"
+  ],
+  "visuals/modsmenu.py::ModsMenu": [
+   "> NO",
+   "> YES",
+   "ADD FROM USB",
+   "ADDED #",
+   "ALREADY #",
+   "BAD #",
+   "BTN:OK",
+   "BTN:TURN OFF",
+   "BTN:TURN ON",
+   "COPYING",
+   "DONT UNPLUG",
+   "MADE THEM?",
+   "MODS",
+   "MODS CONTROL",
+   "NO",
+   "NO MODS",
+   "NONE YET",
+   "RESTART",
+   "RESTARTING",
+   "SAFE TO",
+   "THE CABINET.",
+   "TRUST WHO",
+   "UNPLUG",
+   "YES"
   ]
  }
 }

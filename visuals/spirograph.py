@@ -2,7 +2,9 @@
 SPIROGRAPH - Hypotrochoid and epitrochoid curves
 ==================================================
 12 presets of parametric curves drawn progressively
-with rainbow coloring along the curve length.
+with rainbow coloring along the curve length. Each closes, because its two
+circles are in a whole-number ratio. The last preset's ratio is pi, so it never
+does: the pen keeps going and old ink fades.
 
 Controls:
   Up/Down    - Cycle preset
@@ -43,7 +45,17 @@ PRESETS = [
     ('RANUNCULOID',  5, 1, 1, True),
     ('TREFOIL',      3, 2, 1.5, False),
     ('LACE',         7, 3, 2, False),
+    # The pen turns pi times for each trip round, on an arm as long as the
+    # distance between the circles' centers: two equal arms at rates 1 and pi
+    ('PI',           math.pi - 1, 1, math.pi, True),
 ]
+
+
+PI = len(PRESETS) - 1
+PI_PACE = 0.4           # its pen travels much further for each trip round
+PI_ANGLE = 100.0        # drawn this far (over a minute), then the next preset
+PI_TRAIL = 3000         # points of ink kept
+PI_HUE_ANGLE = 10.7     # one rainbow
 
 
 def _compute_max_extent(R, r, d, is_epi):
@@ -84,7 +96,7 @@ class Spirograph(Visual):
     description = "Hypotrochoid curves"
     category = "math"
     GUIDE = {
-        'desc': 'Hypotrochoid and epitrochoid curves from rolling circles. The plastic drawing toy that taught a generation about roulette curves.',
+        'desc': 'Hypotrochoid and epitrochoid curves from rolling circles. The plastic drawing toy that taught a generation about roulette curves. Twelve of them close, because their circles are in whole-number ratios. The last uses π, which is irrational, so its line never meets its own beginning.',
         'credit': 'Denys Fisher, 1965',
     }
 
@@ -108,7 +120,7 @@ class Spirograph(Visual):
         self._is_epi = is_epi
         self._max_extent = _compute_max_extent(R, r, d, is_epi)
         self._scale = 28.0 / self._max_extent if self._max_extent > 0 else 1
-        self._period = _curve_period(R, r)
+        self._period = PI_ANGLE if self.preset_idx == PI else _curve_period(R, r)
         self._t = 0.0
         self._trail = []
         self._complete = False
@@ -151,7 +163,9 @@ class Spirograph(Visual):
         if not self._complete:
             # Advance parameter
             speed = self.pen_speed * 3.0
-            steps = max(1, int(speed * 50 * dt))
+            if self.preset_idx == PI:
+                speed *= PI_PACE
+            steps = max(1, int(speed * 50 * dt + 0.5))
             step_size = speed * dt / steps
             for _ in range(steps):
                 if self._t >= self._period:
@@ -162,6 +176,8 @@ class Spirograph(Visual):
                 sx = int(32 + x * self._scale)
                 sy = int(32 - y * self._scale)
                 self._trail.append((sx, sy, self._t))
+            if self.preset_idx == PI:
+                del self._trail[:-PI_TRAIL]
         else:
             # Hold timer for auto-advance
             self._hold_timer += dt
@@ -176,10 +192,14 @@ class Spirograph(Visual):
 
         # Draw trail with rainbow hue along length
         period = self._period if self._period > 0 else 1
+        endless = self.preset_idx == PI
+        if endless:
+            period = PI_HUE_ANGLE
         for i, (sx, sy, t) in enumerate(self._trail):
             if 0 <= sx < GRID_SIZE and 0 <= sy < GRID_SIZE:
                 hue = (t / period) % 1.0
-                color = _hsv(hue, 1.0, 1.0)
+                ink = 0.15 + 0.85 * (i + 1) / len(self._trail) if endless else 1.0
+                color = _hsv(hue, 1.0, ink)
                 d.set_pixel(sx, sy, color)
 
         # Draw mechanism if enabled
@@ -193,7 +213,7 @@ class Spirograph(Visual):
         if self.overlay_timer > 0:
             alpha = min(1.0, self.overlay_timer / 0.5)
             c = (int(200 * alpha), int(200 * alpha), int(200 * alpha))
-            d.draw_text_small(2, 2, name, c)
+            d.draw_text_small(2, 2, 'PI NEVER CLOSES' if endless else name, c)
         self.draw_label()
 
     def _draw_mechanism(self, d):

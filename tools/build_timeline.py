@@ -14,6 +14,9 @@ Two views in one HTML file:
 "Focused" commits touch at most FOCUSED_MAX files — deliberate work on that
 item, as opposed to repo-wide sweeps. History follows renames.
 
+The output is derived from git history, so it is stale the moment anyone
+commits. It is gitignored: rebuild it when you want to look at it.
+
 Usage:
     python tools/build_timeline.py              # Build & open in browser
     python tools/build_timeline.py --no-open    # Build only

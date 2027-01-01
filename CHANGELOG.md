@@ -4,6 +4,47 @@ Changes to the Wonder Cabinet software, newest first. Your cabinet shows
 "update available" in the menu when a new version is out; install it from the
 UPDATE menu.
 
+## Unreleased
+
+### New
+- **WEAVING** and JACQUARD are one visual. A chain of punched cards runs above the
+  loom, with a hole over every thread that lifts, and the finished cloth fills the
+  panel. After the eleven weaves the cards weave four pictures: a heart, a bird, a
+  tree and an alien.
+- **4-STROKE** and CAMSHAFT are one visual. Two cams above the engine push its valves
+  open, and it runs slowly enough to follow.
+- **SPIROGRAPH** and PI are one visual. After twelve curves that close comes PI, which
+  never does.
+- **EARTH** and ATLAS are one visual. Zoom from the whole globe down to roads and
+  railroads without a break. Left alone, it flies down to a city now and then.
+- **JUNCTIONS** replaces SIGNALS, ROTARY and CLOVERLEAF. The same cars arrive at six
+  kinds of crossing, turn red as they wait, and a board at the end compares them.
+- **FLUID PLAY** has the colored dye it always promised. It trails the cursor and
+  swirls with the fluid, and drops pour in by themselves when nobody is stirring.
+- **TWISTER** is a solid column that winds and unwinds, in place of flat stripes. The
+  button changes it from square to triangle to round.
+- **Make your own games and visuals.** One Python file in `games/local/` or
+  `visuals/local/` joins the menu, and updates leave it alone.
+  [docs/MAKE_YOUR_OWN.md](docs/MAKE_YOUR_OWN.md) has a template of each, a checker to
+  run on a laptop and the steps. **UTILITY > MODS** copies them from a USB stick and
+  switches them on and off. A mod that freezes the cabinet while starting is switched
+  off on the next start.
+
+### Games
+- **TAP IT** and **SAIMON** end the run when you miss, so your score reaches the
+  leaderboard. **LITE OUT** is now a run of 10 puzzles, and **LASER MIRRORS** has two
+  minutes of overtime to spend past par, so those scores count too.
+- **SKI RUN**: the yeti tires if you stay ahead of him, then comes back stronger. Style
+  points are part of the score.
+- **BLOONS TD** can be lost: waves after the fifth are bigger than before. Lives left
+  at the end are worth points.
+- **3D MONSTR MAZE** has more than one way round, and Rex no longer starts on your way
+  out in the first three levels.
+- **NITE DRIVER** pays 1.25 times on PRO and 1.5 on EXPERT. Bonus time takes 7000, not
+  4000.
+- **AGAR.IO** starts you with clear space, **TRASHBLASTER** speeds up through its whole
+  minute, and clearing every level of **BLOONS** counts as a win.
+
 ## v1.4 — December 31, 2026
 
 ### New

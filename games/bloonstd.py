@@ -146,6 +146,21 @@ WAVES = [
     [(4, 20, 0.3), (3, 15, 0.3), (2, 10, 0.2)],
 ]
 
+# The printed waves above are the easy half of the game. From HARD_FROM on, each
+# wave is bigger and tighter than written. Tuned so that towers dropped at random
+# lose around wave 15 and a sensible build just holds.
+HARD_FROM = 6
+WAVE_GROWTH = 0.05      # more bloons per wave past HARD_FROM
+LIFE_SCORE = 20         # points for each life left at the end
+
+
+def wave_queue(number):
+    """[(type, seconds to the next)] for a wave, counting from 0."""
+    size = 1 + WAVE_GROWTH * max(0, number + 1 - HARD_FROM)
+    return [(kind, gap / size) for kind, count, gap in WAVES[number]
+            for _ in range(round(count * size))]
+
+
 # Path occupancy set for placement validation
 def _build_path_pixels():
     """Get set of (gx, gy) grid cells that the path passes through."""
@@ -177,7 +192,7 @@ class BloonsTD(Game):
             'Left button': 'Place tower / select tower / upgrade selected tower',
             'Right button': 'Switch tower type',
         },
-        'how': 'You start with 500 coins and 20 lives. Popping a bloon earns coins and score; a bloon that reaches the end costs you lives equal to its remaining toughness. Survive all 20 waves without your lives reaching 0 to win.',
+        'how': 'You start with 500 coins and 20 lives. Popping a bloon earns coins and score; a bloon that reaches the end costs you lives equal to its remaining toughness. Survive all 20 waves without your lives reaching 0 to win; each life you have left then is worth 20 points.',
         'legend': {
             'L:#': 'Lives left. Reach zero and the game is over.',
             'W#': 'Current wave number, out of 20 total waves.',
@@ -266,11 +281,7 @@ class BloonsTD(Game):
         """Begin spawning the next wave."""
         if self.wave_num >= len(WAVES):
             return
-        wave = WAVES[self.wave_num]
-        self.spawn_queue = []
-        for type_idx, count, interval in wave:
-            for i in range(count):
-                self.spawn_queue.append((type_idx, interval))
+        self.spawn_queue = wave_queue(self.wave_num)
         self.spawn_timer = 0.0
         self.wave_active = True
         self.phase = PHASE_WAVE
@@ -570,7 +581,8 @@ class BloonsTD(Game):
             # Wave completion bonus
             self.money += 10 + self.wave_num * 5
             if self.wave_num >= len(WAVES):
-                # Won!
+                # Won! Lives left are worth points
+                self.score += self.lives * LIFE_SCORE
                 self.state = GameState.WIN
             else:
                 self.phase = PHASE_WAVE_END

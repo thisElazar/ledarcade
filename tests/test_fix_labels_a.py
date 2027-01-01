@@ -1,14 +1,12 @@
 """
-Test for two text label corrections:
+Test for a text label correction:
 1. convection: 'dT' label should be 'RAYLEIGH' since the value is Rayleigh number not temperature difference
-2. jacquard: 'RPM' label should be 'ROWS/MIN' since the value is rows advanced per minute, not revolutions
 """
 
 import pytest
 from tests._harness import get_sim_display
 from arcade import InputState
 from visuals.convection import Convection
-from visuals.jacquard import Jacquard
 
 
 class TestConvectionRayleighLabel:
@@ -116,27 +114,3 @@ class TestConvectionRayleighLabel:
         # Verify text width constraint: x + 4*len(text) <= 64
         text_end = x + 4 * len(text)
         assert text_end <= 64, f"RAYLEIGH text ends at pixel {text_end}, exceeds 64"
-
-
-class TestJacquardRowsMinLabel:
-    """The HUD number is punch-card rows per minute, so it must not say RPM."""
-
-    def test_hud_says_rows_per_minute_and_clears_the_row_counter(self):
-        from visuals.jacquard import SPEED_RPS
-        display = get_sim_display()
-        visual = Jacquard(display)
-        visual.reset()
-        drawn = []
-        original = display.draw_text_small
-        display.draw_text_small = lambda x, y, text, color: drawn.append((x, text))
-        try:
-            for level in range(1, len(SPEED_RPS) + 1):
-                visual.speed_level = level
-                visual._draw_hud(display)
-        finally:
-            display.draw_text_small = original
-        labels = [(x, t) for x, t in drawn if "MIN" in t or "RPM" in t]
-        assert len(labels) == len(SPEED_RPS)
-        for x, text in labels:
-            assert text.endswith("ROW/MIN") and "RPM" not in text
-            assert x + 4 * len(text) <= 42   # row counter starts at x=42

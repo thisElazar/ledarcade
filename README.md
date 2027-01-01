@@ -1,6 +1,6 @@
 # LED Arcade
 
-A self-contained **64×64 RGB LED arcade cabinet** — **60+ playable games** and **560+ visual scenes** running on a Raspberry Pi, with a full desktop emulator for development.
+A self-contained **64×64 RGB LED arcade cabinet** — **60+ playable games** and **550+ visual scenes** running on a Raspberry Pi, with a full desktop emulator for development.
 
 ![resolution 64x64](https://img.shields.io/badge/resolution-64%C3%9764-blue)
 ![python 3.11–3.13](https://img.shields.io/badge/python-3.11–3.13-green)
@@ -63,7 +63,7 @@ In-app names are lightly genericized takes on the classics (no trademarked title
 
 Plus curated **playlists** (All Games, Arcade Mix, Quick Play, …) that shuffle through a themed set.
 
-### Visuals — 560+ scenes across 19 categories
+### Visuals — 550+ scenes across 19 categories
 
 Ambient art, simulations, and demos. Many "visuals" are whole collections of scenes, which is why the scene count is large. Headline categories:
 
@@ -73,7 +73,7 @@ Ambient art, simulations, and demos. Many "visuals" are whole collections of sce
 | Titles | 70 | Wonder-cabinet title screens |
 | Demos | 48 | Demoscene-style effects |
 | Automata | 27 | Cellular automata, flocking, slime mold |
-| Mechanics | 19 | Machines, engines, linkages |
+| Mechanics | 17 | Machines, engines, linkages |
 | Digital | 18 | Plasma, Matrix rain, attractors, moiré |
 | Science (micro/macro/bench) | 36 | Cells, DNA, orbits, tectonics, lab instruments |
 | Math · Music · Nature · Household · Gallery · Culture · Cooking · Road+Rail · Visual Mix · Utility | the rest | |
@@ -126,6 +126,8 @@ The full workflow — branching, cutting a release, how cabinets update, and rol
 ---
 
 ## Adding content
+
+**Made for your own cabinet?** Put one file in `games/local/` or `visuals/local/`; no registering needed. [docs/MAKE_YOUR_OWN.md](docs/MAKE_YOUR_OWN.md) has templates, a checker and how to copy it over. The steps below are for adding to this repo.
 
 ### A game
 
@@ -223,11 +225,14 @@ led-arcade/
 ├── CHANGELOG.md         # what each release changed
 ├── ROADMAP.md           # what is still open
 ├── SOURCES.md           # where every stated fact comes from (generated)
+├── mods.py              # loads owners' own files from games/local and visuals/local
+├── templates/           # a starter game and visual
+├── docs/MAKE_YOUR_OWN.md # how to make a game or visual for your cabinet
 ├── docs/CONTROLS.md     # how every item should use the stick and buttons
 ├── docs/archive/        # dated plans, research and reviews
 ├── tests/               # headless smoke + interface-parity tests
 ├── games/               # 60+ game implementations + playlists
-└── visuals/             # 560+ visual scenes
+└── visuals/             # 550+ visual scenes
 ```
 
 ---

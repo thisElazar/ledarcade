@@ -1,7 +1,7 @@
 {
  "meta": {
   "games": 61,
-  "visuals": 178,
+  "visuals": 172,
   "paintings": 235,
   "demos": 48,
   "titles": 70
@@ -119,9 +119,9 @@
      "desc": "Castle siege in three timed phases: place cannons inside your walls, shell the ships bombarding you, then patch the breaches with falling-block wall pieces before the clock runs out. Fail to wall off a castle from the sea and you surrender. Left button rotates a wall piece and right button places it; either button fires or sets a cannon.",
      "how": "Pick a castle, then each round runs cannons, battle, build. Cannons go on your territory, one more per castle you hold. In battle, aim the crosshair and fire: sloops sink in one hit, galleons in three, and red troop ships land grunts who squat on your land so you cannot build there. Wall pieces go anywhere on land, but rubble from cannon hits cannot be built on until the next round. The map edge counts as a wall; only the sea side must be closed. Each castle walled off scores 1000 plus 10 per tile of territory, enclosed grunts are captured for 100, and ships pay 100, 300 or 500. Every round adds ships and shortens the build clock.",
      "legend": {
-      "R2": "Round number.",
-      "C2": "Cannons still to place.",
-      "S4": "Ships still afloat.",
+      "R#": "Round number.",
+      "C#": "Cannons still to place.",
+      "S#": "Ships still afloat.",
       "bar under the score": "Phase timer.",
       "green tint": "Your territory: cannons may go here.",
       "grey crumbs": "Rubble: cannot be built on this round."
@@ -227,14 +227,15 @@
      "name": "NITE DRIVER",
      "cls": "NightDriver",
      "module": "games/nightdriver.py",
-     "desc": "A 90-second timed run inspired by one of the earliest first-person driving games: only white posts and oncoming headlights pierce the dark. Pick NOVICE, PRO, or EXPERT - each is a fixed curve script, not random. Shift up through 4 gears to build speed; the road visibly swings in turns and drifting off it costs a 2-second stall. Score is distance; 4000 earns +15 seconds. The run ends only at 0:00.",
-     "how": "The 4000-distance bonus is awarded only once per run, not every time you cross it again. Each gear raises the top speed you can reach, from 30 up to 120 in top gear, so shifting up is needed to keep accelerating.",
+     "desc": "A 90-second timed run inspired by one of the earliest first-person driving games: only white posts and oncoming headlights pierce the dark. Pick NOVICE, PRO, or EXPERT - each is a fixed curve script, not random. Shift up through 4 gears to build speed; the road visibly swings in turns and drifting off it costs a 2-second stall. Score is distance, times 1.25 on PRO and 1.5 on EXPERT. Covering 7000 earns +15 seconds. The run ends only at 0:00.",
+     "how": "The bonus time is awarded only once per run, not every 7000. Each gear raises the top speed you can reach, from 30 up to 120 in top gear, so shifting up is needed to keep accelerating.",
      "legend": {
-      "top-left number": "Distance traveled so far - this is your score.",
+      "top-left number": "Your score: distance traveled, times the pay for your course.",
       "top-center number": "Seconds left in the 90-second run; turns red under 10 seconds and flashes green when bonus time is awarded.",
       "number left of gear": "Current speed, in game units.",
       "G#": "Current gear (1-4); shifting up raises your speed cap.",
-      "DIST:#": "Total distance traveled, shown briefly on the game-over screen."
+      "X#": "On the course screen: what each unit of distance is worth.",
+      "SCORE:#": "Your score, shown briefly on the game-over screen."
      },
      "controls": {
       "Left/Right": "Steer (and choose course before start)",
@@ -409,11 +410,11 @@
      "name": "SKI RUN",
      "cls": "SkiFree",
      "module": "games/skifree.py",
-     "desc": "Ski downhill, dodging trees, rocks, wandering dogs, and rival skiers. Hold a turn to carve hard. Slalom gates and ramp flips (press the button mid-air, land it clean) build STYLE points. The Abominable Snowman appears at 750m and sprints faster than plain skiing - boost is your only escape.",
-     "how": "Crashing into a tree, rock, dog, or rival skier just costs you speed and briefly stuns you \u2014 it doesn't end the run. Clearing a slalom gate cleanly is worth 10 style points, missing one nearby costs 5, and sticking a ramp flip is worth 25. The only way the run actually ends is getting caught by the yeti after it spawns at 750 meters.",
+     "desc": "Ski downhill, dodging trees, rocks, wandering dogs, and rival skiers. Hold a turn to carve hard. Slalom gates and ramp flips (press the button mid-air, land it clean) build STYLE points. The Abominable Snowman appears at 750m and sprints faster than plain skiing - save your boost to hold him off until he tires. He always comes back.",
+     "how": "Crashing into a tree, rock, dog, or rival skier just costs you speed and briefly stuns you \u2014 it doesn't end the run. Clearing a slalom gate cleanly is worth 10 style points, missing one nearby costs 5, and sticking a ramp flip is worth 25. Your score is meters skied plus style points. The run ends when the yeti catches you. He first appears at 750 meters, gives up if you stay ahead long enough, and returns about 300 meters later, harder to shake each time.",
      "legend": {
       "S#": "Style points earned from landing ramp flips and passing through slalom gates.",
-      "Y!": "The Abominable Snowman is chasing you; only a boost can outrun him."
+      "Y!": "The Abominable Snowman is chasing you; only a boost can hold him off until he tires."
      },
      "controls": {
       "Left/Right": "Steer (hold ~0.4s to carve into a hard turn)",
@@ -454,7 +455,7 @@
      "cls": "MonsterMaze",
      "module": "games/monstermaze.py",
      "desc": "Escape a T-Rex stalking you through a first-person 3D maze. Based on one of the earliest survival horror games.",
-     "how": "Find the exit before the Rex finds you. Reaching the exit scores 100 points times your level plus a bonus for taking fewer steps, then drops you into a new maze where the Rex moves faster and can start closer. Getting caught ends the game.",
+     "how": "Find the exit before the Rex finds you. Reaching the exit scores 100 points times your level plus a bonus for taking fewer steps, then drops you into a new maze where the Rex moves faster and can start closer. There is more than one way round, so you can give him the slip. Getting caught ends the game.",
      "legend": {
       "L#": "Current maze level.",
       "N, E, S, W": "Compass direction you are currently facing.",
@@ -514,7 +515,7 @@
      "cls": "BloonsTD",
      "module": "games/bloonstd.py",
      "desc": "Tower defense. Place and upgrade towers along the path to pop waves of balloons before they reach the end. The bottom bar shows all four tower types as colour swatches with the price of the highlighted one; swatches dim and the price turns red when you cannot afford it. Left button places the highlighted type on an empty square, or selects a tower you already own \u2014 press it again on that tower to buy its upgrade. Right button switches which tower type is highlighted, and the name of the new type flashes above the swatches. Waves start automatically on the countdown.",
-     "how": "You start with 500 coins and 20 lives. Popping a bloon earns coins and score; a bloon that reaches the end costs you lives equal to its remaining toughness. Survive all 20 waves without your lives reaching 0 to win.",
+     "how": "You start with 500 coins and 20 lives. Popping a bloon earns coins and score; a bloon that reaches the end costs you lives equal to its remaining toughness. Survive all 20 waves without your lives reaching 0 to win; each life you have left then is worth 20 points.",
      "legend": {
       "L:#": "Lives left. Reach zero and the game is over.",
       "W#": "Current wave number, out of 20 total waves.",
@@ -641,9 +642,9 @@
      "cls": "LightsOut",
      "module": "games/lightsout.py",
      "desc": "Press a light and its neighbors toggle. Turn all lights off to win. Solvable with linear algebra over GF(2), but trial and error works too.",
-     "how": "Clearing a puzzle scores bonus points based on how few moves it took, then starts a new puzzle scrambled with more toggles. There is no life count or time limit - you keep leveling up until you stop playing.",
+     "how": "Clearing a puzzle scores bonus points based on how few moves it took, then starts a new puzzle scrambled with more toggles. A run is 10 puzzles, with no lives and no time limit. Clear all 10 and your total goes on the leaderboard.",
      "legend": {
-      "L#": "Current level; each level is scrambled with 2 more random toggles. Puzzles get harder over about the first 10 levels, then level off.",
+      "L#": "Current level; each level is scrambled with 2 more random toggles. A run has 10.",
       "M:#": "Moves made on this puzzle.",
       "top-right number": "Lights still lit; the goal is to get this to zero.",
       "BEST:L#": "Highest level cleared since the cabinet was last powered on."
@@ -690,7 +691,7 @@
      "cls": "Simon",
      "module": "games/simon.py",
      "desc": "Four colored quadrants flash in sequence - each color has its own flash signature. Repeat the pattern, but hesitate more than 3 seconds and you lose. Left/Right at idle picks the goal (8/14/20/31 signals); reach it for the victory salute. Playback tempo lurches faster at 6 and 14 signals, just like the original.",
-     "how": "There's no separate score \u2014 the sequence length itself is what you're chasing, growing by one color each round you repeat correctly.",
+     "how": "There's no separate score \u2014 the sequence length itself is what you're chasing, growing by one color each round you repeat correctly. One wrong or late press ends the run, and the longest sequence you repeated goes on the leaderboard.",
      "legend": {
       "</>: GOAL": "Press Left/Right to change the goal length shown in cyan above (cycles through 8, 14, 20, 31).",
       "center number": "How many colors are in the sequence this round; goes up by one each time you succeed.",
@@ -710,7 +711,7 @@
      "cls": "BopIt",
      "module": "games/bopit.py",
      "desc": "Follow commands (bop, twist, pull) using button presses and directional inputs. Commands get faster each round. Miss one and you\u2019re out.",
-     "how": "Each correct command scores one point, and your best run is kept as a high score. Responding wrong, or not fast enough, ends the run immediately - there are no extra lives. The response window starts at 2 seconds and shrinks to 0.8 seconds as you keep succeeding.",
+     "how": "Each correct command scores one point, and your best runs go on the leaderboard. Responding wrong, or not fast enough, ends the run immediately - there are no extra lives. The response window starts at 2 seconds and shrinks to 0.8 seconds as you keep succeeding.",
      "legend": {
       "L-R": "Shorthand for the twist motion: press Left then Right, or Right then Left.",
       "U-D": "Shorthand for the pull motion: press Up then Down, or Down then Up."
@@ -968,11 +969,12 @@
      "cls": "LaserMirrors",
      "module": "games/lasermirrors.py",
      "desc": "Rotate the mirrors to redirect the laser beam to its target. A puzzle of angles and reflection \u2014 every level is generated solvable.",
-     "how": "Rotate the mirrors to steer the beam onto its target and clear the level; clearing scores 100 points plus 10 for every second still left on the par timer. Levels keep coming and grow harder, later ones adding switches and doors.",
+     "how": "Rotate the mirrors to steer the beam onto its target and clear the level; clearing scores 100 points plus 10 for every second still left on the par timer. Levels keep coming and grow harder, later ones adding switches and doors. Going past par eats into 2 minutes of overtime that has to last the whole run; when it is gone, the run ends and your score goes on the leaderboard.",
      "legend": {
       "L#": "Current level (puzzle) number.",
       "top-right number": "Your accumulated score across levels.",
-      "bottom-right number": "Seconds left to clear the level within its par time for a bonus; reaching zero just misses the bonus, it doesn't end the level.",
+      "bottom-right number": "Seconds left to clear the level within its par time for a bonus.",
+      "OVER #": "You are past par: seconds of overtime left for the whole run.",
       "TIME:+#": "Bonus points on the level-clear screen: 10 for every second left under par, added to the 100-point base."
      },
      "controls": {
@@ -3356,7 +3358,8 @@
      "name": "WEAVING",
      "cls": "Weaving",
      "module": "visuals/weaving.py",
-     "desc": "How cloth is actually made. The heddles lift a chosen set of warp threads, the shuttle carries the weft through the gap, and the reed beats it tight. Which threads lift on each pass is the whole pattern: change that and plain cloth becomes twill, herringbone, or satin. Eleven real weave structures.",
+     "desc": "How cloth is made, and how a machine was told what to make. Each punched card is one row: a hole over a thread lets it lift, and no hole leaves it down. The shuttle carries the weft through the gap and the reed beats it tight. Eleven real weave structures, then four pictures. Joseph-Marie Jacquard patented the card machine in 1804, and Charles Babbage planned to run his Analytical Engine on cards like these.",
+     "credit": "Joseph-Marie Jacquard, 1804",
      "controls": {
       "Left/Right": "Adjust weaving speed",
       "Up/Down": "Change color scheme",
@@ -3998,11 +4001,11 @@
      "name": "TWISTER",
      "cls": "Twister",
      "module": "visuals/twister.py",
-     "desc": "Vertical bars twist as if wrapped around a spinning cylinder. A demoscene staple creating depth from 2D math.",
+     "desc": "Color bars wrapped around a spinning column that winds itself up, unwinds and winds the other way. A demoscene staple: each row is just one slice of the column, turned a little further than the row next to it. The button changes the column from square to triangle to round.",
      "controls": {
       "Left/Right": "Adjust rotation speed",
       "Up/Down": "Cycle color palette",
-      "Space": "Toggle twist intensity"
+      "Button": "Next column: square, triangle or round"
      }
     },
     {
@@ -4321,17 +4324,6 @@
      }
     },
     {
-     "name": "PI",
-     "cls": "Pi",
-     "module": "visuals/pi.py",
-     "desc": "Two arms rotating at rates 1 and \u03c0. Because \u03c0 is irrational the tip never retraces its path \u2014 the trail slowly fills a dense, ever-shifting rosette.",
-     "controls": {
-      "Up/Down": "Cycle palette",
-      "Left/Right": "Rotation speed",
-      "Button": "Show / hide arms"
-     }
-    },
-    {
      "name": "PRIMES",
      "cls": "Primes",
      "module": "visuals/primes.py",
@@ -4376,7 +4368,7 @@
      "name": "SPIROGRAPH",
      "cls": "Spirograph",
      "module": "visuals/spirograph.py",
-     "desc": "Hypotrochoid and epitrochoid curves from rolling circles. The plastic drawing toy that taught a generation about roulette curves.",
+     "desc": "Hypotrochoid and epitrochoid curves from rolling circles. The plastic drawing toy that taught a generation about roulette curves. Twelve of them close, because their circles are in whole-number ratios. The last uses \u03c0, which is irrational, so its line never meets its own beginning.",
      "credit": "Denys Fisher, 1965",
      "controls": {
       "Up/Down": "Cycle preset",
@@ -4456,15 +4448,6 @@
      }
     },
     {
-     "name": "CAMSHAFT",
-     "cls": "Camshaft",
-     "module": "visuals/camshaft.py",
-     "desc": "A rotating camshaft with eccentric lobes operating valve followers. Converts rotation into precisely timed reciprocating motion \u2014 the basis of internal combustion valve timing.",
-     "controls": {
-      "Left/Right": "Adjust RPM"
-     }
-    },
-    {
      "name": "CURTA",
      "cls": "Curta",
      "module": "visuals/curta.py",
@@ -4515,21 +4498,6 @@
      "controls": {
       "Left/Right": "Adjust the push that causes precession",
       "Up/Down": "Adjust spin speed"
-     }
-    },
-    {
-     "name": "JACQUARD",
-     "cls": "Jacquard",
-     "module": "visuals/jacquard.py",
-     "desc": "Punch cards controlling a weaving loom. One whole card sets one row of cloth: a hole lets a warp thread rise, solid card keeps it down. Babbage later borrowed the cards to control his Analytical Engine.",
-     "credit": "Joseph-Marie Jacquard, 1804",
-     "legend": {
-      "top right number": "Cards read so far, which is also rows woven.",
-      "#ROW/MIN": "Rows of cloth woven per minute, one card each.",
-      "1 / 0": "The card being read: 1 is a hole (thread raised), 0 is solid."
-     },
-     "controls": {
-      "Left/Right": "Adjust speed (6 levels)"
      }
     },
     {
@@ -4629,15 +4597,15 @@
      "name": "4-STROKE",
      "cls": "ModelT",
      "module": "visuals/modelt.py",
-     "desc": "Cutaway of one cylinder of a four-stroke engine: intake, compression, power, exhaust. Two turns of the crank for every spark.",
+     "desc": "Cutaway of one cylinder of a four-stroke engine: intake, compression, power, exhaust. Two cams above it turn at half the speed of the crank and push the valves open, once each for every two turns. That is why there are two turns of the crank for every spark.",
      "credit": "Nicolaus Otto, 1876",
      "legend": {
       "INTK": "The intake stroke phase of the 4-stroke engine cycle.",
       "COMP": "The compression stroke phase of the 4-stroke engine cycle.",
       "POWR": "The power stroke phase of the 4-stroke engine cycle.",
       "EXHT": "The exhaust stroke phase of the 4-stroke engine cycle.",
-      "I": "The intake valve above the cylinder head.",
-      "E": "The exhaust valve above the cylinder head."
+      "I": "The intake cam and the valve it pushes open.",
+      "E": "The exhaust cam and the valve it pushes open."
      },
      "controls": {
       "Left/Right": "Adjust RPM (6 speed levels)"
@@ -5063,29 +5031,6 @@
    "group": "visuals",
    "items": [
     {
-     "name": "ATLAS",
-     "cls": "Atlas",
-     "module": "visuals/atlas.py",
-     "desc": "A browsable world atlas on the LED grid. Pan across terrain, satellite imagery, live day and night, city lights and elevation, with roads and rails when zoomed in close. Map data is resampled to fit the cabinet.",
-     "credit": "NASA Blue Marble and Black Marble; NOAA ETOPO 2022; ESA WorldCover 2021; Natural Earth",
-     "controls": {
-      "Joystick": "Pan the map",
-      "Action L": "Cycle visual mode",
-      "Action R + \u2191/\u2193": "Zoom in / out",
-      "Both buttons": "Jump to the antipode"
-     }
-    },
-    {
-     "name": "CLOVERLEAF",
-     "cls": "Interchange",
-     "module": "visuals/interchange.py",
-     "desc": "Three ways to join two highways. In the cloverleaf and the turbine every turn has its own ramp and nobody stops; in the diamond the ramps end at traffic signals on the smaller road.",
-     "controls": {
-      "Space": "Switch interchange type",
-      "Up/Down": "Adjust traffic volume"
-     }
-    },
-    {
      "name": "GREENWAVE",
      "cls": "GreenWave",
      "module": "visuals/greenwave.py",
@@ -5124,6 +5069,21 @@
      }
     },
     {
+     "name": "JUNCTIONS",
+     "cls": "Junctions",
+     "module": "visuals/junctions.py",
+     "desc": "Which junction jams? The same cars turn up at the same moments at six crossings: traffic signals, signals with left-turn arrows, a rotary, and a diamond, cloverleaf and turbine interchange. Cars start green and turn red the longer they are held up. After the last one a board compares the average wait. These are simple cars, so the order can change with the traffic, and a real road has its own answer.",
+     "legend": {
+      "car color": "Green has had a clear run, yellow has lost a few seconds, red has been held up for a long time.",
+      "number at the bottom": "Average seconds lost per car so far, counting cars still queuing off the panel."
+     },
+     "controls": {
+      "Left/Right": "Adjust speed",
+      "Up/Down": "Adjust traffic",
+      "Button": "Next junction"
+     }
+    },
+    {
      "name": "ROAD",
      "cls": "Road",
      "module": "visuals/road.py",
@@ -5132,28 +5092,6 @@
       "Space": "Toggle between views",
       "Left/Right": "Adjust speed",
       "Up/Down": "(Window view) Look ahead/back"
-     }
-    },
-    {
-     "name": "ROTARY",
-     "cls": "Roundabout",
-     "module": "visuals/roundabout.py",
-     "desc": "A traffic roundabout with entering and circulating vehicles. Yield-on-entry dynamics create a self-regulating flow, with no signals and no fixed turns.",
-     "controls": {
-      "Up/Down": "Adjust traffic volume"
-     }
-    },
-    {
-     "name": "SIGNALS",
-     "cls": "Intersection",
-     "module": "visuals/intersection.py",
-     "desc": "A signalized intersection with timed red/green phases. Cars queue, the light changes, the queue discharges. Switch on protected lefts and opposing left turns get their own green first.",
-     "legend": {
-      "green dot beside a light": "Left-turn arrow: inside-lane cars turn left while it shows."
-     },
-     "controls": {
-      "Space": "Toggle protected left turns",
-      "Up/Down": "Adjust cycle length"
      }
     },
     {
@@ -5474,9 +5412,10 @@
      "name": "FLUID PLAY",
      "cls": "FluidPlay",
      "module": "visuals/fluid.py",
-     "desc": "Stir a real fluid with the joystick. Jos Stam's Stable Fluids solver runs live \u2014 drag the cursor and colored density swirls, folds, and diffuses behind it.",
+     "desc": "Stir a real fluid with the joystick. Jos Stam's Stable Fluids solver runs live \u2014 drag the cursor and it trails colored dye that swirls, folds and spreads with the flow. Left alone, drops of dye are pushed in by themselves. The button swaps the dye for pictures of the flow itself.",
      "credit": "Jos Stam, SIGGRAPH 1999",
      "legend": {
+      "DYE": "Colored dye carried along by the fluid. The color you lay down changes as you go.",
       "VEL + palette name": "Colour shows how fast the fluid is moving; the second word is the colour palette in use.",
       "DIR + palette name": "Colour shows which way the fluid is flowing, brightness how fast.",
       "VORT + palette name": "Colour shows spin (vorticity): one colour for clockwise swirl, the other for counter-clockwise."
@@ -5597,12 +5536,15 @@
      "name": "EARTH",
      "cls": "Earth",
      "module": "visuals/globe.py",
-     "desc": "A rotating globe of continents and oceans, rendered on a 64\u00d764 pixel sphere. Cycle the view for terrain, night lights, elevation, or LIVE, which shows where it is day and night right now. Map data is resampled to fit the cabinet.",
-     "credit": "NASA Blue Marble and Black Marble; NOAA ETOPO 2022; ESA WorldCover 2021",
+     "desc": "The whole Earth, from space down to its roads and railroads, without a break. Spin the globe, then hold the right button and push up to dive in. Close up, roads are pale and railroads are red. Views show terrain, night lights, elevation, or LIVE, which shows where it is day and night right now. Left alone, it flies down to a city now and then. Map data is resampled to fit the cabinet.",
+     "credit": "NASA Blue Marble and Black Marble; NOAA ETOPO 2022; ESA WorldCover 2021; Natural Earth",
      "controls": {
-      "Joystick": "Rotate the globe (overrides auto-rotation)",
-      "Action L": "Cycle visual mode",
-      "Action R + \u2191/\u2193": "Zoom in / out"
+      "Joystick": "Look around",
+      "Action L": "Next view: satellite, terrain, live, night, elevation",
+      "Action R + \u2191/\u2193": "Zoom in / out",
+      "Action R + \u2190/\u2192": "Spin speed",
+      "Action R": "Spin on / off",
+      "Both buttons": "Jump to the far side of the world"
      }
     },
     {
@@ -6369,12 +6311,10 @@
       "ARCHIMEDES",
       "ASTROLABE",
       "BEAM ENGINE",
-      "CAMSHAFT",
       "CURTA",
       "GRANDFATHER",
       "GUTENBERG",
       "GYROSCOPE",
-      "JACQUARD",
       "LOCOMOTIVE",
       "4-STROKE",
       "NEWTON",
@@ -6394,15 +6334,6 @@
       "POLAROID",
       "SOLITAIRE",
       "YOGA",
-      "ATLAS",
-      "GRIDLOCK",
-      "GREENWAVE",
-      "HIGHWAY",
-      "CLOVERLEAF",
-      "SIGNALS",
-      "ROAD",
-      "ROTARY",
-      "SIGNS",
       "ATTRACTORS",
       "DBL PENDULUM",
       "ENTROPY",
@@ -6413,7 +6344,6 @@
       "MOBIUS",
       "NETWORK",
       "PERCOLATION",
-      "PI",
       "PRIMES",
       "SOLIDS",
       "SORTING",
@@ -6454,6 +6384,12 @@
       "PASTA",
       "SAUCES",
       "SPICES",
+      "GRIDLOCK",
+      "GREENWAVE",
+      "HIGHWAY",
+      "JUNCTIONS",
+      "ROAD",
+      "SIGNS",
       "CHLADNI",
       "COLOR THEORY",
       "CONVECTION",
@@ -7293,6 +7229,24 @@
       "Up/Down": "Navigate between options",
       "Left/Right": "Toggle MIRROR, HDMI or WEB",
       "Button": "On PORT: edit the number; elsewhere: accept and return to menu"
+     }
+    },
+    {
+     "name": "MODS",
+     "cls": "ModsMenu",
+     "module": "visuals/modsmenu.py",
+     "desc": "Games and visuals you or someone else made. Switch each one on or off, or copy new ones from a USB stick. Mods have full control of the cabinet, so only add ones you trust.",
+     "legend": {
+      "G / V": "Game or visual.",
+      "green / gray / red name": "On, off, or on but it failed. Pick a red one to see why at the bottom.",
+      "RESTART": "Start the arcade again so your changes take effect.",
+      "NO MODS": "The stick has no .py files in WONDER_CABINET/games or WONDER_CABINET/visuals.",
+      "BAD": "Files on the stick that are not working Python, so were not copied."
+     },
+     "controls": {
+      "Up/Down": "Pick a line",
+      "Button": "Switch it on or off, or confirm",
+      "Left/Right": "Back to menu"
      }
     },
     {

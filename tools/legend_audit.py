@@ -37,6 +37,10 @@ def status_of(entry):
 # f-string placeholder, which the AST joins as \x00).
 _LABEL = re.compile(r"^([A-Z]{1,4}):\s*(?=\x00|\d|\S)")
 
+# One or two capitals glued to an f-string value ("C{n}", "S{n}"): the HUD
+# abbreviation with no colon at all. Reported as "C#".
+_GLUED = re.compile(r"^([A-Z]{1,2})\x00")
+
 # Input hints ("BTN:A") aren't data readouts; the controls audit owns those.
 _IGNORE = {"BTN:"}
 
@@ -51,7 +55,8 @@ def _text(node):
 
 
 def labels_in(cls_name, module):
-    """Sorted list of 'X:' style labels the class draws."""
+    """Sorted list of labels the class draws: 'X:' for "X: value" strings,
+    'X#' for an abbreviation glued straight onto a changing number."""
     try:
         tree = ast.parse(class_source(cls_name, module))
     except SyntaxError:
@@ -59,9 +64,12 @@ def labels_in(cls_name, module):
     found = set()
     for node in ast.walk(tree):
         if isinstance(node, (ast.Constant, ast.JoinedStr)):
-            m = _LABEL.match(_text(node) or "")
+            text = _text(node) or ""
+            m = _LABEL.match(text)
             if m and m.group(1) + ":" not in _IGNORE:
                 found.add(m.group(1) + ":")
+            elif _GLUED.match(text):
+                found.add(_GLUED.match(text).group(1) + "#")
     return sorted(found)
 
 

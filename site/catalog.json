@@ -3893,12 +3893,6 @@
           "is_game": false
         },
         {
-          "name": "PI",
-          "cls": "Pi",
-          "module": "visuals/pi.py",
-          "is_game": false
-        },
-        {
           "name": "PRIMES",
           "cls": "Primes",
           "module": "visuals/primes.py",
@@ -3967,12 +3961,6 @@
           "is_game": false
         },
         {
-          "name": "CAMSHAFT",
-          "cls": "Camshaft",
-          "module": "visuals/camshaft.py",
-          "is_game": false
-        },
-        {
           "name": "CURTA",
           "cls": "Curta",
           "module": "visuals/curta.py",
@@ -3994,12 +3982,6 @@
           "name": "GYROSCOPE",
           "cls": "Gyroscope",
           "module": "visuals/gyroscope.py",
-          "is_game": false
-        },
-        {
-          "name": "JACQUARD",
-          "cls": "Jacquard",
-          "module": "visuals/jacquard.py",
           "is_game": false
         },
         {
@@ -4267,19 +4249,6 @@
       "key": "road_rail",
       "items": [
         {
-          "name": "ATLAS",
-          "cls": "Atlas",
-          "module": "visuals/atlas.py",
-          "is_game": false,
-          "needs_numpy": true
-        },
-        {
-          "name": "CLOVERLEAF",
-          "cls": "Interchange",
-          "module": "visuals/interchange.py",
-          "is_game": false
-        },
-        {
           "name": "GREENWAVE",
           "cls": "GreenWave",
           "module": "visuals/greenwave.py",
@@ -4298,21 +4267,15 @@
           "is_game": false
         },
         {
+          "name": "JUNCTIONS",
+          "cls": "Junctions",
+          "module": "visuals/junctions.py",
+          "is_game": false
+        },
+        {
           "name": "ROAD",
           "cls": "Road",
           "module": "visuals/road.py",
-          "is_game": false
-        },
-        {
-          "name": "ROTARY",
-          "cls": "Roundabout",
-          "module": "visuals/roundabout.py",
-          "is_game": false
-        },
-        {
-          "name": "SIGNALS",
-          "cls": "Intersection",
-          "module": "visuals/intersection.py",
           "is_game": false
         },
         {
@@ -5611,11 +5574,6 @@
               "module": "visuals/beamengine.py"
             },
             {
-              "name": "CAMSHAFT",
-              "cls": "Camshaft",
-              "module": "visuals/camshaft.py"
-            },
-            {
               "name": "CURTA",
               "cls": "Curta",
               "module": "visuals/curta.py"
@@ -5634,11 +5592,6 @@
               "name": "GYROSCOPE",
               "cls": "Gyroscope",
               "module": "visuals/gyroscope.py"
-            },
-            {
-              "name": "JACQUARD",
-              "cls": "Jacquard",
-              "module": "visuals/jacquard.py"
             },
             {
               "name": "LOCOMOTIVE",
@@ -5736,52 +5689,6 @@
               "module": "visuals/yoga.py"
             },
             {
-              "name": "ATLAS",
-              "cls": "Atlas",
-              "module": "visuals/atlas.py",
-              "needs_numpy": true
-            },
-            {
-              "name": "GRIDLOCK",
-              "cls": "BML",
-              "module": "visuals/bml.py"
-            },
-            {
-              "name": "GREENWAVE",
-              "cls": "GreenWave",
-              "module": "visuals/greenwave.py"
-            },
-            {
-              "name": "HIGHWAY",
-              "cls": "Highway",
-              "module": "visuals/highway.py"
-            },
-            {
-              "name": "CLOVERLEAF",
-              "cls": "Interchange",
-              "module": "visuals/interchange.py"
-            },
-            {
-              "name": "SIGNALS",
-              "cls": "Intersection",
-              "module": "visuals/intersection.py"
-            },
-            {
-              "name": "ROAD",
-              "cls": "Road",
-              "module": "visuals/road.py"
-            },
-            {
-              "name": "ROTARY",
-              "cls": "Roundabout",
-              "module": "visuals/roundabout.py"
-            },
-            {
-              "name": "SIGNS",
-              "cls": "Signs",
-              "module": "visuals/signs.py"
-            },
-            {
               "name": "ATTRACTORS",
               "cls": "Attractors",
               "module": "visuals/attractors.py"
@@ -5830,11 +5737,6 @@
               "name": "PERCOLATION",
               "cls": "Percolation",
               "module": "visuals/percolation.py"
-            },
-            {
-              "name": "PI",
-              "cls": "Pi",
-              "module": "visuals/pi.py"
             },
             {
               "name": "PRIMES",
@@ -6057,6 +5959,36 @@
               "name": "SPICES",
               "cls": "Spices",
               "module": "visuals/spices.py"
+            },
+            {
+              "name": "GRIDLOCK",
+              "cls": "BML",
+              "module": "visuals/bml.py"
+            },
+            {
+              "name": "GREENWAVE",
+              "cls": "GreenWave",
+              "module": "visuals/greenwave.py"
+            },
+            {
+              "name": "HIGHWAY",
+              "cls": "Highway",
+              "module": "visuals/highway.py"
+            },
+            {
+              "name": "JUNCTIONS",
+              "cls": "Junctions",
+              "module": "visuals/junctions.py"
+            },
+            {
+              "name": "ROAD",
+              "cls": "Road",
+              "module": "visuals/road.py"
+            },
+            {
+              "name": "SIGNS",
+              "cls": "Signs",
+              "module": "visuals/signs.py"
             },
             {
               "name": "CHLADNI",
@@ -10165,6 +10097,15 @@
           "cls": "Mirror",
           "module": "visuals/mirror.py",
           "is_game": false
+        },
+        {
+          "name": "MODS",
+          "cls": "ModsMenu",
+          "module": "visuals/modsmenu.py",
+          "is_game": false,
+          "deps": [
+            "visuals/usb_share.py"
+          ]
         },
         {
           "name": "PAINT",

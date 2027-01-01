@@ -3,8 +3,9 @@ Four-Stroke Engine
 ==================
 Side-view cutaway of one cylinder of a four-stroke engine.
 Crankshaft rotates continuously, connecting rod drives piston up and down
-inside the cylinder. Flywheel visible with spoked rendering. Full 4-stroke
-cycle with intake/exhaust valves and combustion flash.
+inside the cylinder. Above the head two cams, turning at half the crank's speed,
+push the intake and exhaust valves open: once each for every two turns, which is
+why there is one spark for every two turns.
 
 Controls:
   Left/Right - Adjust RPM (6 speed levels)
@@ -40,28 +41,42 @@ EXHAUST_COLOR = (160, 160, 170)
 PHASE_NAMES = ["INTK", "COMP", "POWR", "EXHT"]
 PHASE_COLORS = [INTAKE_COLOR, COMPRESS_COLOR, POWER_COLOR, EXHAUST_COLOR]
 
-# Valve colors
-VALVE_OPEN = [(80, 180, 255), (160, 160, 170)]   # intake open, exhaust open
-VALVE_CLOSED = (50, 50, 60)
+VALVE_CLOSED = (95, 95, 105)
+CAM_COLOR = (150, 150, 160)
+CAM_EDGE = (105, 105, 115)
 
 # ---------------------------------------------------------------------------
 # Layout constants
 # ---------------------------------------------------------------------------
 FLY_CX = 32          # Flywheel center x
-FLY_CY = 48          # Flywheel center y
+FLY_CY = 51          # Flywheel center y
 FLY_R = 10           # Flywheel outer radius
-CRANK_R = 7          # Crank radius (distance from shaft center to crank pin)
-CON_ROD_L = 17       # Connecting rod length
+CRANK_R = 6          # Crank radius (distance from shaft center to crank pin)
+CON_ROD_L = 16       # Connecting rod length
 CYL_CX = 32          # Cylinder centerline x
-CYL_HALF_W = 7       # Half-width of cylinder bore
-CYL_TOP = 8          # Top of cylinder (head)
-CYL_BOT = 34         # Bottom of cylinder bore
-PISTON_W = 12        # Piston width
+CYL_HALF_W = 9       # Half-width of cylinder bore
+CYL_TOP = 21         # Top of cylinder (head)
+CYL_BOT = 40         # Bottom of cylinder bore
+PISTON_W = 17        # Piston width
 PISTON_H = 5         # Piston height
 NUM_SPOKES = 5       # Flywheel spokes
 
-# Speed levels: RPM (idle ~200, cruise ~800-1000)
-SPEED_RPMS = [60, 200, 400, 600, 800, 1000]
+# Overhead cams. Angles are the cam's own: half the crank's.
+CAM_CY = 12
+CAM_BASE = 3
+CAM_LIFT = 3                        # pixels the lobe pushes its valve down
+CAM_HALF_LOBE = 0.3 * math.pi
+INTAKE = (26, 0.25 * math.pi)       # valve x, cam angle at full lift (mid-stroke)
+EXHAUST = (38, 1.75 * math.pi)
+
+# Speed levels: RPM, slow enough to follow the valves
+SPEED_RPMS = [15, 30, 60, 90, 120, 150]
+
+
+def cam_lift(angle):
+    """How far the lobe pushes, 0 to 1, this far from its peak."""
+    a = abs((angle + math.pi) % (2 * math.pi) - math.pi)
+    return 0.5 * (1 + math.cos(math.pi * a / CAM_HALF_LOBE)) if a < CAM_HALF_LOBE else 0.0
 
 
 class ModelT(Visual):
@@ -69,15 +84,15 @@ class ModelT(Visual):
     description = "4-stroke engine cutaway"
     category = "mechanics"
     GUIDE = {
-        'desc': 'Cutaway of one cylinder of a four-stroke engine: intake, compression, power, exhaust. Two turns of the crank for every spark.',
+        'desc': 'Cutaway of one cylinder of a four-stroke engine: intake, compression, power, exhaust. Two cams above it turn at half the speed of the crank and push the valves open, once each for every two turns. That is why there are two turns of the crank for every spark.',
         'credit': 'Nicolaus Otto, 1876',
         'legend': {
             'INTK': 'The intake stroke phase of the 4-stroke engine cycle.',
             'COMP': 'The compression stroke phase of the 4-stroke engine cycle.',
             'POWR': 'The power stroke phase of the 4-stroke engine cycle.',
             'EXHT': 'The exhaust stroke phase of the 4-stroke engine cycle.',
-            'I': 'The intake valve above the cylinder head.',
-            'E': 'The exhaust valve above the cylinder head.',
+            'I': 'The intake cam and the valve it pushes open.',
+            'E': 'The exhaust cam and the valve it pushes open.',
         },
     }
 
@@ -90,7 +105,6 @@ class ModelT(Visual):
         self.speed_level = 3       # 1-6
         self.rpm = SPEED_RPMS[self.speed_level - 1]
         self.stroke_phase = 0      # 0=intake 1=compress 2=power 3=exhaust
-        self.last_half_id = 0
         self.flash_timer = 0.0     # Combustion flash decay timer
 
     def handle_input(self, input_state):
@@ -111,13 +125,10 @@ class ModelT(Visual):
         self.theta += omega * dt
 
         # 4-stroke state machine: advance phase every half revolution
-        half_id = int(self.theta / math.pi)
-        if half_id != self.last_half_id:
-            self.stroke_phase = (self.stroke_phase + 1) % 4
-            # Fire spark at TDC during power stroke
-            if half_id % 2 == 0 and self.stroke_phase == 2:
-                self.flash_timer = 0.12
-            self.last_half_id = half_id
+        phase = int(self.theta / math.pi) % 4
+        if phase == 2 and self.stroke_phase != 2:
+            self.flash_timer = 0.12     # spark at the top of the power stroke
+        self.stroke_phase = phase
 
         # Decay flash timer
         if self.flash_timer > 0.0:
@@ -179,7 +190,8 @@ class ModelT(Visual):
 
         # 9. Cylinder head and valves
         self._draw_cylinder_head(d)
-        self._draw_valves(d)
+        self._draw_valve(d, INTAKE, "I", INTAKE_COLOR)
+        self._draw_valve(d, EXHAUST, "E", EXHAUST_COLOR)
 
         # 10. HUD: RPM and phase
         self._draw_hud(d)
@@ -240,7 +252,7 @@ class ModelT(Visual):
             spoke_angle = self.theta + i * 2.0 * math.pi / NUM_SPOKES
             sx = int(round(FLY_CX + (FLY_R - 2) * math.sin(spoke_angle)))
             sy = int(round(FLY_CY - (FLY_R - 2) * math.cos(spoke_angle)))
-            d.draw_line(FLY_CX, FLY_CY, sx, sy, STEEL_DARK)
+            d.draw_line(FLY_CX, FLY_CY, sx, sy, IRON)   # brighter spokes strobe
 
         # Hub (center dot cluster)
         d.set_pixel(FLY_CX, FLY_CY, HUB_COLOR)
@@ -265,39 +277,31 @@ class ModelT(Visual):
         d.draw_line(left, CYL_TOP, right, CYL_TOP, CYLINDER_HEAD)
         d.draw_line(left, CYL_TOP - 1, right, CYL_TOP - 1, IRON)
 
-    def _draw_valves(self, d):
-        """Draw intake and exhaust valve indicators at the cylinder head."""
-        # Valve positions: left = intake, right = exhaust
-        intake_x = CYL_CX - CYL_HALF_W + 2
-        exhaust_x = CYL_CX + CYL_HALF_W - 3
-        valve_y = CYL_TOP - 3  # Above cylinder head
+    def _draw_valve(self, d, valve, label, color):
+        """A cam, and the valve hanging below it that it pushes into the bore."""
+        x, peak = valve
+        turned = self.theta / 2 - peak
+        # The cam, whose lobe points straight down at full lift
+        for dy in range(-6, 7):
+            for dx in range(-6, 7):
+                away = math.atan2(dx, -dy) - math.pi - turned
+                edge = CAM_BASE + CAM_LIFT * cam_lift(away) + 0.3
+                dist = math.hypot(dx, dy)
+                if dist <= edge:
+                    d.set_pixel(x + dx, CAM_CY + dy,
+                                CAM_EDGE if dist > edge - 1.2 else CAM_COLOR)
+        d.set_pixel(x, CAM_CY, CRANK_PIN)
 
-        # Determine open/closed state from stroke phase
-        # Phase 0=INTAKE (intake open), 1=COMPRESS (both closed),
-        # 2=POWER (both closed), 3=EXHAUST (exhaust open)
-        intake_open = (self.stroke_phase == 0)
-        exhaust_open = (self.stroke_phase == 3)
+        # The valve rides on it: tappet, stem, head
+        push = int(round(CAM_LIFT * cam_lift(turned)))
+        tone = color if push else VALVE_CLOSED
+        top = CAM_CY + CAM_BASE + 1 + push
+        seat = CYL_TOP + push
+        d.draw_line(x - 1, top, x + 1, top, BRASS)
+        d.draw_line(x, top + 1, x, seat, tone)
+        d.draw_line(x - 2, seat, x + 2, seat, tone)
 
-        # Intake valve (left side)
-        if intake_open:
-            color_i = INTAKE_COLOR
-            # Draw valve stem open (lowered into chamber)
-            d.draw_rect(intake_x, valve_y, 3, 2, color_i)
-            d.set_pixel(intake_x + 1, valve_y + 2, color_i)
-        else:
-            d.draw_rect(intake_x, valve_y, 3, 2, VALVE_CLOSED)
-
-        # Exhaust valve (right side)
-        if exhaust_open:
-            color_e = EXHAUST_COLOR
-            d.draw_rect(exhaust_x, valve_y, 3, 2, color_e)
-            d.set_pixel(exhaust_x + 1, valve_y + 2, color_e)
-        else:
-            d.draw_rect(exhaust_x, valve_y, 3, 2, VALVE_CLOSED)
-
-        # Labels above valves (single character)
-        d.draw_text_small(intake_x, valve_y - 5, "I", INTAKE_COLOR)
-        d.draw_text_small(exhaust_x, valve_y - 5, "E", EXHAUST_COLOR)
+        d.draw_text_small(x - 10 if label == "I" else x + 8, CAM_CY - 2, label, color)
 
     def _draw_hud(self, d):
         """Draw RPM display and phase indicator."""
@@ -309,19 +313,14 @@ class ModelT(Visual):
         phase_color = PHASE_COLORS[self.stroke_phase]
         d.draw_text_small(44, 1, phase_name, phase_color)
 
-        # Phase dots at bottom: 4 dots showing which stroke is active
-        dot_y = 62
-        dot_start_x = 24
-        dot_spacing = 5
+        # Phase dots at lower right: 4 dots showing which stroke is active
+        x, top, spacing = 58, 46, 4
         for i in range(4):
-            dx = dot_start_x + i * dot_spacing
+            y = top + i * spacing
             if i == self.stroke_phase:
                 # Active phase: bright filled dot
-                d.set_pixel(dx, dot_y, PHASE_COLORS[i])
-                d.set_pixel(dx + 1, dot_y, PHASE_COLORS[i])
-                d.set_pixel(dx, dot_y - 1, PHASE_COLORS[i])
-                d.set_pixel(dx + 1, dot_y - 1, PHASE_COLORS[i])
+                d.draw_rect(x, y, 2, 2, PHASE_COLORS[i])
             else:
                 # Inactive: dim single pixel
                 dim = (60, 60, 65)
-                d.set_pixel(dx, dot_y, dim)
+                d.set_pixel(x, y, dim)
