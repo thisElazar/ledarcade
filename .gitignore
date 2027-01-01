@@ -59,6 +59,8 @@ tools/.pottery_cache/
 tools/*_preview.png
 tools/*_test*
 tools/pottery_*.png
+# Generated from git history: build it, don't commit it
+tools/timeline.html
 
 # Picture sheets from tools/snapshots.py
 snapshots/
