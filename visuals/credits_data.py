@@ -336,4 +336,4 @@ ATTRIBUTIONS = [
 ]
 
 # How many of each thing ships: guide.json meta plus items per category.
-COUNTS = {"2_player": 6, "arcade": 21, "art": 0, "automata": 27, "bar": 5, "cooking": 8, "culture": 5, "demos": 48, "digital": 18, "gallery": 2, "game_mix": 6, "games": 61, "household": 10, "math": 15, "mechanics": 17, "modern": 10, "music": 15, "nature": 13, "paintings": 235, "retro": 9, "road_rail": 8, "science_bench": 12, "science_macro": 11, "science_micro": 13, "titles": 70, "toys": 6, "unique": 4, "utility": 19, "visual_mix": 12, "visuals": 174}
+COUNTS = {"2_player": 6, "arcade": 21, "art": 0, "automata": 27, "bar": 5, "cooking": 8, "culture": 5, "demos": 48, "digital": 18, "gallery": 2, "game_mix": 6, "games": 61, "household": 10, "math": 15, "mechanics": 17, "modern": 10, "music": 15, "nature": 13, "paintings": 235, "retro": 9, "road_rail": 6, "science_bench": 12, "science_macro": 11, "science_micro": 13, "titles": 70, "toys": 6, "unique": 4, "utility": 19, "visual_mix": 12, "visuals": 172}

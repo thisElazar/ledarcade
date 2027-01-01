@@ -133,9 +133,7 @@ from .polaroid import Polaroid
 from .road import Road
 from .bml import BML
 from .highway import Highway
-from .intersection import Intersection
-from .roundabout import Roundabout
-from .interchange import Interchange
+from .junctions import Junctions
 from .greenwave import GreenWave
 from .painting import PAINTING_VISUALS
 from .plates import Haeckel, Audubon, Merian, Redoute, Gould
@@ -629,9 +627,7 @@ ALL_VISUALS = [
     WonderGhostbusters,
     BML,
     Highway,
-    Intersection,
-    Roundabout,
-    Interchange,
+    Junctions,
     GreenWave,
     MoonPhases,
     Constellations,
@@ -890,9 +886,7 @@ __all__ = [
     'Testament',
     'BML',
     'Highway',
-    'Intersection',
-    'Roundabout',
-    'Interchange',
+    'Junctions',
     'GreenWave',
     'MoonPhases',
     'Constellations',

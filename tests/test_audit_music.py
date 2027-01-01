@@ -8,8 +8,8 @@ import pytest
 import _harness
 
 from visuals import antikythera, astrolabe, chordchart, curta, gramophone  # noqa: E402
-from visuals import grandfather, gutenberg, gyroscope, highway, interchange  # noqa: E402
-from visuals import intersection, latindna, latingrooves, orrery  # noqa: E402
+from visuals import grandfather, gutenberg, gyroscope, highway  # noqa: E402
+from visuals import latindna, latingrooves, orrery  # noqa: E402
 from visuals import metronome, rudiments, scales, signs, singer, theremin, turingmachine  # noqa: E402
 from visuals import turntable, watchgears  # noqa: E402
 
@@ -374,84 +374,6 @@ def test_highway_cars_change_lanes_without_sharing_a_cell():
                     assert len(cells) == len(set(cells))
                     drifts += sum(1 for car in lane if car[2])
     assert drifts > 0
-
-
-def interchange_of(kind):
-    v = make(interchange.Interchange)
-    v.type_index = kind
-    v._build()
-    return v
-
-
-@pytest.mark.parametrize("kind", [0, 1, 2])
-def test_interchange_paths_run_from_edge_to_edge(kind):
-    v = interchange_of(kind)
-    ends = {'NB': (1, -1), 'SB': (1, 1), 'EB': (0, 1), 'WB': (0, -1)}
-    size = 64
-    assert len(v.paths) == 12       # four throughs, four rights, four lefts
-    for key, path in v.paths.items():
-        a, b = key.split('_')
-        for name, (x, y), entering in ((a, path[0], True),
-                                       (a if b == 'thru' else b, path[-1], False)):
-            axis, sign = ends[name]
-            coord = (x, y)[axis]
-            at_far_edge = (sign > 0) != entering
-            assert coord >= size - 1 if at_far_edge else coord <= 0, (key, name)
-        gaps = [math.dist(p, q) for p, q in zip(path, path[1:])]
-        assert max(gaps) < 3, key
-
-
-def test_diamond_ramps_wait_at_signals_but_the_highway_does_not():
-    v = interchange_of(1)
-    assert not v.stops['NB_thru'] and not v.stops['SB_thru']
-    for key in ('NB_WB', 'NB_EB', 'SB_EB', 'SB_WB', 'EB_thru', 'WB_thru'):
-        assert v.stops[key], key
-    line, wants = v.stops['NB_WB'][0]
-    car = {'key': 'NB_WB', 'progress': line + 0.5}
-    held = []
-    for i, phase in enumerate(v.SIGNAL_PHASES):
-        v.time = (i + 0.5) * v.SIGNAL_TIME
-        held.append(v._at_red(car))
-        assert held[-1] == (phase != wants)
-    assert not interchange_of(0).stops and not interchange_of(2).stops
-
-
-def test_turbine_left_turns_sweep_round_the_centre():
-    v = interchange_of(2)
-    for key in ('NB_WB', 'EB_NB', 'SB_EB', 'WB_SB'):
-        near = [(x - 32, y - 32) for x, y in v.paths[key] if math.hypot(x - 32, y - 32) < 25]
-        turn = 0.0
-        for (x0, y0), (x1, y1) in zip(near, near[1:]):
-            turn += math.atan2(x0 * y1 - y0 * x1, x0 * x1 + y0 * y1)
-        assert turn < -math.pi / 2, key           # always the same way round
-        assert min(math.hypot(x, y) for x, y in near) > 5, key
-
-
-def test_protected_lefts_have_their_own_phase():
-    random.seed(2)
-    v = make(intersection.Intersection)
-    plain = len(v.phases)
-    v.protected_lefts = True
-    v._build_phases()
-    assert len(v.phases) > plain
-    t = 0.0
-    while t < v.total_cycle:
-        v.phase_timer = t
-        n = v._get_signal(intersection.DIR_N)
-        nl = v._get_signal(intersection.DIR_N, left=True)
-        e = v._get_signal(intersection.DIR_E)
-        el = v._get_signal(intersection.DIR_E, left=True)
-        moving = [s for s in (n, nl, e, el) if s != intersection.SIG_RED]
-        assert len(moving) <= 1
-        t += 0.05
-    v.phase_timer = 0.0
-    turned = 0
-    for _ in range(60 * 40):
-        waiting = [c for c in v.cars if c['left']]
-        v.update(1 / 60)
-        turned += sum(1 for c in waiting if not c['left'])
-    assert turned > 10
-    assert len(v.cars) < 60
 
 
 # ── SIGNS ────────────────────────────────────────────────────────────

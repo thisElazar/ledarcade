@@ -1,7 +1,7 @@
 {
  "meta": {
   "games": 61,
-  "visuals": 174,
+  "visuals": 172,
   "paintings": 235,
   "demos": 48,
   "titles": 70
@@ -5029,16 +5029,6 @@
    "group": "visuals",
    "items": [
     {
-     "name": "CLOVERLEAF",
-     "cls": "Interchange",
-     "module": "visuals/interchange.py",
-     "desc": "Three ways to join two highways. In the cloverleaf and the turbine every turn has its own ramp and nobody stops; in the diamond the ramps end at traffic signals on the smaller road.",
-     "controls": {
-      "Space": "Switch interchange type",
-      "Up/Down": "Adjust traffic volume"
-     }
-    },
-    {
      "name": "GREENWAVE",
      "cls": "GreenWave",
      "module": "visuals/greenwave.py",
@@ -5077,6 +5067,21 @@
      }
     },
     {
+     "name": "JUNCTIONS",
+     "cls": "Junctions",
+     "module": "visuals/junctions.py",
+     "desc": "Which junction jams? The same cars turn up at the same moments at six crossings: traffic signals, signals with left-turn arrows, a rotary, and a diamond, cloverleaf and turbine interchange. Cars start green and turn red the longer they are held up. After the last one a board compares the average wait. These are simple cars, so the order can change with the traffic, and a real road has its own answer.",
+     "legend": {
+      "car color": "Green has had a clear run, yellow has lost a few seconds, red has been held up for a long time.",
+      "number at the bottom": "Average seconds lost per car so far, counting cars still queuing off the panel."
+     },
+     "controls": {
+      "Left/Right": "Adjust speed",
+      "Up/Down": "Adjust traffic",
+      "Button": "Next junction"
+     }
+    },
+    {
      "name": "ROAD",
      "cls": "Road",
      "module": "visuals/road.py",
@@ -5085,28 +5090,6 @@
       "Space": "Toggle between views",
       "Left/Right": "Adjust speed",
       "Up/Down": "(Window view) Look ahead/back"
-     }
-    },
-    {
-     "name": "ROTARY",
-     "cls": "Roundabout",
-     "module": "visuals/roundabout.py",
-     "desc": "A traffic roundabout with entering and circulating vehicles. Yield-on-entry dynamics create a self-regulating flow, with no signals and no fixed turns.",
-     "controls": {
-      "Up/Down": "Adjust traffic volume"
-     }
-    },
-    {
-     "name": "SIGNALS",
-     "cls": "Intersection",
-     "module": "visuals/intersection.py",
-     "desc": "A signalized intersection with timed red/green phases. Cars queue, the light changes, the queue discharges. Switch on protected lefts and opposing left turns get their own green first.",
-     "legend": {
-      "green dot beside a light": "Left-turn arrow: inside-lane cars turn left while it shows."
-     },
-     "controls": {
-      "Space": "Toggle protected left turns",
-      "Up/Down": "Adjust cycle length"
      }
     },
     {
@@ -6401,10 +6384,8 @@
       "GRIDLOCK",
       "GREENWAVE",
       "HIGHWAY",
-      "CLOVERLEAF",
-      "SIGNALS",
+      "JUNCTIONS",
       "ROAD",
-      "ROTARY",
       "SIGNS",
       "CHLADNI",
       "COLOR THEORY",

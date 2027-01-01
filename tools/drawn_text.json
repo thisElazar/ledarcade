@@ -3509,12 +3509,6 @@
    "P#/#",
    "T#"
   ],
-  "visuals/interchange.py::Interchange": [
-   "CLOVERLEAF",
-   "DIAMOND",
-   "TURBINE"
-  ],
-  "visuals/intersection.py::Intersection": [],
   "visuals/invadersdemo.py::InvadersDemo": [
    "#",
    "DEMO"
@@ -4246,7 +4240,6 @@
   "visuals/ripples.py::Ripples": [],
   "visuals/road.py::Road": [],
   "visuals/rotozoom.py::Rotozoom": [],
-  "visuals/roundabout.py::Roundabout": [],
   "visuals/rudiments.py::DrumRudiments": [
    "#",
    "#/#",
@@ -5519,6 +5512,19 @@
    "SUN SALUTE #x",
    "WARRIOR #.#x",
    "WARRIOR #x"
+  ],
+  "visuals/junctions.py::Junctions": [
+   "#.#",
+   "#.#S",
+   "ARROWS",
+   "AVERAGE WAIT",
+   "CLOVERLEAF",
+   "DIAMOND",
+   "ROTARY",
+   "SIGNALS",
+   "SPEED #.#X",
+   "TRAFFIC #/#",
+   "TURBINE"
   ]
  }
 }

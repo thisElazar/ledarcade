@@ -17,6 +17,8 @@ UPDATE menu.
   never does.
 - **EARTH** and ATLAS are one visual. Zoom from the whole globe down to roads and
   railroads without a break. Left alone, it flies down to a city now and then.
+- **JUNCTIONS** replaces SIGNALS, ROTARY and CLOVERLEAF. The same cars arrive at six
+  kinds of crossing, turn red as they wait, and a board at the end compares them.
 
 ## v1.4 — December 31, 2026
 

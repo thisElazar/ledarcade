@@ -4249,12 +4249,6 @@
       "key": "road_rail",
       "items": [
         {
-          "name": "CLOVERLEAF",
-          "cls": "Interchange",
-          "module": "visuals/interchange.py",
-          "is_game": false
-        },
-        {
           "name": "GREENWAVE",
           "cls": "GreenWave",
           "module": "visuals/greenwave.py",
@@ -4273,21 +4267,15 @@
           "is_game": false
         },
         {
+          "name": "JUNCTIONS",
+          "cls": "Junctions",
+          "module": "visuals/junctions.py",
+          "is_game": false
+        },
+        {
           "name": "ROAD",
           "cls": "Road",
           "module": "visuals/road.py",
-          "is_game": false
-        },
-        {
-          "name": "ROTARY",
-          "cls": "Roundabout",
-          "module": "visuals/roundabout.py",
-          "is_game": false
-        },
-        {
-          "name": "SIGNALS",
-          "cls": "Intersection",
-          "module": "visuals/intersection.py",
           "is_game": false
         },
         {
@@ -5988,24 +5976,14 @@
               "module": "visuals/highway.py"
             },
             {
-              "name": "CLOVERLEAF",
-              "cls": "Interchange",
-              "module": "visuals/interchange.py"
-            },
-            {
-              "name": "SIGNALS",
-              "cls": "Intersection",
-              "module": "visuals/intersection.py"
+              "name": "JUNCTIONS",
+              "cls": "Junctions",
+              "module": "visuals/junctions.py"
             },
             {
               "name": "ROAD",
               "cls": "Road",
               "module": "visuals/road.py"
-            },
-            {
-              "name": "ROTARY",
-              "cls": "Roundabout",
-              "module": "visuals/roundabout.py"
             },
             {
               "name": "SIGNS",

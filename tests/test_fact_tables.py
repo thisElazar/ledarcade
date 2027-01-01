@@ -16,6 +16,7 @@ MIN_ROWS = 8
 
 _G = 'visuals/gallery3d.py::'
 NOT_FACTS = {
+    'visuals/junctions.py::Junctions': 'the twelve ways through a crossing',
     'visuals/weather.py::Weather': 'names of the scenes it draws',
     'visuals/aquarium.py::Aquarium': 'an imagined tank; species names are never drawn',
     _G + 'GallerySalon': 'sorts paintings into wings; the art is on record elsewhere',
