@@ -3999,11 +3999,11 @@
      "name": "TWISTER",
      "cls": "Twister",
      "module": "visuals/twister.py",
-     "desc": "Vertical bars twist as if wrapped around a spinning cylinder. A demoscene staple creating depth from 2D math.",
+     "desc": "Color bars wrapped around a spinning column that winds itself up, unwinds and winds the other way. A demoscene staple: each row is just one slice of the column, turned a little further than the row next to it. The button changes the column from square to triangle to round.",
      "controls": {
       "Left/Right": "Adjust rotation speed",
       "Up/Down": "Cycle color palette",
-      "Space": "Toggle twist intensity"
+      "Button": "Next column: square, triangle or round"
      }
     },
     {
@@ -5410,9 +5410,10 @@
      "name": "FLUID PLAY",
      "cls": "FluidPlay",
      "module": "visuals/fluid.py",
-     "desc": "Stir a real fluid with the joystick. Jos Stam's Stable Fluids solver runs live \u2014 drag the cursor and colored density swirls, folds, and diffuses behind it.",
+     "desc": "Stir a real fluid with the joystick. Jos Stam's Stable Fluids solver runs live \u2014 drag the cursor and it trails colored dye that swirls, folds and spreads with the flow. Left alone, drops of dye are pushed in by themselves. The button swaps the dye for pictures of the flow itself.",
      "credit": "Jos Stam, SIGGRAPH 1999",
      "legend": {
+      "DYE": "Colored dye carried along by the fluid. The color you lay down changes as you go.",
       "VEL + palette name": "Colour shows how fast the fluid is moving; the second word is the colour palette in use.",
       "DIR + palette name": "Colour shows which way the fluid is flowing, brightness how fast.",
       "VORT + palette name": "Colour shows spin (vorticity): one colour for clockwise swirl, the other for counter-clockwise."

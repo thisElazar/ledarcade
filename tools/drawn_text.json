@@ -3321,6 +3321,7 @@
   "visuals/fluid.py::FluidInk": [],
   "visuals/fluid.py::FluidMixing": [],
   "visuals/fluid.py::FluidPlay": [
+   "DYE",
    "DIR NEON",
    "DIR RAINBOW",
    "DIR WARM-COOL",
@@ -4959,7 +4960,12 @@
   "visuals/turntable.py::Turntable": [
    "# RPM"
   ],
-  "visuals/twister.py::Twister": [],
+  "visuals/twister.py::Twister": [
+   "ROUND",
+   "SPEED #.#X",
+   "SQUARE",
+   "TRIANGLE"
+  ],
   "visuals/typewriter.py::Typewriter": [
    "# CPM",
    "A",

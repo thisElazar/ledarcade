@@ -19,6 +19,10 @@ UPDATE menu.
   railroads without a break. Left alone, it flies down to a city now and then.
 - **JUNCTIONS** replaces SIGNALS, ROTARY and CLOVERLEAF. The same cars arrive at six
   kinds of crossing, turn red as they wait, and a board at the end compares them.
+- **FLUID PLAY** has the colored dye it always promised. It trails the cursor and
+  swirls with the fluid, and drops pour in by themselves when nobody is stirring.
+- **TWISTER** is a solid column that winds and unwinds, in place of flat stripes. The
+  button changes it from square to triangle to round.
 
 ## v1.4 — December 31, 2026
 
